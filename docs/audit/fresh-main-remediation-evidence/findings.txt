@@ -1,0 +1,17 @@
+
+> solarpv-studio@1.0.3 test:audit-findings
+> tsx scripts/test-audit-finding-remediation.ts && npm run test:uq:worker
+
+{
+  "status": "PASS",
+  "independentPpfSamples": 3986,
+  "maxAbsolutePpfDelta": 8.381318750139144e-9,
+  "copulaClampedDomainMaxDelta": 3.922728364358363e-9,
+  "samplesExceedingOldClaim": 2015,
+  "qualification": "sampled implementation comparison,not global proof or certification"
+}
+
+> solarpv-studio@1.0.3 test:uq:worker
+> tsx scripts/test-financial-uq-worker.ts
+
+PASS UQ Worker: actual isolated computation parity in 3 modes, immutable inputs, bounds, cancellation, timeout, unavailable, malformed replies and disabled build flag

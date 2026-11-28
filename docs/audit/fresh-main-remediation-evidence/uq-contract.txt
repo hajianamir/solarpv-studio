@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 test:uq:contract
+> tsx scripts/test-uq-quantile-contract.ts
+
+PASS UQ quantile contract: analytic, opt-in, fail-closed, immutability and boundary checks

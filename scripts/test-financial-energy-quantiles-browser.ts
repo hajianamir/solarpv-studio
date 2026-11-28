@@ -3,12 +3,12 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { build } from 'esbuild';
 import { chromium } from 'playwright-core';
-const bundle = await build({ stdin: { contents: `import React from 'react'; import {createRoot} from 'react-dom/client'; import {FinancialEnergyQuantiles} from './src/components/FinancialEnergyQuantiles'; import {FinancialMetricQuantiles} from './src/components/FinancialMetricQuantiles'; import {FinancialTab} from './src/components/FinancialTab'; import {performFinancialAnalysis,DEFAULT_FINANCIAL_PRICING} from './src/engine/financialEngine';
+const bundle = await build({ stdin: { contents: `import React from 'react'; import {createRoot} from 'react-dom/client'; import {FinancialEnergyQuantiles} from './src/components/FinancialEnergyQuantiles'; import {FinancialMetricQuantiles} from './src/components/FinancialMetricQuantiles'; import {FinancialTab} from './src/components/FinancialTab'; import {StructuralFoundationTab} from './src/components/StructuralFoundationTab'; import {performFinancialAnalysis,DEFAULT_FINANCIAL_PRICING} from './src/engine/financialEngine';
 const params=new URLSearchParams(location.search); const energy={p10:params.has('invalid')?-1:70,p50:100,p90:130,nominal:100,mean:105,stdDev:20,relativeSpreadPercent:60,unit:'MWh'};
 const root=createRoot(document.getElementById('root'));
-function Full(){const [pricing,setPricing]=React.useState(DEFAULT_FINANCIAL_PRICING);return React.createElement(FinancialTab,{financial:performFinancialAnalysis(1000,0,1000,1800000,pricing),pricing,onPricingChange:setPricing,lang:'en'});}
+function Full(){const [pricing,setPricing]=React.useState(DEFAULT_FINANCIAL_PRICING);return React.createElement(FinancialTab,{financial:{...performFinancialAnalysis(1000,0,1000,params.has('tiny')?1e-9:1800000,pricing),...(params.has('unrounded')?{annualEnergyYieldKwh:1e-9}:{})},pricing,onPricingChange:setPricing,lang:params.get('lang')||'en'});}
 function renderFixture(traceId='SYNTHETIC-browser'){
-const metric=params.get('metric');root.render(params.has('full')?React.createElement(Full):metric?React.createElement(FinancialMetricQuantiles,{metric,value:metric==='lcoe'?{...energy,p10:130,p90:70,unit:'$/MWh'}:{...energy,unit:'USD'},traceId,lang:'en',children:'LEGACY'}):React.createElement(FinancialEnergyQuantiles,{energy:{...energy},traceId,lang:params.get('lang')||'en'}));}
+const metric=params.get('metric');root.render(params.has('structural')?React.createElement(StructuralFoundationTab,{siteOverrides:{distanceToCoastKm:.5},lang:params.get('lang')||'en'}):params.has('full')?React.createElement(Full):metric?React.createElement(FinancialMetricQuantiles,{metric,value:metric==='lcoe'?{...energy,p10:130,p90:70,unit:'$/MWh'}:{...energy,unit:'USD'},traceId,lang:'en',children:'LEGACY'}):React.createElement(FinancialEnergyQuantiles,{energy:{...energy},traceId,lang:params.get('lang')||'en'}));}
 window.replaceFixture=()=>renderFixture('NEW-RESULT');renderFixture();`, resolveDir: process.cwd(), loader: 'tsx' }, bundle: true, write: false, format: 'esm', platform: 'browser' });
 const workerBundle = await build({entryPoints:['src/studies/financialUq.worker.ts'],bundle:true,write:false,format:'esm',platform:'browser'});
 const server = createServer(async (req, res) => {
@@ -84,6 +84,40 @@ try {
   const pricingInput = page.locator('input[type="number"]').first();
   await pricingInput.fill('0.31'); await pricingInput.blur();
   await page.getByTestId('financial-energy-quantiles').waitFor({state:'hidden'});
+  // Actual React -> real browser Worker -> runner -> UI. The canonical
+  // financial display rounds tiny energy to zero and disables this button.
+  // Also exercise an explicitly supplied unrounded positive prop: the worker
+  // API permits it, and it must not become a successful zero distribution.
+  // A positive but unresolved generation denominator is an explicit failure,
+  // never a successful $0/MWh distribution or exportable partial result.
+  for (const lang of ['en','fa']) {
+    await page.goto(`${base}/?full=1&tiny=1&lang=${lang}`);
+    assert.equal(await page.getByTestId('uq-run').isDisabled(),true);
+    await page.goto(`${base}/?full=1&tiny=1&unrounded=1&lang=${lang}`);
+    await page.getByTestId('uq-run').click();
+    const alert=page.getByTestId('uq-worker-error'); await alert.waitFor();
+    assert.ok((await alert.innerText()).includes(lang==='en'?'LCOE is undefined':'تعریف نشده'));
+    assert.equal(await page.getByTestId('financial-uq-result').count(),0);
+    assert.equal(await page.getByTestId('financial-lcoe-quantiles').count(),0);
+    assert.equal(await page.getByTestId('uq-run').isEnabled(),true);
+  }
+  // Actual structural screen: both automatic distance and every manual band
+  // must withhold protective specifications in both supported languages.
+  for (const lang of ['en','fa']) {
+    await page.goto(`${base}/?structural=1&lang=${lang}`);
+    const withheld=page.getByTestId('corrosion-design-withheld'); await withheld.waitFor();
+    assert.ok((await withheld.innerText()).includes(lang==='en'?'Not assessed':'ارزیابی نشده'));
+    for (const band of ['C1','C2','C3','C4','C5','auto']) {
+      await page.locator('#struct-corrosion-category').selectOption(band);
+      await withheld.waitFor();
+      assert.ok((await withheld.innerText()).includes('ISO 1461'));
+      const text=await page.locator('body').innerText();
+      assert.ok(!text.includes('mandatory'));
+      assert.ok(!text.includes('C5-M'));
+      assert.ok(!text.includes('Protective Coating & Fasteners Specification:'));
+      assert.ok(!text.includes('µm'));
+    }
+  }
   assert.deepEqual(errors, []);
-  console.log('PASS UQ-002 Chromium: real React toggle fa/en, legacy fallback, actual PDF downloads, invalid data and font-error retry');
+  console.log('PASS Chromium: UQ quantiles/PDF regression, canonical tiny-energy disabled, unrounded positive worker failure/no distribution fa/en, structural protective design withheld in automatic/all manual bands fa/en');
 } finally { await browser?.close(); await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve())); }

@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "fresh-main-remediation-v1",
+  "base": "908ad8f9dcabdfe3c42dc3b72479afa3c9ced5d1",
+  "branch": "arena/6543b9b4-solarpv-studio",
+  "scope": "F-01/F-02/F-03 author remediation,not certification or independent acceptance",
+  "workingTree": "uncommitted patch;file hashes identify evidence,not an authenticated signature",
+  "files": {
+    "CHANGELOG.md": {
+      "sha256": "2bd4671eb5bdbade8c577a47bd6a024e2fa16faeb8262592e3f28fd0749a24b6",
+      "bytes": 61232
+    },
+    "docs/adr/ADR-041-fresh-main-finance-corrosion-claims.md": {
+      "sha256": "5b1eb30fee8c65cc3a52671392a8d8c1619b33f0a8721d93f5edee85927a209b",
+      "bytes": 3740
+    },
+    "docs/audit/fresh-main-remediation-evidence/audit-remaining.txt": {
+      "sha256": "b12b65f5d0151ffc51403d80ef0d1bcae5178656a57fdddbc4528ff22656a165",
+      "bytes": 320
+    },
+    "docs/audit/fresh-main-remediation-evidence/build.txt": {
+      "sha256": "61e137e0c9a788691f88d16118e9d8baf7009507b5af8dd7bf10758bb1b55624",
+      "bytes": 11774
+    },
+    "docs/audit/fresh-main-remediation-evidence/core.txt": {
+      "sha256": "575a757eeb143f8f6d79909e2ac766837ca3acd474bc3ff96bdc98bf9296c3ca",
+      "bytes": 76975
+    },
+    "docs/audit/fresh-main-remediation-evidence/coverage.txt": {
+      "sha256": "1073215eea4714ca6982ad6b9a589c0ecb99920c5c23245673d31371611e7b17",
+      "bytes": 80692
+    },
+    "docs/audit/fresh-main-remediation-evidence/findings.txt": {
+      "sha256": "32aa77cdd099754ba675fc4c33a62ec69969227064cb08cf998eb593fe15563a",
+      "bytes": 652
+    },
+    "docs/audit/fresh-main-remediation-evidence/fixture-replay.txt": {
+      "sha256": "b38e98838e7fbbc7f1af00c0c6e09f8b3d11b6739491b871abc1684d3ddc1ad4",
+      "bytes": 98
+    },
+    "docs/audit/fresh-main-remediation-evidence/lint.txt": {
+      "sha256": "9ccd8b6ea8d0b16f068a227c0c056bcef50dcac69dfc2f7ab116e53b828a69c8",
+      "bytes": 10416
+    },
+    "docs/audit/fresh-main-remediation-evidence/reference-freeze.txt": {
+      "sha256": "6afb83d59515deb526c4879fe45c151289c53c8b2bd6c073dfcd3702132e51ac",
+      "bytes": 27
+    },
+    "docs/audit/fresh-main-remediation-evidence/smoke.txt": {
+      "sha256": "4d8324c5276b629f6d8a67af05a004799da01fba6dffe467750532d7e6116f16",
+      "bytes": 2433
+    },
+    "docs/audit/fresh-main-remediation-evidence/toolchain.txt": {
+      "sha256": "bfb8b39a31f5a583f1618cb26395244e2195d113906b6ab3c0fc2a1d6929188e",
+      "bytes": 30
+    },
+    "docs/audit/fresh-main-remediation-evidence/uq-archive.txt": {
+      "sha256": "1f88aafbbe815437fcc1efaed74682801b422eb81dc99d128e8bda98b71f7f34",
+      "bytes": 258
+    },
+    "docs/audit/fresh-main-remediation-evidence/uq-contract.txt": {
+      "sha256": "80f5f32972718f373653800d685190696e7d1ef26d8a075141720d67ab7c964b",
+      "bytes": 176
+    },
+    "docs/audit/fresh-main-remediation-evidence/uq-convergence.txt": {
+      "sha256": "a5e7fc32383b569a914937910356dc36ef33e6578a611843dc076af34464ac14",
+      "bytes": 252
+    },
+    "docs/audit/fresh-main-remediation-evidence/uq-display-attempt1.txt": {
+      "sha256": "68adc762fa8551a16b2a3e56bc30493f8803d9306751be20a0ce1dd640145db0",
+      "bytes": 1212
+    },
+    "docs/audit/fresh-main-remediation-evidence/uq-display.txt": {
+      "sha256": "ff35a22883a61ff2829d86a026eaf732e87d57fd8e49efef09c8ef2678e92dcc",
+      "bytes": 448
+    },
+    "docs/audit/fresh-main-remediation-evidence/uq-metrics.txt": {
+      "sha256": "861eda17ee7e4367c1a20e98a6f8c22f2fe11167628488c522446c3872fbf60d",
+      "bytes": 239
+    },
+    "docs/audit/fresh-main-remediation.md": {
+      "sha256": "f356788afa1969748341ca72bf61d853d93f84153da5bef8f47c55bae8d9dd2b",
+      "bytes": 7703
+    },
+    "package.json": {
+      "sha256": "be9be35c215c294a17edbce53360ab278f20d1bcdca07bc346c1a1e4d45d1bb3",
+      "bytes": 12724
+    },
+    "scripts/fixtures/uncertainty/generate-inverse-normal.py": {
+      "sha256": "c41b57f498e650a404f0918737427d7152d96b0ced2290b85f2ce4c26564ccaa",
+      "bytes": 971
+    },
+    "scripts/fixtures/uncertainty/inverse-normal-scipy.json": {
+      "sha256": "b4a819d14056440955edff59e3a39cc595778a0a5615ebc0c0c7dc67c2bd346a",
+      "bytes": 249951
+    },
+    "scripts/test-audit-finding-remediation.ts": {
+      "sha256": "f6f008de3ad41107e19df42518c26494feb6d57e9966f2a47593c0cb220e8a79",
+      "bytes": 4644
+    },
+    "scripts/test-financial-energy-quantiles-browser.ts": {
+      "sha256": "29185c41376437c69a409ee7f929fbe6501247f634c9de5ca41e7e6ca1c11115",
+      "bytes": 10142
+    },
+    "scripts/test-financial-uq-worker.ts": {
+      "sha256": "b6f3dd545e343c1720d2555eb9446b56f861830017f0a76bf03a9890c47637a2",
+      "bytes": 6316
+    },
+    "src/components/FinancialTab.tsx": {
+      "sha256": "76f6f97483440d8e1c27743134f8eb5c9cb2372e6a4c2c170270b6fff5b43bce",
+      "bytes": 71960
+    },
+    "src/components/StructuralFoundationTab.tsx": {
+      "sha256": "ec0cd08779bfb85afb68d663509ce0bcdbf0ff5ae1ba3b15b14fedaaac75ce34",
+      "bytes": 148796
+    },
+    "src/engine/core/uncertaintyPropagation.ts": {
+      "sha256": "6d3949721d9451ea145fa78f432b65e5eb1414ec336de22bf3cfc965917d755a",
+      "bytes": 28162
+    },
+    "src/engine/corrosion/saltCorrosionEngine.ts": {
+      "sha256": "93a576c429ada15809b30988a5e33435f99f0c81d3228c6ffaf7a636bb32ce06",
+      "bytes": 18146
+    },
+    "src/studies/financialUq.worker.ts": {
+      "sha256": "a802d53bdda1c8dd4ac23b11a18c453f6d6c26ef95506f399c4196b0d12d714f",
+      "bytes": 1091
+    },
+    "src/studies/financialUqRunner.ts": {
+      "sha256": "0fdd9104f3c8fba700f2e28bf5469b4bea27ce6504b3c29bbcffcde973204859",
+      "bytes": 2927
+    }
+  }
+}

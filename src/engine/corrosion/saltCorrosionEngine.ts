@@ -3,7 +3,7 @@
  * Internal shoreline-distance and drainage screening heuristics only.
  * Distance alone cannot establish an ISO 9223 atmospheric corrosivity category:
  * first-year metal loss or applicable pollutant/time-of-wetness evidence is absent.
- * C1..C5 keys and coating suggestions are retained compatibility assumptions,
+ * C1..C5 keys are retained compatibility assumptions; protective design is withheld,
  * not classified exposure, certified protective design or field durability.
  */
 
@@ -16,6 +16,7 @@ export { COASTLINE_ANCHOR_NODES, estimateGeodesicDistanceToCoastKm };
 /** @deprecated Legacy internal band key, not an ISO-classified atmosphere. */
 export type Iso9223Category = 'C1' | 'C2' | 'C3' | 'C4' | 'C5';
 
+/** @deprecated Legacy recipe shape; distance-only screening no longer issues recipes. */
 export interface ProtectiveCoatingRecommendation {
   hdgThicknessMicrons: number; // e.g. 55, 65, 80, 100, 120 µm
   hdgStandard: string;        // ISO 1461
@@ -79,7 +80,8 @@ export interface SaltCorrosionOutput {
   durabilityNoteFa: string;
   traceId: string;
   source: 'osm_nominatim' | 'user_entry' | 'geodesic_model';
-  coatingRecommendation: ProtectiveCoatingRecommendation;
+  /** No protective design can be selected from distance alone. */
+  coatingRecommendation: null;
   drainageAssessment: SiteDrainageAssessment;
 }
 
@@ -107,118 +109,73 @@ export const CATEGORY_META: Record<
     maintenance: number;
     note: string;
     noteFa: string;
-    coating: ProtectiveCoatingRecommendation;
+    coating: null;
   }
 > = {
   C1: {
-    label: 'C1 – Very low',
-    labelFa: 'C1 – بسیار کم (بیابانی / خشک دور از دریا)',
-    risk: 'Negligible salinity and atmospheric corrosivity impact',
-    riskFa: 'تأثیر شوری و خوردگی محیطی ناچیز؛ آب‌وهوای خشک درون‌سرزمینی',
+    label: 'Internal distance band C1 (ISO unassessed)',
+    labelFa: 'باند داخلی فاصله C1 (ISO ارزیابی نشده)',
+    risk: 'Distance-only screening band C1; atmospheric corrosivity and protective design not assessed',
+    riskFa: 'باند داخلی فاصله C1؛ خورندگی اتمسفری و طراحی حفاظت ارزیابی نشده است',
     module: 0.0,
     inverter: 0.0,
     structure: 0.0,
     maintenance: 0.0,
-    note: 'Standard corrosion protection sufficient for inland arid/desert sites.',
-    noteFa: 'حفاظت استاندارد ضدخوردگی گالوانیزه برای سایت‌های خشک داخل کشور کافی است.',
-    coating: {
-      hdgThicknessMicrons: 55,
-      hdgStandard: 'ISO 1461 (Grade 55)',
-      coatingSystemEn: 'Standard Hot-Dip Galvanizing (HDG ≥ 55 µm)',
-      coatingSystemFa: 'گالوانیزه گرم استاندارد (حداقل ۵۵ میکرون)',
-      fastenersGradeEn: 'Zinc-plated Grade 8.8 or Geomet/Zinc-flake',
-      fastenersGradeFa: 'فولاد گالوانیزه گرید ۸.۸ یا روی-فلیک',
-      enclosureRating: 'IP54 / NEMA 3R',
-      inspectionIntervalMonths: 24,
-    },
+    note: 'Obtain site-specific exposure evidence and qualified engineering verification before selecting coatings, fasteners, enclosures or inspection intervals. Distance alone establishes no material suitability or service life.',
+    noteFa: 'پیش از انتخاب پوشش، اتصالات، محفظه یا دوره بازرسی، شواهد محیطی ویژه سایت و تأیید مهندسی لازم است. فاصله به تنهایی مناسب بودن مصالح یا عمر مفید را تعیین نمی‌کند.',
+    coating: null,
   },
   C2: {
-    label: 'C2 – Low',
-    labelFa: 'C2 – کم (روستایی / کم‌رطوبت داخل کشور)',
-    risk: 'Low salinity impact; typical inland rural climate',
-    riskFa: 'تأثیر شوری کم؛ شرایط جوی معمول با آلودگی و رطوبت پایین',
+    label: 'Internal distance band C2 (ISO unassessed)',
+    labelFa: 'باند داخلی فاصله C2 (ISO ارزیابی نشده)',
+    risk: 'Distance-only screening band C2; atmospheric corrosivity and protective design not assessed',
+    riskFa: 'باند داخلی فاصله C2؛ خورندگی اتمسفری و طراحی حفاظت ارزیابی نشده است',
     module: 0.3,
     inverter: 0.2,
     structure: 0.0,
     maintenance: 2.0,
-    note: 'Rural / inland climate; standard galvanized steel protection.',
-    noteFa: 'آب‌وهوای نیمه‌خشک/روستایی؛ پوشش گالوانیزه گرم استاندارد ۶۵ میکرون.',
-    coating: {
-      hdgThicknessMicrons: 65,
-      hdgStandard: 'ISO 1461 (Grade 65)',
-      coatingSystemEn: 'Standard Hot-Dip Galvanizing (HDG ≥ 65 µm)',
-      coatingSystemFa: 'گالوانیزه گرم استاندارد صنعتی (حداقل ۶۵ میکرون)',
-      fastenersGradeEn: 'Hot-dip galvanized steel or Stainless A2 (AISI 304)',
-      fastenersGradeFa: 'فولاد گالوانیزه گرم یا استنلس استیل A2 (۳۰۴)',
-      enclosureRating: 'IP55 / NEMA 4',
-      inspectionIntervalMonths: 24,
-    },
+    note: 'Obtain site-specific exposure evidence and qualified engineering verification before selecting coatings, fasteners, enclosures or inspection intervals. Distance alone establishes no material suitability or service life.',
+    noteFa: 'پیش از انتخاب پوشش، اتصالات، محفظه یا دوره بازرسی، شواهد محیطی ویژه سایت و تأیید مهندسی لازم است. فاصله به تنهایی مناسب بودن مصالح یا عمر مفید را تعیین نمی‌کند.',
+    coating: null,
   },
   C3: {
-    label: 'C3 – Moderate',
-    labelFa: 'C3 – متوسط (شهری و صنعتی / نفوذ رطوبت ملایم ساحلی)',
-    risk: 'Moderate salinity impact; annual inspection advised',
-    riskFa: 'تأثیر شوری متوسط؛ بازرسی سالانه اتصالات و یکپارچگی پوشش گالوانیزه',
+    label: 'Internal distance band C3 (ISO unassessed)',
+    labelFa: 'باند داخلی فاصله C3 (ISO ارزیابی نشده)',
+    risk: 'Distance-only screening band C3; atmospheric corrosivity and protective design not assessed',
+    riskFa: 'باند داخلی فاصله C3؛ خورندگی اتمسفری و طراحی حفاظت ارزیابی نشده است',
     module: 0.7,
     inverter: 0.5,
     structure: 0.3,
     maintenance: 5.0,
-    note: 'Moderate coastal influence; inspect galvanization and electrical connections annually.',
-    noteFa: 'تأثیر متوسط ساحلی و صنعتی؛ بررسی سالانه پوشش گالوانیزه و اتصالات الکتریکی.',
-    coating: {
-      hdgThicknessMicrons: 80,
-      hdgStandard: 'ISO 1461 (Grade 80) / Magnelis ZM310',
-      coatingSystemEn: 'Enhanced Heavy Galvanizing (HDG ≥ 80 µm) or Zn-Al-Mg alloy',
-      coatingSystemFa: 'گالوانیزه سنگین ارتقایافته (حداقل ۸۰ میکرون) یا آلیاژ مگنلیس Zn-Al-Mg',
-      fastenersGradeEn: 'Stainless Steel A2-70 (AISI 304)',
-      fastenersGradeFa: 'پیچ و مهره استنلس استیل A2-70 (گرید ۳۰۴)',
-      enclosureRating: 'IP65 / NEMA 4X',
-      inspectionIntervalMonths: 12,
-    },
+    note: 'Obtain site-specific exposure evidence and qualified engineering verification before selecting coatings, fasteners, enclosures or inspection intervals. Distance alone establishes no material suitability or service life.',
+    noteFa: 'پیش از انتخاب پوشش، اتصالات، محفظه یا دوره بازرسی، شواهد محیطی ویژه سایت و تأیید مهندسی لازم است. فاصله به تنهایی مناسب بودن مصالح یا عمر مفید را تعیین نمی‌کند.',
+    coating: null,
   },
   C4: {
-    label: 'C4 – High',
-    labelFa: 'C4 – بالا (سواحل دریایی / خورندگی اتمسفری بالا)',
-    risk: 'High salinity impact; heavy coastal protection required',
-    riskFa: 'تأثیر شوری بالا؛ الزام پوشش سنگین ضدخوردگی و بست‌های استنلس استیل دریایی',
+    label: 'Internal distance band C4 (ISO unassessed)',
+    labelFa: 'باند داخلی فاصله C4 (ISO ارزیابی نشده)',
+    risk: 'Distance-only screening band C4; atmospheric corrosivity and protective design not assessed',
+    riskFa: 'باند داخلی فاصله C4؛ خورندگی اتمسفری و طراحی حفاظت ارزیابی نشده است',
     module: 1.2,
     inverter: 0.8,
     structure: 0.8,
     maintenance: 10.0,
-    note: 'High coastal salinity; heavy galvanized coating, stainless fasteners, C4-class enclosures.',
-    noteFa: 'شوری ساحلی بالا؛ پوشش گالوانیزه با حداقل ضخامت ۸۵–۱۰۰ میکرون، پیچ و مهره استنلس استیل A4 و تابلوهای IP65.',
-    coating: {
-      hdgThicknessMicrons: 100,
-      hdgStandard: 'ISO 1461 (Grade 100) / EN 10346 ZM430',
-      coatingSystemEn: 'Heavy Industrial HDG (≥ 100 µm) or Barrier Epoxy Topcoat',
-      coatingSystemFa: 'گالوانیزه سنگین صنعتی (حداقل ۱۰۰ میکرون) به همراه پوشش محافظ اپوکسی',
-      fastenersGradeEn: 'Marine Stainless Steel A4-70 (AISI 316)',
-      fastenersGradeFa: 'پیچ و مهره استنلس استیل دریایی A4-70 (گرید ۳۱۶)',
-      enclosureRating: 'IP65 / NEMA 4X with breather vents',
-      inspectionIntervalMonths: 12,
-    },
+    note: 'Obtain site-specific exposure evidence and qualified engineering verification before selecting coatings, fasteners, enclosures or inspection intervals. Distance alone establishes no material suitability or service life.',
+    noteFa: 'پیش از انتخاب پوشش، اتصالات، محفظه یا دوره بازرسی، شواهد محیطی ویژه سایت و تأیید مهندسی لازم است. فاصله به تنهایی مناسب بودن مصالح یا عمر مفید را تعیین نمی‌کند.',
+    coating: null,
   },
   C5: {
-    label: 'C5 – Very high (marine)',
-    labelFa: 'C5 – بسیار بالا دریایی (سواحل خلیج فارس / عمان / زون پاشش نمک)',
-    risk: 'Very high marine salinity; C5-M offshore-grade duplex protection mandatory',
-    riskFa: 'تأثیر شوری بسیار شدید؛ الزام سیستم دوبلکس دریایی C5-M و قطعات گرید ۳۱۶',
+    label: 'Internal distance band C5 (ISO unassessed)',
+    labelFa: 'باند داخلی فاصله C5 (ISO ارزیابی نشده)',
+    risk: 'Distance-only screening band C5; atmospheric corrosivity and protective design not assessed',
+    riskFa: 'باند داخلی فاصله C5؛ خورندگی اتمسفری و طراحی حفاظت ارزیابی نشده است',
     module: 2.0,
     inverter: 1.5,
     structure: 1.5,
     maintenance: 15.0,
-    note: 'Marine splash zone; C5-M duplex coating system (HDG + marine epoxy), stainless fasteners, sealed enclosures, 6-month inspection cycle.',
-    noteFa: 'ناحیه دریایی شدید (زون پاشش امواج)؛ سیستم پوشش دوبلکس گالوانیزه + اپوکسی دریایی (حداقل ۱۲۰ میکرون)، اتصالات تمام استیل A4-316، تابلوهای مهروموم IP66 و پایش شش‌ماهه.',
-    coating: {
-      hdgThicknessMicrons: 120,
-      hdgStandard: 'ISO 12944-5 C5-M / ISO 1461 (≥ 120 µm Duplex)',
-      coatingSystemEn: 'Offshore Marine Duplex System: HDG ≥ 100 µm + 80 µm Polyurethane/Epoxy',
-      coatingSystemFa: 'سیستم دوبلکس فراساحلی دریایی: گالوانیزه گرم ≥ ۱۰۰ میکرون + ۸۰ میکرون رنگ اپوکسی/پلی‌یورتان',
-      fastenersGradeEn: 'High-Moly Stainless Steel A4-80 (AISI 316L) or Duplex 2205',
-      fastenersGradeFa: 'استنلس استیل مولیبدن‌بالا A4-80 (AISI 316L) یا فولاد دوپلکس ۲۲۰۵',
-      enclosureRating: 'IP66 / NEMA 4X Marine Grade',
-      inspectionIntervalMonths: 6,
-    },
+    note: 'Obtain site-specific exposure evidence and qualified engineering verification before selecting coatings, fasteners, enclosures or inspection intervals. Distance alone establishes no material suitability or service life.',
+    noteFa: 'پیش از انتخاب پوشش، اتصالات، محفظه یا دوره بازرسی، شواهد محیطی ویژه سایت و تأیید مهندسی لازم است. فاصله به تنهایی مناسب بودن مصالح یا عمر مفید را تعیین نمی‌کند.',
+    coating: null,
   },
 };
 

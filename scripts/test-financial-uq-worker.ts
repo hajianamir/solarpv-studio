@@ -53,6 +53,11 @@ for (const systemMode of ['powerplant','ongrid','offgrid'] as const) {
  const {traceId:a,...restA}=actual;const {traceId:b,...restB}=expected;
  assert.ok(a && b);assert.deepEqual(restA,restB);assert.equal(JSON.stringify(request),before);
 }
+// Actual bundled worker + runner must preserve only the allowlisted undefined
+// LCOE code; no successful result/zero distribution reaches a UI consumer.
+for (const baseAnnualYieldKwh of [1e-9, 0.49, 0.5, 0.51]) {
+ await assert.rejects(startFinancialUq({...input,plantCapacityKwp:1,inverterCapacityKw:1,baseAnnualYieldKwh,sampleSize:20},{workerFactory:nodeFactory}).promise,/^Error: UQ_LCOE_UNDEFINED$/);
+}
 await assert.rejects(startFinancialUq({...input,sampleSize:100000},{workerFactory:nodeFactory}).promise,/FAILED/);
 // Build-time rollback flag must block before allocating any Worker (never a sync fallback).
 const disabledBundle=await build({stdin:{contents:`import {startFinancialUq} from './src/studies/financialUqRunner'; export let created=0; export const code=startFinancialUq(${JSON.stringify(input)},{workerFactory:()=>{created++;throw new Error('allocation');}}).promise.catch(e=>e.message);`,resolveDir:process.cwd(),loader:'ts'},bundle:true,write:false,format:'esm',platform:'node',define:{'import.meta.env':'{"VITE_FINANCIAL_UQ_WORKER":"false"}'}});

@@ -929,8 +929,8 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
               <div className="flex items-center gap-2">
                 <h3 className="text-sm font-bold text-theme-strong">
                   {isEn
-                    ? 'Atmospheric Corrosion, Coastal Salinity & Site Drainage Analysis'
-                    : 'تحلیل خوردگی اتمسفری، شوری ساحلی و شرایط زهکشی ساختگاه'}
+                    ? 'Coastal Distance & Site Drainage Screening'
+                    : 'غربالگری فاصله ساحلی و زهکشی ساختگاه'}
                 </h3>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-900/40 text-sky-300 border border-sky-500/40">
                   Internal coastal/drainage screen · ISO unassessed
@@ -938,8 +938,8 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
               </div>
               <p className="text-[11px] text-slate-400 mt-0.5">
                 {isEn
-                  ? 'Internal shoreline-distance bands and illustrative coating/drainage assumptions. ISO atmospheric category and coating suitability are not assessed.'
-                  : 'باند داخلی فاصله ساحلی و فرض پوشش/زهکش؛ رده جوی ISO و مناسب بودن پوشش ارزیابی نشده است.'}
+                  ? 'Internal shoreline-distance bands and drainage assumptions only. Atmospheric category and protective design are not assessed; no coating specification is issued.'
+                  : 'صرفاً باند داخلی فاصله ساحلی و فرض زهکشی؛ رده جوی و طراحی حفاظت ارزیابی نشده و مشخصات پوشش صادر نمی‌شود.'}
               </p>
             </div>
           </div>
@@ -1032,14 +1032,14 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
               className="w-full bg-industrial-surface border border-industrial-border rounded px-2 py-1 text-xs text-theme-strong"
             >
               <option value="auto">{isEn ? 'Auto (from distance to sea)' : 'محاسبه خودکار از فاصله ساحلی'}</option>
-              <option value="C1">{isEn ? 'C1 - Very Low (Inland desert)' : 'C1 - بسیار کم (خشک / بیابانی)'}</option>
-              <option value="C2">{isEn ? 'C2 - Low (Inland rural/urban)' : 'C2 - کم (روستایی / کم‌رطوبت)'}</option>
-              <option value="C3">{isEn ? 'C3 - Moderate (Urban/coastal fringe)' : 'C3 - متوسط (شهری / نفوذ رطوبت)'}</option>
-              <option value="C4">{isEn ? 'C4 - High (Coastal marine air)' : 'C4 - بالا (حاشیه سواحل و صنایع)'}</option>
-              <option value="C5">{isEn ? 'C5 - Very High (Marine splash/gulf)' : 'C5 - بسیار بالا (ساحل خلیج فارس/عمان)'}</option>
+              <option value="C1">{isEn ? 'Internal band C1 (unassessed)' : 'باند داخلی C1 (ارزیابی نشده)'}</option>
+              <option value="C2">{isEn ? 'Internal band C2 (unassessed)' : 'باند داخلی C2 (ارزیابی نشده)'}</option>
+              <option value="C3">{isEn ? 'Internal band C3 (unassessed)' : 'باند داخلی C3 (ارزیابی نشده)'}</option>
+              <option value="C4">{isEn ? 'Internal band C4 (unassessed)' : 'باند داخلی C4 (ارزیابی نشده)'}</option>
+              <option value="C5">{isEn ? 'Internal band C5 (unassessed)' : 'باند داخلی C5 (ارزیابی نشده)'}</option>
             </select>
             <span className="text-[9px] text-slate-500 block mt-1">
-              {isEn ? 'Override if local salinity / salt lake warrants' : 'امکان تعیین دستی برای مجاورت دریاچه نمک یا صنایع'}
+              {isEn ? 'Scenario override only; not an exposure assessment' : 'صرفاً تغییر سناریو؛ نه ارزیابی محیط خورنده'}
             </span>
           </div>
 
@@ -1120,7 +1120,7 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
               </div>
 
               <div className="p-2.5 bg-industrial-surface/80 rounded-lg border border-industrial-border">
-                <span className="text-slate-400 block text-[10px]">{isEn ? 'Salinity Deratings:' : 'افت راندمان ناشی از شوری:'}</span>
+                <span className="text-slate-400 block text-[10px]">{isEn ? 'Assumed Screening Deratings:' : 'افت فرضی غربالگری:'}</span>
                 <span className="font-mono font-bold text-sm text-industrial-warning">
                   {isEn ? 'Module:' : 'ماژول:'} -{corrosion.moduleDeratePct}%
                 </span>
@@ -1143,29 +1143,14 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
                 <div className="flex items-center gap-2 pb-1 border-b border-industrial-border/60">
                   <ShieldCheck className="w-4 h-4 text-industrial-success" />
                   <strong className="text-slate-200 text-xs">
-                    {isEn ? 'Protective Coating & Fasteners Specification:' : 'مشخصات پوشش حفاظتی سازه و اتصالات:'}
+                    {isEn ? 'Protective Design — Not Assessed:' : 'طراحی حفاظت — ارزیابی نشده:'}
                   </strong>
                 </div>
-                <div className="grid grid-cols-2 gap-2 text-[11px] pt-1">
-                  <div>
-                    <span className="text-slate-400 block text-[10px]">{isEn ? 'HDG Galvanizing Thickness:' : 'حداقل ضخامت گالوانیزه گرم:'}</span>
-                    <strong className="text-industrial-accent font-mono">≥ {corrosion.coatingRecommendation.hdgThicknessMicrons} µm</strong>
-                    <span className="text-[9px] text-slate-500 block font-mono">{corrosion.coatingRecommendation.hdgStandard}</span>
-                  </div>
-                  <div>
-                    <span className="text-slate-400 block text-[10px]">{isEn ? 'Fasteners & Bolts Grade:' : 'متریال پیچ و مهره‌ها:'}</span>
-                    <strong className="text-slate-200">{isEn ? corrosion.coatingRecommendation.fastenersGradeEn : corrosion.coatingRecommendation.fastenersGradeFa}</strong>
-                  </div>
-                  <div>
-                    <span className="text-slate-400 block text-[10px]">{isEn ? 'Coating System:' : 'سیستم پوشش سطح:'}</span>
-                    <span className="text-slate-300">{isEn ? corrosion.coatingRecommendation.coatingSystemEn : corrosion.coatingRecommendation.coatingSystemFa}</span>
-                  </div>
-                  <div>
-                    <span className="text-slate-400 block text-[10px]">{isEn ? 'Enclosure / Inspection:' : 'درجه حفاظت تابلو / بازرسی:'}</span>
-                    <span className="text-slate-300 font-mono">{corrosion.coatingRecommendation.enclosureRating}</span>
-                    <span className="text-[9px] text-slate-500 block">{isEn ? `Every ${corrosion.coatingRecommendation.inspectionIntervalMonths} months` : `هر ${corrosion.coatingRecommendation.inspectionIntervalMonths} ماه`}</span>
-                  </div>
-                </div>
+                <p data-testid="corrosion-design-withheld" className="text-[11px] text-industrial-warning pt-1">
+                  {isEn
+                    ? 'Not assessed: distance-only screening cannot specify coating thickness, fastener grade, enclosure rating or inspection interval. Obtain site-specific exposure evidence and qualified engineering verification. No ISO 9223, ISO 12944 or ISO 1461 conformity is established.'
+                    : 'ارزیابی نشده: غربالگری صرفاً بر اساس فاصله نمی‌تواند ضخامت پوشش، گرید اتصالات، درجه حفاظت محفظه یا دوره بازرسی را تعیین کند. شواهد محیطی ویژه سایت و تأیید مهندسی لازم است. انطباق با ISO 9223، ISO 12944 یا ISO 1461 احراز نشده است.'}
+                </p>
               </div>
 
               {/* Box 2: Drainage & Groundwater Hydrology */}

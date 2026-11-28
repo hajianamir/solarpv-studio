@@ -102,6 +102,7 @@ export const FinancialTab: React.FC<FinancialTabProps> = ({
       return;
     }
 
+    setUqSnapshot(null); // Never retain a prior distribution if this run fails.
     setIsUqRunning(true);
     const requestedContext = uqContext;
     const sequence = ++uqSequence.current.value;
@@ -126,7 +127,10 @@ export const FinancialTab: React.FC<FinancialTabProps> = ({
         if (uqContextRef.current === requestedContext && uqJob.current === job) setUqSnapshot({ result: res, context: requestedContext, input: request });
       } catch (err: unknown) {
         if (sequence !== uqSequence.current.value || uqContextRef.current !== requestedContext || (err instanceof Error && err.message === 'UQ_WORKER_CANCELLED')) return;
-        const msg = lang === 'fa' ? 'اجرای Worker ناموفق بود؛ دوباره تلاش کنید.' : 'Worker unavailable or failed; retry is available.';
+        const undefinedLcoe = err instanceof Error && err.message === 'UQ_LCOE_UNDEFINED';
+        const msg = undefinedLcoe
+          ? (lang === 'fa' ? 'LCOE دست‌کم یک نمونه تعریف نشده است؛ مخرج انرژی پس از گرد کردن قابل محاسبه نیست. توزیعی گزارش نشد؛ ورودی انرژی را بررسی کنید.' : 'LCOE is undefined for at least one trial: the energy denominator is unresolved after rounding. No distribution was reported; review energy inputs.')
+          : (lang === 'fa' ? 'اجرای Worker ناموفق بود؛ دوباره تلاش کنید.' : 'Worker unavailable or failed; retry is available.');
         setUqErrorMessage(
           lang === 'fa'
             ? `خطا در اجرای شبیه‌سازی عدم قطعیت مالی: ${msg}`

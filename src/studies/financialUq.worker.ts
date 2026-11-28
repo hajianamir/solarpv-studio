@@ -9,8 +9,9 @@ self.onmessage = (event: MessageEvent<{ input: FinancialUqRunInput }>) => {
       || !Number.isFinite(input.baseAnnualYieldKwh) || input.baseAnnualYieldKwh <= 0
       || JSON.stringify(input).length > 131072) throw new Error('UQ_WORKER_INVALID_INPUT');
     self.postMessage({ ok: true, value: runFinancialUncertaintyPropagation(input) });
-  } catch {
+  } catch (error: unknown) {
     // Never send user pricing, project details or a stack trace to UI/logs.
-    self.postMessage({ ok: false, error: 'UQ_WORKER_COMPUTATION_FAILED' });
+    self.postMessage({ ok: false, error: error instanceof Error && error.message === 'UQ_LCOE_UNDEFINED'
+      ? 'UQ_LCOE_UNDEFINED' : 'UQ_WORKER_COMPUTATION_FAILED' });
   }
 };
