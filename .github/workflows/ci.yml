@@ -140,6 +140,8 @@ jobs:
 
       - name: Targeted priority mutation gate
         run: npx tsx scripts/test-priority-audit-mutations.ts
+      - name: Kimber zero-threshold annual import regression
+        run: npm run test:kimber:browser
       - name: Priority audit API screening contract
         run: npx tsx scripts/test-priority-audit-http.ts
       - name: Responsive workspace design acceptance

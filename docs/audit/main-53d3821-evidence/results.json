@@ -1,0 +1,57 @@
+[
+  {
+    "command": "npx tsx scripts/test-kimber-cancellation.ts",
+    "exitCode": 0,
+    "log": ".cache/main-audit/check-0.log"
+  },
+  {
+    "command": "npx tsx scripts/test-reference-kimber.ts",
+    "exitCode": 0,
+    "log": ".cache/main-audit/check-1.log"
+  },
+  {
+    "command": "npx tsx scripts/test-reference-integration.ts",
+    "exitCode": 0,
+    "log": ".cache/main-audit/check-2.log"
+  },
+  {
+    "command": "npx tsx scripts/test-priority-audit-mutations.ts",
+    "exitCode": 0,
+    "log": ".cache/main-audit/check-3.log"
+  },
+  {
+    "command": "npm run lint",
+    "exitCode": 0,
+    "log": ".cache/main-audit/check-4.log"
+  },
+  {
+    "command": "npm run build",
+    "exitCode": 0,
+    "log": ".cache/main-audit/check-5.log"
+  },
+  {
+    "command": "npm test",
+    "exitCode": 0,
+    "log": ".cache/main-audit/check-6.log"
+  },
+  {
+    "command": "npm run test:smoke",
+    "exitCode": 0,
+    "log": ".cache/main-audit/check-7.log"
+  },
+  {
+    "command": "npm run test:coverage",
+    "exitCode": 0,
+    "log": ".cache/main-audit/check-8.log"
+  },
+  {
+    "command": "PHYSICS_DIFF_BASE=935b01acfb119ebbd0cc9f62fbb0e8a7278cf83b npm run verify:physics-reference-gate",
+    "exitCode": 1,
+    "log": ".cache/main-audit/check-9.log"
+  },
+  {
+    "command": "PHYSICS_DIFF_BASE=53d382174fe660313d8a2bae9d1cec2e30705b64 npm run verify:physics-reference-gate",
+    "exitCode": 1,
+    "log": ".cache/main-audit/check-10.log"
+  }
+]

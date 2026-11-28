@@ -19,6 +19,8 @@
     "lint:types": "npm run lint:types:client && npm run lint:types:node",
     "lint": "npm run lint:types && npm run lint:eslint",
     "test": "tsx scripts/run-all-benchmarks.ts",
+    "test:kimber:cancellation": "tsx scripts/test-kimber-cancellation.ts",
+    "test:kimber:browser": "tsx scripts/test-kimber-cancellation-browser.ts",
     "test:phase4": "node scripts/test-phase4-verification.mjs",
     "verify:phase4:baseline": "node scripts/phase4-verification.mjs baseline",
     "verify:phase4:integration": "node scripts/phase4-verification.mjs integration",

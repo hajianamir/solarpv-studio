@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "base": "53d382174fe660313d8a2bae9d1cec2e30705b64",
+  "branch": "arena/ad8b2ce9-solarpv-studio",
+  "implementation": "PARTIAL",
+  "verification": "PARTIAL",
+  "release": "BLOCKED",
+  "sourceSha256": {
+    ".github/workflows/ci.yml": "f8dbe3126ee5c96a947d8f93496e9721013b002750a3de52466941ceb20455b8",
+    "CHANGELOG.md": "230b4eb7d2ec99267f72303f89516fb80469fb3e611df1eb9ebbbae22fa8ee9c",
+    "package.json": "a57717d1b5d8c3c10e1d1519c6fea96e6a826db785c6de1d3eae53f2e7146d6e",
+    "scripts/compare-kimber-cancellation.py": "f07f2afdd1b0d482a25805749ba1de659e6326649ae4329f45d78ec6acb858a5",
+    "scripts/kimber-comparison-bridge.ts": "d115aeb9382db4496cd9c21f0f746b21be60d87dd517607b23d2c9976b08a021",
+    "scripts/run-all-benchmarks.ts": "a9cfb71969d707f31ed893ce9bce622c64930c3b231ebedb3c3ccfbcbaf7627a",
+    "scripts/test-kimber-cancellation-browser.ts": "edbfca799b7a4709a6518c96ae5b66ffa1dbb9c5d93b1071a571765725344a38",
+    "scripts/test-kimber-cancellation.ts": "11d86669b75f35cb3db847dcfd2d444d076d4e4c5c98fb245cee630d902eddd5",
+    "scripts/test-priority-audit-mutations.ts": "0f7e2d65797ce8be33b4a6b0f40612d373aac1e1e7074d16162aa6651357ff12",
+    "scripts/test-priority-audit.ts": "0318fc969e296cfd893b50feb8854fb8ca1c9a7709f0f615e06cc93be724daf6",
+    "src/engine/reference/kimberSeries.ts": "c2807500bc38480562be2aba2e56ebc2a422478426fb25d64d9c143fed72b213"
+  },
+  "checks": [
+    {
+      "command": "npx tsx scripts/test-kimber-cancellation.ts",
+      "exitCode": 0,
+      "log": ".cache/main-audit/check-0.log"
+    },
+    {
+      "command": "npx tsx scripts/test-reference-kimber.ts",
+      "exitCode": 0,
+      "log": ".cache/main-audit/check-1.log"
+    },
+    {
+      "command": "npx tsx scripts/test-reference-integration.ts",
+      "exitCode": 0,
+      "log": ".cache/main-audit/check-2.log"
+    },
+    {
+      "command": "npx tsx scripts/test-priority-audit-mutations.ts",
+      "exitCode": 0,
+      "log": ".cache/main-audit/check-3.log"
+    },
+    {
+      "command": "npm run lint",
+      "exitCode": 0,
+      "log": ".cache/main-audit/check-4.log"
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0,
+      "log": ".cache/main-audit/check-5.log"
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "log": ".cache/main-audit/check-6.log"
+    },
+    {
+      "command": "npm run test:smoke",
+      "exitCode": 0,
+      "log": ".cache/main-audit/check-7.log"
+    },
+    {
+      "command": "npm run test:coverage",
+      "exitCode": 0,
+      "log": ".cache/main-audit/check-8.log"
+    },
+    {
+      "command": "PHYSICS_DIFF_BASE=935b01acfb119ebbd0cc9f62fbb0e8a7278cf83b npm run verify:physics-reference-gate",
+      "exitCode": 1,
+      "log": ".cache/main-audit/check-9.log"
+    },
+    {
+      "command": "PHYSICS_DIFF_BASE=53d382174fe660313d8a2bae9d1cec2e30705b64 npm run verify:physics-reference-gate",
+      "exitCode": 1,
+      "log": ".cache/main-audit/check-10.log"
+    }
+  ],
+  "additionalChecks": {
+    "parentGateAfterHistoryRestored": 1,
+    "pinnedPvlibComparison": 0,
+    "currentPvlibComparison": 0,
+    "finalNumericPackageCommand": 0,
+    "finalBrowserPackageCommand": 0,
+    "physicsRegistry": 0
+  },
+  "notRun": [
+    "fresh remote CI for local patch",
+    "native Safari",
+    "Windows local patch",
+    "independent field/commercial-tool/full standards audit"
+  ],
+  "limitations": [
+    "Exact binary-input threshold policy; not universal pandas floating threshold parity.",
+    "Unchanged modelVersion alone cannot identify corrected revision.",
+    "M-02 remains failed including changed expressions.",
+    "Host-generated timestamps not trusted calendar evidence."
+  ],
+  "artifacts": [
+    {
+      "path": "docs/audit/main-53d3821-evidence/browser-final.log",
+      "bytes": 559,
+      "sha256": "02e42970052dd762fb175afc9d7d938ca918cc0ea618ce0a687613140fc45a7c"
+    },
+    {
+      "path": "docs/audit/main-53d3821-evidence/browser.log",
+      "bytes": 451,
+      "sha256": "e0c26336bd2da7d72dee2a55146240e457d9d369064a3d81bac472cf21339b55"
+    },
+    {
+      "path": "docs/audit/main-53d3821-evidence/check-0.log",
+      "bytes": 197,
+      "sha256": "9e7737a30e251e138896670da5ce500e84a08d39a9e36835606c77cd981c37d6"
+    },
+    {
+      "path": "docs/audit/main-53d3821-evidence/check-1.log",
+      "bytes": 108,
+      "sha256": "40d720fa71f2580334c7dc976920652cb1c429cab9caf8b3a4fe05fb64823604"
+    },
+    {
+      "path": "docs/audit/main-53d3821-evidence/check-10.log",
+      "bytes": 5190,
+      "sha256": "2bdc536db7d5e002458f82925e770695533b6a3ec145b1c3132efd16bd9fc1c3"
+    },
+    {
+      "path": "docs/audit/main-53d3821-evidence/check-2.log",
+      "bytes": 409,
+      "sha256": "48c6fde6f03522e70b1c6337f803f021dd8292acf2ce9fd6a977da70f99e4064"
+    },
+    {
+      "path": "docs/audit/main-53d3821-evidence/check-3.log",
+      "bytes": 312,
+      "sha256": "49105c032b28008ad43bf2da9bcbfccdc38c51b83c4200155821eeaa2d0a0b80"
+    },
+    {
+      "path": "docs/audit/main-53d3821-evidence/check-4.log",
+      "bytes": 10416,
+      "sha256": "9ccd8b6ea8d0b16f068a227c0c056bcef50dcac69dfc2f7ab116e53b828a69c8"
+    },
+    {
+      "path": "docs/audit/main-53d3821-evidence/check-5.log",
+      "bytes": 12155,
+      "sha256": "613afe47aa8d69eddeae568c2374d3624c997ac2306e3e92acf4fb8d2eda18c8"
+    },
+    {
+      "path": "docs/audit/main-53d3821-evidence/check-6.log",
+      "bytes": 76689,
+      "sha256": "02a9982659d46fc80f291c3aa7ee5589f050292bd7a885dd22cd0ea80b21f915"
+    },
+    {
+      "path": "docs/audit/main-53d3821-evidence/check-7.log",
+      "bytes": 2433,
+      "sha256": "94cd9c152824a80f302f69e82e55358a32a1e876b39c93f2819d4bab0cc23f9f"
+    },
+    {
+      "path": "docs/audit/main-53d3821-evidence/check-8.log",
+      "bytes": 80405,
+      "sha256": "ee5f0c1185e9414c20c813cb45350d19222f52fc28597feba008510f187e3a9f"
+    },
+    {
+      "path": "docs/audit/main-53d3821-evidence/check-9.log",
+      "bytes": 3628,
+      "sha256": "6d43c8b284f13b4abd0d1b414418619f6e743192626bdcdb75e58ea1a0a6d986"
+    },
+    {
+      "path": "docs/audit/main-53d3821-evidence/gate-parent-restored-history.log",
+      "bytes": 7166,
+      "sha256": "7b3979bd7fdf6af6ef3193f664ccecc2bc360828e1c962c8b94b246617a80219"
+    },
+    {
+      "path": "docs/audit/main-53d3821-evidence/kimber-before.log",
+      "bytes": 706,
+      "sha256": "49b809f7489c56934be30b51d5a25124c8f61aa6d706c808a3889ff6f1364e0b"
+    },
+    {
+      "path": "docs/audit/main-53d3821-evidence/kimber-final.log",
+      "bytes": 289,
+      "sha256": "6633f736b90e07c6574186f2a6fe18d6bfa2f4ba930f4d369d2787327b6914ea"
+    },
+    {
+      "path": "docs/audit/main-53d3821-evidence/main-checks.jsonl",
+      "bytes": 1966,
+      "sha256": "f43b4ec0d0c8ff97b0001ded1593c7fbbc5b09e4865e203f89e56ab75b87228f"
+    },
+    {
+      "path": "docs/audit/main-53d3821-evidence/mutations-before.log",
+      "bytes": 638,
+      "sha256": "64c0e3b22495c980bd274fc32e9b1b24c65ecea548e090cd99b4c7aa0f7c51f0"
+    },
+    {
+      "path": "docs/audit/main-53d3821-evidence/pvlib-0131.log",
+      "bytes": 316,
+      "sha256": "cf0dafbb278ea1a3d94832d2fdc439cabeddd315f5bda1bc6b3d36b03601502b"
+    },
+    {
+      "path": "docs/audit/main-53d3821-evidence/pvlib-0161.log",
+      "bytes": 316,
+      "sha256": "25908168c03dab97a9de4a9933ee4ed4c4c578acd61fde9f17c75ad746f94ea8"
+    },
+    {
+      "path": "docs/audit/main-53d3821-evidence/python-install.log",
+      "bytes": 119,
+      "sha256": "26feccb838f286b133fab5c2a121649c956f327f0ea1eaebf66be259b6d47c4e"
+    },
+    {
+      "path": "docs/audit/main-53d3821-evidence/results.json",
+      "bytes": 1433,
+      "sha256": "cc6fb26e25fee1b965327e46cd8da573fcb5cf1bd83a15900d39c19f948d890c"
+    },
+    {
+      "path": "docs/audit/main-53d3821-evidence/registry-final.log",
+      "bytes": 154,
+      "sha256": "94e7288aaf1de9be1efb558f9643804634ef881dc23d8492fb6d056a173bf3c7"
+    }
+  ]
+}

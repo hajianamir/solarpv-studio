@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — main audit M-01 / M-03 bounded repairs
+
+- Fix false Kimber rain cleaning after rolling-window cancellation, including zero thresholds, using exact accumulation of finite IEEE754 rainfall inputs. Keep strict rain-threshold and grace/wash semantics; near decimal threshold equalities are explicitly binary-input policy, not guaranteed pandas rounding parity. Existing model metadata version alone does not distinguish the correction; see ADR-036 and source identity.
+- Add minimal/drought, threshold/extreme-scale, exact-rational cadence/grace/wash, annual energy/waterfall and actual Chromium annual-import regressions; register numerical checks in core tests and the browser regression in CI.
+- Repair the stale priority solar mutation target with actual polar-direction mutants and an explicitly passing periodic-equivalence control.
+- Independent expression evidence gate M-02 remains open and release-blocking. No claim of complete audit, field validation, standards conformity or native-platform acceptance.
+
 ## Unreleased — remaining partial-audit repairs (F01–04/F07–12/F15–20)
 
 - Qualify scalar POA in both report languages, correct annual-yield route comments, label coastal bands as internal/ISO unassessed, and remove unsupported PVGIS monitoring Class A metadata. Retain unvalidated screening assumptions rather than invent weather/site evidence.
