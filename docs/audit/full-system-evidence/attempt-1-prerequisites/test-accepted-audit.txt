@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 test:accepted-audit
+> tsx scripts/test-accepted-vmp-audit.ts
+
+sh: 1: tsx: not found

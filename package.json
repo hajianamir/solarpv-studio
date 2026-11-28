@@ -74,7 +74,7 @@
     "verify:rate-limit": "tsx scripts/verify-client-rate-limit.ts && tsx scripts/verify-rate-limit-http.ts && tsx scripts/verify-production-auth-http.ts",
     "verify:source-invariants": "tsx scripts/verify-source-invariants.ts",
     "verify:engine-claims": "tsx scripts/verify-engine-claims.ts",
-    "test:physics-reference-gate": "tsx scripts/test-physics-reference-gate.ts",
+    "test:physics-reference-gate": "tsx scripts/test-physics-reference-gate.ts && tsx scripts/test-physics-reference-errors.ts && tsx scripts/test-physics-reference-exact-codec.ts && tsx scripts/test-kimber-helper-registry.ts && tsx scripts/test-kimber-allocation-blocker.ts && tsx scripts/test-physics-reference-capacity.ts && tsx scripts/test-kimber-capacity-reference.ts && tsx scripts/test-kimber-helper-equivalence.ts && tsx scripts/test-m02-diode-equivalence.ts && tsx scripts/test-m02-rebuild.ts",
     "verify:physics-reference-gate": "python scripts/fixtures/physics/generate-grid-import-ledger.py --check && npm run test:physics-reference-gate && tsx scripts/verify-physics-reference-gate.ts",
     "verify:f04": "tsx scripts/verify-f04-energy-contract.ts",
     "verify:help": "tsx scripts/verify-help-source-references.ts",

@@ -1,0 +1,1 @@
+PASS applied production Chromium: local DST and PVWatts/LCOE, JWT, schema/input-bound results, archive download/restore and cancel/stale suppression

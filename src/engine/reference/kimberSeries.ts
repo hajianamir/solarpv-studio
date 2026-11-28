@@ -10,6 +10,18 @@
  */
 import { checkKimberInput, type KimberRequest } from '../../referenceModels/kimberInput';
 export type { KimberRequest, KimberParameters } from '../../referenceModels/kimberInput';
+/** Exact units of2^-1074mm for an already validated finite nonnegative input.
+ * Scratch storage is request-owned, reused, and fully overwritten on each call.
+ * Exported for exact independent evidence, not a new validated public input API.
+ */
+export function calculateKimberRainUnits(value: number, bits: DataView): bigint {
+  bits.setFloat64(0, value);
+  const word = bits.getBigUint64(0);
+  const exponent = Number((word >> 52n) & 0x7ffn);
+  const fraction = word & ((1n << 52n) - 1n);
+  return exponent === 0 ? fraction : ((1n << 52n) | fraction) << BigInt(exponent - 1);
+}
+
 export function calculateKimberSeries(input: KimberRequest) {
   const checked = checkKimberInput(input);
   const metadata = {
@@ -36,19 +48,13 @@ export function calculateKimberSeries(input: KimberRequest) {
   // Strict comparison is of represented IEEE754 inputs, not decimal strings;
   // boundary classifications can differ from pandas' floating rolling sum.
   const bits = new DataView(new ArrayBuffer(8));
-  const rainUnits = (value: number): bigint => {
-    bits.setFloat64(0, value);
-    const word = bits.getBigUint64(0);
-    const exponent = Number((word >> 52n) & 0x7ffn);
-    const fraction = word & ((1n << 52n) - 1n);
-    return exponent === 0 ? fraction : ((1n << 52n) | fraction) << BigInt(exponent - 1);
-  };
-  const threshold = rainUnits(p.cleaningThresholdMm);
+
+  const threshold = calculateKimberRainUnits(p.cleaningThresholdMm, bits);
   for (const [index, step] of input.steps.entries()) {
     const now = checked.timeHours[index];
-    accumulatedRain += rainUnits(step.rainfallMm!);
+    accumulatedRain += calculateKimberRainUnits(step.rainfallMm!, bits);
     while (checked.timeHours[left] <= now - p.rainAccumulationHours) {
-      accumulatedRain -= rainUnits(input.steps[left].rainfallMm!);
+      accumulatedRain -= calculateKimberRainUnits(input.steps[left].rainfallMm!, bits);
       left++;
     }
     if (!first) rawLoss += p.lossRatePerDay * checked.stepDays;

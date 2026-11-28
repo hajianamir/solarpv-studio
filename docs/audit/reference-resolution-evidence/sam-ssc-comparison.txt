@@ -1,0 +1,1 @@
+PASS actual compiled SSC303/PySAM7.1.0:3x8760electrical-boundary samples,night/part-load/clipping,matched V5power;V8/native thermal differences separately reported. Not desktop/field validation.

@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 test:kimber:cancellation
+> tsx scripts/test-kimber-cancellation.ts
+
+PASS M-01: minimal/drought/extreme scales, strict binary threshold, 144 exact-rational cadence/window/grace/wash cases, annual energy and configured waterfall, 35040 samples. Not field validation.

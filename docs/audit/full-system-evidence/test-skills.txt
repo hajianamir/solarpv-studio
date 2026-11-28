@@ -1,0 +1,10 @@
+
+> solarpv-studio@1.0.3 test:skills
+> node scripts/test-agent-skills.mjs
+
+Verified 4 portable skill bundles (13 source files) for Codex and Claude Code
+Synced 1 portable skill bundles (2 source files) for Codex and Claude Code
+Verified 1 portable skill bundles (2 source files) for Codex and Claude Code
+Synced 1 portable skill bundles (2 source files) for Codex and Claude Code
+Synced 1 portable skill bundles (2 source files) for Codex and Claude Code
+PASS skill metadata, bundled resources/links, npm inventory, template safety, scope checks, recursive copy parity, negative drift/missing/symlink tests and unrelated-skill preservation. Native client behavior and semantic completeness are NOT certified.

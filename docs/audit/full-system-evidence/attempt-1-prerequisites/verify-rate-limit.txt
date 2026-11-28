@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 verify:rate-limit
+> tsx scripts/verify-client-rate-limit.ts && tsx scripts/verify-rate-limit-http.ts && tsx scripts/verify-production-auth-http.ts
+
+sh: 1: tsx: not found

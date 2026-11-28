@@ -1,0 +1,11 @@
+{
+  "url": "https://github.com/NatLabRockies/ssc/blob/586c88cd7ccbc189097dc8db00e4351358223238/ssc/cmod_pvwattsv5.cpp",
+  "sha256": "46c59b008ba4943f8a8b72d6c004550ede801b2f3599c8c1e69300192c686a75",
+  "sourceBytes": 46233,
+  "verifiedConstants": {
+    "standardModuleGammaPerC": -0.0047,
+    "inverterReferenceEfficiency": 0.9637,
+    "inverterPdc0Mapping": "(DCnameplate/DCACratio)/etaNom"
+  },
+  "notes": "Pinned SSCsource matching PySAM7.1.0tag;actual binary identity separately recorded;not V8model equivalence"
+}

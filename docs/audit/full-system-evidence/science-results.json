@@ -1,0 +1,41 @@
+[
+  {
+    "command": "npm run verify:references",
+    "started": "2026-11-28T20:37:15.190821+00:00",
+    "seconds": 0.68,
+    "exitCode": 1,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/verify-references.txt"
+  },
+  {
+    "command": "npm run verify:applied",
+    "started": "2026-11-28T20:37:15.870217+00:00",
+    "seconds": 66.14,
+    "exitCode": 1,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/verify-applied.txt"
+  },
+  {
+    "command": "npm run verify:science-b",
+    "started": "2026-11-28T20:38:22.008771+00:00",
+    "seconds": 480.06,
+    "exitCode": 124,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/verify-science-b.txt"
+  },
+  {
+    "command": "npm run verify:science-d",
+    "started": "2026-11-28T20:46:22.065049+00:00",
+    "seconds": 480.03,
+    "exitCode": 124,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/verify-science-d.txt"
+  },
+  {
+    "command": "npm run verify:stefan",
+    "exitCode": null,
+    "status": "INTERRUPTED_NOT_ESTABLISHED",
+    "log": "docs/audit/full-system-evidence/verify-stefan.txt",
+    "reason": "Stopped deep repeated prerequisite wrapper chain after two480s macro timeouts;not a numerical failure. Leaf scientific checks continue separately."
+  }
+]

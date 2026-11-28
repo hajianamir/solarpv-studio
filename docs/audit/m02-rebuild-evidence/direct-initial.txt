@@ -1,0 +1,57 @@
+Sensitivity witness: src/engine/solarPvEngine.ts#calculateSolarPosition#08b4db78a379 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/solarPvEngine.ts#calculateSolarPosition: src/engine/solarPvEngine.ts#calculateSolarPosition#08b4db78a379
+Sensitivity witness: src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility#22704cab3105 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility: src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility#22704cab3105
+Sensitivity witness: src/engine/solarPvEngine.ts#calculateSolarPosition#2690417760bb (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/solarPvEngine.ts#calculateSolarPosition: src/engine/solarPvEngine.ts#calculateSolarPosition#2690417760bb
+Sensitivity witness: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#34fc17be34b2 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#34fc17be34b2
+Sensitivity witness: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#3b7b23ee13e3 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#3b7b23ee13e3
+Sensitivity witness: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#3d698d1d3287 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#3d698d1d3287
+Sensitivity witness: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#3e5afceab547 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#3e5afceab547
+Sensitivity witness: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#49ecf2d218b7 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#49ecf2d218b7
+Sensitivity witness: src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility#55f3b3f5c80e (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility: src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility#55f3b3f5c80e
+Sensitivity witness: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#5f885e4cc1f5 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#5f885e4cc1f5
+Sensitivity witness: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#6cf49ff94439 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#6cf49ff94439
+Sensitivity witness: src/engine/solarPvEngine.ts#calculateSolarPosition#79f3739fa401 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/solarPvEngine.ts#calculateSolarPosition: src/engine/solarPvEngine.ts#calculateSolarPosition#79f3739fa401
+Sensitivity witness: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#7ebd4e0b66bb (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#7ebd4e0b66bb
+Sensitivity witness: src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility#8b050308b880 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility: src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility#8b050308b880
+Sensitivity witness: src/engine/optical/iamEngine.ts#calculateAshraeIam#8d3ee17e0190 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/optical/iamEngine.ts#calculateAshraeIam: src/engine/optical/iamEngine.ts#calculateAshraeIam#8d3ee17e0190
+Sensitivity witness: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#96bbd2923f49 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#96bbd2923f49
+Sensitivity witness: src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility#a4a9a13c5b66 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility: src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility#a4a9a13c5b66
+Sensitivity witness: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#a8dda14e97c8 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#a8dda14e97c8
+Sensitivity witness: src/engine/optical/iamEngine.ts#calculateAshraeIam#b31cdc38c93f (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/optical/iamEngine.ts#calculateAshraeIam: src/engine/optical/iamEngine.ts#calculateAshraeIam#b31cdc38c93f
+Sensitivity witness: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#c0f37c50f44a (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#c0f37c50f44a
+Sensitivity witness: src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility#c81396ae7ee5 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility: src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility#c81396ae7ee5
+Sensitivity witness: src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility#d111fb09b4e3 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility: src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility#d111fb09b4e3
+Sensitivity witness: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#e5d41af0931b (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#e5d41af0931b
+Sensitivity witness: src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility#e828f903d8eb (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility: src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility#e828f903d8eb
+Sensitivity witness: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#e9e50fddadfa (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#e9e50fddadfa
+Sensitivity witness: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#f1645ee15741 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#f1645ee15741
+Sensitivity witness: src/engine/solarPvEngine.ts#calculateSolarPosition#f18beab16bfa (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/solarPvEngine.ts#calculateSolarPosition: src/engine/solarPvEngine.ts#calculateSolarPosition#f18beab16bfa
+Sensitivity witness: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#f6adbcd452e0 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#f6adbcd452e0
+PASS28 independent baselines/exact-node visits/output-sensitive mutations form02-rebuild-. Unregistered/stale historical drafts are not coverage.

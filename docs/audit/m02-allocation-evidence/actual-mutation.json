@@ -1,0 +1,23 @@
+{
+  "formula": {
+    "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#44ed4a00b6dc",
+    "sourceFile": "src/engine/reference/kimberSeries.ts",
+    "functionName": "calculateKimberSeries",
+    "ownerPath": "calculateKimberSeries",
+    "expression": "literal:newArrayBuffer(8)",
+    "nodeStart": 3244,
+    "nodeEnd": 3245
+  },
+  "strategy": "arraybuffer-byte-shortfall-v1",
+  "baselineCapacity": 8,
+  "mutantCapacity": 7,
+  "mutantError": {
+    "name": "RangeError",
+    "message": "Offset is outside the bounds of the DataView"
+  },
+  "onlySelectedLiteralChanged": true,
+  "productionSha256": "b2e2a10781faa966f02363c6fe09dbc5124813c95370594b7f792894d71cfcf4",
+  "temporaryMutantSha256": "4105870d4e3d0e3e9332dc1bf128513ced7480a7414f8730153c6e95c5b81e32",
+  "productionUnchanged": true,
+  "result": "Independent full-output baseline,exact-node visits and distinguishable mutation passed; not physical/field validation"
+}

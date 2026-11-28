@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "formulaId": "src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility#a4a9a13c5b66",
+  "productionExport": "evaluateMpptCompatibility",
+  "independentOfImplementation": true,
+  "inputs": [
+    {
+      "mpptRatingEvidence": {
+        "basis": "factored_array_isc",
+        "scope": "per_mppt",
+        "source": "SYNTHETIC component fixture, not manufacturer evidence",
+        "sourceDate": "2026-01-01",
+        "conditions": "Synthetic voltage/one-channel evaluation only",
+        "requiredMultiplier": 1.25,
+        "operatingCurrentAmps": 20,
+        "shortCircuitCurrentAmps": 25
+      },
+      "moduleVoc": 500.123046875,
+      "moduleVmp": 400.123046875,
+      "moduleIsc": 10,
+      "moduleImp": 9,
+      "modulePmp": 400,
+      "tempCoeffVocPct": -0.25,
+      "tempCoeffVmpPct": -0.25,
+      "tempCoeffPmpPct": -0.25,
+      "modulesPerString": 1,
+      "parallelStrings": 1,
+      "inverterVdcMax": 1000,
+      "inverterVmpptMin": 300,
+      "inverterVmpptMax": 900,
+      "inverterImppMaxPerMppt": 20,
+      "inverterIscMaxPerMppt": 25,
+      "inverterMpptChannels": 1,
+      "inverterCount": 1,
+      "inverterPnomAcKw": 5,
+      "ambientTempMinC": 25,
+      "ambientTempMaxC": 25,
+      "cellTempHotC": 25,
+      "stringsPerMpptAllocation": [
+        1
+      ]
+    }
+  ],
+  "expected": {
+    "electricalReadiness": {
+      "status": "screening_evidence_complete",
+      "conformity": null,
+      "legacyShortCircuitMultiplier": 1.25,
+      "reasons": []
+    },
+    "isVoltageFeasible": true,
+    "isCurrentFeasible": true,
+    "isCompliant": true,
+    "stringVocMaxColdV": 500.12,
+    "stringVmpMinHotV": 400.12,
+    "stringVmpMaxColdV": 400.12,
+    "effectiveMpptChannels": 1,
+    "stringsPerMppt": 1,
+    "stringsPerMpptAllocation": [
+      1
+    ],
+    "isMpptAllocationAssumed": false,
+    "operatingCurrentAmps": 9,
+    "shortCircuitCurrentAmps": 12.5,
+    "currentSafetyMarginPct": 55,
+    "dcAcRatio": 0.08,
+    "singleInverterDcAcRatio": 0.08,
+    "blockingErrors": [],
+    "warnings": []
+  },
+  "tolerances": {
+    "absolute": 1e-10,
+    "relative": 0
+  },
+  "referenceSource": {
+    "title": "Independent Decimal voltage inequalities and quantization",
+    "url": "https://docs.python.org/3/library/decimal.html",
+    "version": "Python Decimal.from_float",
+    "locator": "Synthetic voltage/current/power inputs,25C explicit cold/cell temperatures and negative measured coefficient; no product claim"
+  },
+  "independentCalculation": "Independent M02 rebuild oracles; no application numeric outputs or imports.\nPinned pvlib0.13.1/SciPy1.17.1; Python math/Decimal binary-input arithmetic.\nSource extractor metadata supplies occurrence identities only. Synthetic solver,\nvoltage and angular components are NOT field/product/conformity validation.\nExpected policy strings/object shape are API contract assertions, not physics.\nRun from repository root. --check byte-replays files; --helpers adds extraction\nreferences after detector metadata is saved. Registration is separate.\n Decimal.from_float inequalities are exact;1/256V offsets exceed tolerance by seven orders. Display inputs avoid ties; zero temperature deltas isolate voltages. Boolean/string contracts compare exactly;2vs3digits is visible."
+}

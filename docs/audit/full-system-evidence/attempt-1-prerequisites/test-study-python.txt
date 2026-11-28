@@ -1,0 +1,359 @@
+
+> solarpv-studio@1.0.3 test:study:python
+> python -m unittest discover -s services/pvlib_study/tests -v
+
+test_ac_cable (unittest.loader._FailedTest.test_ac_cable) ... ERROR
+test_ac_plant (unittest.loader._FailedTest.test_ac_plant) ... ERROR
+test_auxiliary_schedule (unittest.loader._FailedTest.test_auxiliary_schedule) ... ERROR
+test_balanced_thermal (unittest.loader._FailedTest.test_balanced_thermal) ... ERROR
+test_dc_cable (unittest.loader._FailedTest.test_dc_cable) ... ERROR
+test_electrical (unittest.loader._FailedTest.test_electrical) ... ERROR
+test_environment (unittest.loader._FailedTest.test_environment) ... ERROR
+test_export_limit_schedule (unittest.loader._FailedTest.test_export_limit_schedule) ... ERROR
+test_inverter_blocks (unittest.loader._FailedTest.test_inverter_blocks) ... ERROR
+test_measurements (unittest.loader._FailedTest.test_measurements) ... ERROR
+test_model_gap_audit (unittest.loader._FailedTest.test_model_gap_audit) ... ERROR
+test_multi_mppt (unittest.loader._FailedTest.test_multi_mppt) ... ERROR
+test_optical_models (unittest.loader._FailedTest.test_optical_models) ... ERROR
+test_review_combinations (unittest.loader._FailedTest.test_review_combinations) ... ERROR
+test_rows (unittest.loader._FailedTest.test_rows) ... ERROR
+test_sandia (unittest.loader._FailedTest.test_sandia) ... ERROR
+test_thermal_export (unittest.loader._FailedTest.test_thermal_export) ... ERROR
+test_tracking (unittest.loader._FailedTest.test_tracking) ... ERROR
+test_versioned_numerics (unittest.loader._FailedTest.test_versioned_numerics) ... ERROR
+test_weather_import (unittest.loader._FailedTest.test_weather_import) ... ERROR
+test_worker (unittest.loader._FailedTest.test_worker) ... ERROR
+
+======================================================================
+ERROR: test_ac_cable (unittest.loader._FailedTest.test_ac_cable)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_ac_cable
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_ac_cable.py", line 7, in <module>
+    import pandas as pd
+ModuleNotFoundError: No module named 'pandas'
+
+
+======================================================================
+ERROR: test_ac_plant (unittest.loader._FailedTest.test_ac_plant)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_ac_plant
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_ac_plant.py", line 6, in <module>
+    import pandas as pd
+ModuleNotFoundError: No module named 'pandas'
+
+
+======================================================================
+ERROR: test_auxiliary_schedule (unittest.loader._FailedTest.test_auxiliary_schedule)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_auxiliary_schedule
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_auxiliary_schedule.py", line 5, in <module>
+    from test_worker import BASE, worker
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_worker.py", line 12, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+======================================================================
+ERROR: test_balanced_thermal (unittest.loader._FailedTest.test_balanced_thermal)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_balanced_thermal
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_balanced_thermal.py", line 5, in <module>
+    import pandas as pd
+ModuleNotFoundError: No module named 'pandas'
+
+
+======================================================================
+ERROR: test_dc_cable (unittest.loader._FailedTest.test_dc_cable)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_dc_cable
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_dc_cable.py", line 5, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+======================================================================
+ERROR: test_electrical (unittest.loader._FailedTest.test_electrical)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_electrical
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_electrical.py", line 10, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+======================================================================
+ERROR: test_environment (unittest.loader._FailedTest.test_environment)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_environment
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_environment.py", line 7, in <module>
+    import pandas as pd
+ModuleNotFoundError: No module named 'pandas'
+
+
+======================================================================
+ERROR: test_export_limit_schedule (unittest.loader._FailedTest.test_export_limit_schedule)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_export_limit_schedule
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_export_limit_schedule.py", line 6, in <module>
+    from test_worker import BASE, worker
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_worker.py", line 12, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+======================================================================
+ERROR: test_inverter_blocks (unittest.loader._FailedTest.test_inverter_blocks)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_inverter_blocks
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_inverter_blocks.py", line 7, in <module>
+    import pandas as pd
+ModuleNotFoundError: No module named 'pandas'
+
+
+======================================================================
+ERROR: test_measurements (unittest.loader._FailedTest.test_measurements)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_measurements
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_measurements.py", line 8, in <module>
+    from test_worker import BASE,worker
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_worker.py", line 12, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+======================================================================
+ERROR: test_model_gap_audit (unittest.loader._FailedTest.test_model_gap_audit)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_model_gap_audit
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_model_gap_audit.py", line 10, in <module>
+    from test_worker import worker
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_worker.py", line 12, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+======================================================================
+ERROR: test_multi_mppt (unittest.loader._FailedTest.test_multi_mppt)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_multi_mppt
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_multi_mppt.py", line 7, in <module>
+    import pandas as pd
+ModuleNotFoundError: No module named 'pandas'
+
+
+======================================================================
+ERROR: test_optical_models (unittest.loader._FailedTest.test_optical_models)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_optical_models
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_optical_models.py", line 10, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+======================================================================
+ERROR: test_review_combinations (unittest.loader._FailedTest.test_review_combinations)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_review_combinations
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_review_combinations.py", line 8, in <module>
+    from test_worker import BASE,worker
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_worker.py", line 12, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+======================================================================
+ERROR: test_rows (unittest.loader._FailedTest.test_rows)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_rows
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_rows.py", line 9, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+======================================================================
+ERROR: test_sandia (unittest.loader._FailedTest.test_sandia)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_sandia
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_sandia.py", line 10, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+======================================================================
+ERROR: test_thermal_export (unittest.loader._FailedTest.test_thermal_export)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_thermal_export
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_thermal_export.py", line 4, in <module>
+    from test_worker import BASE, worker
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_worker.py", line 12, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+======================================================================
+ERROR: test_tracking (unittest.loader._FailedTest.test_tracking)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_tracking
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_tracking.py", line 9, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+======================================================================
+ERROR: test_versioned_numerics (unittest.loader._FailedTest.test_versioned_numerics)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_versioned_numerics
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_versioned_numerics.py", line 10, in <module>
+    import pandas as pd
+ModuleNotFoundError: No module named 'pandas'
+
+
+======================================================================
+ERROR: test_weather_import (unittest.loader._FailedTest.test_weather_import)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_weather_import
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_weather_import.py", line 6, in <module>
+    from test_worker import BASE,worker
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_worker.py", line 12, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+======================================================================
+ERROR: test_worker (unittest.loader._FailedTest.test_worker)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_worker
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/user/solarpv-studio/services/pvlib_study/tests/test_worker.py", line 12, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.001s
+
+FAILED (errors=21)

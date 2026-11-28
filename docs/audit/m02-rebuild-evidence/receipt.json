@@ -1,0 +1,378 @@
+{
+  "CHANGELOG.md": {
+    "bytes": 57662,
+    "sha256": "0d821d0748c9a6343168cea2605c464cba6402f6a8c816536de7a5c7d4aa93df"
+  },
+  "docs/adr/ADR-038-rebuilt-expression-evidence-and-diode-seams.md": {
+    "bytes": 4560,
+    "sha256": "1eed7d40c695f384a75f8be8b040fb6905ef6d7051609ac85925ca1d44783026"
+  },
+  "docs/audit/m02-rebuild-evidence/after-gate-53d382174fe660313d8a2bae9d1cec2e30705b64.txt": {
+    "bytes": 111525,
+    "sha256": "80eeff9b55c59e5c9ebb589ab78e095422a2daef078051b11cb955350c1cbad1"
+  },
+  "docs/audit/m02-rebuild-evidence/after-gate-935b01acfb119ebbd0cc9f62fbb0e8a7278cf83b.txt": {
+    "bytes": 111525,
+    "sha256": "80eeff9b55c59e5c9ebb589ab78e095422a2daef078051b11cb955350c1cbad1"
+  },
+  "docs/audit/m02-rebuild-evidence/after-inventory.json": {
+    "bytes": 14426,
+    "sha256": "dd76396bad2c8adb17b1eba70e34a76c5d3f2ff5874fd33b915d793611669d83"
+  },
+  "docs/audit/m02-rebuild-evidence/all-registered.txt": {
+    "bytes": 106491,
+    "sha256": "1fdb40c6dc6a4b79daa8bb2ea1b4afa9bfef0b38b15f6e0982b7338cd128fa71"
+  },
+  "docs/audit/m02-rebuild-evidence/before-gate-53d382174fe660313d8a2bae9d1cec2e30705b64.txt": {
+    "bytes": 4049,
+    "sha256": "e35570261be9e4962d59fb522252e74ddcd61dec74e0dfa9cea1681790bc919e"
+  },
+  "docs/audit/m02-rebuild-evidence/before-gate-935b01acfb119ebbd0cc9f62fbb0e8a7278cf83b.txt": {
+    "bytes": 7184,
+    "sha256": "9a976147b0b31882c8eff23c2e2f180630031c16c3ab284fb7e7e6bf44ed7e4b"
+  },
+  "docs/audit/m02-rebuild-evidence/before-inventory.json": {
+    "bytes": 41777,
+    "sha256": "e7d87efe0d38c32f133ecb547cfdcc98d2d9b011ee07f54b11f597292b5eed13"
+  },
+  "docs/audit/m02-rebuild-evidence/bounded-diode.txt": {
+    "bytes": 22496,
+    "sha256": "1688de977988c96acb0cd31ff4e4b11efcc91495b4e961e31bb6f107b8e4a1a2"
+  },
+  "docs/audit/m02-rebuild-evidence/branch-base-gate.txt": {
+    "bytes": 216021,
+    "sha256": "b5c579434ee7ede501b576a1c0a650dc0d8247f600f849fb24ae3ccab23665ce"
+  },
+  "docs/audit/m02-rebuild-evidence/build.txt": {
+    "bytes": 11774,
+    "sha256": "f7dc9f299427aba8429a00454052d7fdcde117be2a257f45d895492c681235bd"
+  },
+  "docs/audit/m02-rebuild-evidence/core.txt": {
+    "bytes": 76977,
+    "sha256": "8ff291e410b9bb06c8a0ea6917ab25758a477be2de564e79b662dedde76c73ce"
+  },
+  "docs/audit/m02-rebuild-evidence/coverage.txt": {
+    "bytes": 80692,
+    "sha256": "3dcd3b6d19ed8c7ba65dd11d8af60596484f6aaac71fa9cd59e6cb8ff4e1bd61"
+  },
+  "docs/audit/m02-rebuild-evidence/diode-before.txt": {
+    "bytes": 10660,
+    "sha256": "ffef67b79d4369fcff1b5125b1edcbc614059f8ef4fc94f0adf03f3845b3f14d"
+  },
+  "docs/audit/m02-rebuild-evidence/direct-generation.txt": {
+    "bytes": 90,
+    "sha256": "7c31676cf2558110ec31187a546c135ca603cb4a88bb9a0fa1578bda779e943d"
+  },
+  "docs/audit/m02-rebuild-evidence/direct-initial.txt": {
+    "bytes": 8571,
+    "sha256": "085c1900a8b04f2eb4ac9e7cd5ea076093cc09c1e1065f45c3138abbe863992f"
+  },
+  "docs/audit/m02-rebuild-evidence/direct-inventory.json": {
+    "bytes": 23209,
+    "sha256": "87a8fff7e4a756684f706a81c7b58abc3e04a41bed84d33e0cc04341f286b971"
+  },
+  "docs/audit/m02-rebuild-evidence/direct-isolated-replay.txt": {
+    "bytes": 8604,
+    "sha256": "0e1d8f264d2a1b30f7537447d993329d9d11100d308f9b60c7a94a317428a5b5"
+  },
+  "docs/audit/m02-rebuild-evidence/equivalence.json": {
+    "bytes": 957626,
+    "sha256": "1802697c32a8c870740852d2820cfa58375e090b74170d5d528a6122fe9def37"
+  },
+  "docs/audit/m02-rebuild-evidence/equivalence.txt": {
+    "bytes": 122,
+    "sha256": "e95bb358478f783f37008b02ca58e8104f7fe131393c13d085030ce0f28b56a0"
+  },
+  "docs/audit/m02-rebuild-evidence/error-controls.txt": {
+    "bytes": 735,
+    "sha256": "a658f131e8d0b72217c495f58d1f136ad06e82ec627f3f983fb519aa4a59c0b0"
+  },
+  "docs/audit/m02-rebuild-evidence/extracted-initial.txt": {
+    "bytes": 6440,
+    "sha256": "bb849dbb087dba7fd20789c1825bb91ed067420ac5413bcca2a35e17230a3dc4"
+  },
+  "docs/audit/m02-rebuild-evidence/extraction-units.json": {
+    "bytes": 124435,
+    "sha256": "9ba5cfe9a706dbb047ae1e8aa6ef32e473b6820168e26e5b09444731b0a9a301"
+  },
+  "docs/audit/m02-rebuild-evidence/generator-replay.txt": {
+    "bytes": 112,
+    "sha256": "2de0dabcea1a343f11e9946689cb509046249bd04fddb32cfc05f28217a9ce69"
+  },
+  "docs/audit/m02-rebuild-evidence/helper-generation.txt": {
+    "bytes": 112,
+    "sha256": "2de0dabcea1a343f11e9946689cb509046249bd04fddb32cfc05f28217a9ce69"
+  },
+  "docs/audit/m02-rebuild-evidence/id-ledger.json": {
+    "bytes": 16556,
+    "sha256": "52cbac75e4ca3aedf500c4bd72632b855431226f8ef7cc2a79dff6925e38bc09"
+  },
+  "docs/audit/m02-rebuild-evidence/lint.txt": {
+    "bytes": 10416,
+    "sha256": "9ccd8b6ea8d0b16f068a227c0c056bcef50dcac69dfc2f7ab116e53b828a69c8"
+  },
+  "docs/audit/m02-rebuild-evidence/priority-mutations.txt": {
+    "bytes": 312,
+    "sha256": "49105c032b28008ad43bf2da9bcbfccdc38c51b83c4200155821eeaa2d0a0b80"
+  },
+  "docs/audit/m02-rebuild-evidence/python-versions.txt": {
+    "bytes": 208,
+    "sha256": "a6d2d9a88d2bc5463b9135178ea0a6c24221dd0aecb55f698daf628afc3c744c"
+  },
+  "docs/audit/m02-rebuild-evidence/smoke.txt": {
+    "bytes": 2433,
+    "sha256": "e7296529d7051bfc78cf2bbd0dbd32e148253d6f47f9db51d71151de2a2fe774"
+  },
+  "docs/audit/m02-rebuild-followup.md": {
+    "bytes": 13393,
+    "sha256": "f7eb734456594c38a42a276575d0ba64833e6ca3400ae7b829e035b18003c8d5"
+  },
+  "docs/audit/m02-rebuild-plan.md": {
+    "bytes": 2206,
+    "sha256": "cbd3e485a5f7c9f1e44fcf926ef98ebca168c2c4aa3f78dbaeac83f58d787af6"
+  },
+  "package.json": {
+    "bytes": 12295,
+    "sha256": "74495753cf4eb5aa82fbc3875df72ee4478e5dd7603c58b953b2386c8b0a7e0b"
+  },
+  "scripts/fixtures/physics/generate-m02-rebuild.py": {
+    "bytes": 11839,
+    "sha256": "7323475895970a715d6c5c10a60478107f345077558bc370c652759be7894e8f"
+  },
+  "scripts/fixtures/physics/m02-extracted-00fe70d22055.json": {
+    "bytes": 8423,
+    "sha256": "f711d1f1a15d330edc2f8aadcc1e8392464590d02ff9d84f6dea1df55047ec38"
+  },
+  "scripts/fixtures/physics/m02-extracted-28ea89eb5d56.json": {
+    "bytes": 8423,
+    "sha256": "96d5a6d5eb720e9c38e7b4ee8501dad02cf0faa88af8057ecf9805028360006f"
+  },
+  "scripts/fixtures/physics/m02-extracted-2df9c064126c.json": {
+    "bytes": 1681,
+    "sha256": "c46c36cf59a00082a2222eb2de2609126ff5297300d615eecbafc25c782fd559"
+  },
+  "scripts/fixtures/physics/m02-extracted-46000d87cca0.json": {
+    "bytes": 1718,
+    "sha256": "b11d82aea2a2aea2db69b0f39289a68b5868507534bef2cd280afb905de09e4a"
+  },
+  "scripts/fixtures/physics/m02-extracted-47c199e11687.json": {
+    "bytes": 1718,
+    "sha256": "fc822b656cdee944b2c7e3b594dac2ccda634dd155519a5144230b7c8583da62"
+  },
+  "scripts/fixtures/physics/m02-extracted-5308c1724c43.json": {
+    "bytes": 1718,
+    "sha256": "d562645bbf5a30bb5ffef987c2b667d472eaf37f9544e10f0606e89e3007b5b8"
+  },
+  "scripts/fixtures/physics/m02-extracted-592869b750e4.json": {
+    "bytes": 1681,
+    "sha256": "82666d558af458a7c7a610d4cbde039ba967ab7a33f2772253e04665baac1afd"
+  },
+  "scripts/fixtures/physics/m02-extracted-59b285203e86.json": {
+    "bytes": 1681,
+    "sha256": "326832eae66900e03d6b8d17b907ca5f92c1a709e151be11d4667914c71d9560"
+  },
+  "scripts/fixtures/physics/m02-extracted-75a1a9117fe5.json": {
+    "bytes": 1718,
+    "sha256": "8fbb2dde2f108c04cf3e5e37beb39361d6f7e4ad73bafd85344e760b51a04e2f"
+  },
+  "scripts/fixtures/physics/m02-extracted-79d482ac3fc4.json": {
+    "bytes": 1718,
+    "sha256": "36e57bd55b20a83b82e79b445c50ea7967827f8a55b61e435195b00db72979fe"
+  },
+  "scripts/fixtures/physics/m02-extracted-839945bc742d.json": {
+    "bytes": 1688,
+    "sha256": "571e5833749a728f840dfaf6d5b4b740fd15c90bda5724ccd3ddb221a525b2a1"
+  },
+  "scripts/fixtures/physics/m02-extracted-84e234346a56.json": {
+    "bytes": 8423,
+    "sha256": "a5030ab0428f026a7de560536515966fddc97c00ff4d59d1923877e4b186de6e"
+  },
+  "scripts/fixtures/physics/m02-extracted-891f561b0837.json": {
+    "bytes": 1718,
+    "sha256": "cb482acefad780e19e1afe92ad5aa5944557a457a54cdffefc08a81b67371b2a"
+  },
+  "scripts/fixtures/physics/m02-extracted-985430bdd8f3.json": {
+    "bytes": 1718,
+    "sha256": "388eb1362168763bdf805de6189efc02cdbccaa774dbee1b7988b7c0e248556f"
+  },
+  "scripts/fixtures/physics/m02-extracted-a90b7766d1bb.json": {
+    "bytes": 1718,
+    "sha256": "f62dbb9c9eb3e26bf282bb97fb2cf53ef2326449e04a91083a4f806b553ed2d9"
+  },
+  "scripts/fixtures/physics/m02-extracted-b6b8ab03dd8a.json": {
+    "bytes": 1718,
+    "sha256": "864c7bff07123a37d209462ec36bbedf798df02f5954ace5ac2918c7b6f7daf8"
+  },
+  "scripts/fixtures/physics/m02-extracted-c136c88bf309.json": {
+    "bytes": 8423,
+    "sha256": "e7bc7805c5cef635efa49af05dcde9de962fba2aba35ee3140a407852b0f463a"
+  },
+  "scripts/fixtures/physics/m02-extracted-c2b97f68cb55.json": {
+    "bytes": 1718,
+    "sha256": "b0d3d367a205a85c6a328fb5b570f2f5436b9b305ca97e04ad6404ac8bf64c92"
+  },
+  "scripts/fixtures/physics/m02-extracted-d1b7be7834d8.json": {
+    "bytes": 1676,
+    "sha256": "eaa74489dc267e9dd44766c69de24082d8298bf72f7e5a6138f53b47f640bfc1"
+  },
+  "scripts/fixtures/physics/m02-extracted-d6f10d2dc8e5.json": {
+    "bytes": 2112,
+    "sha256": "6ac165079b248c9cd08f424271b58025dd80d3033d54165d5662e4a0f70afd06"
+  },
+  "scripts/fixtures/physics/m02-extracted-e95883140c65.json": {
+    "bytes": 1698,
+    "sha256": "adfadfa41484e1d98e8e232d17c211b53f8ba592135cde246dd5ecb008160b9b"
+  },
+  "scripts/fixtures/physics/m02-extracted-fbc3a4912395.json": {
+    "bytes": 1718,
+    "sha256": "a129abe49acb8d48f955ee5f6a4c5725ac0843e88eccae2eb7217c2a23143070"
+  },
+  "scripts/fixtures/physics/m02-rebuild-08b4db78a379.json": {
+    "bytes": 1646,
+    "sha256": "11f4f90f4063ff81537d511e8156a05f984a2c0e5c1bb285e3842c7e7b829422"
+  },
+  "scripts/fixtures/physics/m02-rebuild-22704cab3105.json": {
+    "bytes": 3432,
+    "sha256": "3cdc60a6767ecede2914ea911e605f102f82d39ea515f236f00ea6e995931236"
+  },
+  "scripts/fixtures/physics/m02-rebuild-2690417760bb.json": {
+    "bytes": 1646,
+    "sha256": "8c5cc5ff813415ac204b578e7d9030d6d241f416e93905bf86ac5b78e5cd7ae2"
+  },
+  "scripts/fixtures/physics/m02-rebuild-34fc17be34b2.json": {
+    "bytes": 8438,
+    "sha256": "9734eae07c9b9182a855cc072a2ea295995c3f0767e9732f46673566c3a43839"
+  },
+  "scripts/fixtures/physics/m02-rebuild-3b7b23ee13e3.json": {
+    "bytes": 8662,
+    "sha256": "1037a3e44ce306468e9cd03cb5745a35bcd4f14df9147daafb1cb4196b21f8a2"
+  },
+  "scripts/fixtures/physics/m02-rebuild-3d698d1d3287.json": {
+    "bytes": 8438,
+    "sha256": "e772aab6c90457cb32371769edd667f3c67f927f5bc1dc98de3608d6511cf9e4"
+  },
+  "scripts/fixtures/physics/m02-rebuild-3e5afceab547.json": {
+    "bytes": 8438,
+    "sha256": "b67c28e5379bf29f03c5b13a5c45db99cb4363f7bb3e9f946f346eaa7346c7cc"
+  },
+  "scripts/fixtures/physics/m02-rebuild-49ecf2d218b7.json": {
+    "bytes": 8438,
+    "sha256": "174a7af1e2f203152e43d5538c963a1d0379933ac5d96534a2f261852353f28b"
+  },
+  "scripts/fixtures/physics/m02-rebuild-55f3b3f5c80e.json": {
+    "bytes": 3274,
+    "sha256": "03cae40838388ed7581f4b0b0fcd1e0617f3bf2a21572c0dbd6b02d2fe8f91ec"
+  },
+  "scripts/fixtures/physics/m02-rebuild-5f885e4cc1f5.json": {
+    "bytes": 8438,
+    "sha256": "fddf5bbc0339e697ceae86871f8cd1591adf449a08738ca5335f1b52c8dedb0f"
+  },
+  "scripts/fixtures/physics/m02-rebuild-6cf49ff94439.json": {
+    "bytes": 8438,
+    "sha256": "86a7d29c8f043aed71e6a87d1f574e7046948ce02b8de29692dd7023c515f7ed"
+  },
+  "scripts/fixtures/physics/m02-rebuild-79f3739fa401.json": {
+    "bytes": 1646,
+    "sha256": "86ec99a4c3178051201d3ae4436ca9e601e46402b3aeb2fa9b9f51199d873708"
+  },
+  "scripts/fixtures/physics/m02-rebuild-7ebd4e0b66bb.json": {
+    "bytes": 8438,
+    "sha256": "d2b927b876828b91c66e5fd6d4ea9a7f05fdc6912419ac886cc59d6c2a1c0184"
+  },
+  "scripts/fixtures/physics/m02-rebuild-8b050308b880.json": {
+    "bytes": 3435,
+    "sha256": "11004d215921ffb124da1cda17435c9030dbc8e582009918e42d89028702fd92"
+  },
+  "scripts/fixtures/physics/m02-rebuild-8d3ee17e0190.json": {
+    "bytes": 1303,
+    "sha256": "cee686bf5da8430564b8d00d31f5237fa5b84a3d6d4c508852338e03b43790eb"
+  },
+  "scripts/fixtures/physics/m02-rebuild-96bbd2923f49.json": {
+    "bytes": 8438,
+    "sha256": "3ae6041a23af2c6dc982c3318c9c953fc1e99fd1097ce4eb9d085300d1daa267"
+  },
+  "scripts/fixtures/physics/m02-rebuild-a4a9a13c5b66.json": {
+    "bytes": 3274,
+    "sha256": "732dfab46919bbb74dbabea5bd078d808006c768e2fbe8248b59dc2894adf166"
+  },
+  "scripts/fixtures/physics/m02-rebuild-a8dda14e97c8.json": {
+    "bytes": 8438,
+    "sha256": "31d4824a34b45abd7467dfeab0e155edc23229c303aafde82566ea053ddb26ea"
+  },
+  "scripts/fixtures/physics/m02-rebuild-b31cdc38c93f.json": {
+    "bytes": 1303,
+    "sha256": "e167d497634bf261e53edbf75c2cc4878c8a2ee10e74185c48d1ececcaa526c2"
+  },
+  "scripts/fixtures/physics/m02-rebuild-c0f37c50f44a.json": {
+    "bytes": 8438,
+    "sha256": "867147401c0cf1c603b8153b09ea0ab65979ba9a76a4fc2f2eba8d3112c298c4"
+  },
+  "scripts/fixtures/physics/m02-rebuild-c81396ae7ee5.json": {
+    "bytes": 3430,
+    "sha256": "2358823915da2716ef7d01a9f3c427b4faaa1c9edef25197c486a20fac8f19ce"
+  },
+  "scripts/fixtures/physics/m02-rebuild-cases.json": {
+    "bytes": 53791,
+    "sha256": "d7b83fd3f4fd980ce064cd2da71cf7f4f0e4b637f8cf3663367b2ab4f84700e7"
+  },
+  "scripts/fixtures/physics/m02-rebuild-d111fb09b4e3.json": {
+    "bytes": 3274,
+    "sha256": "1eed8de66feffa242e7f7565608d0c7739e1fefea87271e9b84027fdc3a10bff"
+  },
+  "scripts/fixtures/physics/m02-rebuild-e5d41af0931b.json": {
+    "bytes": 8438,
+    "sha256": "bf5787311335da26c4c6e614f566761aa3abd1981e7d80b19d470c3cb4643849"
+  },
+  "scripts/fixtures/physics/m02-rebuild-e828f903d8eb.json": {
+    "bytes": 3432,
+    "sha256": "8407dd8f9252a93d21afcf14c9ed5be804e0f51f96f3d3314d5d41f82f06f689"
+  },
+  "scripts/fixtures/physics/m02-rebuild-e9e50fddadfa.json": {
+    "bytes": 8438,
+    "sha256": "67b36d2d01deab5c54e269ab7c8299cb9221e6298e93c672cbc1d9d45ac386d9"
+  },
+  "scripts/fixtures/physics/m02-rebuild-f1645ee15741.json": {
+    "bytes": 8438,
+    "sha256": "5d4e08552312b5f48b69529cc4518c9b592fe992f31f3256593dff552426cf74"
+  },
+  "scripts/fixtures/physics/m02-rebuild-f18beab16bfa.json": {
+    "bytes": 1646,
+    "sha256": "fbd2970a87e5a2c5a121c49be6f88f93d3149a8cdfc14697123398301f5405d6"
+  },
+  "scripts/fixtures/physics/m02-rebuild-f6adbcd452e0.json": {
+    "bytes": 8438,
+    "sha256": "ddfbece46b2334f877f0a2098ad2812634d47ed1b399cf386721d11d1f110864"
+  },
+  "scripts/physics-reference-evidence.json": {
+    "bytes": 241274,
+    "sha256": "b4b32e3b4d02d7b0160a1f6076f273826b7e84f148279ca87fc11904374ae64d"
+  },
+  "scripts/report-m02-expression-inventory.ts": {
+    "bytes": 3280,
+    "sha256": "9073225a92b7bc9e24ef0da3090d3354ca6cd4c58d7f11d21c99fae7239f4253"
+  },
+  "scripts/test-m02-diode-equivalence.ts": {
+    "bytes": 1930,
+    "sha256": "ebc1c565bfd2f954b5b02239c8cd5beb6f176bc45975fc6520258087a65b35c1"
+  },
+  "scripts/test-m02-rebuild.ts": {
+    "bytes": 4632,
+    "sha256": "ce73d3f19c2fabd4b83decc8791f865cb88e5fb2a16b9ddc07cc956b87aef968"
+  },
+  "scripts/test-m02-reference-batch.ts": {
+    "bytes": 1894,
+    "sha256": "378a11b3d107094bff85aa4f997ce7adcf75cbce046823812b1d0cc12f5e069d"
+  },
+  "scripts/test-physics-reference-errors.ts": {
+    "bytes": 4080,
+    "sha256": "4f410f700a2372b02f57ca6b07598dc4d0330396756d252cbaf15a37c9ec1972"
+  },
+  "scripts/verify-physics-reference-gate.ts": {
+    "bytes": 39118,
+    "sha256": "93a00914ff3a644bf3061c8048cb7414a242575d048669ea167e817be045da50"
+  },
+  "src/engine/singleDiodeModel.ts": {
+    "bytes": 11738,
+    "sha256": "7f08d036b6875742f5ca271bc02395a4654e0aa4f7a31bce6c0ce164026f14bb"
+  }
+}

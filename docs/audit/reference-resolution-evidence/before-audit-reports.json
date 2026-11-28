@@ -1,0 +1,770 @@
+{
+  "docs/audit/A1-A3-GATE.json": {
+    "sha256": "d7d6ee6bbae648071b5b9ebc12b0f85978ef632738ad3269e5c87f57a99557c1",
+    "snapshot": ".cache/reference-resolution-before/A1-A3-GATE.json"
+  },
+  "docs/audit/A1-D3-REMAINING-GATE.json": {
+    "sha256": "a3eaf405cfc16fc01b15f466fd34dc7128b30c028435b5d21226ac924ea0d4d9",
+    "snapshot": ".cache/reference-resolution-before/A1-D3-REMAINING-GATE.json"
+  },
+  "docs/audit/AC-RETIREMENT-RESEARCH-GATE.json": {
+    "sha256": "da8143a603e2ccf163be0b30bf7e9c988f15ed748ec4508f39dbea6b1d80a25e",
+    "snapshot": ".cache/reference-resolution-before/AC-RETIREMENT-RESEARCH-GATE.json"
+  },
+  "docs/audit/ACCEPTED-VMP-AUDIT-GATE.json": {
+    "sha256": "800f4fb9444a542b13ab26e3237facaa847940807027cf5fbf40054600abe186",
+    "snapshot": ".cache/reference-resolution-before/ACCEPTED-VMP-AUDIT-GATE.json"
+  },
+  "docs/audit/ADVANCED-DISPATCH-PDF-LOCAL-CHECKS.json": {
+    "sha256": "297413556b08f763f1ba63cefc20cfa50357742e6619e0cdc8512ef706a3f250",
+    "snapshot": ".cache/reference-resolution-before/ADVANCED-DISPATCH-PDF-LOCAL-CHECKS.json"
+  },
+  "docs/audit/APPLIED-RESEARCH-GATE.json": {
+    "sha256": "ed08d628201783cfcfa04c3323709234c16308785ec311ae0739dc1b2f043ba0",
+    "snapshot": ".cache/reference-resolution-before/APPLIED-RESEARCH-GATE.json"
+  },
+  "docs/audit/B1-B3-GATE.json": {
+    "sha256": "95695f96f9a9557de618e9bcc077f1cc969210321fa07b74bd84ab95bd10c32d",
+    "snapshot": ".cache/reference-resolution-before/B1-B3-GATE.json"
+  },
+  "docs/audit/BATTERY-PROTOCOL-GATE.json": {
+    "sha256": "82c621ee7bc026831bcceab33855d23533eaff2be34067e1ca4e7646b86e2664",
+    "snapshot": ".cache/reference-resolution-before/BATTERY-PROTOCOL-GATE.json"
+  },
+  "docs/audit/C1-C3-KERNEL-GATE.json": {
+    "sha256": "210746d117719ef2221bfd00b6dc8ed3a60b39b2740077677bc1dec439434d0b",
+    "snapshot": ".cache/reference-resolution-before/C1-C3-KERNEL-GATE.json"
+  },
+  "docs/audit/CAD-ACCESS-PITCH-REMEDIATION-GATE.json": {
+    "sha256": "1048dcff6cd1c266aa47435a03a6971ee8726b78aa6cac76b7e5fd143442283f",
+    "snapshot": ".cache/reference-resolution-before/CAD-ACCESS-PITCH-REMEDIATION-GATE.json"
+  },
+  "docs/audit/CAD-EXPRESSION-EVIDENCE-REVIEW.json": {
+    "sha256": "1161f5193d09e4fe32ba05a088515e0f62061b6c2a1fc1ce380602766f1f1cd4",
+    "snapshot": ".cache/reference-resolution-before/CAD-EXPRESSION-EVIDENCE-REVIEW.json"
+  },
+  "docs/audit/CAD-INDEPENDENT-VERIFICATION-GATE.json": {
+    "sha256": "0740ed131eb04c92073eeb26fbdc22e2b26f789d3306b4796cfbd56c6f74b9b0",
+    "snapshot": ".cache/reference-resolution-before/CAD-INDEPENDENT-VERIFICATION-GATE.json"
+  },
+  "docs/audit/CHEN-MEASURED-BENCHMARK-GATE.json": {
+    "sha256": "74b063548baf2f44f1a5de720df220679ae1c22fb1e5b81db5c2509673e98eef",
+    "snapshot": ".cache/reference-resolution-before/CHEN-MEASURED-BENCHMARK-GATE.json"
+  },
+  "docs/audit/CHEN-MEASURED-BENCHMARK.json": {
+    "sha256": "6ade1b33eab3c29936b5409b1cfb9625b12d2f89617c3daf4e14688fa4aacd6b",
+    "snapshot": ".cache/reference-resolution-before/CHEN-MEASURED-BENCHMARK.json"
+  },
+  "docs/audit/CHEN-VALIDATION-DATA-GATE.json": {
+    "sha256": "26e092580e7607e2b9ca20f45cf449d98d2a5f1788276cad156b5b118ff0993f",
+    "snapshot": ".cache/reference-resolution-before/CHEN-VALIDATION-DATA-GATE.json"
+  },
+  "docs/audit/D1-D3-GATE.json": {
+    "sha256": "fafa6098ac05c49db83000622175c0c02b5d9a2f3cd188a91470d376b2290b38",
+    "snapshot": ".cache/reference-resolution-before/D1-D3-GATE.json"
+  },
+  "docs/audit/DEPENDENCY-MODERNIZATION-GATE.json": {
+    "sha256": "3c99c0ad88eb99111eca4f599fe9c84d6d35e5729888332fa5892140c1e25b85",
+    "snapshot": ".cache/reference-resolution-before/DEPENDENCY-MODERNIZATION-GATE.json"
+  },
+  "docs/audit/F0-F1-GATE.json": {
+    "sha256": "d8915396017bc480151da71fc16ac9d68c62ed6a64f00b26b01c5f9e1c05c646",
+    "snapshot": ".cache/reference-resolution-before/F0-F1-GATE.json"
+  },
+  "docs/audit/INCOHERENT-OPTICS-GATE.json": {
+    "sha256": "0575cb7c557487734b6ec21544ec5d3425aaeb66934bdf61931e79c10b414e0a",
+    "snapshot": ".cache/reference-resolution-before/INCOHERENT-OPTICS-GATE.json"
+  },
+  "docs/audit/INTERVAL-CALIBRATION-GATE.json": {
+    "sha256": "da41cea7e6e54995253543264fd96b0b4a5561c84e89b444e1a1241fdd0b63ff",
+    "snapshot": ".cache/reference-resolution-before/INTERVAL-CALIBRATION-GATE.json"
+  },
+  "docs/audit/MATERIAL-INVENTORY-GATE.json": {
+    "sha256": "3dec945c5c94a4ca4758408c18debb648b4b4f518b85324d1d85df12ff232b96",
+    "snapshot": ".cache/reference-resolution-before/MATERIAL-INVENTORY-GATE.json"
+  },
+  "docs/audit/OPERATING-PHASE5-CHECKS.json": {
+    "sha256": "c3b307aa5cc5c5572062bbbb5a1af09671c30217a5b63d6ade64cf203647a518",
+    "snapshot": ".cache/reference-resolution-before/OPERATING-PHASE5-CHECKS.json"
+  },
+  "docs/audit/OPERATIONAL-ENERGY-INITIAL-RUN.json": {
+    "sha256": "489611cb836b301820c000033f58289989df44c2ad6de10cd025f0d811bb9c42",
+    "snapshot": ".cache/reference-resolution-before/OPERATIONAL-ENERGY-INITIAL-RUN.json"
+  },
+  "docs/audit/OPERATIONAL-ENERGY-VALIDATION.json": {
+    "sha256": "8a48d113b27e8de6805319d6729a06761ef28cc274df153e53c5c8b681568ed9",
+    "snapshot": ".cache/reference-resolution-before/OPERATIONAL-ENERGY-VALIDATION.json"
+  },
+  "docs/audit/OPERATIONAL-GATES-PUSH-HYGIENE.json": {
+    "sha256": "ade6707804e5ec77a5af81500ac9c308daee451b34efb22f29ec822f3697a6bf",
+    "snapshot": ".cache/reference-resolution-before/OPERATIONAL-GATES-PUSH-HYGIENE.json"
+  },
+  "docs/audit/OPERATIONAL-GATES-THREE-STAGES-EVIDENCE.json": {
+    "sha256": "5da59b707f0bd9be8a7f44efc249da9edfa49970d2fbe783ae38ae9cd67e20af",
+    "snapshot": ".cache/reference-resolution-before/OPERATIONAL-GATES-THREE-STAGES-EVIDENCE.json"
+  },
+  "docs/audit/PHASE1-ACQUISITIONS.json": {
+    "sha256": "d57cfbcf5c52c350e657fc9e91d916e54bbaa1be598d81ed812aa8dc3a245304",
+    "snapshot": ".cache/reference-resolution-before/PHASE1-ACQUISITIONS.json"
+  },
+  "docs/audit/PHASE1-ASSET-QC.json": {
+    "sha256": "8db05c07d7bcc3d35a96150b69aa02d84f46d8095646bb37eb06c6cfa5c542ef",
+    "snapshot": ".cache/reference-resolution-before/PHASE1-ASSET-QC.json"
+  },
+  "docs/audit/PHASE1-BENCHMARK-ASSETS.json": {
+    "sha256": "93c4c65bdd96eb5f092e25b293e86c9ac3ca392f6361de11a49e49353f24132b",
+    "snapshot": ".cache/reference-resolution-before/PHASE1-BENCHMARK-ASSETS.json"
+  },
+  "docs/audit/PHASE1-BENCHMARK-CHECKS.json": {
+    "sha256": "fb230bf562c2303c7ffe5a0c62457e6792bb1e59fc7eabe2852def285cece048",
+    "snapshot": ".cache/reference-resolution-before/PHASE1-BENCHMARK-CHECKS.json"
+  },
+  "docs/audit/PHASE1-BENCHMARK-RESULTS.json": {
+    "sha256": "859817e832363533fa1adc3e22ce759ac590de0748e9739564a8e7182f51702f",
+    "snapshot": ".cache/reference-resolution-before/PHASE1-BENCHMARK-RESULTS.json"
+  },
+  "docs/audit/PHASE1-MODEL-PROBES.json": {
+    "sha256": "6d1e8803fcb9d2da1c747ffd7abbc79e35ffd7f90d8d126f344c6bbd4353a6ed",
+    "snapshot": ".cache/reference-resolution-before/PHASE1-MODEL-PROBES.json"
+  },
+  "docs/audit/PHASE1-MODEL-SOURCES.json": {
+    "sha256": "cdc30d91083a14f3f87e4433922122b05a8b631f8c5544776ea2ab961890b725",
+    "snapshot": ".cache/reference-resolution-before/PHASE1-MODEL-SOURCES.json"
+  },
+  "docs/audit/PHASE2-ALL-MODES-PHASE3-CHECKS.json": {
+    "sha256": "5f0a27916156afae6f9e8787abb72da4e3b5dd2f6f2c6f0cd85dba058421f837",
+    "snapshot": ".cache/reference-resolution-before/PHASE2-ALL-MODES-PHASE3-CHECKS.json"
+  },
+  "docs/audit/PHASE2-WORKFLOW-CHECKS.json": {
+    "sha256": "7ed8ccf70d8ab3e42c250baf109261185cc75da7834c44c16cd4f3d50ea3a942",
+    "snapshot": ".cache/reference-resolution-before/PHASE2-WORKFLOW-CHECKS.json"
+  },
+  "docs/audit/PHASE6-ACCEPTANCE.json": {
+    "sha256": "396db466de3dac7b78d5bab39cfdbd115d2903a986e39ee698ebf84c358df988",
+    "snapshot": ".cache/reference-resolution-before/PHASE6-ACCEPTANCE.json"
+  },
+  "docs/audit/PHASE6-DEPENDENCIES.json": {
+    "sha256": "946c1c7276d189c189ddf9c3fca5e9ff041db6f1fb99db70beed637147bf7184",
+    "snapshot": ".cache/reference-resolution-before/PHASE6-DEPENDENCIES.json"
+  },
+  "docs/audit/PHYSICAL-MODELS-CHECKS.json": {
+    "sha256": "610c4e173dc1d9b2d0094af2bf4b7920be93a6fc705bdfd925f772fb9800624e",
+    "snapshot": ".cache/reference-resolution-before/PHYSICAL-MODELS-CHECKS.json"
+  },
+  "docs/audit/PRIORITY-AUDIT-REMEDIATION-GATE.json": {
+    "sha256": "51f3ddbc2150169924085387450b33960a1c34a3e73a3d612490f8ca2e58a848",
+    "snapshot": ".cache/reference-resolution-before/PRIORITY-AUDIT-REMEDIATION-GATE.json"
+  },
+  "docs/audit/PROJECT-SKILL-PACKAGE-GATE.json": {
+    "sha256": "9c071f99f6dbe900d6c9c71f4208b3c03086324d4b3af612960feec46fdf6266",
+    "snapshot": ".cache/reference-resolution-before/PROJECT-SKILL-PACKAGE-GATE.json"
+  },
+  "docs/audit/PROJECT-SKILL-PRECISION-REVIEW.json": {
+    "sha256": "d7567581915afa0520a4c5cfb9de2cba56316c59197a636514a40aeaec3fa854",
+    "snapshot": ".cache/reference-resolution-before/PROJECT-SKILL-PRECISION-REVIEW.json"
+  },
+  "docs/audit/PUSH-PREPARATION-INVENTORY.json": {
+    "sha256": "924e188e9af376b63cd5933bce09f46d921fbe29fdfdb657382cfc3e031d3bf4",
+    "snapshot": ".cache/reference-resolution-before/PUSH-PREPARATION-INVENTORY.json"
+  },
+  "docs/audit/PVLIB-48-DTU-RESEARCH-RESULT.json": {
+    "sha256": "fd4c8d9a5ae3f3efdc84c48ae872891fc0612b2eae8b379f8deb44675e254bcd",
+    "snapshot": ".cache/reference-resolution-before/PVLIB-48-DTU-RESEARCH-RESULT.json"
+  },
+  "docs/audit/PVLIB-50-SYNTHETIC-RESULT.json": {
+    "sha256": "f8c7ea834f5b0bc1bd496ee1d6c7e0e6912d58d1000eb141ca7d1537a748c636",
+    "snapshot": ".cache/reference-resolution-before/PVLIB-50-SYNTHETIC-RESULT.json"
+  },
+  "docs/audit/PVLIB-51-SYNTHETIC-RESULT.json": {
+    "sha256": "8f89b0cfef523c5c835f994283a009b904db2380e300fd90f90398db32ec0748",
+    "snapshot": ".cache/reference-resolution-before/PVLIB-51-SYNTHETIC-RESULT.json"
+  },
+  "docs/audit/PVLIB-52-SYNTHETIC-RESULT.json": {
+    "sha256": "409c70e22f91ff8e7a846b507ead66ec910cbccc8e08c38516ea905022a4a17b",
+    "snapshot": ".cache/reference-resolution-before/PVLIB-52-SYNTHETIC-RESULT.json"
+  },
+  "docs/audit/PVLIB-53-SYNTHETIC-RESULT.json": {
+    "sha256": "9d169a3d74448cb61c3ce6797ce82c1204c58c02158d456ca81f6ba87a39ba39",
+    "snapshot": ".cache/reference-resolution-before/PVLIB-53-SYNTHETIC-RESULT.json"
+  },
+  "docs/audit/PVLIB-54-SYNTHETIC-RESULT.json": {
+    "sha256": "de0307a5a146bd9954c35807384cb907f3005bbed82deab3c00c33bd71e08c81",
+    "snapshot": ".cache/reference-resolution-before/PVLIB-54-SYNTHETIC-RESULT.json"
+  },
+  "docs/audit/PVLIB-55-SYNTHETIC-RESULT.json": {
+    "sha256": "9d4088d0f4431bb2b23fd022f287e14c6902a56ec52dd35aadefc6df5fce57f0",
+    "snapshot": ".cache/reference-resolution-before/PVLIB-55-SYNTHETIC-RESULT.json"
+  },
+  "docs/audit/PVLIB-55-VALIDATION-EVIDENCE.json": {
+    "sha256": "c2c51019b134ffe272a1b5e02ab061acbede10bb68bfa3fb3221262288aa52f9",
+    "snapshot": ".cache/reference-resolution-before/PVLIB-55-VALIDATION-EVIDENCE.json"
+  },
+  "docs/audit/PVT-PEM-COUPLING-GATE.json": {
+    "sha256": "2d372c14820dce047c877f17a1077a3a091d7fca3e5b4a09b4bcf6eb68880dd1",
+    "snapshot": ".cache/reference-resolution-before/PVT-PEM-COUPLING-GATE.json"
+  },
+  "docs/audit/RECOVERY-RELEASE-PHASE1-GATE.json": {
+    "sha256": "7a0b642558882dd81b55d7c144fbdd10908ebd9897db81aa5eb0b941bafaae13",
+    "snapshot": ".cache/reference-resolution-before/RECOVERY-RELEASE-PHASE1-GATE.json"
+  },
+  "docs/audit/REFERENCE-MODELS-GATE.json": {
+    "sha256": "d6b45d59566c878828d0b671472f674071c684ce70916438e9245de89a5932d8",
+    "snapshot": ".cache/reference-resolution-before/REFERENCE-MODELS-GATE.json"
+  },
+  "docs/audit/REMAINING-REMEDIATION-GATE.json": {
+    "sha256": "3c8e3acf48489c30a1131258f99efecfe5849d68669a205921099ac3b300a122",
+    "snapshot": ".cache/reference-resolution-before/REMAINING-REMEDIATION-GATE.json"
+  },
+  "docs/audit/RESEARCH-EDITOR-ADVANCED-EVIDENCE.json": {
+    "sha256": "4fee1532fb506250c4eb98258fc0c73719332c6b65758981178bd92e507edeed",
+    "snapshot": ".cache/reference-resolution-before/RESEARCH-EDITOR-ADVANCED-EVIDENCE.json"
+  },
+  "docs/audit/RESEARCH-WORKSPACE-GATE.json": {
+    "sha256": "f876196dca531325ca77d5e85d836dab745df02d2ef8e9014ab853a33676a6ca",
+    "snapshot": ".cache/reference-resolution-before/RESEARCH-WORKSPACE-GATE.json"
+  },
+  "docs/audit/SPATIAL-INTEGRATION-GATE.json": {
+    "sha256": "3f4b2af4d4d5f3739a5af91861b29403f35e6e0a25d8981b77abc74f1ab8bb25",
+    "snapshot": ".cache/reference-resolution-before/SPATIAL-INTEGRATION-GATE.json"
+  },
+  "docs/audit/STEFAN-SPATIAL-GATE.json": {
+    "sha256": "cc8223b5aad9947771623bc97bf6ad04278dc8cc831245888f21d0337a5d95f9",
+    "snapshot": ".cache/reference-resolution-before/STEFAN-SPATIAL-GATE.json"
+  },
+  "docs/audit/UQ-001-GATE.json": {
+    "sha256": "3caa9a812ab7604ef5fe67fe3bc0f2f5793064df3936b71744e27c585db7a939",
+    "snapshot": ".cache/reference-resolution-before/UQ-001-GATE.json"
+  },
+  "docs/audit/UQ-002-GATE.json": {
+    "sha256": "fcb642e9f6bc25a67d39a3fa841968f15be530abf60c7c50a89f53d1f2dd58cc",
+    "snapshot": ".cache/reference-resolution-before/UQ-002-GATE.json"
+  },
+  "docs/audit/UQ-003-GATE.json": {
+    "sha256": "121f4a54c471457829370c6ff917345ccb1e70d72c211c1a3a7921cab37075d7",
+    "snapshot": ".cache/reference-resolution-before/UQ-003-GATE.json"
+  },
+  "docs/audit/UQ-004-E2E.json": {
+    "sha256": "3a9301c791a6a13ecd1d86281cbfb08e66980c6a584c2a9d2b1a099531de2fcd",
+    "snapshot": ".cache/reference-resolution-before/UQ-004-E2E.json"
+  },
+  "docs/audit/UQ-004-GATE.json": {
+    "sha256": "ac3018ce86689414a68885ecabbd8a7cabf34e9af4e9223d5178908b4420b1dd",
+    "snapshot": ".cache/reference-resolution-before/UQ-004-GATE.json"
+  },
+  "docs/audit/UQ-005-GATE.json": {
+    "sha256": "d59b0b0627e7bf17b22a5c90329fb958984807c006f5f1b035a75c9b6d729d38",
+    "snapshot": ".cache/reference-resolution-before/UQ-005-GATE.json"
+  },
+  "docs/audit/WORKSPACE-DESIGN-GATE.json": {
+    "sha256": "620e80a4e3559115dc28ab848ca7e3b7795083e346e758c3898266ef26b92bc6",
+    "snapshot": ".cache/reference-resolution-before/WORKSPACE-DESIGN-GATE.json"
+  },
+  "docs/audit/dual-independent-audit-review/current-finding-dispositions.json": {
+    "sha256": "6b79cec0c8465d2b29f3d2cc0005ab10bf21729a1c4ea0462c26c76013809628",
+    "snapshot": ".cache/reference-resolution-before/current-finding-dispositions.json"
+  },
+  "docs/audit/dual-independent-audit-review/current-implementation-evidence.json": {
+    "sha256": "1a828ed39f11a455ebf6d6d577fdc8fe1529f2fb1322cf66763d0d7970dcbdba",
+    "snapshot": ".cache/reference-resolution-before/current-implementation-evidence.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase1-completion-receipt.json": {
+    "sha256": "30661d35097995a5af2ad789bd542791d5dd5ae8f15eeee42b978d5195695edd",
+    "snapshot": ".cache/reference-resolution-before/phase1-completion-receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase1-followup-phase2-start-receipt.json": {
+    "sha256": "536db25fd2b56b2b9f4ba08625c3673467cc7000171e803235dc04011e57768e",
+    "snapshot": ".cache/reference-resolution-before/phase1-followup-phase2-start-receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase1-slice-receipt.json": {
+    "sha256": "68db14521556ad357049a127a537d6f58c039569e8dd3a743ca0bce4f6c432b2",
+    "snapshot": ".cache/reference-resolution-before/phase1-slice-receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase2-continuation-verification-receipt.json": {
+    "sha256": "ce39c2e3c2587fff58a9f4f8dad8ce79412c56523c5e0dfe10804cca0c707386",
+    "snapshot": ".cache/reference-resolution-before/phase2-continuation-verification-receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase2-finance-verification-receipt.json": {
+    "sha256": "5a52cd6b2ad9bf7b0b8ffbbc274b2366f76bcea358d050cd2a6d2b22b4ffc9f2",
+    "snapshot": ".cache/reference-resolution-before/phase2-finance-verification-receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase2-iranian-policy-verification-receipt.json": {
+    "sha256": "ad1560c3ebb905d3c2ff687dc62599ce378f2890b1b20a50444482cdca0297a2",
+    "snapshot": ".cache/reference-resolution-before/phase2-iranian-policy-verification-receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase2-named-waterfall-verification-receipt.json": {
+    "sha256": "bc27b8fbfbafbe9810f8a312dc736eb1d8701371001139e0b17b802b46d7d464",
+    "snapshot": ".cache/reference-resolution-before/phase2-named-waterfall-verification-receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase2-next-verification-receipt.json": {
+    "sha256": "8fc051a36aa447185f765c6b425116ca5f8d74872d3d076b22f784d8b4ae435a",
+    "snapshot": ".cache/reference-resolution-before/phase2-next-verification-receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase2-owner-verification-receipt.json": {
+    "sha256": "18c9bde2013e583fd70a5385737264e71cd42410b31855ef195e51b64aef4025",
+    "snapshot": ".cache/reference-resolution-before/phase2-owner-verification-receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase2-roof-named-verification-receipt.json": {
+    "sha256": "33abb2c155c81caab6dbf9d35334ac05412c20a4efff7c9eff4a522f06865a33",
+    "snapshot": ".cache/reference-resolution-before/phase2-roof-named-verification-receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase2-scoped-verification-receipt.json": {
+    "sha256": "2fbf967d13ba97404a7a62bc7eb04184f33b57d7a93198315ea2396113028700",
+    "snapshot": ".cache/reference-resolution-before/phase2-scoped-verification-receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase2-thermal-origin-evidence/baseline-2026-11-27T18-23-11-895Z-34988/receipt.json": {
+    "sha256": "dd85c5e3a9720e303148ca229c19b53f506dabb5778784b456d831444ee0f9a4",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase2-thermal-origin-evidence/baseline-2026-11-27T18-29-55-803Z-43726/receipt.json": {
+    "sha256": "d867e8a2f648c80d992c5cde50085994e8cc30f07f4749225e778229c3e70fd7",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase2-thermal-origin-evidence/integration-2026-11-27T18-25-14-958Z-38059/receipt.json": {
+    "sha256": "23e6771efd7b1eb3de21dd8a936be7f76c0da9eacc31e58bc8b2209a6ef43c80",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase2-thermal-origin-evidence/integration-2026-11-27T18-33-06-823Z-50819/receipt.json": {
+    "sha256": "4d0bf000754e00079cf4c5fa15f0113fde40705c54775d7e1e72cf15943b19a3",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase2-thermal-origin-verification.json": {
+    "sha256": "5d0a7b69d6ca6a5e21a931fe61413b9428d1883e958a1ca77d278982479a3569",
+    "snapshot": ".cache/reference-resolution-before/phase2-thermal-origin-verification.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase2-transposition-verification-receipt.json": {
+    "sha256": "dfa76d17c04a3e8a746ed2c6099534925b95fc598a69473ca1b7c24bdd21ac20",
+    "snapshot": ".cache/reference-resolution-before/phase2-transposition-verification-receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase23-benefit-evidence/baseline-final/receipt.json": {
+    "sha256": "e47ff24ebec1c30a552464f29cb74685e3c2011a491a003d020d2414753531e8",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase23-benefit-evidence/baseline-initial/receipt.json": {
+    "sha256": "ad0ae6d3b52c77bc17f4d601c09b61caa4eaaabaf4e78cbc9bcd1a991d126fc4",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase23-benefit-evidence/baseline-source-changed/receipt.json": {
+    "sha256": "07d0de804507dfa8cfd459e9525ef144b7bbb2f5d90452fc4d12697971af353d",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase23-benefit-evidence/integration/receipt.json": {
+    "sha256": "43253bb7028d175e18135ae071f3ea63d365685eb84b7e7b3c0b79532b253fe1",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase23-benefit-verification.json": {
+    "sha256": "390cb73826aeb73c1df9fab15c24923f30beaa92d870b004ddd9cede26efae3f",
+    "snapshot": ".cache/reference-resolution-before/phase23-benefit-verification.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase23-irr-evidence/baseline-2026-11-27T16-18-30-320Z-2197/receipt.json": {
+    "sha256": "da7a062eb8d0ed87eb95228feb8e55149eef9f601d090de0b8b20459c19a2f85",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase23-irr-evidence/baseline-2026-11-27T16-24-57-563Z-8994/receipt.json": {
+    "sha256": "cac5c4331ff7388d5dcfd0f02671b7470f75a4e02a10f97817a11c134b5c7651",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase23-irr-evidence/baseline-2026-11-27T16-30-54-382Z-16161/receipt.json": {
+    "sha256": "7d552b2f3815c844daef7a08496f1772bc829342f4329fb567bf6a66c7a502cf",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase23-irr-evidence/integration-2026-11-27T16-21-53-670Z-5784/receipt.json": {
+    "sha256": "a62876ebd37661d9ed76e013b36c7e2c3467a074cae4a18f7b707b7c7dc45fe8",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase23-irr-evidence/integration-2026-11-27T16-28-11-396Z-12915/receipt.json": {
+    "sha256": "387d1f1e7f8869c4bbea28b18d520d17e7f9e01b37a3544a10ca19816b17b90a",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase23-irr-evidence/integration-2026-11-27T16-34-13-023Z-20852/receipt.json": {
+    "sha256": "e89848949b6676ed00acca5cc16351c3feb032b0c0097edd78be07acffa4d6ba",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase23-irr-evidence/log-artifact-index.json": {
+    "sha256": "fe8479e12d10a4d057b3eaa9478dadc03083cf28c2c9d2f32340c669ed0c712a",
+    "snapshot": ".cache/reference-resolution-before/log-artifact-index.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase23-irr-source.json": {
+    "sha256": "570b8484fe1f643743d85fdfd8731524e0b27f850e30524a3d9f5b244ccb06fc",
+    "snapshot": ".cache/reference-resolution-before/phase23-irr-source.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase23-irr-verification.json": {
+    "sha256": "5dfaea2ede8e1fdbcc76fcc29fe1480d5185a9ad9b1534015961fd420b927e27",
+    "snapshot": ".cache/reference-resolution-before/phase23-irr-verification.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase23-uq-retirement-source-manifest.json": {
+    "sha256": "576c01ed4b28587092d6aca47e8fb2ea8550f8828989871fc439d841277244ca",
+    "snapshot": ".cache/reference-resolution-before/phase23-uq-retirement-source-manifest.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase23-uq-retirement-verification-receipt.json": {
+    "sha256": "03bfe98caa231426faa60ae1b4c6bfabfbfb30cf20c185bd82f0a859ad0de596",
+    "snapshot": ".cache/reference-resolution-before/phase23-uq-retirement-verification-receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-bounded-diode-comparison.json": {
+    "sha256": "bed1f029f2eb8b1045cb198de5713ca7e97b504134af6a5e3fd103fe99f33d5f",
+    "snapshot": ".cache/reference-resolution-before/phase3-bounded-diode-comparison.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-bounded-diode-verification-receipt.json": {
+    "sha256": "c9b6c170aac2b71746dff66ccf6328a31fbcde3a59a42c775e9bc24d5af78c17",
+    "snapshot": ".cache/reference-resolution-before/phase3-bounded-diode-verification-receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-diode-consumer-evidence/baseline-2026-11-27T20-23-55-205Z-1945/receipt.json": {
+    "sha256": "4426feed974ff55a5485952c5be7e7479b267b0ffe442595f386ba14d26ca452",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-diode-consumer-evidence/integration-2026-11-27T20-27-35-992Z-6477/receipt.json": {
+    "sha256": "f3f29045ffc0805041249c4cd90f8af1d4118a3014c1e93b00e87db619e84745",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-diode-consumer-verification.json": {
+    "sha256": "bae3dbb6400c5bae53bafe41c4d2c4ae409a8fe5e55d5d8a78136bf5b2b6ff7d",
+    "snapshot": ".cache/reference-resolution-before/phase3-diode-consumer-verification.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-pump-duty-evidence/artifact-index.json": {
+    "sha256": "aae75bbe67c8588631911d0f497687ed91eec87c58071cad919abd0820735b03",
+    "snapshot": ".cache/reference-resolution-before/artifact-index.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-pump-duty-evidence/baseline-2026-11-27T16-49-39-580Z-25489/receipt.json": {
+    "sha256": "a8fb8c92367a59265f901473198ab706b39bdc35dd984d13730988226d921a63",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-pump-duty-evidence/baseline-2026-11-27T16-56-09-357Z-31708/receipt.json": {
+    "sha256": "e7928a672b4704ed84dca28e26e0dc43df61dc04e8d114e63420d860e7c59ef0",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-pump-duty-evidence/baseline-2026-11-27T17-01-09-342Z-36407/receipt.json": {
+    "sha256": "b2d7bcacf374a078d8b97b27eea9af02430e55e3f3b066c9d7faa3073b8f39d5",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-pump-duty-evidence/baseline-2026-11-27T17-06-19-919Z-43523/receipt.json": {
+    "sha256": "33412d90614feba407baa852bc6fd06d936a96f5ba2a76f0d1d276fe24fe5718",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-pump-duty-evidence/current-source-identity.json": {
+    "sha256": "d2a817ae15c4b1420a8bf7eba6b1a0b41418b6c941d35e76e9eb73cfd02d2664",
+    "snapshot": ".cache/reference-resolution-before/current-source-identity.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-pump-duty-evidence/integration-2026-11-27T16-52-55-650Z-26658/receipt.json": {
+    "sha256": "6fb6877994db0851059f4be37a949af2ebbd6971edcccc9b61054286b4d9aa42",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-pump-duty-evidence/integration-2026-11-27T17-04-30-169Z-42219/receipt.json": {
+    "sha256": "4658803d39d0cf8575acac90e53db9114b9e845d248552ab5e40b438d43064ae",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-pump-duty-evidence/integration-2026-11-27T17-09-49-048Z-50318/receipt.json": {
+    "sha256": "2c6f79436d4742767859e10603d5281f9d33f060f229f0d9873423a3966d2662",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-pump-duty-evidence/research-comparison-before.json": {
+    "sha256": "ef3521478f381f054df676e1c1be04578d5675e6bc7c911f939be2cd3447aeed",
+    "snapshot": ".cache/reference-resolution-before/research-comparison-before.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-pump-duty-evidence/research-refresh-check.json": {
+    "sha256": "31697dac2451056007e6f8cf4ac9dec1069264604c25cdee486e999eb7580348",
+    "snapshot": ".cache/reference-resolution-before/research-refresh-check.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-pump-duty-source.json": {
+    "sha256": "1a390a90e342a1fb3c9f2fde4b114be5aa42fcb823b5e857174981b7d158fb61",
+    "snapshot": ".cache/reference-resolution-before/phase3-pump-duty-source.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-pump-duty-verification.json": {
+    "sha256": "41ca8436f17e94964b054b2ea4dfb4c415cf2f09b558be7adba847ceefa7423c",
+    "snapshot": ".cache/reference-resolution-before/phase3-pump-duty-verification.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-pump-lifecycle-evidence/baseline-2026-11-27T18-10-30-868Z-19332/receipt.json": {
+    "sha256": "52c46971cd449ec3aac4e4a38e139f6ccadde41f7bbd45693e5ab02a1b2a05af",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-pump-lifecycle-evidence/baseline-2026-11-27T18-14-46-527Z-24265/receipt.json": {
+    "sha256": "14dce5493daa16371119f43cd814ef3129e4b0037f8daf49597f05101e2b62ed",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-pump-lifecycle-evidence/integration-2026-11-27T18-17-39-424Z-30113/receipt.json": {
+    "sha256": "4038d379aca191f982586b066a4705ad17fe6cf1bbbd281cc8cb50181cb87c50",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-pump-lifecycle-verification.json": {
+    "sha256": "4b2b10ea8b02320a75da1d05b9c3193fbb53a7d18052a5a59fca7976a80d8193",
+    "snapshot": ".cache/reference-resolution-before/phase3-pump-lifecycle-verification.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-pump-persistence-evidence/baseline-2026-11-27T17-53-27-437Z-2144/receipt.json": {
+    "sha256": "c8d1d46e42ba43d41b64845341980a46dbe844b5d09c923f3359d484035e1287",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-pump-persistence-evidence/baseline-2026-11-27T17-58-48-585Z-9811/receipt.json": {
+    "sha256": "de22113d1db93c43ab3ca8c19e333ba080fd2a6b04bbd2fccabbcabf35080d80",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-pump-persistence-evidence/integration-2026-11-27T17-53-31-866Z-2262/receipt.json": {
+    "sha256": "1580edd107f3303112cb46b10e91c393eff86a7da6017d3e10457e56295ee1ef",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-pump-persistence-evidence/integration-2026-11-27T18-01-39-088Z-14813/receipt.json": {
+    "sha256": "3f971a5d49dc519d1443618f0c2c02aaa3339db18516295b42189a5a73a8fa08",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-pump-persistence-verification.json": {
+    "sha256": "1bae2c4efffb4b82b2c6044483223543f5c9f20ef5b56fcc0bcbb0329fe775c7",
+    "snapshot": ".cache/reference-resolution-before/phase3-pump-persistence-verification.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-research-comparison.json": {
+    "sha256": "1956ef44a6ce5bd390eaa8527844afd132580a58b0e46fc24db4282dcd7a09eb",
+    "snapshot": ".cache/reference-resolution-before/phase3-research-comparison.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-research-sources.json": {
+    "sha256": "3862a5b9a82373e21a09a2b5db07c4b582d0a0c2f32bf8639a7ded1d9b6a824f",
+    "snapshot": ".cache/reference-resolution-before/phase3-research-sources.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-research-verification-receipt.json": {
+    "sha256": "f3b1e9847cd59c298ea80ab2b649ebad841e09f95bb96eb351aabeb73ce8ebc0",
+    "snapshot": ".cache/reference-resolution-before/phase3-research-verification-receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-single-diode-comparison.json": {
+    "sha256": "be41ea19efa8b8b85fe6e96d92832c6524da6e5d6f5d8acaa4720e908b2c55cc",
+    "snapshot": ".cache/reference-resolution-before/phase3-single-diode-comparison.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase3-single-diode-verification-receipt.json": {
+    "sha256": "812e9593ae5a69599a85aa198798558ec503b36d5ed20bb8d32827494cef4b2a",
+    "snapshot": ".cache/reference-resolution-before/phase3-single-diode-verification-receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase4-start-source-manifest.json": {
+    "sha256": "b6cdf3fb526ddf7e51e77bd522e93dd4c98656cd959966929e633895b8b717d1",
+    "snapshot": ".cache/reference-resolution-before/phase4-start-source-manifest.json"
+  },
+  "docs/audit/dual-independent-audit-review/phase4-start-verification-receipt.json": {
+    "sha256": "1e47b854c4c8cd0228318c4755615ac30b4ed6fa186f65cadfb66b878d8d7909",
+    "snapshot": ".cache/reference-resolution-before/phase4-start-verification-receipt.json"
+  },
+  "docs/audit/dual-independent-audit-review/probe-results.json": {
+    "sha256": "6d047677bb164367b649b966e10e12fca8ef29f93ea1c0397db623ec80b508d5",
+    "snapshot": ".cache/reference-resolution-before/probe-results.json"
+  },
+  "docs/audit/dual-independent-audit-review/review-receipt.json": {
+    "sha256": "3b64c077e29cf3132510e22dce3d038b1b31ca559e73f9ac951e5864f7a60014",
+    "snapshot": ".cache/reference-resolution-before/review-receipt.json"
+  },
+  "docs/audit/independent-handoff-935b01a/evidence/baseline-2026-11-28T07-34-30-899Z-2082/receipt.json": {
+    "sha256": "ffc0bb499d21f6b90bb2896629c897b5acb2bf4c47bd66baa043f90b87480e65",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/independent-handoff-935b01a/evidence/baseline-2026-11-28T07-40-16-712Z-7522/receipt.json": {
+    "sha256": "dac03b365c8087fd8f3d885ceee4797d2ded6c4481f890b5d8ead73e07ee0da3",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/independent-handoff-935b01a/evidence/integration-2026-11-28T07-37-55-424Z-4381/receipt.json": {
+    "sha256": "1cda66508bae4e763a6d308b6a380fcc3d617a41d11911d11a3759bc1e4aa050",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/independent-handoff-935b01a/evidence/integration-2026-11-28T07-43-01-261Z-11455/receipt.json": {
+    "sha256": "8be667de9c1543574169f24daa442bdad62e8b8b73facf1626844adec36710d3",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/independent-handoff-935b01a/remaining-bounded-diode-comparison.json": {
+    "sha256": "b7e0a8aeae820e0dc211dd9bc4b07beb0a15910d7a536db65986a3f4201da8bc",
+    "snapshot": ".cache/reference-resolution-before/remaining-bounded-diode-comparison.json"
+  },
+  "docs/audit/independent-handoff-935b01a/remaining-evidence/baseline-2026-11-28T07-57-57-842Z-15907/receipt.json": {
+    "sha256": "1a3f76509f6b28f4e12f11766246fd4e651362ad1e907b85a936ce1fc1d2bb32",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/independent-handoff-935b01a/remaining-evidence/baseline-2026-11-28T08-03-52-357Z-22004/receipt.json": {
+    "sha256": "ec21a3d7f9ab5050b40aecbd90a38c925ec7a6d4c70c24da3a791185ea130114",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/independent-handoff-935b01a/remaining-evidence/baseline-2026-11-28T08-09-39-540Z-30778/receipt.json": {
+    "sha256": "257a0a2de6b572c110c1a01dbd8b7de19b5f32f8ad67b349538c02cf999d3579",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/independent-handoff-935b01a/remaining-evidence/baseline-2026-11-28T08-15-35-023Z-40226/receipt.json": {
+    "sha256": "baf6a0d2e19053698a6289bf3b3655eb09c69dfa4fc75d99e246da0bc7887730",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/independent-handoff-935b01a/remaining-evidence/baseline-2026-11-28T08-16-11-670Z-40469/receipt.json": {
+    "sha256": "35390e7008e9f58d3bfb13a12ec0966cd079cc2b724a990bee8357a13f039714",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/independent-handoff-935b01a/remaining-evidence/integration-2026-11-28T08-00-03-402Z-17602/receipt.json": {
+    "sha256": "e9a0099781ceb0b3d9f9dabd0593c13e5a90b8ccc29ffc59385b23de56738867",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/independent-handoff-935b01a/remaining-evidence/integration-2026-11-28T08-06-01-829Z-25356/receipt.json": {
+    "sha256": "54ce986eb40a85400858b3de7703ff54c38113a9b3934a9ca2a54bae7b7a9b3f",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/independent-handoff-935b01a/remaining-evidence/integration-2026-11-28T08-11-55-208Z-32933/receipt.json": {
+    "sha256": "bc6ec0e197548ddf06cd8daf7cc330d53e5b7e3acc509e7a1865e42c443a4ad6",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/independent-handoff-935b01a/remaining-evidence/integration-2026-11-28T08-18-28-110Z-45932/receipt.json": {
+    "sha256": "21f095f2b81739446fea9633751987136cbb639c544c0e984ceba45ed3c03b0b",
+    "snapshot": ".cache/reference-resolution-before/receipt.json"
+  },
+  "docs/audit/independent-handoff-935b01a/remaining-reference-gaps.json": {
+    "sha256": "9b4f7b4083975d4696265ca5f31b4c251a0d9fa648acf0f5affa2ab9d57c5b8e",
+    "snapshot": ".cache/reference-resolution-before/remaining-reference-gaps.json"
+  },
+  "docs/audit/independent-handoff-935b01a/remaining-research-comparison.json": {
+    "sha256": "41dc37f7439ed4dccc6e872ee0ff56c0a628f5fa43e3862b0207721b8238d857",
+    "snapshot": ".cache/reference-resolution-before/remaining-research-comparison.json"
+  },
+  "docs/audit/independent-handoff-935b01a/remaining-single-diode-comparison.json": {
+    "sha256": "4482e3825845786d78dacad85b05b812834f186b42ea65a187e4bb956f200d83",
+    "snapshot": ".cache/reference-resolution-before/remaining-single-diode-comparison.json"
+  },
+  "docs/audit/independent-handoff-935b01a/remaining-temporary-cleanup.json": {
+    "sha256": "49ec5b8d306bec4e1db821142ba4eb6102c4e3ae1073ea49e53ea76dd908fcf0",
+    "snapshot": ".cache/reference-resolution-before/remaining-temporary-cleanup.json"
+  },
+  "docs/audit/independent-handoff-935b01a/remaining-verification.json": {
+    "sha256": "62dba5393ffde6bf3710dc9e8b0215ef69fdd3310ecdbbb53e1e848549f7933e",
+    "snapshot": ".cache/reference-resolution-before/remaining-verification.json"
+  },
+  "docs/audit/independent-handoff-935b01a/verification.json": {
+    "sha256": "be50cc70c3ae7ec950e74bdcac51d68cd600c2bdca9f4cdb4c7fcc3be64de431",
+    "snapshot": ".cache/reference-resolution-before/verification.json"
+  },
+  "docs/audit/main-53d3821-evidence/results.json": {
+    "sha256": "cc6fb26e25fee1b965327e46cd8da573fcb5cf1bd83a15900d39c19f948d890c",
+    "snapshot": ".cache/reference-resolution-before/results.json"
+  },
+  "docs/audit/main-53d3821-verification.json": {
+    "sha256": "9dfd0c46b1262d599b3e40634cd4cb0caa0a3f6fee47eb69396e471406a9acc2",
+    "snapshot": ".cache/reference-resolution-before/main-53d3821-verification.json"
+  },
+  "docs/audit/pr56-provenance-evidence/checks-before.json": {
+    "sha256": "08da7ccd737bd48d6e42032ad01a182360ed2e45c8ebef63cc5b2ee4e6be2c90",
+    "snapshot": ".cache/reference-resolution-before/checks-before.json"
+  },
+  "docs/audit/pr56-provenance-evidence/checks-final.json": {
+    "sha256": "e0cf5ae66fdbb4e6e3288de9fe881f31848ca68aa38ac9b2e3af1cdb9a465604",
+    "snapshot": ".cache/reference-resolution-before/checks-final.json"
+  },
+  "docs/audit/pr56-provenance-evidence/expression-gap-inventory.json": {
+    "sha256": "acf5080df3ad31bdb54076c59a8efb78ea19d217ee63a9592f13d56f3a2cad3b",
+    "snapshot": ".cache/reference-resolution-before/expression-gap-inventory.json"
+  },
+  "docs/audit/pr56-provenance-evidence/final-results.json": {
+    "sha256": "e58bc6a9d1afbd4c6d801868ab0a9fe296d5ae16480350fc94bbe9880d9204d5",
+    "snapshot": ".cache/reference-resolution-before/final-results.json"
+  },
+  "docs/audit/pr56-provenance-evidence/fixture-metadata-migration.json": {
+    "sha256": "7c2ef742ec7c9c8be1d00f2cf1ed6b8a87404e0fda8b52d718a07f0389b6cd1f",
+    "snapshot": ".cache/reference-resolution-before/fixture-metadata-migration.json"
+  },
+  "docs/audit/pr56-provenance-evidence/foundation-annotations.json": {
+    "sha256": "5d7a26e7d555de64142f09c7db20a44aecbd540516256b9a1ff447a8b0ea843a",
+    "snapshot": ".cache/reference-resolution-before/foundation-annotations.json"
+  },
+  "docs/audit/pr56-provenance-evidence/foundation-job.json": {
+    "sha256": "8eeb47ca1aa09eafabde8426e808e2bd47c5dd131365be1c90614cb59d494589",
+    "snapshot": ".cache/reference-resolution-before/foundation-job.json"
+  },
+  "docs/audit/pr56-provenance-evidence/generated-UQ-001-GATE.json": {
+    "sha256": "7321fa8b9ba86df582eb54935f3a63a4daa5bb626ced9794d25afa8cdfff7240",
+    "snapshot": ".cache/reference-resolution-before/generated-UQ-001-GATE.json"
+  },
+  "docs/audit/pr56-provenance-evidence/generated-UQ-002-GATE.json": {
+    "sha256": "c5a205e0388660009c8202c9929b6796dcd0810c4db244dfd8a2ce88d4f5e0c4",
+    "snapshot": ".cache/reference-resolution-before/generated-UQ-002-GATE.json"
+  },
+  "docs/audit/pr56-provenance-evidence/generated-UQ-003-GATE.json": {
+    "sha256": "c6bec85f02010d0bdaf5daa3566222046b37715d00185973e0ce8f1cb6afb2fa",
+    "snapshot": ".cache/reference-resolution-before/generated-UQ-003-GATE.json"
+  },
+  "docs/audit/pr56-provenance-evidence/generated-UQ-004-E2E.json": {
+    "sha256": "884c7c58bd5369406c75d735b307dda166dc0c6569676791414fa65bea966dac",
+    "snapshot": ".cache/reference-resolution-before/generated-UQ-004-E2E.json"
+  },
+  "docs/audit/pr56-provenance-evidence/generated-UQ-004-GATE.json": {
+    "sha256": "a638febfc07fed6fb23ab3e6008d42ffacf2e1fe09ccd2b0b5eaa2efca4bf13a",
+    "snapshot": ".cache/reference-resolution-before/generated-UQ-004-GATE.json"
+  },
+  "docs/audit/pr56-provenance-evidence/generated-UQ-005-GATE.json": {
+    "sha256": "4378ea218aaff2b36c7c45024f8d91a2403bd54b72097d73ecb0e6464879d308",
+    "snapshot": ".cache/reference-resolution-before/generated-UQ-005-GATE.json"
+  },
+  "docs/audit/pr56-provenance-evidence/node-annotations.json": {
+    "sha256": "8cd1d9e414c72653fb0559a1e9d2ad5447d30dd6d64101205be4c3544ef74166",
+    "snapshot": ".cache/reference-resolution-before/node-annotations.json"
+  },
+  "docs/audit/pr56-provenance-evidence/node-job.json": {
+    "sha256": "2feb89e07b10d23d0352a22525495eaf012e4058210c2da39e4c611c6b25517d",
+    "snapshot": ".cache/reference-resolution-before/node-job.json"
+  },
+  "docs/audit/pr56-provenance-evidence/pr-base-final.json": {
+    "sha256": "70ace9b0a481c6c4358a0a480607ae2d70b2844ef0645e87204c776f625d5ca5",
+    "snapshot": ".cache/reference-resolution-before/pr-base-final.json"
+  },
+  "docs/audit/pr56-provenance-evidence/python-preflight.json": {
+    "sha256": "0ee6a7a3773509643c775d2ed0dd15872b08e3563c982d19668037e544ee3922",
+    "snapshot": ".cache/reference-resolution-before/python-preflight.json"
+  },
+  "docs/audit/pr56-provenance-evidence/remote-log-download.json": {
+    "sha256": "81c3da067a43ebdb528547daaed0f12b8df678a8077a1cc1e49b065c89da009a",
+    "snapshot": ".cache/reference-resolution-before/remote-log-download.json"
+  },
+  "docs/audit/pr56-provenance-evidence/rerun-results.json": {
+    "sha256": "3516f91c9996a43562e7a07b547458651bf572eda6be3c67f4b788d7edf21ab8",
+    "snapshot": ".cache/reference-resolution-before/rerun-results.json"
+  },
+  "docs/audit/pr56-provenance-evidence/retired-records.json": {
+    "sha256": "755676433b9131db4e352d3f4a93afc7fcc33870b0fdae10fda9af359e9d1a5b",
+    "snapshot": ".cache/reference-resolution-before/retired-records.json"
+  },
+  "docs/audit/pr56-provenance-evidence/safari-annotations.json": {
+    "sha256": "156f4c3d7243143c3982b55046b5a982567de5f09aebfa705e548f83ed367622",
+    "snapshot": ".cache/reference-resolution-before/safari-annotations.json"
+  },
+  "docs/audit/pr56-provenance-evidence/safari-job.json": {
+    "sha256": "781f3f72d6c43bad095a2148767a519281d3d285fe6b0a3dec36f7b9cd925a89",
+    "snapshot": ".cache/reference-resolution-before/safari-job.json"
+  },
+  "docs/audit/pr56-provenance-evidence/uq-budget-after.json": {
+    "sha256": "2fb84437b57664f9756db03d35b1686b8316f99fd7049b1ac07bce8af1bc1ed8",
+    "snapshot": ".cache/reference-resolution-before/uq-budget-after.json"
+  },
+  "docs/audit/pr56-provenance-evidence/uq-budget-before.json": {
+    "sha256": "92239908087ee881c3f7edb03b4cb6f21022238bc2072c594b180e6c7600defb",
+    "snapshot": ".cache/reference-resolution-before/uq-budget-before.json"
+  },
+  "docs/audit/pr56-provenance-evidence/uq-final-pinned.json": {
+    "sha256": "4378ea218aaff2b36c7c45024f8d91a2403bd54b72097d73ecb0e6464879d308",
+    "snapshot": ".cache/reference-resolution-before/uq-final-pinned.json"
+  },
+  "docs/audit/pr56-provenance-verification.json": {
+    "sha256": "40372cf7ffed993a6b746b1ebdd920c6ff09ec1b505a70e298e445d570d4a6a9",
+    "snapshot": ".cache/reference-resolution-before/pr56-provenance-verification.json"
+  },
+  "docs/audit/remediation/evidence/phase01/measurements.json": {
+    "sha256": "a991af24f6c1485a6510d47a48582c579b354b4ac684239c191ee103d7b1a313",
+    "snapshot": ".cache/reference-resolution-before/measurements.json"
+  },
+  "docs/audit/remediation/evidence/phase02/phase02-measurements.json": {
+    "sha256": "1dc642f25f651e94287e2ddb6279693bccb252eccba282be0a6d2a45097c32f4",
+    "snapshot": ".cache/reference-resolution-before/phase02-measurements.json"
+  },
+  "docs/audit/remediation/evidence/phase03/phase03-measurements.json": {
+    "sha256": "1f67c63c460e5f4f7f587c7656d816e50abf3bbe6b99ac718341e0fa782a540e",
+    "snapshot": ".cache/reference-resolution-before/phase03-measurements.json"
+  },
+  "docs/audit/remediation/evidence/phase04/phase04-measurements.json": {
+    "sha256": "0cc7faf449b379523e909d7d6fb248db378c4a2569cea90ff4f88d3118668a88",
+    "snapshot": ".cache/reference-resolution-before/phase04-measurements.json"
+  },
+  "docs/audit/remediation/evidence/phase05/phase05-measurements.json": {
+    "sha256": "0d145eff08eab01b5742d23fc92938be0c5e6ea732da66f35a4edf38e1396777",
+    "snapshot": ".cache/reference-resolution-before/phase05-measurements.json"
+  },
+  "docs/audit/remediation/evidence/phase06/phase06-measurements.json": {
+    "sha256": "e70c6980a2ffed0bb10223c5907295d58a272e66b6f59a6d17682892ffdccdf4",
+    "snapshot": ".cache/reference-resolution-before/phase06-measurements.json"
+  },
+  "docs/audit/remediation/evidence/phase07/phase07-measurements.json": {
+    "sha256": "12167cbd04971ffa9f817093a4e968954838afca1f0ec1e2a386c59d5a67253a",
+    "snapshot": ".cache/reference-resolution-before/phase07-measurements.json"
+  },
+  "docs/audit/remediation/phase01-baseline-manifest.json": {
+    "sha256": "c98dabf6317cd105ceabe68c28759243a4e32f8a0bae76c96327cb9b01b1240d",
+    "snapshot": ".cache/reference-resolution-before/phase01-baseline-manifest.json"
+  }
+}

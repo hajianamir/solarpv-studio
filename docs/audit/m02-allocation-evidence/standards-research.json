@@ -1,0 +1,26 @@
+{
+  "source": "https://github.com/tc39/ecma262/blob/84b38ad852ff426795fa29cebc06949027336c64/spec.html",
+  "releaseTag": "es2025",
+  "commit": "84b38ad852ff426795fa29cebc06949027336c64",
+  "sourceSha256": "6a1f7273d2b349356bbeb4b47c500d8e9cb847bb14c7f012b0b86a42f8c6289b",
+  "sourceBytes": 2915573,
+  "clauses": [
+    "sec-setviewvalue",
+    "sec-getviewvalue",
+    "sec-dataview.prototype.setfloat64",
+    "sec-dataview.prototype.getbiguint64",
+    "sec-dataview-buffer-byteoffset-bytelength",
+    "table-the-typedarray-constructors"
+  ],
+  "quotedBoundsRule": "If _getIndex_ + _elementSize_ > _viewSize_, throw a *RangeError* exception.",
+  "findings": {
+    "float64Bytes": 8,
+    "biguint64Bytes": 8,
+    "offset": 0,
+    "minimumViewBytes": 8,
+    "shortenedCapacity": 7,
+    "baselineCapacity": 8,
+    "defaultOversizedProbe": 12,
+    "basis": "For a fixed non-detached buffer and full view, offset0 plus element size8 must not exceed view length.7fails;8and12permit the same8byte accesses. This is a resource contract, not a physical PV model."
+  }
+}

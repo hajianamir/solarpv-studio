@@ -1,0 +1,656 @@
+{
+  "before": [
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries.rainUnits#1ddc9fa62dc5",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "rainUnits",
+      "ownerPath": "calculateKimberSeries.rainUnits",
+      "expression": "1n<<52n",
+      "nodeStart": 2929,
+      "nodeEnd": 2938
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries.rainUnits#5ef937f2611a",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "rainUnits",
+      "ownerPath": "calculateKimberSeries.rainUnits",
+      "expression": "literal:bits.setFloat64(0,value)",
+      "nodeStart": 2737,
+      "nodeEnd": 2738
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries.rainUnits#72ed76f61ec7",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "rainUnits",
+      "ownerPath": "calculateKimberSeries.rainUnits",
+      "expression": "1n<<52n",
+      "nodeStart": 2870,
+      "nodeEnd": 2879
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries.rainUnits#82fb7cadce1e",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "rainUnits",
+      "ownerPath": "calculateKimberSeries.rainUnits",
+      "expression": "(1n<<52n)-1n",
+      "nodeStart": 2869,
+      "nodeEnd": 2885
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries.rainUnits#9066ada5e189",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "rainUnits",
+      "ownerPath": "calculateKimberSeries.rainUnits",
+      "expression": "exponent===0?fraction:((1n<<52n)|fraction)<<BigInt(exponent-1)",
+      "nodeStart": 2899,
+      "nodeEnd": 2975
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries.rainUnits#b58dc6d791f0",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "rainUnits",
+      "ownerPath": "calculateKimberSeries.rainUnits",
+      "expression": "word>>52n",
+      "nodeStart": 2816,
+      "nodeEnd": 2827
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries.rainUnits#e0448314061d",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "rainUnits",
+      "ownerPath": "calculateKimberSeries.rainUnits",
+      "expression": "exponent-1",
+      "nodeStart": 2962,
+      "nodeEnd": 2974
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries.rainUnits#e98963c4bcdb",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "rainUnits",
+      "ownerPath": "calculateKimberSeries.rainUnits",
+      "expression": "literal:bits.getBigUint64(0)",
+      "nodeStart": 2783,
+      "nodeEnd": 2784
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#09649da10da9",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "accumulatedRain+=rainUnits(step.rainfallMm!)",
+      "nodeStart": 3137,
+      "nodeEnd": 3183
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#0bce74d37c79",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "now-lastRainTime<p.gracePeriodDays*24",
+      "nodeStart": 3528,
+      "nodeEnd": 3571
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#157d7bda6ae4",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "totalEnergy+=step.unsoiledEnergyWh!",
+      "nodeStart": 3860,
+      "nodeEnd": 3897
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#219f4f027fc0",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "left++",
+      "nodeStart": 3329,
+      "nodeEnd": 3335
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#2af80ad22604",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "checked.timeHours[left]<=now-p.rainAccumulationHours",
+      "nodeStart": 3196,
+      "nodeEnd": 3252
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#2b649c2071f8",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "literal:left=0",
+      "nodeStart": 2203,
+      "nodeEnd": 2204
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#39558766fc36",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "-1",
+      "nodeStart": 4136,
+      "nodeEnd": 4138
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#44ed4a00b6dc",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "literal:newArrayBuffer(8)",
+      "nodeStart": 2663,
+      "nodeEnd": 2664
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#46b6b59dced6",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "Math.min(rawLoss,p.maxLossFraction)",
+      "nodeStart": 3658,
+      "nodeEnd": 3694
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#46c35fa66d2a",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "literal:totalEnergy=0",
+      "nodeStart": 2133,
+      "nodeEnd": 2134
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#52e5c1f22168",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "weightedLoss+=lossFraction*step.unsoiledEnergyWh!",
+      "nodeStart": 3799,
+      "nodeEnd": 3852
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#5828c193f6d9",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "accumulatedRain>threshold",
+      "nodeStart": 3434,
+      "nodeEnd": 3461
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#68f724d1a893",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "literal:rawLoss=0",
+      "nodeStart": 3630,
+      "nodeEnd": 3631
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#711d35820c98",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "accumulatedRain-=rainUnits(input.steps[left].rainfallMm!)",
+      "nodeStart": 3262,
+      "nodeEnd": 3321
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#77c7dcf4d76a",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "literal:input.steps[0]",
+      "nodeStart": 4102,
+      "nodeEnd": 4103
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#86d4c9d664d4",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "literal:weightedLoss=0",
+      "nodeStart": 2110,
+      "nodeEnd": 2111
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#b53f4c427aeb",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "totalEnergy>0",
+      "nodeStart": 4352,
+      "nodeEnd": 4367
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#c2035abeaca1",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "checked.energyComplete&&totalEnergy>0?weightedLoss/totalEnergy:null",
+      "nodeStart": 4228,
+      "nodeEnd": 4305
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#d61a5e8ff68b",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "totalEnergy>0",
+      "nodeStart": 4254,
+      "nodeEnd": 4269
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#d8a555ab23d2",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "checked.energyComplete&&totalEnergy>0?'provided_complete':'missing_or_zero_weight'",
+      "nodeStart": 4326,
+      "nodeEnd": 4416
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#da472b5deb07",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "rawLoss+=p.lossRatePerDay*checked.stepDays",
+      "nodeStart": 3359,
+      "nodeEnd": 3405
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#e33ba0103f90",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "lastRainTime!==null",
+      "nodeStart": 3503,
+      "nodeEnd": 3524
+    }
+  ],
+  "units": [
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#1898f23787e2",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberRainUnits",
+      "ownerPath": "calculateKimberRainUnits",
+      "expression": "(1n<<52n)-1n",
+      "nodeStart": 1276,
+      "nodeEnd": 1292
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#29339f25c9b0",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberRainUnits",
+      "ownerPath": "calculateKimberRainUnits",
+      "expression": "1n<<52n",
+      "nodeStart": 1334,
+      "nodeEnd": 1343
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#2f1cfe4d8e5f",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberRainUnits",
+      "ownerPath": "calculateKimberRainUnits",
+      "expression": "exponent-1",
+      "nodeStart": 1367,
+      "nodeEnd": 1379
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#44800a78eeb3",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberRainUnits",
+      "ownerPath": "calculateKimberRainUnits",
+      "expression": "literal:bits.getBigUint64(0)",
+      "nodeStart": 1194,
+      "nodeEnd": 1195
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#488c84e9bb8c",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberRainUnits",
+      "ownerPath": "calculateKimberRainUnits",
+      "expression": "literal:bits.setFloat64(0,value)",
+      "nodeStart": 1150,
+      "nodeEnd": 1151
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#52b352abe6ef",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberRainUnits",
+      "ownerPath": "calculateKimberRainUnits",
+      "expression": "exponent===0?fraction:((1n<<52n)|fraction)<<BigInt(exponent-1)",
+      "nodeStart": 1304,
+      "nodeEnd": 1380
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#e35d751c1b84",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberRainUnits",
+      "ownerPath": "calculateKimberRainUnits",
+      "expression": "1n<<52n",
+      "nodeStart": 1277,
+      "nodeEnd": 1286
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#ee1bf18ca8ba",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberRainUnits",
+      "ownerPath": "calculateKimberRainUnits",
+      "expression": "word>>52n",
+      "nodeStart": 1225,
+      "nodeEnd": 1236
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#0bce74d37c79",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "now-lastRainTime<p.gracePeriodDays*24",
+      "nodeStart": 3859,
+      "nodeEnd": 3902
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#157d7bda6ae4",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "totalEnergy+=step.unsoiledEnergyWh!",
+      "nodeStart": 4191,
+      "nodeEnd": 4228
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#219f4f027fc0",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "left++",
+      "nodeStart": 3660,
+      "nodeEnd": 3666
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#2af80ad22604",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "checked.timeHours[left]<=now-p.rainAccumulationHours",
+      "nodeStart": 3506,
+      "nodeEnd": 3562
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#2b649c2071f8",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "literal:left=0",
+      "nodeStart": 2784,
+      "nodeEnd": 2785
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#2bb6388fbbdc",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "accumulatedRain+=calculateKimberRainUnits(step.rainfallMm!,bits)",
+      "nodeStart": 3426,
+      "nodeEnd": 3493
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#2c3baf1e82ef",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "accumulatedRain-=calculateKimberRainUnits(input.steps[left].rainfallMm!,bits)",
+      "nodeStart": 3572,
+      "nodeEnd": 3652
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#39558766fc36",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "-1",
+      "nodeStart": 4467,
+      "nodeEnd": 4469
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#44ed4a00b6dc",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "literal:newArrayBuffer(8)",
+      "nodeStart": 3244,
+      "nodeEnd": 3245
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#46b6b59dced6",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "Math.min(rawLoss,p.maxLossFraction)",
+      "nodeStart": 3989,
+      "nodeEnd": 4025
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#46c35fa66d2a",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "literal:totalEnergy=0",
+      "nodeStart": 2714,
+      "nodeEnd": 2715
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#52e5c1f22168",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "weightedLoss+=lossFraction*step.unsoiledEnergyWh!",
+      "nodeStart": 4130,
+      "nodeEnd": 4183
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#5828c193f6d9",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "accumulatedRain>threshold",
+      "nodeStart": 3765,
+      "nodeEnd": 3792
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#68f724d1a893",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "literal:rawLoss=0",
+      "nodeStart": 3961,
+      "nodeEnd": 3962
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#77c7dcf4d76a",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "literal:input.steps[0]",
+      "nodeStart": 4433,
+      "nodeEnd": 4434
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#86d4c9d664d4",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "literal:weightedLoss=0",
+      "nodeStart": 2691,
+      "nodeEnd": 2692
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#b53f4c427aeb",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "totalEnergy>0",
+      "nodeStart": 4683,
+      "nodeEnd": 4698
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#c2035abeaca1",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "checked.energyComplete&&totalEnergy>0?weightedLoss/totalEnergy:null",
+      "nodeStart": 4559,
+      "nodeEnd": 4636
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#d61a5e8ff68b",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "totalEnergy>0",
+      "nodeStart": 4585,
+      "nodeEnd": 4600
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#d8a555ab23d2",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "checked.energyComplete&&totalEnergy>0?'provided_complete':'missing_or_zero_weight'",
+      "nodeStart": 4657,
+      "nodeEnd": 4747
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#da472b5deb07",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "rawLoss+=p.lossRatePerDay*checked.stepDays",
+      "nodeStart": 3690,
+      "nodeEnd": 3736
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#e33ba0103f90",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "lastRainTime!==null",
+      "nodeStart": 3834,
+      "nodeEnd": 3855
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#f7ed2f843a72",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "calculateKimberRainUnits(p.cleaningThresholdMm,bits)",
+      "nodeStart": 3270,
+      "nodeEnd": 3323
+    }
+  ],
+  "added": [
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#1898f23787e2",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberRainUnits",
+      "ownerPath": "calculateKimberRainUnits",
+      "expression": "(1n<<52n)-1n",
+      "nodeStart": 1276,
+      "nodeEnd": 1292
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#29339f25c9b0",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberRainUnits",
+      "ownerPath": "calculateKimberRainUnits",
+      "expression": "1n<<52n",
+      "nodeStart": 1334,
+      "nodeEnd": 1343
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#2f1cfe4d8e5f",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberRainUnits",
+      "ownerPath": "calculateKimberRainUnits",
+      "expression": "exponent-1",
+      "nodeStart": 1367,
+      "nodeEnd": 1379
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#44800a78eeb3",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberRainUnits",
+      "ownerPath": "calculateKimberRainUnits",
+      "expression": "literal:bits.getBigUint64(0)",
+      "nodeStart": 1194,
+      "nodeEnd": 1195
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#488c84e9bb8c",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberRainUnits",
+      "ownerPath": "calculateKimberRainUnits",
+      "expression": "literal:bits.setFloat64(0,value)",
+      "nodeStart": 1150,
+      "nodeEnd": 1151
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#52b352abe6ef",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberRainUnits",
+      "ownerPath": "calculateKimberRainUnits",
+      "expression": "exponent===0?fraction:((1n<<52n)|fraction)<<BigInt(exponent-1)",
+      "nodeStart": 1304,
+      "nodeEnd": 1380
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#e35d751c1b84",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberRainUnits",
+      "ownerPath": "calculateKimberRainUnits",
+      "expression": "1n<<52n",
+      "nodeStart": 1277,
+      "nodeEnd": 1286
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#ee1bf18ca8ba",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberRainUnits",
+      "ownerPath": "calculateKimberRainUnits",
+      "expression": "word>>52n",
+      "nodeStart": 1225,
+      "nodeEnd": 1236
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#2bb6388fbbdc",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "accumulatedRain+=calculateKimberRainUnits(step.rainfallMm!,bits)",
+      "nodeStart": 3426,
+      "nodeEnd": 3493
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#2c3baf1e82ef",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "accumulatedRain-=calculateKimberRainUnits(input.steps[left].rainfallMm!,bits)",
+      "nodeStart": 3572,
+      "nodeEnd": 3652
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#f7ed2f843a72",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "calculateKimberRainUnits(p.cleaningThresholdMm,bits)",
+      "nodeStart": 3270,
+      "nodeEnd": 3323
+    }
+  ]
+}

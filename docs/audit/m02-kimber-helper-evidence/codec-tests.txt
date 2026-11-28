@@ -1,0 +1,5 @@
+Sensitivity witness: src/engine/exact.ts#calculate#60fa0bc1c3c9 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/exact.ts#calculate: src/engine/exact.ts#calculate#60fa0bc1c3c9
+Sensitivity witness: src/engine/exact.ts#calculate#3ff956456735 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/exact.ts#calculate: src/engine/exact.ts#calculate#3ff956456735
+PASS exact BigInt values above2^53, canonical tags, strict types/malformed markers, bounded DataView bytes/offset/length, fresh baseline/mutant buffers and unchanged exact-node sensitivity. DataView output comparison deliberately unsupported.

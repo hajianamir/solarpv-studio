@@ -1,0 +1,1 @@
+PASS science D production Chromium: all 4 actual Python operations, JWT, schema/input-bound results, archive download/restore and cancel/stale suppression

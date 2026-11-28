@@ -1,0 +1,222 @@
+{
+  "CHANGELOG.md": {
+    "bytes": 58225,
+    "sha256": "067c4b69cb4a4889950b644084b93440ab84d2c24a85ee48b098cd915a5a8095"
+  },
+  "docs/adr/ADR-039-exact-kimber-fixtures-and-rain-unit-seam.md": {
+    "bytes": 4245,
+    "sha256": "272fb67481f351f332873e2fc4ceec940cbeaa38d1fb1ee1a1acc83fad7573a6"
+  },
+  "docs/audit/m02-kimber-helper-evidence/after-inventory.json": {
+    "bytes": 5252,
+    "sha256": "0e48d5c03d6736471ba964d1f71a4134c8226eb55cbfd4b8a100bd00921c32a7"
+  },
+  "docs/audit/m02-kimber-helper-evidence/all-registered.txt": {
+    "bytes": 109283,
+    "sha256": "a3c15ac45face1ebb0340acba2e55f2238c6d91e4a7a7979368555bc8801b293"
+  },
+  "docs/audit/m02-kimber-helper-evidence/allocation-rejection.txt": {
+    "bytes": 176,
+    "sha256": "8f34019b459772ebbf357c470bf81489a591e73a0d68b0cccc5ff1d4eaf71c56"
+  },
+  "docs/audit/m02-kimber-helper-evidence/baseline-source.txt": {
+    "bytes": 4425,
+    "sha256": "45cbd09eb5c4c298dfad9fdcaad6efa8e943f0c983f80798da305787905145dc"
+  },
+  "docs/audit/m02-kimber-helper-evidence/before-inventory.json": {
+    "bytes": 14426,
+    "sha256": "dd76396bad2c8adb17b1eba70e34a76c5d3f2ff5874fd33b915d793611669d83"
+  },
+  "docs/audit/m02-kimber-helper-evidence/branch-base-gate.txt": {
+    "bytes": 226423,
+    "sha256": "c0e1b2294783e860b66a8de2a0b96f8ffaee1c719be99e132ea9d30bee9921a3"
+  },
+  "docs/audit/m02-kimber-helper-evidence/build.txt": {
+    "bytes": 11774,
+    "sha256": "f961dde2e168a9b9cba27bb4419ff43ee0bb70bcd008b2a0cf317eca55b9755b"
+  },
+  "docs/audit/m02-kimber-helper-evidence/cancellation.txt": {
+    "bytes": 289,
+    "sha256": "6633f736b90e07c6574186f2a6fe18d6bfa2f4ba930f4d369d2787327b6914ea"
+  },
+  "docs/audit/m02-kimber-helper-evidence/codec-tests.txt": {
+    "bytes": 671,
+    "sha256": "30211cc21207f940daaeb177efba1567cbf1137b84be3cd16ee2c22bc5e2c85b"
+  },
+  "docs/audit/m02-kimber-helper-evidence/core.txt": {
+    "bytes": 76977,
+    "sha256": "9e4485b281c238014934ca6df4116ccc9ccd1848bebbf8d617d576aab8ce68fa"
+  },
+  "docs/audit/m02-kimber-helper-evidence/coverage.txt": {
+    "bytes": 80692,
+    "sha256": "efe7065c0f048d680965bfa23f69f6992844a137f30706f6d6c579785c123b26"
+  },
+  "docs/audit/m02-kimber-helper-evidence/direct-registry.txt": {
+    "bytes": 2286,
+    "sha256": "b03da14a5732bd6c4d92c13aeb56befc8d3b04eb5d61d6af0bf7da8fd723a200"
+  },
+  "docs/audit/m02-kimber-helper-evidence/equivalence.json": {
+    "bytes": 26327,
+    "sha256": "8d6bb0a5810dea6b5c3359454379b2f6261a6a3d73c7289ae358385a11b2c92c"
+  },
+  "docs/audit/m02-kimber-helper-evidence/equivalence.txt": {
+    "bytes": 203,
+    "sha256": "05ba620af8a8f7c9a09573f5c57a4b6b3f10300fc3777ae21117de5878210dc2"
+  },
+  "docs/audit/m02-kimber-helper-evidence/exports.txt": {
+    "bytes": 1150,
+    "sha256": "057046decfe2e9670d09cb6f7b9b0889a06d676e18baeb36267817080405e058"
+  },
+  "docs/audit/m02-kimber-helper-evidence/focused.txt": {
+    "bytes": 3582,
+    "sha256": "b3a9deec5837e3e1bc15cf043608a90e94091efa029163335c7bafc61d1afbda"
+  },
+  "docs/audit/m02-kimber-helper-evidence/gate-53d382174fe660313d8a2bae9d1cec2e30705b64.txt": {
+    "bytes": 117930,
+    "sha256": "cef064693800757b0ab24b95f95118ac443707fcfa34150cf6d4520fd7f2be1e"
+  },
+  "docs/audit/m02-kimber-helper-evidence/gate-935b01acfb119ebbd0cc9f62fbb0e8a7278cf83b.txt": {
+    "bytes": 117930,
+    "sha256": "cef064693800757b0ab24b95f95118ac443707fcfa34150cf6d4520fd7f2be1e"
+  },
+  "docs/audit/m02-kimber-helper-evidence/generation.txt": {
+    "bytes": 117,
+    "sha256": "363b71edcfe2e4c0df648eb64ff69ea77fd33cdd183dc4adbea353ce3f47f646"
+  },
+  "docs/audit/m02-kimber-helper-evidence/id-ledger.json": {
+    "bytes": 9295,
+    "sha256": "27fe759294b2a03b9298a5a1419d845713266dc1a99077d2216bb0ef0312ebf0"
+  },
+  "docs/audit/m02-kimber-helper-evidence/lint.txt": {
+    "bytes": 10416,
+    "sha256": "9ccd8b6ea8d0b16f068a227c0c056bcef50dcac69dfc2f7ab116e53b828a69c8"
+  },
+  "docs/audit/m02-kimber-helper-evidence/policy.txt": {
+    "bytes": 287,
+    "sha256": "a383f1c96e06e46c6acde608fcae0e17c2aab8c4f81986357ec810559b68b0d4"
+  },
+  "docs/audit/m02-kimber-helper-evidence/pvlib-0131.txt": {
+    "bytes": 316,
+    "sha256": "ee264136c0fa6c9f0ea4e32c623e9bcb9d2b6bea3dff680b5d9ee31398f790d9"
+  },
+  "docs/audit/m02-kimber-helper-evidence/replay.txt": {
+    "bytes": 117,
+    "sha256": "363b71edcfe2e4c0df648eb64ff69ea77fd33cdd183dc4adbea353ce3f47f646"
+  },
+  "docs/audit/m02-kimber-helper-evidence/smoke.txt": {
+    "bytes": 2433,
+    "sha256": "908bad50952d86c2ac163429d383c2d31060362939e4562a9f7229c34ee00901"
+  },
+  "docs/audit/m02-kimber-helper-evidence/units.json": {
+    "bytes": 26135,
+    "sha256": "e38e86918c0b286c4fba4f47e8ebb7c7e118bf14bbf895a20740ffb8d1633606"
+  },
+  "docs/audit/m02-kimber-helper-followup.md": {
+    "bytes": 10903,
+    "sha256": "e153f4cd5b7ebca8e9f8a2dcd5293f389ee35728c366f464b86755710245b0cd"
+  },
+  "docs/audit/m02-kimber-helper-plan.md": {
+    "bytes": 1980,
+    "sha256": "9f33283c98b02d33bbaf822279517a09b366cb9c1db7b281f04f911c1bdd64d4"
+  },
+  "package.json": {
+    "bytes": 12492,
+    "sha256": "a1473b0982106c7290394d8d300050aee878266909f0370807c14035b759893e"
+  },
+  "scripts/fixtures/physics/generate-kimber-helper-exact.py": {
+    "bytes": 5988,
+    "sha256": "fdd829d56de42b9e35bd6801d4e463779cf79c5228a248fba4e1935747e821b9"
+  },
+  "scripts/fixtures/physics/kimber-allocation-rejected-draft.json": {
+    "bytes": 3914,
+    "sha256": "fd9cf95921161d9601f142ad35876efebfb3c28bfb2e75dbc421a34f2324c8b7"
+  },
+  "scripts/fixtures/physics/kimber-helper-1898f23787e2.json": {
+    "bytes": 2131,
+    "sha256": "f54ff752d59853d472ae44e81eda282c3f01f834a2ce9d2fa0686db4c2f0251d"
+  },
+  "scripts/fixtures/physics/kimber-helper-29339f25c9b0.json": {
+    "bytes": 2131,
+    "sha256": "8ffec9c50f4c93e3ea23e7b71b7cc883a5376cc51691e2106f2a3c7dac76c360"
+  },
+  "scripts/fixtures/physics/kimber-helper-2bb6388fbbdc.json": {
+    "bytes": 4084,
+    "sha256": "8904a56bb7260d4d58306f500ec469ced003c66905cb8b3d61c1feaeab643e63"
+  },
+  "scripts/fixtures/physics/kimber-helper-2c3baf1e82ef.json": {
+    "bytes": 4084,
+    "sha256": "606010b5e0ac84bbcad626126563126dbcef1cbf19adeb43838c82e169a2381e"
+  },
+  "scripts/fixtures/physics/kimber-helper-2f1cfe4d8e5f.json": {
+    "bytes": 2131,
+    "sha256": "5de32d7d7a369fc22317fe01dce26a7aeac83a60df4170778de6e71011020b48"
+  },
+  "scripts/fixtures/physics/kimber-helper-44800a78eeb3.json": {
+    "bytes": 2131,
+    "sha256": "f468c7ac972abe743a5944c71ce6a113c7b80255922bc8172cc620fed20b9fc8"
+  },
+  "scripts/fixtures/physics/kimber-helper-488c84e9bb8c.json": {
+    "bytes": 2131,
+    "sha256": "39a4c721536db451423588b253427c231c5d576e6f3de26c5bffd23c19bfef53"
+  },
+  "scripts/fixtures/physics/kimber-helper-52b352abe6ef.json": {
+    "bytes": 2131,
+    "sha256": "fa65481d4f7c2bbd0c44e8b743ae24be5938db8575b47991040ca8d8a4377eb8"
+  },
+  "scripts/fixtures/physics/kimber-helper-cases.json": {
+    "bytes": 71938,
+    "sha256": "bdcbe868951b62a7aa4afd00b94a589a00fc0f2b112f7b1b4f30e5f4bfdc441b"
+  },
+  "scripts/fixtures/physics/kimber-helper-e35d751c1b84.json": {
+    "bytes": 2131,
+    "sha256": "9f69ae2f0943630d8b29e2b004499df9f0c41b3d72bee6af6bc0f7e5510e2bac"
+  },
+  "scripts/fixtures/physics/kimber-helper-ee1bf18ca8ba.json": {
+    "bytes": 2131,
+    "sha256": "0a264a49494f9ec7ea864fcdd753c8d4800824ceddb3623454ae3c037e191fac"
+  },
+  "scripts/fixtures/physics/kimber-helper-f7ed2f843a72.json": {
+    "bytes": 4084,
+    "sha256": "5c5d907fae1bb3376b54af0762bea8069bbb8e13ee7886198d736e765a523310"
+  },
+  "scripts/physics-reference-evidence.json": {
+    "bytes": 246534,
+    "sha256": "9bf81661071318e10a7b8b64767d1149e7f9c28cc561ee96a08b724b5cd6bc61"
+  },
+  "scripts/physics-reference-exact-codec.ts": {
+    "bytes": 2184,
+    "sha256": "e7ca6fac14ae3e096ef237adcdee45e3b08b49f47ae38663760d2c1330caffab"
+  },
+  "scripts/test-kimber-allocation-blocker.ts": {
+    "bytes": 1054,
+    "sha256": "7cc5d0e0fcfd424e8478453dd35a0739391a2928a6e97ad3cad28b4075eb4e4f"
+  },
+  "scripts/test-kimber-exact-registry.ts": {
+    "bytes": 853,
+    "sha256": "4471b9f7a4c04207d31aba804b4dfdc1fbc4c6a689bdd7582e1412abb2d124f8"
+  },
+  "scripts/test-kimber-helper-equivalence.ts": {
+    "bytes": 3134,
+    "sha256": "efb1b31ed56ca554b01390c6c80406e4384eeb328a6e83ddddde96133a1752df"
+  },
+  "scripts/test-kimber-helper-registry.ts": {
+    "bytes": 2022,
+    "sha256": "7d7fc5894571438113e6271a5121f6775ebb0fc246107305763cadeea5f2cf69"
+  },
+  "scripts/test-m02-rebuild.ts": {
+    "bytes": 4804,
+    "sha256": "0448779c3b6ef206f291c20bd22f13ab03299d5388381c9f65ff5c526bd6424e"
+  },
+  "scripts/test-physics-reference-exact-codec.ts": {
+    "bytes": 4386,
+    "sha256": "3571296eda59cd96cb187facfd0668c8cac92a41b529859bf159e70ea16fc05b"
+  },
+  "scripts/verify-physics-reference-gate.ts": {
+    "bytes": 39946,
+    "sha256": "c2836cfd876ad7c114ba05eb2bf1514e7affee7ffb1eb6be51e8b0ee2263ccf1"
+  },
+  "src/engine/reference/kimberSeries.ts": {
+    "bytes": 4756,
+    "sha256": "b2e2a10781faa966f02363c6fe09dbc5124813c95370594b7f792894d71cfcf4"
+  }
+}

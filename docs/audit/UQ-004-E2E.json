@@ -19,7 +19,7 @@
     "energy-source unchanged",
     "offline worker after App reload"
   ],
-  "manifestBytes": 25739,
+  "manifestBytes": 27066,
   "notTested": [
     "native Safari",
     "all unrelated application features"

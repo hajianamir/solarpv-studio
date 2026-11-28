@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 verify:applied
+> tsx scripts/verify-applied.ts
+
+sh: 1: tsx: not found

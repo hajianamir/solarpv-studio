@@ -1,0 +1,8 @@
+
+> solarpv-studio@1.0.3 test:foundation
+> tsx scripts/test-foundation.ts && tsx scripts/test-foundation-browser.ts
+
+PASS SDK HTTP review and disabled guard
+PASS SDK actual numerical job + input-bound envelope + ephemeral job UUID
+PASS F0/F1: exact 33-row manifest, planned declarations, immutable schema, independent power integral, leap/DST/grid/gap/context gates, auth-before-parse, duplicate/size rejection, real Python SDK HTTP, no adoption
+PASS F1 Chromium fa/en: real data API, import, confidential receipt download, cancel/stale response and site-change invalidation, no adoption controls

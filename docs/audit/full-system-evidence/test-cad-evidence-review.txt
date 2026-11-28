@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 test:cad:evidence-review
+> tsx scripts/test-cad-evidence-review.ts
+
+{"status":"PASS advisory inventory only","expressions":56,"missingIndependentRecords":56,"categories":{"siting_policy":14,"geometry_or_metric_derivation":17,"artifact_serialization":9,"input_contract":1,"input_or_feasibility_contract":13,"layout_aggregation":2},"releaseGate":"NOT_WAIVED"}

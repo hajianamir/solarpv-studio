@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#e35d751c1b84",
+  "productionExport": "calculateKimberRainUnits",
+  "independentOfImplementation": true,
+  "inputs": [
+    0.3,
+    {
+      "$dataView": {
+        "bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "byteOffset": 0,
+        "byteLength": 8
+      }
+    }
+  ],
+  "expected": {
+    "$bigint": "60720675992193183258632185437780307453235506442961718484599183730345885952522589595929667541669098189700156829200843309415519122823321072325231909802013771815862344289543353687241404511809398948594185287965647027405065343964835699108547477413961848478329135193367166323818640827240422760315324021597348068550358202025246720"
+  },
+  "tolerances": {
+    "absolute": 0,
+    "relative": 0
+  },
+  "referenceSource": {
+    "title": "Python Fraction exact binary64 rain units",
+    "url": "https://docs.python.org/3/library/fractions.html",
+    "version": "Python3.11 Fraction.from_float",
+    "locator": "Exact represented value scaled by2**1074; independent O(n\u00b2) right-closed rain windows and strict thresholds; no bit-decoding"
+  },
+  "independentCalculation": "Independent exact-rational Kimber encoding/parent witnesses.\nFraction.from_float(value)*2**1074 gives an integer without bit-decoding the\napplication algorithm. No application imports/execution or numeric outputs.\nSource metadata supplies IDs only; descriptive metadata is explicit API contract.\nSynthetic binary-input semantics, not universal pvlib/field equivalence.\n Helper exact integer target uses Fraction only, including subnormal and maximal finite binary64 vectors. Parent uses smallest positive rainfall to distinguish threshold0 from perturbation1unit; exact reconstructed windows distinguish add/remove errors. Numeric loss budget1e-12+2e-12relative permits floating accumulation only; event and integer comparisons exact. Metadata is API contract, not physical evidence.",
+  "inputsEncoding": "js-exact-values-v1",
+  "expectedEncoding": "js-exact-values-v1"
+}

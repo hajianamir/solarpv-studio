@@ -1,0 +1,1 @@
+PASS allocation negative control: independent baseline reaches node, but8to12byte perturbation has unchanged output and is REJECTED. No coverage credited to this insensitive default probe; separate opt-in capacity strategy must prove its own witness.

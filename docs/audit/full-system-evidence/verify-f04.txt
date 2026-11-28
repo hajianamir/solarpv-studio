@@ -1,0 +1,238 @@
+
+> solarpv-studio@1.0.3 verify:f04
+> tsx scripts/verify-f04-energy-contract.ts
+
+PASS original audit fixture: generation raw summary agrees with compensated hourly sum — raw=40.56; independent=40.56
+PASS original audit fixture: generation independent-display discrepancy stays within the documented rounding bound — displayedDifference=0.02 kWh; bound=0.125 kWh
+PASS original audit fixture: consumption raw summary agrees with compensated hourly sum — raw=42.8; independent=42.79999999999999
+PASS original audit fixture: consumption independent-display discrepancy stays within the documented rounding bound — displayedDifference=0 kWh; bound=0.1250000000000071 kWh
+PASS original audit fixture: surplus raw summary agrees with compensated hourly sum — raw=0; independent=0
+PASS original audit fixture: surplus independent-display discrepancy stays within the documented rounding bound — displayedDifference=0 kWh; bound=0.125 kWh
+PASS original audit fixture: deficit raw summary agrees with compensated hourly sum — raw=0; independent=0
+PASS original audit fixture: deficit independent-display discrepancy stays within the documented rounding bound — displayedDifference=0 kWh; bound=0.125 kWh
+PASS original audit fixture: hourly generation conserves independent model input — hourly=40.56; model=40.56
+PASS original audit fixture: hourly demand conserves independent model inputs — hourly=42.79999999999999; model=42.8
+PASS original audit fixture: hour 0 energy-flow identity — net=-0.9397528321318228; charge+surplus=0; discharge+deficit=0.9397528321318228
+PASS original audit fixture: hour 1 energy-flow identity — net=-0.9397528321318228; charge+surplus=0; discharge+deficit=0.9397528321318228
+PASS original audit fixture: hour 2 energy-flow identity — net=-0.9397528321318228; charge+surplus=0; discharge+deficit=0.9397528321318228
+PASS original audit fixture: hour 3 energy-flow identity — net=-0.9397528321318228; charge+surplus=0; discharge+deficit=0.9397528321318228
+PASS original audit fixture: hour 4 energy-flow identity — net=-0.9397528321318228; charge+surplus=0; discharge+deficit=0.9397528321318228
+PASS original audit fixture: hour 5 energy-flow identity — net=-0.9397528321318228; charge+surplus=0; discharge+deficit=0.9397528321318228
+PASS original audit fixture: hour 6 energy-flow identity — net=-0.9397528321318228; charge+surplus=0; discharge+deficit=0.9397528321318228
+PASS original audit fixture: hour 7 energy-flow identity — net=-1.2988352312410332; charge+surplus=0; discharge+deficit=1.2988352312410332
+PASS original audit fixture: hour 8 energy-flow identity — net=0.4685967008286589; charge+surplus=0.4685967008286589; discharge+deficit=0
+PASS original audit fixture: hour 9 energy-flow identity — net=2.268318770521287; charge+surplus=2.268318770521287; discharge+deficit=0
+PASS original audit fixture: hour 10 energy-flow identity — net=3.5865299979102008; charge+surplus=3.5865299979102008; discharge+deficit=0
+PASS original audit fixture: hour 11 energy-flow identity — net=4.282736230458612; charge+surplus=4.282736230458612; discharge+deficit=0
+PASS original audit fixture: hour 12 energy-flow identity — net=3.282939854975018; charge+surplus=3.282939854975018; discharge+deficit=0
+PASS original audit fixture: hour 13 energy-flow identity — net=2.586733622426592; charge+surplus=2.586733622426592; discharge+deficit=0
+PASS original audit fixture: hour 14 energy-flow identity — net=1.2685223950376785; charge+surplus=1.2685223950376785; discharge+deficit=0
+PASS original audit fixture: hour 15 energy-flow identity — net=0.4685967008286629; charge+surplus=0.4685967008286629; discharge+deficit=0
+PASS original audit fixture: hour 16 energy-flow identity — net=-1.2988352312410312; charge+surplus=0; discharge+deficit=1.2988352312410312
+PASS original audit fixture: hour 17 energy-flow identity — net=-0.9397528321318228; charge+surplus=0; discharge+deficit=0.9397528321318228
+PASS original audit fixture: hour 18 energy-flow identity — net=-1.8795056642636456; charge+surplus=0; discharge+deficit=1.8795056642636456
+PASS original audit fixture: hour 19 energy-flow identity — net=-1.8795056642636456; charge+surplus=0; discharge+deficit=1.8795056642636456
+PASS original audit fixture: hour 20 energy-flow identity — net=-1.8795056642636456; charge+surplus=0; discharge+deficit=1.8795056642636456
+PASS original audit fixture: hour 21 energy-flow identity — net=-1.8795056642636456; charge+surplus=0; discharge+deficit=1.8795056642636456
+PASS original audit fixture: hour 22 energy-flow identity — net=-1.8795056642636456; charge+surplus=0; discharge+deficit=1.8795056642636456
+PASS original audit fixture: hour 23 energy-flow identity — net=-0.9397528321318228; charge+surplus=0; discharge+deficit=0.9397528321318228
+PASS original fixture exercises battery charge and discharge
+PASS original audit fixture: raw JSON read-back preserves exact IEEE values
+PASS original audit fixture: every displayed hourly and daily energy value uses independent two-decimal oracle
+PASS sub-cent generation and loads; no battery: generation raw summary agrees with compensated hourly sum — raw=0.012318081000000005; independent=0.012318081000000002
+PASS sub-cent generation and loads; no battery: generation independent-display discrepancy stays within the documented rounding bound — displayedDifference=0.01 kWh; bound=0.125 kWh
+PASS sub-cent generation and loads; no battery: consumption raw summary agrees with compensated hourly sum — raw=0.464; independent=0.4639999999999999
+PASS sub-cent generation and loads; no battery: consumption independent-display discrepancy stays within the documented rounding bound — displayedDifference=0.01 kWh; bound=0.1250000000000001 kWh
+PASS sub-cent generation and loads; no battery: surplus raw summary agrees with compensated hourly sum — raw=0; independent=0
+PASS sub-cent generation and loads; no battery: surplus independent-display discrepancy stays within the documented rounding bound — displayedDifference=0 kWh; bound=0.125 kWh
+PASS sub-cent generation and loads; no battery: deficit raw summary agrees with compensated hourly sum — raw=0.45168191900000004; independent=0.45168191899999993
+PASS sub-cent generation and loads; no battery: deficit independent-display discrepancy stays within the documented rounding bound — displayedDifference=0.03 kWh; bound=0.1250000000000001 kWh
+PASS sub-cent generation and loads; no battery: hourly generation conserves independent model input — hourly=0.012318081000000002; model=0.012318081000000002
+PASS sub-cent generation and loads; no battery: hourly demand conserves independent model inputs — hourly=0.4639999999999999; model=0.464
+PASS sub-cent generation and loads; no battery: hour 0 energy-flow identity — net=-0.009938208032955715; charge+surplus=0; discharge+deficit=0.009938208032955715
+PASS sub-cent generation and loads; no battery: hour 1 energy-flow identity — net=-0.009938208032955715; charge+surplus=0; discharge+deficit=0.009938208032955715
+PASS sub-cent generation and loads; no battery: hour 2 energy-flow identity — net=-0.009938208032955715; charge+surplus=0; discharge+deficit=0.009938208032955715
+PASS sub-cent generation and loads; no battery: hour 3 energy-flow identity — net=-0.009938208032955715; charge+surplus=0; discharge+deficit=0.009938208032955715
+PASS sub-cent generation and loads; no battery: hour 4 energy-flow identity — net=-0.009938208032955715; charge+surplus=0; discharge+deficit=0.009938208032955715
+PASS sub-cent generation and loads; no battery: hour 5 energy-flow identity — net=-0.009938208032955715; charge+surplus=0; discharge+deficit=0.009938208032955715
+PASS sub-cent generation and loads; no battery: hour 6 energy-flow identity — net=-0.009938208032955715; charge+surplus=0; discharge+deficit=0.009938208032955715
+PASS sub-cent generation and loads; no battery: hour 7 energy-flow identity — net=-0.021499116073753762; charge+surplus=0; discharge+deficit=0.021499116073753762
+PASS sub-cent generation and loads; no battery: hour 8 energy-flow identity — net=-0.02400651049452054; charge+surplus=0; discharge+deficit=0.02400651049452054
+PASS sub-cent generation and loads; no battery: hour 9 energy-flow identity — net=-0.023459934502608276; charge+surplus=0; discharge+deficit=0.023459934502608276
+PASS sub-cent generation and loads; no battery: hour 10 energy-flow identity — net=-0.02305959346034777; charge+surplus=0; discharge+deficit=0.02305959346034777
+PASS sub-cent generation and loads; no battery: hour 11 energy-flow identity — net=-0.022848155473039186; charge+surplus=0; discharge+deficit=0.022848155473039186
+PASS sub-cent generation and loads; no battery: hour 12 energy-flow identity — net=-0.03388460426147321; charge+surplus=0; discharge+deficit=0.03388460426147321
+PASS sub-cent generation and loads; no battery: hour 13 energy-flow identity — net=-0.034096042248781905; charge+surplus=0; discharge+deficit=0.034096042248781905
+PASS sub-cent generation and loads; no battery: hour 14 energy-flow identity — net=-0.034496383291042404; charge+surplus=0; discharge+deficit=0.034496383291042404
+PASS sub-cent generation and loads; no battery: hour 15 energy-flow identity — net=-0.024006510494520537; charge+surplus=0; discharge+deficit=0.024006510494520537
+PASS sub-cent generation and loads; no battery: hour 16 energy-flow identity — net=-0.021499116073753745; charge+surplus=0; discharge+deficit=0.021499116073753745
+PASS sub-cent generation and loads; no battery: hour 17 energy-flow identity — net=-0.009938208032955715; charge+surplus=0; discharge+deficit=0.009938208032955715
+PASS sub-cent generation and loads; no battery: hour 18 energy-flow identity — net=-0.01987641606591143; charge+surplus=0; discharge+deficit=0.01987641606591143
+PASS sub-cent generation and loads; no battery: hour 19 energy-flow identity — net=-0.01987641606591143; charge+surplus=0; discharge+deficit=0.01987641606591143
+PASS sub-cent generation and loads; no battery: hour 20 energy-flow identity — net=-0.01987641606591143; charge+surplus=0; discharge+deficit=0.01987641606591143
+PASS sub-cent generation and loads; no battery: hour 21 energy-flow identity — net=-0.01987641606591143; charge+surplus=0; discharge+deficit=0.01987641606591143
+PASS sub-cent generation and loads; no battery: hour 22 energy-flow identity — net=-0.01987641606591143; charge+surplus=0; discharge+deficit=0.01987641606591143
+PASS sub-cent generation and loads; no battery: hour 23 energy-flow identity — net=-0.009938208032955715; charge+surplus=0; discharge+deficit=0.009938208032955715
+PASS no-battery fixture has no battery charge/discharge and retains positive deficit
+PASS sub-cent generation and loads; no battery: raw JSON read-back preserves exact IEEE values
+PASS sub-cent generation and loads; no battery: every displayed hourly and daily energy value uses independent two-decimal oracle
+PASS zero daylight with fractional demand: generation raw summary agrees with compensated hourly sum — raw=0; independent=0
+PASS zero daylight with fractional demand: generation independent-display discrepancy stays within the documented rounding bound — displayedDifference=0 kWh; bound=0.125 kWh
+PASS zero daylight with fractional demand: consumption raw summary agrees with compensated hourly sum — raw=1.0399999999999998; independent=1.0399999999999996
+PASS zero daylight with fractional demand: consumption independent-display discrepancy stays within the documented rounding bound — displayedDifference=0.07 kWh; bound=0.12500000000000022 kWh
+PASS zero daylight with fractional demand: surplus raw summary agrees with compensated hourly sum — raw=0; independent=0
+PASS zero daylight with fractional demand: surplus independent-display discrepancy stays within the documented rounding bound — displayedDifference=0 kWh; bound=0.125 kWh
+PASS zero daylight with fractional demand: deficit raw summary agrees with compensated hourly sum — raw=1.0399999999999998; independent=1.0399999999999996
+PASS zero daylight with fractional demand: deficit independent-display discrepancy stays within the documented rounding bound — displayedDifference=0.07 kWh; bound=0.12500000000000022 kWh
+PASS zero daylight with fractional demand: hourly generation conserves independent model input — hourly=0; model=0
+PASS zero daylight with fractional demand: hourly demand conserves independent model inputs — hourly=1.0399999999999996; model=1.0399999999999998
+PASS zero daylight with fractional demand: hour 0 energy-flow identity — net=-0.035955459770114946; charge+surplus=0; discharge+deficit=0.035955459770114946
+PASS zero daylight with fractional demand: hour 1 energy-flow identity — net=-0.035955459770114946; charge+surplus=0; discharge+deficit=0.035955459770114946
+PASS zero daylight with fractional demand: hour 2 energy-flow identity — net=-0.035955459770114946; charge+surplus=0; discharge+deficit=0.035955459770114946
+PASS zero daylight with fractional demand: hour 3 energy-flow identity — net=-0.035955459770114946; charge+surplus=0; discharge+deficit=0.035955459770114946
+PASS zero daylight with fractional demand: hour 4 energy-flow identity — net=-0.035955459770114946; charge+surplus=0; discharge+deficit=0.035955459770114946
+PASS zero daylight with fractional demand: hour 5 energy-flow identity — net=-0.035955459770114946; charge+surplus=0; discharge+deficit=0.035955459770114946
+PASS zero daylight with fractional demand: hour 6 energy-flow identity — net=-0.035955459770114946; charge+surplus=0; discharge+deficit=0.035955459770114946
+PASS zero daylight with fractional demand: hour 7 energy-flow identity — net=-0.035955459770114946; charge+surplus=0; discharge+deficit=0.035955459770114946
+PASS zero daylight with fractional demand: hour 8 energy-flow identity — net=-0.035955459770114946; charge+surplus=0; discharge+deficit=0.035955459770114946
+PASS zero daylight with fractional demand: hour 9 energy-flow identity — net=-0.035955459770114946; charge+surplus=0; discharge+deficit=0.035955459770114946
+PASS zero daylight with fractional demand: hour 10 energy-flow identity — net=-0.035955459770114946; charge+surplus=0; discharge+deficit=0.035955459770114946
+PASS zero daylight with fractional demand: hour 11 energy-flow identity — net=-0.035955459770114946; charge+surplus=0; discharge+deficit=0.035955459770114946
+PASS zero daylight with fractional demand: hour 12 energy-flow identity — net=-0.035955459770114946; charge+surplus=0; discharge+deficit=0.035955459770114946
+PASS zero daylight with fractional demand: hour 13 energy-flow identity — net=-0.035955459770114946; charge+surplus=0; discharge+deficit=0.035955459770114946
+PASS zero daylight with fractional demand: hour 14 energy-flow identity — net=-0.035955459770114946; charge+surplus=0; discharge+deficit=0.035955459770114946
+PASS zero daylight with fractional demand: hour 15 energy-flow identity — net=-0.035955459770114946; charge+surplus=0; discharge+deficit=0.035955459770114946
+PASS zero daylight with fractional demand: hour 16 energy-flow identity — net=-0.035955459770114946; charge+surplus=0; discharge+deficit=0.035955459770114946
+PASS zero daylight with fractional demand: hour 17 energy-flow identity — net=-0.035955459770114946; charge+surplus=0; discharge+deficit=0.035955459770114946
+PASS zero daylight with fractional demand: hour 18 energy-flow identity — net=-0.07136925287356277; charge+surplus=0; discharge+deficit=0.07136925287356277
+PASS zero daylight with fractional demand: hour 19 energy-flow identity — net=-0.07136925287356322; charge+surplus=0; discharge+deficit=0.07136925287356322
+PASS zero daylight with fractional demand: hour 20 energy-flow identity — net=-0.07136925287356322; charge+surplus=0; discharge+deficit=0.07136925287356322
+PASS zero daylight with fractional demand: hour 21 energy-flow identity — net=-0.07136925287356322; charge+surplus=0; discharge+deficit=0.07136925287356322
+PASS zero daylight with fractional demand: hour 22 energy-flow identity — net=-0.07136925287356322; charge+surplus=0; discharge+deficit=0.07136925287356322
+PASS zero daylight with fractional demand: hour 23 energy-flow identity — net=-0.035955459770114946; charge+surplus=0; discharge+deficit=0.035955459770114946
+PASS zero daylight with fractional demand: raw JSON read-back preserves exact IEEE values
+PASS zero daylight with fractional demand: every displayed hourly and daily energy value uses independent two-decimal oracle
+PASS 24-hour daylight with fractional flows and battery: generation raw summary agrees with compensated hourly sum — raw=29.021820347999995; independent=29.021820348
+PASS 24-hour daylight with fractional flows and battery: generation independent-display discrepancy stays within the documented rounding bound — displayedDifference=0.02 kWh; bound=0.12500000000000355 kWh
+PASS 24-hour daylight with fractional flows and battery: consumption raw summary agrees with compensated hourly sum — raw=5.23; independent=5.23
+PASS 24-hour daylight with fractional flows and battery: consumption independent-display discrepancy stays within the documented rounding bound — displayedDifference=0.01 kWh; bound=0.125 kWh
+PASS 24-hour daylight with fractional flows and battery: surplus raw summary agrees with compensated hourly sum — raw=22.32052149384375; independent=22.32052149384375
+PASS 24-hour daylight with fractional flows and battery: surplus independent-display discrepancy stays within the documented rounding bound — displayedDifference=0.01 kWh; bound=0.125 kWh
+PASS 24-hour daylight with fractional flows and battery: deficit raw summary agrees with compensated hourly sum — raw=0.08671899397450834; independent=0.08671899397450834
+PASS 24-hour daylight with fractional flows and battery: deficit independent-display discrepancy stays within the documented rounding bound — displayedDifference=0 kWh; bound=0.125 kWh
+PASS 24-hour daylight with fractional flows and battery: hourly generation conserves independent model input — hourly=29.021820348; model=29.021820347999995
+PASS 24-hour daylight with fractional flows and battery: hourly demand conserves independent model inputs — hourly=5.23; model=5.23
+PASS 24-hour daylight with fractional flows and battery: hour 0 energy-flow identity — net=-0.08671899397450834; charge+surplus=0; discharge+deficit=0.08671899397450834
+PASS 24-hour daylight with fractional flows and battery: hour 1 energy-flow identity — net=0.15944258373658415; charge+surplus=0.15944258373658415; discharge+deficit=0
+PASS 24-hour daylight with fractional flows and battery: hour 2 energy-flow identity — net=0.39926815005373967; charge+surplus=0.39926815005373967; discharge+deficit=0
+PASS 24-hour daylight with fractional flows and battery: hour 3 energy-flow identity — net=0.6286542230450625; charge+surplus=0.6286542230450625; discharge+deficit=0
+PASS 24-hour daylight with fractional flows and battery: hour 4 energy-flow identity — net=0.8436759434038368; charge+surplus=0.8436759434038368; discharge+deficit=0
+PASS 24-hour daylight with fractional flows and battery: hour 5 energy-flow identity — net=1.0406542298794408; charge+surplus=1.0406542298794408; discharge+deficit=0
+PASS 24-hour daylight with fractional flows and battery: hour 6 energy-flow identity — net=1.2162187293775777; charge+surplus=1.2162187293775777; discharge+deficit=0
+PASS 24-hour daylight with fractional flows and battery: hour 7 energy-flow identity — net=1.3673654846361594; charge+surplus=1.3673654846361594; discharge+deficit=0
+PASS 24-hour daylight with fractional flows and battery: hour 8 energy-flow identity — net=1.4915083327669147; charge+surplus=1.4915083327669147; discharge+deficit=0
+PASS 24-hour daylight with fractional flows and battery: hour 9 energy-flow identity — net=1.586523155219425; charge+surplus=1.586523155219425; discharge+deficit=0
+PASS 24-hour daylight with fractional flows and battery: hour 10 energy-flow identity — net=1.6507842220384434; charge+surplus=1.6507842220384434; discharge+deficit=0
+PASS 24-hour daylight with fractional flows and battery: hour 11 energy-flow identity — net=1.6831920085541627; charge+surplus=1.6831920085541627; discharge+deficit=0
+PASS 24-hour daylight with fractional flows and battery: hour 12 energy-flow identity — net=1.6267534120629357; charge+surplus=1.6267534120629357; discharge+deficit=0
+PASS 24-hour daylight with fractional flows and battery: hour 13 energy-flow identity — net=1.5943456255472155; charge+surplus=1.5943456255472155; discharge+deficit=0
+PASS 24-hour daylight with fractional flows and battery: hour 14 energy-flow identity — net=1.5300845587281973; charge+surplus=1.5300845587281973; discharge+deficit=0
+PASS 24-hour daylight with fractional flows and battery: hour 15 energy-flow identity — net=1.4915083327669147; charge+surplus=1.4915083327669147; discharge+deficit=0
+PASS 24-hour daylight with fractional flows and battery: hour 16 energy-flow identity — net=1.3673654846361594; charge+surplus=1.3673654846361594; discharge+deficit=0
+PASS 24-hour daylight with fractional flows and battery: hour 17 energy-flow identity — net=1.2162187293775777; charge+surplus=1.2162187293775777; discharge+deficit=0
+PASS 24-hour daylight with fractional flows and battery: hour 18 energy-flow identity — net=1.040654229879441; charge+surplus=1.040654229879441; discharge+deficit=0
+PASS 24-hour daylight with fractional flows and battery: hour 19 energy-flow identity — net=0.8436759434038377; charge+surplus=0.8436759434038377; discharge+deficit=0
+PASS 24-hour daylight with fractional flows and battery: hour 20 energy-flow identity — net=0.6286542230450634; charge+surplus=0.6286542230450634; discharge+deficit=0
+PASS 24-hour daylight with fractional flows and battery: hour 21 energy-flow identity — net=0.3992681500537399; charge+surplus=0.3992681500537399; discharge+deficit=0
+PASS 24-hour daylight with fractional flows and battery: hour 22 energy-flow identity — net=0.159442583736584; charge+surplus=0.159442583736584; discharge+deficit=0
+PASS 24-hour daylight with fractional flows and battery: hour 23 energy-flow identity — net=-0.08671899397450825; charge+surplus=0; discharge+deficit=0.08671899397450825
+PASS 24-hour daylight with fractional flows and battery: raw JSON read-back preserves exact IEEE values
+PASS 24-hour daylight with fractional flows and battery: every displayed hourly and daily energy value uses independent two-decimal oracle
+PASS zero generation and zero demand: generation raw summary agrees with compensated hourly sum — raw=0; independent=0
+PASS zero generation and zero demand: generation independent-display discrepancy stays within the documented rounding bound — displayedDifference=0 kWh; bound=0.125 kWh
+PASS zero generation and zero demand: consumption raw summary agrees with compensated hourly sum — raw=0; independent=0
+PASS zero generation and zero demand: consumption independent-display discrepancy stays within the documented rounding bound — displayedDifference=0 kWh; bound=0.125 kWh
+PASS zero generation and zero demand: surplus raw summary agrees with compensated hourly sum — raw=0; independent=0
+PASS zero generation and zero demand: surplus independent-display discrepancy stays within the documented rounding bound — displayedDifference=0 kWh; bound=0.125 kWh
+PASS zero generation and zero demand: deficit raw summary agrees with compensated hourly sum — raw=0; independent=0
+PASS zero generation and zero demand: deficit independent-display discrepancy stays within the documented rounding bound — displayedDifference=0 kWh; bound=0.125 kWh
+PASS zero generation and zero demand: hourly generation conserves independent model input — hourly=0; model=0
+PASS zero generation and zero demand: hourly demand conserves independent model inputs — hourly=0; model=0
+PASS zero generation and zero demand: hour 0 energy-flow identity — net=0; charge+surplus=0; discharge+deficit=0
+PASS zero generation and zero demand: hour 1 energy-flow identity — net=0; charge+surplus=0; discharge+deficit=0
+PASS zero generation and zero demand: hour 2 energy-flow identity — net=0; charge+surplus=0; discharge+deficit=0
+PASS zero generation and zero demand: hour 3 energy-flow identity — net=0; charge+surplus=0; discharge+deficit=0
+PASS zero generation and zero demand: hour 4 energy-flow identity — net=0; charge+surplus=0; discharge+deficit=0
+PASS zero generation and zero demand: hour 5 energy-flow identity — net=0; charge+surplus=0; discharge+deficit=0
+PASS zero generation and zero demand: hour 6 energy-flow identity — net=0; charge+surplus=0; discharge+deficit=0
+PASS zero generation and zero demand: hour 7 energy-flow identity — net=0; charge+surplus=0; discharge+deficit=0
+PASS zero generation and zero demand: hour 8 energy-flow identity — net=0; charge+surplus=0; discharge+deficit=0
+PASS zero generation and zero demand: hour 9 energy-flow identity — net=0; charge+surplus=0; discharge+deficit=0
+PASS zero generation and zero demand: hour 10 energy-flow identity — net=0; charge+surplus=0; discharge+deficit=0
+PASS zero generation and zero demand: hour 11 energy-flow identity — net=0; charge+surplus=0; discharge+deficit=0
+PASS zero generation and zero demand: hour 12 energy-flow identity — net=0; charge+surplus=0; discharge+deficit=0
+PASS zero generation and zero demand: hour 13 energy-flow identity — net=0; charge+surplus=0; discharge+deficit=0
+PASS zero generation and zero demand: hour 14 energy-flow identity — net=0; charge+surplus=0; discharge+deficit=0
+PASS zero generation and zero demand: hour 15 energy-flow identity — net=0; charge+surplus=0; discharge+deficit=0
+PASS zero generation and zero demand: hour 16 energy-flow identity — net=0; charge+surplus=0; discharge+deficit=0
+PASS zero generation and zero demand: hour 17 energy-flow identity — net=0; charge+surplus=0; discharge+deficit=0
+PASS zero generation and zero demand: hour 18 energy-flow identity — net=0; charge+surplus=0; discharge+deficit=0
+PASS zero generation and zero demand: hour 19 energy-flow identity — net=0; charge+surplus=0; discharge+deficit=0
+PASS zero generation and zero demand: hour 20 energy-flow identity — net=0; charge+surplus=0; discharge+deficit=0
+PASS zero generation and zero demand: hour 21 energy-flow identity — net=0; charge+surplus=0; discharge+deficit=0
+PASS zero generation and zero demand: hour 22 energy-flow identity — net=0; charge+surplus=0; discharge+deficit=0
+PASS zero generation and zero demand: hour 23 energy-flow identity — net=0; charge+surplus=0; discharge+deficit=0
+PASS zero generation and zero demand: raw JSON read-back preserves exact IEEE values
+PASS zero generation and zero demand: every displayed hourly and daily energy value uses independent two-decimal oracle
+PASS fractional generation with battery flows: generation raw summary agrees with compensated hourly sum — raw=29.02182034799999; independent=29.021820347999995
+PASS fractional generation with battery flows: generation independent-display discrepancy stays within the documented rounding bound — displayedDifference=0.02 kWh; bound=0.12500000000000355 kWh
+PASS fractional generation with battery flows: consumption raw summary agrees with compensated hourly sum — raw=5.230000000000001; independent=5.230000000000001
+PASS fractional generation with battery flows: consumption independent-display discrepancy stays within the documented rounding bound — displayedDifference=0.04 kWh; bound=0.125 kWh
+PASS fractional generation with battery flows: surplus raw summary agrees with compensated hourly sum — raw=24.11654797551368; independent=24.11654797551368
+PASS fractional generation with battery flows: surplus independent-display discrepancy stays within the documented rounding bound — displayedDifference=0 kWh; bound=0.125 kWh
+PASS fractional generation with battery flows: deficit raw summary agrees with compensated hourly sum — raw=0.7819644696189494; independent=0.7819644696189494
+PASS fractional generation with battery flows: deficit independent-display discrepancy stays within the documented rounding bound — displayedDifference=0.02 kWh; bound=0.125 kWh
+PASS fractional generation with battery flows: hourly generation conserves independent model input — hourly=29.021820347999995; model=29.021820347999995
+PASS fractional generation with battery flows: hourly demand conserves independent model inputs — hourly=5.230000000000001; model=5.23
+PASS fractional generation with battery flows: hour 0 energy-flow identity — net=-0.10365602471678681; charge+surplus=0; discharge+deficit=0.10365602471678681
+PASS fractional generation with battery flows: hour 1 energy-flow identity — net=-0.10365602471678681; charge+surplus=0; discharge+deficit=0.10365602471678681
+PASS fractional generation with battery flows: hour 2 energy-flow identity — net=-0.10365602471678681; charge+surplus=0; discharge+deficit=0.10365602471678681
+PASS fractional generation with battery flows: hour 3 energy-flow identity — net=-0.10365602471678681; charge+surplus=0; discharge+deficit=0.10365602471678681
+PASS fractional generation with battery flows: hour 4 energy-flow identity — net=-0.10365602471678681; charge+surplus=0; discharge+deficit=0.10365602471678681
+PASS fractional generation with battery flows: hour 5 energy-flow identity — net=-0.10365602471678681; charge+surplus=0; discharge+deficit=0.10365602471678681
+PASS fractional generation with battery flows: hour 6 energy-flow identity — net=-0.10365602471678681; charge+surplus=0; discharge+deficit=0.10365602471678681
+PASS fractional generation with battery flows: hour 7 energy-flow identity — net=0.22880561010752054; charge+surplus=0.22880561010752054; discharge+deficit=0
+PASS fractional generation with battery flows: hour 8 energy-flow identity — net=1.6501275189764943; charge+surplus=1.6501275189764943; discharge+deficit=0
+PASS fractional generation with battery flows: hour 9 energy-flow identity — net=2.9378792591872975; charge+surplus=2.9378792591872975; discharge+deficit=0
+PASS fractional generation with battery flows: hour 10 energy-flow identity — net=3.881096454009724; charge+surplus=3.881096454009724; discharge+deficit=0
+PASS fractional generation with battery flows: hour 11 energy-flow identity — net=4.379251587298135; charge+surplus=4.379251587298135; discharge+deficit=0
+PASS fractional generation with battery flows: hour 12 energy-flow identity — net=4.2482395734516665; charge+surplus=4.2482395734516665; discharge+deficit=0
+PASS fractional generation with battery flows: hour 13 energy-flow identity — net=3.750084440163257; charge+surplus=3.750084440163257; discharge+deficit=0
+PASS fractional generation with battery flows: hour 14 energy-flow identity — net=2.80686724534083; charge+surplus=2.80686724534083; discharge+deficit=0
+PASS fractional generation with battery flows: hour 15 energy-flow identity — net=1.650127518976497; charge+surplus=1.650127518976497; discharge+deficit=0
+PASS fractional generation with battery flows: hour 16 energy-flow identity — net=0.22880561010752143; charge+surplus=0.22880561010752143; discharge+deficit=0
+PASS fractional generation with battery flows: hour 17 energy-flow identity — net=-0.10365602471678681; charge+surplus=0; discharge+deficit=0.10365602471678681
+PASS fractional generation with battery flows: hour 18 energy-flow identity — net=-0.20731204943357362; charge+surplus=0; discharge+deficit=0.20731204943357362
+PASS fractional generation with battery flows: hour 19 energy-flow identity — net=-0.20731204943357362; charge+surplus=0; discharge+deficit=0.20731204943357362
+PASS fractional generation with battery flows: hour 20 energy-flow identity — net=-0.20731204943357362; charge+surplus=0; discharge+deficit=0.20731204943357362
+PASS fractional generation with battery flows: hour 21 energy-flow identity — net=-0.20731204943357362; charge+surplus=0; discharge+deficit=0.20731204943357362
+PASS fractional generation with battery flows: hour 22 energy-flow identity — net=-0.20731204943357362; charge+surplus=0; discharge+deficit=0.20731204943357362
+PASS fractional generation with battery flows: hour 23 energy-flow identity — net=-0.10365602471678681; charge+surplus=0; discharge+deficit=0.10365602471678681
+PASS battery fixture exercises positive surplus and deficit
+PASS fractional generation with battery flows: raw JSON read-back preserves exact IEEE values
+PASS fractional generation with battery flows: every displayed hourly and daily energy value uses independent two-decimal oracle
+PASS display rounding 0.0049 -> 0.00 (nearest, ties away from zero)
+PASS display rounding 0.005 -> 0.01 (nearest, ties away from zero)
+PASS display rounding 0.015 -> 0.02 (nearest, ties away from zero)
+PASS display rounding 1.005 -> 1.01 (nearest, ties away from zero)
+PASS display rounding 2.675 -> 2.68 (nearest, ties away from zero)
+PASS display rounding -0.0049 -> 0.00 (nearest, ties away from zero)
+PASS display rounding -0.005 -> -0.01 (nearest, ties away from zero)
+PASS display rounding -1.005 -> -1.01 (nearest, ties away from zero)
+PASS display rounding 1.234 -> 1.23 (nearest, ties away from zero)
+PASS display rounding 1.235 -> 1.24 (nearest, ties away from zero)
+PASS display rounding 0 -> 0.00 (nearest, ties away from zero)
+PASS display-only output differs from raw model data when precision is discarded
+PASS formatter reports non-finite values without emitting a false energy reading
+PASS real 24-hour UI component renders the rounding disclosure and raw-derived two-decimal daily KPIs
+F-04 energy contract: 233 checks passed; calculations and JSON retain raw values.

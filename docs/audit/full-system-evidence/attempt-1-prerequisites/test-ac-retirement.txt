@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 test:ac-retirement
+> tsx scripts/test-ac-retirement.ts
+
+sh: 1: tsx: not found

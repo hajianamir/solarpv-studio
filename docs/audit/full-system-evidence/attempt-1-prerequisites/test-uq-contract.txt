@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 test:uq:contract
+> tsx scripts/test-uq-quantile-contract.ts
+
+sh: 1: tsx: not found

@@ -1,0 +1,2 @@
+PASS11independent expression fixtures and182exact binary64 Fraction encoding vectors; no production numeric outputs.
+PASS independent Fraction full-output baseline and commit-pinned8byte resource-boundary fixture generated/replayed; registration separate.

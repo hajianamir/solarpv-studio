@@ -1,0 +1,312 @@
+{
+  "schemaVersion": "reference-resolution-receipt-v1",
+  "sessionDate": "2026-11-03",
+  "clockQualification": "Runtime timestamps differ from session date;preserved verbatim,not trusted civil date",
+  "head": "7fac7ec064b7c5a769f463b548f4209d588d70a5",
+  "branch": "arena/dac8b35f-solarpv-studio",
+  "workingTreeQualification": "Inherited and new uncommitted work;HEAD alone does not identify tested tree",
+  "releaseApproval": false,
+  "independentAcceptance": false,
+  "files": {
+    "docs/audit/APPLIED-RESEARCH-GATE.json": {
+      "sha256": "070a4acedada1ff6c7b50b05187c4c123d4c2c753a748efeac5eddb7c635c1b7",
+      "bytes": 3671
+    },
+    "docs/audit/B1-B3-GATE.json": {
+      "sha256": "6711b46121e933cb51939058412d728f96e0ac08f54ac6825f276e060768c83b",
+      "bytes": 4431
+    },
+    "docs/audit/D1-D3-GATE.json": {
+      "sha256": "9ed9f290e077c93ef5c633eb20592cbe8083092a25420fc63c624ad5bf602e98",
+      "bytes": 4565
+    },
+    "docs/audit/REFERENCE-MODELS-GATE.json": {
+      "sha256": "45bad93134a0856fc542025378d89200a2416b2d7e8b18d83b781ca84d374211",
+      "bytes": 11475
+    },
+    "docs/audit/external-acceptance-handoff.md": {
+      "sha256": "1bea3d349ad266884166734b767c7278f0c7b6d6674aefc9200a3367ca138ec0",
+      "bytes": 7806
+    },
+    "docs/audit/reference-resolution-evidence/before-audit-reports.json": {
+      "sha256": "1c42cc5dd8351c4b650e9c9aebe05a089de3506fc217a999a3b9731bb3108977",
+      "bytes": 46687
+    },
+    "docs/audit/reference-resolution-evidence/build.txt": {
+      "sha256": "433057fed204d8a0234b2e51bc9e2afa3f8d47aacdaa98924bbe355dc9d280e5",
+      "bytes": 11774
+    },
+    "docs/audit/reference-resolution-evidence/core.txt": {
+      "sha256": "ed0b18b157fe12bc1a0b599bbf118e12df183186c4313b281196b024922e734e",
+      "bytes": 76978
+    },
+    "docs/audit/reference-resolution-evidence/coverage.txt": {
+      "sha256": "8758b54ebea5e8695811e39ed7a5b4973f3c0148fa4474245159071713b8d474",
+      "bytes": 80692
+    },
+    "docs/audit/reference-resolution-evidence/field-pilot-admissibility.json": {
+      "sha256": "4c3508f1693fca7f6e918f60b3ee91e95991304dbf270c69ff1ab77c1a5055c0",
+      "bytes": 2194
+    },
+    "docs/audit/reference-resolution-evidence/field-pilot-replay.json": {
+      "sha256": "4c3508f1693fca7f6e918f60b3ee91e95991304dbf270c69ff1ab77c1a5055c0",
+      "bytes": 2194
+    },
+    "docs/audit/reference-resolution-evidence/gates-after-references/A1-D3-REMAINING-GATE.json": {
+      "sha256": "aae9162b8a508d9d94c1fe7f608d45ba897d16e6628c9e2ffa4dd2ddab30f685",
+      "bytes": 6767
+    },
+    "docs/audit/reference-resolution-evidence/gates-after-references/D1-D3-GATE.json": {
+      "sha256": "a9ab84737194dc99c6cacd89ac75b3a7fd4f8fca2a0b0f4bfa51aac1a3b4426d",
+      "bytes": 4565
+    },
+    "docs/audit/reference-resolution-evidence/gates-after-references/REFERENCE-MODELS-GATE.json": {
+      "sha256": "3dd20c34ff637c167162dd885b0603435cf5de2c7255df6b2034af1604849285",
+      "bytes": 11475
+    },
+    "docs/audit/reference-resolution-evidence/gates-after-science-b/A1-A3-GATE.json": {
+      "sha256": "e144b44552f5d3a06b811dac9a021344acc87abe492b1714ffe626047ce8c2c7",
+      "bytes": 7011
+    },
+    "docs/audit/reference-resolution-evidence/gates-after-science-b/B1-B3-GATE.json": {
+      "sha256": "22331abefd0bbf49666f9882ea3a1ad7c73a3fba05b43d94c6a6ea3735c6718a",
+      "bytes": 4431
+    },
+    "docs/audit/reference-resolution-evidence/gates-after-science-b/F0-F1-GATE.json": {
+      "sha256": "00eda58f585afad7e0f4ed04f530ae1f85f5763c71f33e80f5db85050e89cf6a",
+      "bytes": 11724
+    },
+    "docs/audit/reference-resolution-evidence/gates-after-science-b/UQ-001-GATE.json": {
+      "sha256": "198e00d80df2e2b9ffb8cc19c837074bedf29ed1c998eda888298166d73bb0ff",
+      "bytes": 1232
+    },
+    "docs/audit/reference-resolution-evidence/gates-after-science-b/UQ-002-GATE.json": {
+      "sha256": "91f0ffeeb60d375040b3ab4be186364022acf1ecf2a7d7780dc045dd34c48bb3",
+      "bytes": 1090
+    },
+    "docs/audit/reference-resolution-evidence/gates-after-science-b/UQ-003-GATE.json": {
+      "sha256": "8818a64ac597b194ff31cb494824b32bec4d42f0706e8dd1c0352fea382d8c14",
+      "bytes": 1508
+    },
+    "docs/audit/reference-resolution-evidence/gates-after-science-b/UQ-004-E2E.json": {
+      "sha256": "94989a097596258548a13643b1eda2f9cc07b0e31dc277acadb669bb1a0a21fa",
+      "bytes": 792
+    },
+    "docs/audit/reference-resolution-evidence/gates-after-science-b/UQ-004-GATE.json": {
+      "sha256": "1c6926ade1253364e1b20d837531e29a43b97821a38fa92278d6f4457acb6234",
+      "bytes": 3019
+    },
+    "docs/audit/reference-resolution-evidence/gates-after-science-b/UQ-005-GATE.json": {
+      "sha256": "47a9459b4c587bb967806e4c0b25aa86a91569d8bbb951493b2d7cad37732476",
+      "bytes": 3086
+    },
+    "docs/audit/reference-resolution-evidence/historical-before/A1-A3-GATE.json": {
+      "sha256": "d7d6ee6bbae648071b5b9ebc12b0f85978ef632738ad3269e5c87f57a99557c1",
+      "bytes": 6993
+    },
+    "docs/audit/reference-resolution-evidence/historical-before/A1-D3-REMAINING-GATE.json": {
+      "sha256": "a3eaf405cfc16fc01b15f466fd34dc7128b30c028435b5d21226ac924ea0d4d9",
+      "bytes": 6767
+    },
+    "docs/audit/reference-resolution-evidence/historical-before/APPLIED-RESEARCH-GATE.json": {
+      "sha256": "ed08d628201783cfcfa04c3323709234c16308785ec311ae0739dc1b2f043ba0",
+      "bytes": 3653
+    },
+    "docs/audit/reference-resolution-evidence/historical-before/B1-B3-GATE.json": {
+      "sha256": "95695f96f9a9557de618e9bcc077f1cc969210321fa07b74bd84ab95bd10c32d",
+      "bytes": 4395
+    },
+    "docs/audit/reference-resolution-evidence/historical-before/C1-C3-KERNEL-GATE.json": {
+      "sha256": "210746d117719ef2221bfd00b6dc8ed3a60b39b2740077677bc1dec439434d0b",
+      "bytes": 3111
+    },
+    "docs/audit/reference-resolution-evidence/historical-before/D1-D3-GATE.json": {
+      "sha256": "fafa6098ac05c49db83000622175c0c02b5d9a2f3cd188a91470d376b2290b38",
+      "bytes": 4529
+    },
+    "docs/audit/reference-resolution-evidence/historical-before/F0-F1-GATE.json": {
+      "sha256": "d8915396017bc480151da71fc16ac9d68c62ed6a64f00b26b01c5f9e1c05c646",
+      "bytes": 11706
+    },
+    "docs/audit/reference-resolution-evidence/historical-before/REFERENCE-MODELS-GATE.json": {
+      "sha256": "d6b45d59566c878828d0b671472f674071c684ce70916438e9245de89a5932d8",
+      "bytes": 11457
+    },
+    "docs/audit/reference-resolution-evidence/historical-before/UQ-001-GATE.json": {
+      "sha256": "3caa9a812ab7604ef5fe67fe3bc0f2f5793064df3936b71744e27c585db7a939",
+      "bytes": 1232
+    },
+    "docs/audit/reference-resolution-evidence/historical-before/UQ-002-GATE.json": {
+      "sha256": "fcb642e9f6bc25a67d39a3fa841968f15be530abf60c7c50a89f53d1f2dd58cc",
+      "bytes": 1090
+    },
+    "docs/audit/reference-resolution-evidence/historical-before/UQ-003-GATE.json": {
+      "sha256": "121f4a54c471457829370c6ff917345ccb1e70d72c211c1a3a7921cab37075d7",
+      "bytes": 1508
+    },
+    "docs/audit/reference-resolution-evidence/historical-before/UQ-004-E2E.json": {
+      "sha256": "3a9301c791a6a13ecd1d86281cbfb08e66980c6a584c2a9d2b1a099531de2fcd",
+      "bytes": 792
+    },
+    "docs/audit/reference-resolution-evidence/historical-before/UQ-004-GATE.json": {
+      "sha256": "ac3018ce86689414a68885ecabbd8a7cabf34e9af4e9223d5178908b4420b1dd",
+      "bytes": 3019
+    },
+    "docs/audit/reference-resolution-evidence/historical-before/UQ-005-GATE.json": {
+      "sha256": "d59b0b0627e7bf17b22a5c90329fb958984807c006f5f1b035a75c9b6d729d38",
+      "bytes": 3086
+    },
+    "docs/audit/reference-resolution-evidence/historical-before-index.json": {
+      "sha256": "ed03fa48cc9f93a380427767b5ed6c6fc27cd2356a27bad148b1b02f35ca6889",
+      "bytes": 4641
+    },
+    "docs/audit/reference-resolution-evidence/isolated-exact-dependencies.json": {
+      "sha256": "0463986281a50f4be302addd1ac7a305cd5d3b751ee4ef9f21ca485ecff97ec6",
+      "bytes": 7037
+    },
+    "docs/audit/reference-resolution-evidence/isolated-reference-tests.txt": {
+      "sha256": "cb32f3cb2415869af4e5d89369bc263f6d905edccea9c264f20732b6ba2a79ca",
+      "bytes": 47976
+    },
+    "docs/audit/reference-resolution-evidence/lint.txt": {
+      "sha256": "9ccd8b6ea8d0b16f068a227c0c056bcef50dcac69dfc2f7ab116e53b828a69c8",
+      "bytes": 10416
+    },
+    "docs/audit/reference-resolution-evidence/reference-examples-replay.txt": {
+      "sha256": "f9290f2172985a1a569afa7af1db2556c865992c56868494151b6727066e7176",
+      "bytes": 89
+    },
+    "docs/audit/reference-resolution-evidence/reference-freeze.txt": {
+      "sha256": "9199694e74c2a006e270bc224edc44e7636973c33fefba44dbba2b59c1ab7713",
+      "bytes": 3540
+    },
+    "docs/audit/reference-resolution-evidence/reference-install.txt": {
+      "sha256": "a62f699b857379f364a4cd1be5b0cc7bff587f5667f55f95fb35e2bd62915ab6",
+      "bytes": 43118
+    },
+    "docs/audit/reference-resolution-evidence/reference-pip-check.txt": {
+      "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+      "bytes": 30
+    },
+    "docs/audit/reference-resolution-evidence/runtime-identity.json": {
+      "sha256": "0073b9b29ce7c3cb6d7feb8be165c6931f9959e720e451b26e1463923b35dfba",
+      "bytes": 536
+    },
+    "docs/audit/reference-resolution-evidence/sam-freeze.txt": {
+      "sha256": "2d5196f02a9adce39569194b3336f7d0d79997d8e9267d7e95cf4ccb0595f53a",
+      "bytes": 18
+    },
+    "docs/audit/reference-resolution-evidence/sam-install.txt": {
+      "sha256": "f7f391f5f3782d2fb15588df04f0882ec3e1ba4148e5c314f58d671466d26fe3",
+      "bytes": 349
+    },
+    "docs/audit/reference-resolution-evidence/sam-source-research.json": {
+      "sha256": "4b21b6e7d3e42712c2a6957f30da9820c228076f8596e5b15b6974a1891a9ad0",
+      "bytes": 519
+    },
+    "docs/audit/reference-resolution-evidence/sam-ssc-comparison-attempt1.txt": {
+      "sha256": "1f0dc264900adb08a9bb8c3c38184c53b10afdf4541e42e22f99f91ae9de116a",
+      "bytes": 312
+    },
+    "docs/audit/reference-resolution-evidence/sam-ssc-comparison.json": {
+      "sha256": "e6595b7935f6bc3c50ee8935fa8233586447ba05ac6d4cee1917d1f89c3dda92",
+      "bytes": 512514
+    },
+    "docs/audit/reference-resolution-evidence/sam-ssc-comparison.txt": {
+      "sha256": "3f4b7d6b056efd0af096623523f5b5e007abd400ac6da73c5366cd5bb7bda784",
+      "bytes": 195
+    },
+    "docs/audit/reference-resolution-evidence/smoke.txt": {
+      "sha256": "e06958d7b94b97230eb830dced7af1e0c798fde5f1ce909641c208db77f9f66e",
+      "bytes": 2433
+    },
+    "docs/audit/reference-resolution-evidence/verify-applied-attempt1.json": {
+      "sha256": "a1b8a65e21ce1a5a067f4d85752129424c58a59894a33fae2d9d770e3e210fbd",
+      "bytes": 581
+    },
+    "docs/audit/reference-resolution-evidence/verify-applied-attempt1.txt": {
+      "sha256": "6d34e6adf2343498067fdd2559a632e1eab38334fe220703dce23e294b4033a5",
+      "bytes": 521
+    },
+    "docs/audit/reference-resolution-evidence/verify-references-attempt1.json": {
+      "sha256": "67a01099bcb13b2dd4132d85711b56f253c9aa363253abafdb36b988cd50d954",
+      "bytes": 587
+    },
+    "docs/audit/reference-resolution-evidence/verify-references-attempt1.txt": {
+      "sha256": "4287cc3057cc6d67c3c8f2554f2953d2a92a6b6d8b8be2b30b229b9a0e7f3a9d",
+      "bytes": 648
+    },
+    "docs/audit/reference-resolution-evidence/verify-science-b-attempt1.json": {
+      "sha256": "888e6bfd1e80e6c728db610f889a305a905e6f77aae06e9233e75f484ee46bac",
+      "bytes": 585
+    },
+    "docs/audit/reference-resolution-evidence/verify-science-b-attempt1.txt": {
+      "sha256": "259ee2289f3c440dc11bb0cfb80525a5e864231be386107f325e29904bb00dce",
+      "bytes": 487
+    },
+    "docs/audit/reference-resolution-evidence/verify-science-d-attempt1.json": {
+      "sha256": "8c69324d2b83c25af61843758a476265d7b51ce8a79ba7f45a9971c4b46e6f31",
+      "bytes": 585
+    },
+    "docs/audit/reference-resolution-evidence/verify-science-d-attempt1.txt": {
+      "sha256": "ad316da55eed528c098aa66b10b44f0c0be148777f71014add78a6a43b2b0cd0",
+      "bytes": 549
+    },
+    "docs/audit/reference-resolution-evidence/wrong-environment-negative.txt": {
+      "sha256": "77cabbb1044dcb2b45e8625f794af04ffabc6346cec08c3aa046c170fe8f277d",
+      "bytes": 12312
+    },
+    "docs/audit/reference-runtime-resolution-plan.md": {
+      "sha256": "5764853b5489eddf4aaecba45c56eef8fe55526c1ce16ede9e7609678110f437",
+      "bytes": 2357
+    },
+    "docs/audit/reference-runtime-resolution-results.md": {
+      "sha256": "e8a5184b9235e4d5efc3d2dd4868fc05d15aea2b797016b6a80d1aebba8739c4",
+      "bytes": 6919
+    },
+    "docs/reference-data/field-pilot/LICENSE.txt": {
+      "sha256": "a06e6ee37c2970c4c6d47e699555b07a14a460d9b6d01f96c7b93ad07585f55f",
+      "bytes": 1164
+    },
+    "docs/reference-data/field-pilot/README.md": {
+      "sha256": "f74b8511627eb737ff5174df1d4042d0f223eb8cd27a0a879c5b62240cbed91e",
+      "bytes": 1946
+    },
+    "docs/reference-data/field-pilot/manifest.json": {
+      "sha256": "292789dd065e56ef1002682a0216c8924e3bde6d82856005e3689f81a2cb6e72",
+      "bytes": 3079
+    },
+    "docs/reference-data/field-pilot/rsf-ii.csv": {
+      "sha256": "8b84d2ba34b3b8fb8c30b8be03b112c4584b72a32fa27aa2aa51c2c317bbb86c",
+      "bytes": 47921
+    },
+    "docs/reference-data/field-pilot/rsf-source-example.py": {
+      "sha256": "c0830d508150406339f2957e23ef6eaac71e240f7af76636ae947101f18023b7",
+      "bytes": 3332
+    },
+    "docs/reference-data/field-pilot/serf-source-example.py": {
+      "sha256": "fa939e79d1d0f9115d12ee45621f6cf3bff9b55104bf7a9289b908b37ab6a6e1",
+      "bytes": 3407
+    },
+    "docs/reference-data/field-pilot/serf-west-15min.csv": {
+      "sha256": "1a5f64d62fe09aa4056ca75da70b642e62ed3c4825d1935ccdb717abb27317da",
+      "bytes": 68120
+    },
+    "scripts/acquire-field-pilot.py": {
+      "sha256": "d41f5fe1f9e3a2ba9e8ab3342868571af7e7cde0becde27b78e7b1d8a877d241",
+      "bytes": 3170
+    },
+    "scripts/run-reference-resolution.py": {
+      "sha256": "adbd4874434f51daa130583cfdbcd61de95358037ff9edbd8830f2031eb6693f",
+      "bytes": 2667
+    },
+    "scripts/test-sam-ssc-comparison.py": {
+      "sha256": "d20eb702d382514c6773c501b92c99db2a9627d68d7104fcf5ac5cf69ffcb95e",
+      "bytes": 6661
+    },
+    "scripts/verify-reference-environments.py": {
+      "sha256": "0863913478f4a4d987f8c5b81684e0d00bc91a883694d26d300b172001703ed5",
+      "bytes": 2526
+    }
+  }
+}

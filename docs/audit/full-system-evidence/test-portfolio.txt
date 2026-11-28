@@ -1,0 +1,6 @@
+
+> solarpv-studio@1.0.3 test:portfolio
+> tsx scripts/test-portfolio.ts
+
+PASS SDK real hybrid sizing job
+PASS A1–A3 actual Python/API: strict request/result/tamper validation, flags/auth, immutable requests, F1 context/coverage/boundary adapters and blocked research adoption

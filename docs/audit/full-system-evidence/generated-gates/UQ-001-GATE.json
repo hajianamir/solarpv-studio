@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "feature-gate-v1",
+  "feature": "UQ-001",
+  "testedAt": "2026-11-28T20:50:53.887Z",
+  "baseHead": "7fac7ec064b7c5a769f463b548f4209d588d70a5",
+  "workingTreeChangesIncluded": true,
+  "status": "ready-for-review",
+  "scope": "Opt-in pure quantile adapter only; not product release or field validation.",
+  "featureFlag": "uq_explicit_quantiles_v1: enabled per request only; existing product unchanged",
+  "researchAdoption": "Not introduced; existing gates unchanged",
+  "checks": [
+    {
+      "command": "npm run test:uq:contract",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "command": "npx tsx scripts/test-energy-uncertainty-review.ts",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "command": "npm run test:operational:energy",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "command": "npm test",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "command": "npm run lint:types",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null,
+      "error": null
+    }
+  ]
+}

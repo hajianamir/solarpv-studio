@@ -1,0 +1,45 @@
+Sensitivity witness: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#00fe70d22055 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#00fe70d22055
+Sensitivity witness: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#28ea89eb5d56 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#28ea89eb5d56
+Sensitivity witness: src/engine/singleDiodeModel.ts#evaluateLegacyDiodeResidual#2df9c064126c (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#evaluateLegacyDiodeResidual: src/engine/singleDiodeModel.ts#evaluateLegacyDiodeResidual#2df9c064126c
+Sensitivity witness: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#46000d87cca0 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#46000d87cca0
+Sensitivity witness: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#47c199e11687 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#47c199e11687
+Sensitivity witness: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#5308c1724c43 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#5308c1724c43
+Sensitivity witness: src/engine/singleDiodeModel.ts#evaluateLegacyDiodeResidual#592869b750e4 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#evaluateLegacyDiodeResidual: src/engine/singleDiodeModel.ts#evaluateLegacyDiodeResidual#592869b750e4
+Sensitivity witness: src/engine/singleDiodeModel.ts#evaluateLegacyDiodeResidual#59b285203e86 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#evaluateLegacyDiodeResidual: src/engine/singleDiodeModel.ts#evaluateLegacyDiodeResidual#59b285203e86
+Sensitivity witness: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#75a1a9117fe5 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#75a1a9117fe5
+Sensitivity witness: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#79d482ac3fc4 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#79d482ac3fc4
+Sensitivity witness: src/engine/singleDiodeModel.ts#evaluateLegacyDiodeAxis#839945bc742d (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#evaluateLegacyDiodeAxis: src/engine/singleDiodeModel.ts#evaluateLegacyDiodeAxis#839945bc742d
+Sensitivity witness: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#84e234346a56 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#84e234346a56
+Sensitivity witness: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#891f561b0837 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#891f561b0837
+Sensitivity witness: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#985430bdd8f3 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#985430bdd8f3
+Sensitivity witness: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#a90b7766d1bb (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#a90b7766d1bb
+Sensitivity witness: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#b6b8ab03dd8a (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#b6b8ab03dd8a
+Sensitivity witness: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#c136c88bf309 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve: src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#c136c88bf309
+Sensitivity witness: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#c2b97f68cb55 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#c2b97f68cb55
+Sensitivity witness: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#d1b7be7834d8 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#d1b7be7834d8
+Sensitivity witness: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#d6f10d2dc8e5 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#d6f10d2dc8e5
+Sensitivity witness: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#e95883140c65 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#e95883140c65
+Sensitivity witness: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#fbc3a4912395 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis: src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#fbc3a4912395
+PASS22 independent baselines/exact-node visits/output-sensitive mutations form02-extracted-. Unregistered/stale historical drafts are not coverage.

@@ -1,0 +1,6 @@
+KILLED Polar constant guard restored
+KILLED ENU handedness reversed
+KILLED Unsafe string clamp restored
+KILLED Separate financial value restored
+KILLED Solar equation-of-time biased
+PASS focused mutation gate: baseline and equivalent control pass; 5/5 targeted mutants killed. Not a whole-engine mutation score.

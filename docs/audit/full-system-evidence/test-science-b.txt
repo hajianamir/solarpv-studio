@@ -1,0 +1,6 @@
+
+> solarpv-studio@1.0.3 test:science-b
+> tsx scripts/test-science-b.ts
+
+PASS B3 SDK real HTTP
+PASS B1/B2/B3 actual Python/API, independent ledger/tamper, auth, separate flags/rollback, immutable plans and SDK research boundary

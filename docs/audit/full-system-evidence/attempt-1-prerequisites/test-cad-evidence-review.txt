@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 test:cad:evidence-review
+> tsx scripts/test-cad-evidence-review.ts
+
+sh: 1: tsx: not found

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#d6f10d2dc8e5",
+  "productionExport": "solveLegacyDiodeAxis",
+  "independentOfImplementation": true,
+  "inputs": [
+    {
+      "iph": 1e-100,
+      "i0": 1,
+      "rs": 0,
+      "rsh": 1e+100,
+      "aActual": 1
+    },
+    "voltage",
+    0,
+    0,
+    650,
+    1e-130
+  ],
+  "tolerances": {
+    "absolute": 0,
+    "relative": 0
+  },
+  "referenceSource": {
+    "title": "Independent Decimal monotone circuit budget proof",
+    "url": "https://docs.python.org/3/library/decimal.html",
+    "version": "Decimal precision300",
+    "locator": "expm1(v)>=v for v>=0;128bisection lower bound; synthetic solver error contract"
+  },
+  "independentCalculation": "Independent M02 rebuild oracles; no application numeric outputs or imports.\nPinned pvlib0.13.1/SciPy1.17.1; Python math/Decimal binary-input arithmetic.\nSource extractor metadata supplies occurrence identities only. Synthetic solver,\nvoltage and angular components are NOT field/product/conformity validation.\nExpected policy strings/object shape are API contract assertions, not physics.\nRun from repository root. --check byte-replays files; --helpers adds extraction\nreferences after detector metadata is saved. Registration is separate.\n Fresh SciPy/math scalar or full-output reference. Synthetic linear limit F(v)=1-v has underflowed diode term, not product significance. Initialization bracket[0,2**128] reaches1V on exactly128thmidpoint;0to1 initializer exhausts127. Lower bracket[1,2],tolerance.1 returns1; flo0to1 forces interior1.0625. Exact root expectations use zero tolerance.",
+  "expectedError": {
+    "name": "RangeError",
+    "message": "Legacy diode root did not converge"
+  },
+  "independentErrorJustification": "Independent Decimal precision300: root of1e-100-expm1(v)-v/1e100 lies between0andIph. After128bisections,midpoint>=650/2**128; expm1(v)>=v implies residual magnitude>=minimumMid-Iph>1e-130. Endpoints cannot pass either. Thus128steps must exhaust. Error type/message are the declared API budget contract, not a physical target."
+}

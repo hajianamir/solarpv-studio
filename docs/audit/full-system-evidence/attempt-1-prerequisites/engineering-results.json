@@ -1,0 +1,114 @@
+[
+  {
+    "command": "npm run test:phase1",
+    "started": "2026-11-28T20:36:08.122587+00:00",
+    "seconds": 1.47,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-phase1.txt"
+  },
+  {
+    "command": "npm run test:phase2",
+    "started": "2026-11-28T20:36:09.592191+00:00",
+    "seconds": 0.17,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-phase2.txt"
+  },
+  {
+    "command": "npm run test:phase3",
+    "started": "2026-11-28T20:36:09.760600+00:00",
+    "seconds": 0.22,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-phase3.txt"
+  },
+  {
+    "command": "npm run test:physical:api",
+    "started": "2026-11-28T20:36:09.984124+00:00",
+    "seconds": 0.22,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-physical-api.txt"
+  },
+  {
+    "command": "npm run test:operational:energy",
+    "started": "2026-11-28T20:36:10.199986+00:00",
+    "seconds": 0.27,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-operational-energy.txt"
+  },
+  {
+    "command": "npm run test:operational:study",
+    "started": "2026-11-28T20:36:10.473114+00:00",
+    "seconds": 0.22,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-operational-study.txt"
+  },
+  {
+    "command": "npm run test:operating:dispatch",
+    "started": "2026-11-28T20:36:10.695728+00:00",
+    "seconds": 0.27,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-operating-dispatch.txt"
+  },
+  {
+    "command": "npm run test:pump:duty",
+    "started": "2026-11-28T20:36:10.963570+00:00",
+    "seconds": 0.18,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-pump-duty.txt"
+  },
+  {
+    "command": "npm run test:uq:contract",
+    "started": "2026-11-28T20:36:11.141915+00:00",
+    "seconds": 0.17,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-uq-contract.txt"
+  },
+  {
+    "command": "npm run test:uq:metrics",
+    "started": "2026-11-28T20:36:11.313574+00:00",
+    "seconds": 0.18,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-uq-metrics.txt"
+  },
+  {
+    "command": "npm run test:uq:worker",
+    "started": "2026-11-28T20:36:11.490138+00:00",
+    "seconds": 0.17,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-uq-worker.txt"
+  },
+  {
+    "command": "npm run test:uq:archive",
+    "started": "2026-11-28T20:36:11.665012+00:00",
+    "seconds": 0.17,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-uq-archive.txt"
+  },
+  {
+    "command": "npm run test:cad:audit",
+    "started": "2026-11-28T20:36:11.831650+00:00",
+    "seconds": 0.17,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-cad-audit.txt"
+  },
+  {
+    "command": "npm run test:cad:evidence-review",
+    "started": "2026-11-28T20:36:11.997546+00:00",
+    "seconds": 0.12,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-cad-evidence-review.txt"
+  }
+]

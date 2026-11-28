@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 verify:references
+> tsx scripts/verify-reference-models.ts
+
+sh: 1: tsx: not found

@@ -1,0 +1,64 @@
+{
+  "sourceCommit": "028b31afadcb8bc8f4b7d6962a743a1a902fd6b7",
+  "filesVerified": 5,
+  "datasets": {
+    "serf-west-15min.csv": {
+      "rows": 480,
+      "firstTimestamp": "2022-01-02 00:01:00",
+      "lastTimestamp": "2022-01-06 23:46:00",
+      "columns": [
+        "",
+        "ac_current__779",
+        "ac_power__773",
+        "ac_volts__778",
+        "ambient_temp__780",
+        "das_temperature__785",
+        "dc_neg_current__777",
+        "dc_neg_voltage__776",
+        "dc_pos_current__775",
+        "dc_pos_voltage__774",
+        "dc_power__772",
+        "inveter_temp__784",
+        "module_temp_1__781",
+        "module_temp_2__782",
+        "module_temp_3__783",
+        "poa_irradiance__771"
+      ],
+      "timezoneDeclaredInCsv": false,
+      "intervalBoundaryDeclaredInCsv": false
+    },
+    "rsf-ii.csv": {
+      "rows": 480,
+      "firstTimestamp": "1/2/2022 0:00",
+      "lastTimestamp": "1/6/2022 23:45",
+      "columns": [
+        "",
+        "ac_power_kw_1137",
+        "ambient_temp__1053",
+        "inv2_ac_power_w__1047",
+        "inv2_dc_current__1049",
+        "inv2_dc_power__1135",
+        "inv2_dc_voltage__1048",
+        "inv2_temp__1050",
+        "module_temp__1056",
+        "poa_irradiance__1055",
+        "poa_irradiance_refcell__1054",
+        "refcell_temp__1052",
+        "wind_speed__1051"
+      ],
+      "timezoneDeclaredInCsv": false,
+      "intervalBoundaryDeclaredInCsv": false
+    }
+  },
+  "status": "CANDIDATE_ACQUIRED_NOT_ADMISSIBLE_FOR_FIELD_ACCEPTANCE",
+  "missing": [
+    "Original sensor calibration certificates,uncertainty and applicability dates",
+    "Authoritative timezone,interval labeling and clock synchronization",
+    "Exact equipment/configuration,measured module-vs-cell temperature and meter boundary mapping",
+    "QC/exclusion protocol and representative held-out operating coverage",
+    "Predeclared qualified acceptance thresholds and independent operator/reviewer"
+  ],
+  "modelAccuracyStatisticsProduced": false,
+  "reason": "Do not score model accuracy using guessed time alignment or cell/module and equipment boundaries. Five January days cannot establish annual/seasonal accuracy.",
+  "automaticAdoption": false
+}

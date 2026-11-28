@@ -1,0 +1,16 @@
+
+> solarpv-studio@1.0.3 test:phase1
+> tsx scripts/test-phase1-boundaries.ts
+
+Phase 1 boundary unit regressions passed (synthetic arithmetic, not model validation).
+PASS explicit azimuth, rating-basis/readiness, persistence, per-channel overload and unsupported economic/bifacial contracts.
+PASS ratio/nameplate, invalid input, unknown 65/90A and screening PR denominator/gain regressions.
+/home/user/solarpv-studio/scripts/historical-source.ts:12
+    throw new Error(`HISTORY_PREREQUISITE: exact baseline ${revision} and path are required for this comparison (shallow=${shallow}). No assertion was skipped. From the repository root, fetch trusted origin history: git fetch --unshallow origin (shallow clone), or git fetch origin main (full clone). Then rerun the original command. CI checkout must use fetch-depth: 0. If the object/path is still unavailable, restore the declared baseline; do not substitute HEAD.`);
+          ^
+
+Error: HISTORY_PREREQUISITE: exact baseline 0c4d7cadc7db6001459ea36fdf9a3d1403179a71 and path are required for this comparison (shallow=true). No assertion was skipped. From the repository root, fetch trusted origin history: git fetch --unshallow origin (shallow clone), or git fetch origin main (full clone). Then rerun the original command. CI checkout must use fetch-depth: 0. If the object/path is still unavailable, restore the declared baseline; do not substitute HEAD.
+    at historicalSource (/home/user/solarpv-studio/scripts/historical-source.ts:12:11)
+    at <anonymous> (/home/user/solarpv-studio/scripts/test-phase1-boundaries.ts:83:15)
+
+Node.js v22.22.3

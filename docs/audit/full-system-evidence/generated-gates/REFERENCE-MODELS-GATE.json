@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "reference-models-gate-v1",
+  "runtimeTimestamp": "2026-11-28T20:37:43.348Z",
+  "softwareStatus": "blocked",
+  "reason": "PVLIB_REFERENCE_PYTHON must name an explicitly installed separate optional environment",
+  "allRemainingItemsCompleted": false,
+  "checks": [],
+  "fileSha256": {}
+}

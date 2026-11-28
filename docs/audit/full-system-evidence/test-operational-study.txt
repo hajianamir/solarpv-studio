@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 test:operational:study
+> tsx scripts/test-operational-study.ts
+
+PASS operational archive roundtrip, replay, evidence/receipt/context/descriptor tampering, optional metadata, reference schema

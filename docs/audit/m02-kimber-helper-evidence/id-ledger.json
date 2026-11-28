@@ -1,0 +1,225 @@
+{
+  "nestedMappings": [
+    {
+      "old": {
+        "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries.rainUnits#5ef937f2611a",
+        "sourceFile": "src/engine/reference/kimberSeries.ts",
+        "functionName": "rainUnits",
+        "ownerPath": "calculateKimberSeries.rainUnits",
+        "expression": "literal:bits.setFloat64(0,value)",
+        "nodeStart": 2737,
+        "nodeEnd": 2738
+      },
+      "new": {
+        "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#488c84e9bb8c",
+        "sourceFile": "src/engine/reference/kimberSeries.ts",
+        "functionName": "calculateKimberRainUnits",
+        "ownerPath": "calculateKimberRainUnits",
+        "expression": "literal:bits.setFloat64(0,value)",
+        "nodeStart": 1150,
+        "nodeEnd": 1151
+      },
+      "status": "REPLACED_AND_EXECUTED"
+    },
+    {
+      "old": {
+        "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries.rainUnits#e98963c4bcdb",
+        "sourceFile": "src/engine/reference/kimberSeries.ts",
+        "functionName": "rainUnits",
+        "ownerPath": "calculateKimberSeries.rainUnits",
+        "expression": "literal:bits.getBigUint64(0)",
+        "nodeStart": 2783,
+        "nodeEnd": 2784
+      },
+      "new": {
+        "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#44800a78eeb3",
+        "sourceFile": "src/engine/reference/kimberSeries.ts",
+        "functionName": "calculateKimberRainUnits",
+        "ownerPath": "calculateKimberRainUnits",
+        "expression": "literal:bits.getBigUint64(0)",
+        "nodeStart": 1194,
+        "nodeEnd": 1195
+      },
+      "status": "REPLACED_AND_EXECUTED"
+    },
+    {
+      "old": {
+        "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries.rainUnits#b58dc6d791f0",
+        "sourceFile": "src/engine/reference/kimberSeries.ts",
+        "functionName": "rainUnits",
+        "ownerPath": "calculateKimberSeries.rainUnits",
+        "expression": "word>>52n",
+        "nodeStart": 2816,
+        "nodeEnd": 2827
+      },
+      "new": {
+        "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#ee1bf18ca8ba",
+        "sourceFile": "src/engine/reference/kimberSeries.ts",
+        "functionName": "calculateKimberRainUnits",
+        "ownerPath": "calculateKimberRainUnits",
+        "expression": "word>>52n",
+        "nodeStart": 1225,
+        "nodeEnd": 1236
+      },
+      "status": "REPLACED_AND_EXECUTED"
+    },
+    {
+      "old": {
+        "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries.rainUnits#82fb7cadce1e",
+        "sourceFile": "src/engine/reference/kimberSeries.ts",
+        "functionName": "rainUnits",
+        "ownerPath": "calculateKimberSeries.rainUnits",
+        "expression": "(1n<<52n)-1n",
+        "nodeStart": 2869,
+        "nodeEnd": 2885
+      },
+      "new": {
+        "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#1898f23787e2",
+        "sourceFile": "src/engine/reference/kimberSeries.ts",
+        "functionName": "calculateKimberRainUnits",
+        "ownerPath": "calculateKimberRainUnits",
+        "expression": "(1n<<52n)-1n",
+        "nodeStart": 1276,
+        "nodeEnd": 1292
+      },
+      "status": "REPLACED_AND_EXECUTED"
+    },
+    {
+      "old": {
+        "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries.rainUnits#72ed76f61ec7",
+        "sourceFile": "src/engine/reference/kimberSeries.ts",
+        "functionName": "rainUnits",
+        "ownerPath": "calculateKimberSeries.rainUnits",
+        "expression": "1n<<52n",
+        "nodeStart": 2870,
+        "nodeEnd": 2879
+      },
+      "new": {
+        "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#e35d751c1b84",
+        "sourceFile": "src/engine/reference/kimberSeries.ts",
+        "functionName": "calculateKimberRainUnits",
+        "ownerPath": "calculateKimberRainUnits",
+        "expression": "1n<<52n",
+        "nodeStart": 1277,
+        "nodeEnd": 1286
+      },
+      "status": "REPLACED_AND_EXECUTED"
+    },
+    {
+      "old": {
+        "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries.rainUnits#9066ada5e189",
+        "sourceFile": "src/engine/reference/kimberSeries.ts",
+        "functionName": "rainUnits",
+        "ownerPath": "calculateKimberSeries.rainUnits",
+        "expression": "exponent===0?fraction:((1n<<52n)|fraction)<<BigInt(exponent-1)",
+        "nodeStart": 2899,
+        "nodeEnd": 2975
+      },
+      "new": {
+        "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#52b352abe6ef",
+        "sourceFile": "src/engine/reference/kimberSeries.ts",
+        "functionName": "calculateKimberRainUnits",
+        "ownerPath": "calculateKimberRainUnits",
+        "expression": "exponent===0?fraction:((1n<<52n)|fraction)<<BigInt(exponent-1)",
+        "nodeStart": 1304,
+        "nodeEnd": 1380
+      },
+      "status": "REPLACED_AND_EXECUTED"
+    },
+    {
+      "old": {
+        "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries.rainUnits#1ddc9fa62dc5",
+        "sourceFile": "src/engine/reference/kimberSeries.ts",
+        "functionName": "rainUnits",
+        "ownerPath": "calculateKimberSeries.rainUnits",
+        "expression": "1n<<52n",
+        "nodeStart": 2929,
+        "nodeEnd": 2938
+      },
+      "new": {
+        "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#29339f25c9b0",
+        "sourceFile": "src/engine/reference/kimberSeries.ts",
+        "functionName": "calculateKimberRainUnits",
+        "ownerPath": "calculateKimberRainUnits",
+        "expression": "1n<<52n",
+        "nodeStart": 1334,
+        "nodeEnd": 1343
+      },
+      "status": "REPLACED_AND_EXECUTED"
+    },
+    {
+      "old": {
+        "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries.rainUnits#e0448314061d",
+        "sourceFile": "src/engine/reference/kimberSeries.ts",
+        "functionName": "rainUnits",
+        "ownerPath": "calculateKimberSeries.rainUnits",
+        "expression": "exponent-1",
+        "nodeStart": 2962,
+        "nodeEnd": 2974
+      },
+      "new": {
+        "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#2f1cfe4d8e5f",
+        "sourceFile": "src/engine/reference/kimberSeries.ts",
+        "functionName": "calculateKimberRainUnits",
+        "ownerPath": "calculateKimberRainUnits",
+        "expression": "exponent-1",
+        "nodeStart": 1367,
+        "nodeEnd": 1379
+      },
+      "status": "REPLACED_AND_EXECUTED"
+    }
+  ],
+  "retiredRegistrations": [
+    {
+      "old": {
+        "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#09649da10da9",
+        "fixtureFile": "scripts/fixtures/physics/kimber-exact-09649da10da9.json",
+        "productionExport": "calculateKimberSeries",
+        "referenceTitle": "Exact binary-input Kimber policy using Python fractions",
+        "referenceUrl": "https://docs.python.org/3/library/fractions.html",
+        "referenceVersion": "Python3.11 Fraction.from_float; Kimber2006 policy",
+        "referenceLocator": "Fraction.from_float exact representation; right-closed rain window, strict threshold, positive grace per Kimber DOI10.1109/WCPEC.2006.279690; ADR-036 binary-input policy"
+      },
+      "new": {
+        "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#2bb6388fbbdc",
+        "sourceFile": "src/engine/reference/kimberSeries.ts",
+        "functionName": "calculateKimberSeries",
+        "ownerPath": "calculateKimberSeries",
+        "expression": "accumulatedRain+=calculateKimberRainUnits(step.rainfallMm!,bits)",
+        "nodeStart": 3426,
+        "nodeEnd": 3493
+      }
+    },
+    {
+      "old": {
+        "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#711d35820c98",
+        "fixtureFile": "scripts/fixtures/physics/kimber-exact-711d35820c98.json",
+        "productionExport": "calculateKimberSeries",
+        "referenceTitle": "Exact binary-input Kimber policy using Python fractions",
+        "referenceUrl": "https://docs.python.org/3/library/fractions.html",
+        "referenceVersion": "Python3.11 Fraction.from_float; Kimber2006 policy",
+        "referenceLocator": "Fraction.from_float exact representation; right-closed rain window, strict threshold, positive grace per Kimber DOI10.1109/WCPEC.2006.279690; ADR-036 binary-input policy"
+      },
+      "new": {
+        "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#2c3baf1e82ef",
+        "sourceFile": "src/engine/reference/kimberSeries.ts",
+        "functionName": "calculateKimberSeries",
+        "ownerPath": "calculateKimberSeries",
+        "expression": "accumulatedRain-=calculateKimberRainUnits(input.steps[left].rainfallMm!,bits)",
+        "nodeStart": 3572,
+        "nodeEnd": 3652
+      }
+    }
+  ],
+  "introducedParent": [
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#f7ed2f843a72",
+      "sourceFile": "src/engine/reference/kimberSeries.ts",
+      "functionName": "calculateKimberSeries",
+      "ownerPath": "calculateKimberSeries",
+      "expression": "calculateKimberRainUnits(p.cleaningThresholdMm,bits)",
+      "nodeStart": 3270,
+      "nodeEnd": 3323
+    }
+  ]
+}

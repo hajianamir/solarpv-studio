@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 test:study:workflow
+> tsx scripts/test-study-workflow.ts && tsx scripts/test-study-insights.ts && tsx scripts/test-study-explorer.ts && tsx scripts/test-study-balanced.ts && tsx scripts/test-study-dc-cable.ts && tsx scripts/test-study-multi-mppt.ts && tsx scripts/test-study-reaudit.ts && tsx scripts/test-study-inverter-blocks.ts && tsx scripts/test-study-auxiliary-schedule.ts && tsx scripts/test-study-export-limit-schedule.ts && tsx scripts/test-study-measurements.ts && tsx scripts/test-measurement-comparison.ts && tsx scripts/test-measurement-periods.ts && tsx scripts/test-study-validation.ts && tsx scripts/test-validation-json-boundary.ts && tsx scripts/test-study-protocol.ts && tsx scripts/test-output-calibration-review.ts && tsx scripts/test-energy-uncertainty-review.ts && tsx scripts/test-field-evidence-review.ts && tsx scripts/test-study-review-30-40.ts && tsx scripts/test-study-contract-matrix.ts
+
+sh: 1: tsx: not found

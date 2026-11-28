@@ -1,0 +1,2131 @@
+{
+  "independentCalculation": "Independent M02 rebuild oracles; no application numeric outputs or imports.\nPinned pvlib0.13.1/SciPy1.17.1; Python math/Decimal binary-input arithmetic.\nSource extractor metadata supplies occurrence identities only. Synthetic solver,\nvoltage and angular components are NOT field/product/conformity validation.\nExpected policy strings/object shape are API contract assertions, not physics.\nRun from repository root. --check byte-replays files; --helpers adds extraction\nreferences after detector metadata is saved. Registration is separate.\n",
+  "mppt": [
+    {
+      "name": "voc_max:-0.00390625",
+      "inputs": [
+        {
+          "mpptRatingEvidence": {
+            "basis": "factored_array_isc",
+            "scope": "per_mppt",
+            "source": "SYNTHETIC component fixture, not manufacturer evidence",
+            "sourceDate": "2026-01-01",
+            "conditions": "Synthetic voltage/one-channel evaluation only",
+            "requiredMultiplier": 1.25,
+            "operatingCurrentAmps": 20,
+            "shortCircuitCurrentAmps": 25
+          },
+          "moduleVoc": 999.99609375,
+          "moduleVmp": 400.0,
+          "moduleIsc": 10,
+          "moduleImp": 9,
+          "modulePmp": 400,
+          "tempCoeffVocPct": -0.25,
+          "tempCoeffVmpPct": -0.25,
+          "tempCoeffPmpPct": -0.25,
+          "modulesPerString": 1,
+          "parallelStrings": 1,
+          "inverterVdcMax": 1000,
+          "inverterVmpptMin": 300,
+          "inverterVmpptMax": 900,
+          "inverterImppMaxPerMppt": 20,
+          "inverterIscMaxPerMppt": 25,
+          "inverterMpptChannels": 1,
+          "inverterCount": 1,
+          "inverterPnomAcKw": 5,
+          "ambientTempMinC": 25,
+          "ambientTempMaxC": 25,
+          "cellTempHotC": 25,
+          "stringsPerMpptAllocation": [
+            1
+          ]
+        }
+      ],
+      "expected": {
+        "electricalReadiness": {
+          "status": "screening_evidence_complete",
+          "conformity": null,
+          "legacyShortCircuitMultiplier": 1.25,
+          "reasons": []
+        },
+        "isVoltageFeasible": true,
+        "isCurrentFeasible": true,
+        "isCompliant": true,
+        "stringVocMaxColdV": 1000.0,
+        "stringVmpMinHotV": 400.0,
+        "stringVmpMaxColdV": 400.0,
+        "effectiveMpptChannels": 1,
+        "stringsPerMppt": 1,
+        "stringsPerMpptAllocation": [
+          1
+        ],
+        "isMpptAllocationAssumed": false,
+        "operatingCurrentAmps": 9,
+        "shortCircuitCurrentAmps": 12.5,
+        "currentSafetyMarginPct": 55,
+        "dcAcRatio": 0.08,
+        "singleInverterDcAcRatio": 0.08,
+        "blockingErrors": [],
+        "warnings": []
+      }
+    },
+    {
+      "name": "voc_max:0",
+      "inputs": [
+        {
+          "mpptRatingEvidence": {
+            "basis": "factored_array_isc",
+            "scope": "per_mppt",
+            "source": "SYNTHETIC component fixture, not manufacturer evidence",
+            "sourceDate": "2026-01-01",
+            "conditions": "Synthetic voltage/one-channel evaluation only",
+            "requiredMultiplier": 1.25,
+            "operatingCurrentAmps": 20,
+            "shortCircuitCurrentAmps": 25
+          },
+          "moduleVoc": 1000,
+          "moduleVmp": 400.0,
+          "moduleIsc": 10,
+          "moduleImp": 9,
+          "modulePmp": 400,
+          "tempCoeffVocPct": -0.25,
+          "tempCoeffVmpPct": -0.25,
+          "tempCoeffPmpPct": -0.25,
+          "modulesPerString": 1,
+          "parallelStrings": 1,
+          "inverterVdcMax": 1000,
+          "inverterVmpptMin": 300,
+          "inverterVmpptMax": 900,
+          "inverterImppMaxPerMppt": 20,
+          "inverterIscMaxPerMppt": 25,
+          "inverterMpptChannels": 1,
+          "inverterCount": 1,
+          "inverterPnomAcKw": 5,
+          "ambientTempMinC": 25,
+          "ambientTempMaxC": 25,
+          "cellTempHotC": 25,
+          "stringsPerMpptAllocation": [
+            1
+          ]
+        }
+      ],
+      "expected": {
+        "electricalReadiness": {
+          "status": "screening_evidence_complete",
+          "conformity": null,
+          "legacyShortCircuitMultiplier": 1.25,
+          "reasons": []
+        },
+        "isVoltageFeasible": true,
+        "isCurrentFeasible": true,
+        "isCompliant": true,
+        "stringVocMaxColdV": 1000.0,
+        "stringVmpMinHotV": 400.0,
+        "stringVmpMaxColdV": 400.0,
+        "effectiveMpptChannels": 1,
+        "stringsPerMppt": 1,
+        "stringsPerMpptAllocation": [
+          1
+        ],
+        "isMpptAllocationAssumed": false,
+        "operatingCurrentAmps": 9,
+        "shortCircuitCurrentAmps": 12.5,
+        "currentSafetyMarginPct": 55,
+        "dcAcRatio": 0.08,
+        "singleInverterDcAcRatio": 0.08,
+        "blockingErrors": [],
+        "warnings": []
+      }
+    },
+    {
+      "name": "voc_max:0.00390625",
+      "inputs": [
+        {
+          "mpptRatingEvidence": {
+            "basis": "factored_array_isc",
+            "scope": "per_mppt",
+            "source": "SYNTHETIC component fixture, not manufacturer evidence",
+            "sourceDate": "2026-01-01",
+            "conditions": "Synthetic voltage/one-channel evaluation only",
+            "requiredMultiplier": 1.25,
+            "operatingCurrentAmps": 20,
+            "shortCircuitCurrentAmps": 25
+          },
+          "moduleVoc": 1000.00390625,
+          "moduleVmp": 400.0,
+          "moduleIsc": 10,
+          "moduleImp": 9,
+          "modulePmp": 400,
+          "tempCoeffVocPct": -0.25,
+          "tempCoeffVmpPct": -0.25,
+          "tempCoeffPmpPct": -0.25,
+          "modulesPerString": 1,
+          "parallelStrings": 1,
+          "inverterVdcMax": 1000,
+          "inverterVmpptMin": 300,
+          "inverterVmpptMax": 900,
+          "inverterImppMaxPerMppt": 20,
+          "inverterIscMaxPerMppt": 25,
+          "inverterMpptChannels": 1,
+          "inverterCount": 1,
+          "inverterPnomAcKw": 5,
+          "ambientTempMinC": 25,
+          "ambientTempMaxC": 25,
+          "cellTempHotC": 25,
+          "stringsPerMpptAllocation": [
+            1
+          ]
+        }
+      ],
+      "expected": {
+        "electricalReadiness": {
+          "status": "screening_evidence_complete",
+          "conformity": null,
+          "legacyShortCircuitMultiplier": 1.25,
+          "reasons": []
+        },
+        "isVoltageFeasible": false,
+        "isCurrentFeasible": true,
+        "isCompliant": false,
+        "stringVocMaxColdV": 1000.0,
+        "stringVmpMinHotV": 400.0,
+        "stringVmpMaxColdV": 400.0,
+        "effectiveMpptChannels": 1,
+        "stringsPerMppt": 1,
+        "stringsPerMpptAllocation": [
+          1
+        ],
+        "isMpptAllocationAssumed": false,
+        "operatingCurrentAmps": 9,
+        "shortCircuitCurrentAmps": 12.5,
+        "currentSafetyMarginPct": 55,
+        "dcAcRatio": 0.08,
+        "singleInverterDcAcRatio": 0.08,
+        "blockingErrors": [
+          "String voltage out of bounds (display rounded; unrounded comparison governs): Voc_cold=1000V (max 1000V), Vmp_hot=400V (min 300V), Vmp_cold=400V (max 900V)"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "vmp_min:-0.00390625",
+      "inputs": [
+        {
+          "mpptRatingEvidence": {
+            "basis": "factored_array_isc",
+            "scope": "per_mppt",
+            "source": "SYNTHETIC component fixture, not manufacturer evidence",
+            "sourceDate": "2026-01-01",
+            "conditions": "Synthetic voltage/one-channel evaluation only",
+            "requiredMultiplier": 1.25,
+            "operatingCurrentAmps": 20,
+            "shortCircuitCurrentAmps": 25
+          },
+          "moduleVoc": 500.0,
+          "moduleVmp": 299.99609375,
+          "moduleIsc": 10,
+          "moduleImp": 9,
+          "modulePmp": 400,
+          "tempCoeffVocPct": -0.25,
+          "tempCoeffVmpPct": -0.25,
+          "tempCoeffPmpPct": -0.25,
+          "modulesPerString": 1,
+          "parallelStrings": 1,
+          "inverterVdcMax": 1000,
+          "inverterVmpptMin": 300,
+          "inverterVmpptMax": 900,
+          "inverterImppMaxPerMppt": 20,
+          "inverterIscMaxPerMppt": 25,
+          "inverterMpptChannels": 1,
+          "inverterCount": 1,
+          "inverterPnomAcKw": 5,
+          "ambientTempMinC": 25,
+          "ambientTempMaxC": 25,
+          "cellTempHotC": 25,
+          "stringsPerMpptAllocation": [
+            1
+          ]
+        }
+      ],
+      "expected": {
+        "electricalReadiness": {
+          "status": "screening_evidence_complete",
+          "conformity": null,
+          "legacyShortCircuitMultiplier": 1.25,
+          "reasons": []
+        },
+        "isVoltageFeasible": false,
+        "isCurrentFeasible": true,
+        "isCompliant": false,
+        "stringVocMaxColdV": 500.0,
+        "stringVmpMinHotV": 300.0,
+        "stringVmpMaxColdV": 300.0,
+        "effectiveMpptChannels": 1,
+        "stringsPerMppt": 1,
+        "stringsPerMpptAllocation": [
+          1
+        ],
+        "isMpptAllocationAssumed": false,
+        "operatingCurrentAmps": 9,
+        "shortCircuitCurrentAmps": 12.5,
+        "currentSafetyMarginPct": 55,
+        "dcAcRatio": 0.08,
+        "singleInverterDcAcRatio": 0.08,
+        "blockingErrors": [
+          "String voltage out of bounds (display rounded; unrounded comparison governs): Voc_cold=500V (max 1000V), Vmp_hot=300V (min 300V), Vmp_cold=300V (max 900V)"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "vmp_min:0",
+      "inputs": [
+        {
+          "mpptRatingEvidence": {
+            "basis": "factored_array_isc",
+            "scope": "per_mppt",
+            "source": "SYNTHETIC component fixture, not manufacturer evidence",
+            "sourceDate": "2026-01-01",
+            "conditions": "Synthetic voltage/one-channel evaluation only",
+            "requiredMultiplier": 1.25,
+            "operatingCurrentAmps": 20,
+            "shortCircuitCurrentAmps": 25
+          },
+          "moduleVoc": 500.0,
+          "moduleVmp": 300,
+          "moduleIsc": 10,
+          "moduleImp": 9,
+          "modulePmp": 400,
+          "tempCoeffVocPct": -0.25,
+          "tempCoeffVmpPct": -0.25,
+          "tempCoeffPmpPct": -0.25,
+          "modulesPerString": 1,
+          "parallelStrings": 1,
+          "inverterVdcMax": 1000,
+          "inverterVmpptMin": 300,
+          "inverterVmpptMax": 900,
+          "inverterImppMaxPerMppt": 20,
+          "inverterIscMaxPerMppt": 25,
+          "inverterMpptChannels": 1,
+          "inverterCount": 1,
+          "inverterPnomAcKw": 5,
+          "ambientTempMinC": 25,
+          "ambientTempMaxC": 25,
+          "cellTempHotC": 25,
+          "stringsPerMpptAllocation": [
+            1
+          ]
+        }
+      ],
+      "expected": {
+        "electricalReadiness": {
+          "status": "screening_evidence_complete",
+          "conformity": null,
+          "legacyShortCircuitMultiplier": 1.25,
+          "reasons": []
+        },
+        "isVoltageFeasible": true,
+        "isCurrentFeasible": true,
+        "isCompliant": true,
+        "stringVocMaxColdV": 500.0,
+        "stringVmpMinHotV": 300.0,
+        "stringVmpMaxColdV": 300.0,
+        "effectiveMpptChannels": 1,
+        "stringsPerMppt": 1,
+        "stringsPerMpptAllocation": [
+          1
+        ],
+        "isMpptAllocationAssumed": false,
+        "operatingCurrentAmps": 9,
+        "shortCircuitCurrentAmps": 12.5,
+        "currentSafetyMarginPct": 55,
+        "dcAcRatio": 0.08,
+        "singleInverterDcAcRatio": 0.08,
+        "blockingErrors": [],
+        "warnings": []
+      }
+    },
+    {
+      "name": "vmp_min:0.00390625",
+      "inputs": [
+        {
+          "mpptRatingEvidence": {
+            "basis": "factored_array_isc",
+            "scope": "per_mppt",
+            "source": "SYNTHETIC component fixture, not manufacturer evidence",
+            "sourceDate": "2026-01-01",
+            "conditions": "Synthetic voltage/one-channel evaluation only",
+            "requiredMultiplier": 1.25,
+            "operatingCurrentAmps": 20,
+            "shortCircuitCurrentAmps": 25
+          },
+          "moduleVoc": 500.0,
+          "moduleVmp": 300.00390625,
+          "moduleIsc": 10,
+          "moduleImp": 9,
+          "modulePmp": 400,
+          "tempCoeffVocPct": -0.25,
+          "tempCoeffVmpPct": -0.25,
+          "tempCoeffPmpPct": -0.25,
+          "modulesPerString": 1,
+          "parallelStrings": 1,
+          "inverterVdcMax": 1000,
+          "inverterVmpptMin": 300,
+          "inverterVmpptMax": 900,
+          "inverterImppMaxPerMppt": 20,
+          "inverterIscMaxPerMppt": 25,
+          "inverterMpptChannels": 1,
+          "inverterCount": 1,
+          "inverterPnomAcKw": 5,
+          "ambientTempMinC": 25,
+          "ambientTempMaxC": 25,
+          "cellTempHotC": 25,
+          "stringsPerMpptAllocation": [
+            1
+          ]
+        }
+      ],
+      "expected": {
+        "electricalReadiness": {
+          "status": "screening_evidence_complete",
+          "conformity": null,
+          "legacyShortCircuitMultiplier": 1.25,
+          "reasons": []
+        },
+        "isVoltageFeasible": true,
+        "isCurrentFeasible": true,
+        "isCompliant": true,
+        "stringVocMaxColdV": 500.0,
+        "stringVmpMinHotV": 300.0,
+        "stringVmpMaxColdV": 300.0,
+        "effectiveMpptChannels": 1,
+        "stringsPerMppt": 1,
+        "stringsPerMpptAllocation": [
+          1
+        ],
+        "isMpptAllocationAssumed": false,
+        "operatingCurrentAmps": 9,
+        "shortCircuitCurrentAmps": 12.5,
+        "currentSafetyMarginPct": 55,
+        "dcAcRatio": 0.08,
+        "singleInverterDcAcRatio": 0.08,
+        "blockingErrors": [],
+        "warnings": []
+      }
+    },
+    {
+      "name": "vmp_max:-0.00390625",
+      "inputs": [
+        {
+          "mpptRatingEvidence": {
+            "basis": "factored_array_isc",
+            "scope": "per_mppt",
+            "source": "SYNTHETIC component fixture, not manufacturer evidence",
+            "sourceDate": "2026-01-01",
+            "conditions": "Synthetic voltage/one-channel evaluation only",
+            "requiredMultiplier": 1.25,
+            "operatingCurrentAmps": 20,
+            "shortCircuitCurrentAmps": 25
+          },
+          "moduleVoc": 950,
+          "moduleVmp": 899.99609375,
+          "moduleIsc": 10,
+          "moduleImp": 9,
+          "modulePmp": 400,
+          "tempCoeffVocPct": -0.25,
+          "tempCoeffVmpPct": -0.25,
+          "tempCoeffPmpPct": -0.25,
+          "modulesPerString": 1,
+          "parallelStrings": 1,
+          "inverterVdcMax": 1000,
+          "inverterVmpptMin": 300,
+          "inverterVmpptMax": 900,
+          "inverterImppMaxPerMppt": 20,
+          "inverterIscMaxPerMppt": 25,
+          "inverterMpptChannels": 1,
+          "inverterCount": 1,
+          "inverterPnomAcKw": 5,
+          "ambientTempMinC": 25,
+          "ambientTempMaxC": 25,
+          "cellTempHotC": 25,
+          "stringsPerMpptAllocation": [
+            1
+          ]
+        }
+      ],
+      "expected": {
+        "electricalReadiness": {
+          "status": "screening_evidence_complete",
+          "conformity": null,
+          "legacyShortCircuitMultiplier": 1.25,
+          "reasons": []
+        },
+        "isVoltageFeasible": true,
+        "isCurrentFeasible": true,
+        "isCompliant": true,
+        "stringVocMaxColdV": 950.0,
+        "stringVmpMinHotV": 900.0,
+        "stringVmpMaxColdV": 900.0,
+        "effectiveMpptChannels": 1,
+        "stringsPerMppt": 1,
+        "stringsPerMpptAllocation": [
+          1
+        ],
+        "isMpptAllocationAssumed": false,
+        "operatingCurrentAmps": 9,
+        "shortCircuitCurrentAmps": 12.5,
+        "currentSafetyMarginPct": 55,
+        "dcAcRatio": 0.08,
+        "singleInverterDcAcRatio": 0.08,
+        "blockingErrors": [],
+        "warnings": []
+      }
+    },
+    {
+      "name": "vmp_max:0",
+      "inputs": [
+        {
+          "mpptRatingEvidence": {
+            "basis": "factored_array_isc",
+            "scope": "per_mppt",
+            "source": "SYNTHETIC component fixture, not manufacturer evidence",
+            "sourceDate": "2026-01-01",
+            "conditions": "Synthetic voltage/one-channel evaluation only",
+            "requiredMultiplier": 1.25,
+            "operatingCurrentAmps": 20,
+            "shortCircuitCurrentAmps": 25
+          },
+          "moduleVoc": 950,
+          "moduleVmp": 900,
+          "moduleIsc": 10,
+          "moduleImp": 9,
+          "modulePmp": 400,
+          "tempCoeffVocPct": -0.25,
+          "tempCoeffVmpPct": -0.25,
+          "tempCoeffPmpPct": -0.25,
+          "modulesPerString": 1,
+          "parallelStrings": 1,
+          "inverterVdcMax": 1000,
+          "inverterVmpptMin": 300,
+          "inverterVmpptMax": 900,
+          "inverterImppMaxPerMppt": 20,
+          "inverterIscMaxPerMppt": 25,
+          "inverterMpptChannels": 1,
+          "inverterCount": 1,
+          "inverterPnomAcKw": 5,
+          "ambientTempMinC": 25,
+          "ambientTempMaxC": 25,
+          "cellTempHotC": 25,
+          "stringsPerMpptAllocation": [
+            1
+          ]
+        }
+      ],
+      "expected": {
+        "electricalReadiness": {
+          "status": "screening_evidence_complete",
+          "conformity": null,
+          "legacyShortCircuitMultiplier": 1.25,
+          "reasons": []
+        },
+        "isVoltageFeasible": true,
+        "isCurrentFeasible": true,
+        "isCompliant": true,
+        "stringVocMaxColdV": 950.0,
+        "stringVmpMinHotV": 900.0,
+        "stringVmpMaxColdV": 900.0,
+        "effectiveMpptChannels": 1,
+        "stringsPerMppt": 1,
+        "stringsPerMpptAllocation": [
+          1
+        ],
+        "isMpptAllocationAssumed": false,
+        "operatingCurrentAmps": 9,
+        "shortCircuitCurrentAmps": 12.5,
+        "currentSafetyMarginPct": 55,
+        "dcAcRatio": 0.08,
+        "singleInverterDcAcRatio": 0.08,
+        "blockingErrors": [],
+        "warnings": []
+      }
+    },
+    {
+      "name": "vmp_max:0.00390625",
+      "inputs": [
+        {
+          "mpptRatingEvidence": {
+            "basis": "factored_array_isc",
+            "scope": "per_mppt",
+            "source": "SYNTHETIC component fixture, not manufacturer evidence",
+            "sourceDate": "2026-01-01",
+            "conditions": "Synthetic voltage/one-channel evaluation only",
+            "requiredMultiplier": 1.25,
+            "operatingCurrentAmps": 20,
+            "shortCircuitCurrentAmps": 25
+          },
+          "moduleVoc": 950,
+          "moduleVmp": 900.00390625,
+          "moduleIsc": 10,
+          "moduleImp": 9,
+          "modulePmp": 400,
+          "tempCoeffVocPct": -0.25,
+          "tempCoeffVmpPct": -0.25,
+          "tempCoeffPmpPct": -0.25,
+          "modulesPerString": 1,
+          "parallelStrings": 1,
+          "inverterVdcMax": 1000,
+          "inverterVmpptMin": 300,
+          "inverterVmpptMax": 900,
+          "inverterImppMaxPerMppt": 20,
+          "inverterIscMaxPerMppt": 25,
+          "inverterMpptChannels": 1,
+          "inverterCount": 1,
+          "inverterPnomAcKw": 5,
+          "ambientTempMinC": 25,
+          "ambientTempMaxC": 25,
+          "cellTempHotC": 25,
+          "stringsPerMpptAllocation": [
+            1
+          ]
+        }
+      ],
+      "expected": {
+        "electricalReadiness": {
+          "status": "screening_evidence_complete",
+          "conformity": null,
+          "legacyShortCircuitMultiplier": 1.25,
+          "reasons": []
+        },
+        "isVoltageFeasible": false,
+        "isCurrentFeasible": true,
+        "isCompliant": false,
+        "stringVocMaxColdV": 950.0,
+        "stringVmpMinHotV": 900.0,
+        "stringVmpMaxColdV": 900.0,
+        "effectiveMpptChannels": 1,
+        "stringsPerMppt": 1,
+        "stringsPerMpptAllocation": [
+          1
+        ],
+        "isMpptAllocationAssumed": false,
+        "operatingCurrentAmps": 9,
+        "shortCircuitCurrentAmps": 12.5,
+        "currentSafetyMarginPct": 55,
+        "dcAcRatio": 0.08,
+        "singleInverterDcAcRatio": 0.08,
+        "blockingErrors": [
+          "String voltage out of bounds (display rounded; unrounded comparison governs): Voc_cold=950V (max 1000V), Vmp_hot=900V (min 300V), Vmp_cold=900V (max 900V)"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "voc_vs_hot:-0.00390625",
+      "inputs": [
+        {
+          "mpptRatingEvidence": {
+            "basis": "factored_array_isc",
+            "scope": "per_mppt",
+            "source": "SYNTHETIC component fixture, not manufacturer evidence",
+            "sourceDate": "2026-01-01",
+            "conditions": "Synthetic voltage/one-channel evaluation only",
+            "requiredMultiplier": 1.25,
+            "operatingCurrentAmps": 20,
+            "shortCircuitCurrentAmps": 25
+          },
+          "moduleVoc": 399.99609375,
+          "moduleVmp": 400.0,
+          "moduleIsc": 10,
+          "moduleImp": 9,
+          "modulePmp": 400,
+          "tempCoeffVocPct": -0.25,
+          "tempCoeffVmpPct": -0.25,
+          "tempCoeffPmpPct": -0.25,
+          "modulesPerString": 1,
+          "parallelStrings": 1,
+          "inverterVdcMax": 1000,
+          "inverterVmpptMin": 300,
+          "inverterVmpptMax": 900,
+          "inverterImppMaxPerMppt": 20,
+          "inverterIscMaxPerMppt": 25,
+          "inverterMpptChannels": 1,
+          "inverterCount": 1,
+          "inverterPnomAcKw": 5,
+          "ambientTempMinC": 25,
+          "ambientTempMaxC": 25,
+          "cellTempHotC": 25,
+          "stringsPerMpptAllocation": [
+            1
+          ]
+        }
+      ],
+      "expected": {
+        "electricalReadiness": {
+          "status": "screening_evidence_complete",
+          "conformity": null,
+          "legacyShortCircuitMultiplier": 1.25,
+          "reasons": []
+        },
+        "isVoltageFeasible": false,
+        "isCurrentFeasible": true,
+        "isCompliant": false,
+        "stringVocMaxColdV": 400.0,
+        "stringVmpMinHotV": 400.0,
+        "stringVmpMaxColdV": 400.0,
+        "effectiveMpptChannels": 1,
+        "stringsPerMppt": 1,
+        "stringsPerMpptAllocation": [
+          1
+        ],
+        "isMpptAllocationAssumed": false,
+        "operatingCurrentAmps": 9,
+        "shortCircuitCurrentAmps": 12.5,
+        "currentSafetyMarginPct": 55,
+        "dcAcRatio": 0.08,
+        "singleInverterDcAcRatio": 0.08,
+        "blockingErrors": [
+          "String voltage out of bounds (display rounded; unrounded comparison governs): Voc_cold=400V (max 1000V), Vmp_hot=400V (min 300V), Vmp_cold=400V (max 900V)"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "name": "voc_vs_hot:0",
+      "inputs": [
+        {
+          "mpptRatingEvidence": {
+            "basis": "factored_array_isc",
+            "scope": "per_mppt",
+            "source": "SYNTHETIC component fixture, not manufacturer evidence",
+            "sourceDate": "2026-01-01",
+            "conditions": "Synthetic voltage/one-channel evaluation only",
+            "requiredMultiplier": 1.25,
+            "operatingCurrentAmps": 20,
+            "shortCircuitCurrentAmps": 25
+          },
+          "moduleVoc": 400,
+          "moduleVmp": 400.0,
+          "moduleIsc": 10,
+          "moduleImp": 9,
+          "modulePmp": 400,
+          "tempCoeffVocPct": -0.25,
+          "tempCoeffVmpPct": -0.25,
+          "tempCoeffPmpPct": -0.25,
+          "modulesPerString": 1,
+          "parallelStrings": 1,
+          "inverterVdcMax": 1000,
+          "inverterVmpptMin": 300,
+          "inverterVmpptMax": 900,
+          "inverterImppMaxPerMppt": 20,
+          "inverterIscMaxPerMppt": 25,
+          "inverterMpptChannels": 1,
+          "inverterCount": 1,
+          "inverterPnomAcKw": 5,
+          "ambientTempMinC": 25,
+          "ambientTempMaxC": 25,
+          "cellTempHotC": 25,
+          "stringsPerMpptAllocation": [
+            1
+          ]
+        }
+      ],
+      "expected": {
+        "electricalReadiness": {
+          "status": "screening_evidence_complete",
+          "conformity": null,
+          "legacyShortCircuitMultiplier": 1.25,
+          "reasons": []
+        },
+        "isVoltageFeasible": true,
+        "isCurrentFeasible": true,
+        "isCompliant": true,
+        "stringVocMaxColdV": 400.0,
+        "stringVmpMinHotV": 400.0,
+        "stringVmpMaxColdV": 400.0,
+        "effectiveMpptChannels": 1,
+        "stringsPerMppt": 1,
+        "stringsPerMpptAllocation": [
+          1
+        ],
+        "isMpptAllocationAssumed": false,
+        "operatingCurrentAmps": 9,
+        "shortCircuitCurrentAmps": 12.5,
+        "currentSafetyMarginPct": 55,
+        "dcAcRatio": 0.08,
+        "singleInverterDcAcRatio": 0.08,
+        "blockingErrors": [],
+        "warnings": []
+      }
+    },
+    {
+      "name": "voc_vs_hot:0.00390625",
+      "inputs": [
+        {
+          "mpptRatingEvidence": {
+            "basis": "factored_array_isc",
+            "scope": "per_mppt",
+            "source": "SYNTHETIC component fixture, not manufacturer evidence",
+            "sourceDate": "2026-01-01",
+            "conditions": "Synthetic voltage/one-channel evaluation only",
+            "requiredMultiplier": 1.25,
+            "operatingCurrentAmps": 20,
+            "shortCircuitCurrentAmps": 25
+          },
+          "moduleVoc": 400.00390625,
+          "moduleVmp": 400.0,
+          "moduleIsc": 10,
+          "moduleImp": 9,
+          "modulePmp": 400,
+          "tempCoeffVocPct": -0.25,
+          "tempCoeffVmpPct": -0.25,
+          "tempCoeffPmpPct": -0.25,
+          "modulesPerString": 1,
+          "parallelStrings": 1,
+          "inverterVdcMax": 1000,
+          "inverterVmpptMin": 300,
+          "inverterVmpptMax": 900,
+          "inverterImppMaxPerMppt": 20,
+          "inverterIscMaxPerMppt": 25,
+          "inverterMpptChannels": 1,
+          "inverterCount": 1,
+          "inverterPnomAcKw": 5,
+          "ambientTempMinC": 25,
+          "ambientTempMaxC": 25,
+          "cellTempHotC": 25,
+          "stringsPerMpptAllocation": [
+            1
+          ]
+        }
+      ],
+      "expected": {
+        "electricalReadiness": {
+          "status": "screening_evidence_complete",
+          "conformity": null,
+          "legacyShortCircuitMultiplier": 1.25,
+          "reasons": []
+        },
+        "isVoltageFeasible": true,
+        "isCurrentFeasible": true,
+        "isCompliant": true,
+        "stringVocMaxColdV": 400.0,
+        "stringVmpMinHotV": 400.0,
+        "stringVmpMaxColdV": 400.0,
+        "effectiveMpptChannels": 1,
+        "stringsPerMppt": 1,
+        "stringsPerMpptAllocation": [
+          1
+        ],
+        "isMpptAllocationAssumed": false,
+        "operatingCurrentAmps": 9,
+        "shortCircuitCurrentAmps": 12.5,
+        "currentSafetyMarginPct": 55,
+        "dcAcRatio": 0.08,
+        "singleInverterDcAcRatio": 0.08,
+        "blockingErrors": [],
+        "warnings": []
+      }
+    },
+    {
+      "name": "display",
+      "inputs": [
+        {
+          "mpptRatingEvidence": {
+            "basis": "factored_array_isc",
+            "scope": "per_mppt",
+            "source": "SYNTHETIC component fixture, not manufacturer evidence",
+            "sourceDate": "2026-01-01",
+            "conditions": "Synthetic voltage/one-channel evaluation only",
+            "requiredMultiplier": 1.25,
+            "operatingCurrentAmps": 20,
+            "shortCircuitCurrentAmps": 25
+          },
+          "moduleVoc": 500.123046875,
+          "moduleVmp": 400.123046875,
+          "moduleIsc": 10,
+          "moduleImp": 9,
+          "modulePmp": 400,
+          "tempCoeffVocPct": -0.25,
+          "tempCoeffVmpPct": -0.25,
+          "tempCoeffPmpPct": -0.25,
+          "modulesPerString": 1,
+          "parallelStrings": 1,
+          "inverterVdcMax": 1000,
+          "inverterVmpptMin": 300,
+          "inverterVmpptMax": 900,
+          "inverterImppMaxPerMppt": 20,
+          "inverterIscMaxPerMppt": 25,
+          "inverterMpptChannels": 1,
+          "inverterCount": 1,
+          "inverterPnomAcKw": 5,
+          "ambientTempMinC": 25,
+          "ambientTempMaxC": 25,
+          "cellTempHotC": 25,
+          "stringsPerMpptAllocation": [
+            1
+          ]
+        }
+      ],
+      "expected": {
+        "electricalReadiness": {
+          "status": "screening_evidence_complete",
+          "conformity": null,
+          "legacyShortCircuitMultiplier": 1.25,
+          "reasons": []
+        },
+        "isVoltageFeasible": true,
+        "isCurrentFeasible": true,
+        "isCompliant": true,
+        "stringVocMaxColdV": 500.12,
+        "stringVmpMinHotV": 400.12,
+        "stringVmpMaxColdV": 400.12,
+        "effectiveMpptChannels": 1,
+        "stringsPerMppt": 1,
+        "stringsPerMpptAllocation": [
+          1
+        ],
+        "isMpptAllocationAssumed": false,
+        "operatingCurrentAmps": 9,
+        "shortCircuitCurrentAmps": 12.5,
+        "currentSafetyMarginPct": 55,
+        "dcAcRatio": 0.08,
+        "singleInverterDcAcRatio": 0.08,
+        "blockingErrors": [],
+        "warnings": []
+      }
+    }
+  ],
+  "solar": [
+    {
+      "inputs": [
+        89.999999,
+        0,
+        1750464000.0
+      ],
+      "expected": {
+        "zenithDeg": 66.56386006140862,
+        "azimuthDeg": 359.5630272006425,
+        "elevationDeg": 23.43613993859138,
+        "azimuthSouthDeg": 179.56302720064252
+      }
+    },
+    {
+      "inputs": [
+        89.999999,
+        0,
+        1750485600.0
+      ],
+      "expected": {
+        "zenithDeg": 66.56387725855807,
+        "azimuthDeg": 89.5493298506342,
+        "elevationDeg": 23.436122741441938,
+        "azimuthSouthDeg": -90.4506701493658
+      }
+    },
+    {
+      "inputs": [
+        89.999999,
+        0,
+        1750507200.0
+      ],
+      "expected": {
+        "zenithDeg": 66.5643259712743,
+        "azimuthDeg": 179.5356374138703,
+        "elevationDeg": 23.4356740287257,
+        "azimuthSouthDeg": -0.4643625861297096
+      }
+    },
+    {
+      "inputs": [
+        89.999999,
+        0,
+        1750528800.0
+      ],
+      "expected": {
+        "zenithDeg": 66.56520814697707,
+        "azimuthDeg": 269.5219507825942,
+        "elevationDeg": 23.434791853022933,
+        "azimuthSouthDeg": 89.52195078259422
+      }
+    },
+    {
+      "inputs": [
+        -89.999999,
+        0,
+        1750464000.0
+      ],
+      "expected": {
+        "zenithDeg": 113.44053814885775,
+        "azimuthDeg": 180.4369728059702,
+        "elevationDeg": -23.440538148857755,
+        "azimuthSouthDeg": 0.43697280597021404
+      }
+    },
+    {
+      "inputs": [
+        -89.999999,
+        0,
+        1750485600.0
+      ],
+      "expected": {
+        "zenithDeg": 113.44051889034169,
+        "azimuthDeg": 90.45066928232671,
+        "elevationDeg": -23.440518890341693,
+        "azimuthSouthDeg": -89.54933071767329
+      }
+    },
+    {
+      "inputs": [
+        -89.999999,
+        0,
+        1750507200.0
+      ],
+      "expected": {
+        "zenithDeg": 113.44006810065439,
+        "azimuthDeg": 0.46436257910272616,
+        "elevationDeg": -23.440068100654386,
+        "azimuthSouthDeg": -179.53563742089727
+      }
+    },
+    {
+      "inputs": [
+        -89.999999,
+        0,
+        1750528800.0
+      ],
+      "expected": {
+        "zenithDeg": 113.4391878627615,
+        "azimuthDeg": 270.47805008438627,
+        "elevationDeg": -23.439187862761504,
+        "azimuthSouthDeg": 90.47805008438627
+      }
+    },
+    {
+      "inputs": [
+        35.69,
+        0,
+        1750464000.0
+      ],
+      "expected": {
+        "zenithDeg": 120.87227127051368,
+        "azimuthDeg": 359.53291010836443,
+        "elevationDeg": -30.872271270513675,
+        "azimuthSouthDeg": 179.53291010836443
+      }
+    },
+    {
+      "inputs": [
+        35.69,
+        0,
+        1750485600.0
+      ],
+      "expected": {
+        "zenithDeg": 76.92931585462136,
+        "azimuthDeg": 70.36822154964307,
+        "elevationDeg": 13.07068414537863,
+        "azimuthSouthDeg": -109.63177845035693
+      }
+    },
+    {
+      "inputs": [
+        35.69,
+        0,
+        1750507200.0
+      ],
+      "expected": {
+        "zenithDeg": 12.259237097810612,
+        "azimuthDeg": 177.99303733129204,
+        "elevationDeg": 77.74076290218939,
+        "azimuthSouthDeg": -2.0069626687079563
+      }
+    },
+    {
+      "inputs": [
+        35.69,
+        0,
+        1750528800.0
+      ],
+      "expected": {
+        "zenithDeg": 76.21853417233024,
+        "azimuthDeg": 289.1486051229789,
+        "elevationDeg": 13.781465827669757,
+        "azimuthSouthDeg": 109.14860512297889
+      }
+    },
+    {
+      "inputs": [
+        -35,
+        0,
+        1750464000.0
+      ],
+      "expected": {
+        "zenithDeg": 168.43256636349037,
+        "azimuthDeg": 181.99968294160965,
+        "elevationDeg": -78.43256636349035,
+        "azimuthSouthDeg": 1.9996829416096489
+      }
+    },
+    {
+      "inputs": [
+        -35,
+        0,
+        1750485600.0
+      ],
+      "expected": {
+        "zenithDeg": 103.53844703125061,
+        "azimuthDeg": 70.67787532544389,
+        "elevationDeg": -13.538447031250618,
+        "azimuthSouthDeg": -109.32212467455611
+      }
+    },
+    {
+      "inputs": [
+        -35,
+        0,
+        1750507200.0
+      ],
+      "expected": {
+        "zenithDeg": 58.44157290443401,
+        "azimuthDeg": 0.500006573380972,
+        "elevationDeg": 31.558427095565985,
+        "azimuthSouthDeg": -179.49999342661903
+      }
+    },
+    {
+      "inputs": [
+        -35,
+        0,
+        1750528800.0
+      ],
+      "expected": {
+        "zenithDeg": 102.82086728502685,
+        "azimuthDeg": 289.7940463356945,
+        "elevationDeg": -12.820867285026848,
+        "azimuthSouthDeg": 109.79404633569447
+      }
+    },
+    {
+      "inputs": [
+        0,
+        0,
+        1750464000.0
+      ],
+      "expected": {
+        "zenithDeg": 156.55877394407895,
+        "azimuthDeg": 358.99218012046117,
+        "elevationDeg": -66.55877394407894,
+        "azimuthSouthDeg": 178.99218012046117
+      }
+    },
+    {
+      "inputs": [
+        0,
+        0,
+        1750485600.0
+      ],
+      "expected": {
+        "zenithDeg": 90.41588747961158,
+        "azimuthDeg": 66.56103230759595,
+        "elevationDeg": -0.4158874796115869,
+        "azimuthSouthDeg": -113.43896769240405
+      }
+    },
+    {
+      "inputs": [
+        0,
+        0,
+        1750507200.0
+      ],
+      "expected": {
+        "zenithDeg": 23.44316760108265,
+        "azimuthDeg": 1.070999121259888,
+        "elevationDeg": 66.55683239891735,
+        "azimuthSouthDeg": -178.9290008787401
+      }
+    },
+    {
+      "inputs": [
+        0,
+        0,
+        1750528800.0
+      ],
+      "expected": {
+        "zenithDeg": 89.56379483792101,
+        "azimuthDeg": 293.43771768822,
+        "elevationDeg": 0.43620516207899,
+        "azimuthSouthDeg": 113.43771768822
+      }
+    },
+    {
+      "inputs": [
+        35.69,
+        -170,
+        1750463999.0
+      ],
+      "expected": {
+        "zenithDeg": 14.788207259789118,
+        "azimuthDeg": 216.6505045517575,
+        "elevationDeg": 75.21179274021088,
+        "azimuthSouthDeg": 36.65050455175751
+      }
+    },
+    {
+      "inputs": [
+        35.69,
+        -170,
+        1750464001.0
+      ],
+      "expected": {
+        "zenithDeg": 14.792248139803732,
+        "azimuthDeg": 216.6759259689174,
+        "elevationDeg": 75.20775186019627,
+        "azimuthSouthDeg": 36.6759259689174
+      }
+    },
+    {
+      "inputs": [
+        35.69,
+        170,
+        1750463999.0
+      ],
+      "expected": {
+        "zenithDeg": 15.229089444354457,
+        "azimuthDeg": 140.72733973734097,
+        "elevationDeg": 74.77091055564554,
+        "azimuthSouthDeg": -39.27266026265903
+      }
+    },
+    {
+      "inputs": [
+        35.69,
+        170,
+        1750464001.0
+      ],
+      "expected": {
+        "zenithDeg": 15.22480667744233,
+        "azimuthDeg": 140.7514507028314,
+        "elevationDeg": 74.77519332255767,
+        "azimuthSouthDeg": -39.24854929716861
+      }
+    }
+  ],
+  "diode": [
+    {
+      "inputs": [
+        50,
+        10.0,
+        40,
+        9,
+        400,
+        -0.26,
+        0.045,
+        -0.3,
+        1000,
+        25,
+        1,
+        {
+          "iph": 10.0,
+          "i0": 1e-09,
+          "rs": 0.2,
+          "rsh": 500.0,
+          "n": 1.05,
+          "cellsPerModule": 60,
+          "moduleAreaM2": 2
+        }
+      ],
+      "expected": {
+        "points": [
+          {
+            "v": 0.0,
+            "i": 10.0,
+            "p": 0.0
+          },
+          {
+            "v": 0.47,
+            "i": 10.0,
+            "p": 4.7
+          },
+          {
+            "v": 0.93,
+            "i": 9.99,
+            "p": 9.3
+          },
+          {
+            "v": 1.4,
+            "i": 9.99,
+            "p": 14.0
+          },
+          {
+            "v": 1.86,
+            "i": 9.99,
+            "p": 18.6
+          },
+          {
+            "v": 2.33,
+            "i": 9.99,
+            "p": 23.3
+          },
+          {
+            "v": 2.79,
+            "i": 9.99,
+            "p": 27.9
+          },
+          {
+            "v": 3.26,
+            "i": 9.99,
+            "p": 32.6
+          },
+          {
+            "v": 3.73,
+            "i": 9.99,
+            "p": 37.2
+          },
+          {
+            "v": 4.19,
+            "i": 9.99,
+            "p": 41.9
+          },
+          {
+            "v": 4.66,
+            "i": 9.99,
+            "p": 46.5
+          },
+          {
+            "v": 5.12,
+            "i": 9.99,
+            "p": 51.2
+          },
+          {
+            "v": 5.59,
+            "i": 9.98,
+            "p": 55.8
+          },
+          {
+            "v": 6.05,
+            "i": 9.98,
+            "p": 60.4
+          },
+          {
+            "v": 6.52,
+            "i": 9.98,
+            "p": 65.1
+          },
+          {
+            "v": 6.99,
+            "i": 9.98,
+            "p": 69.7
+          },
+          {
+            "v": 7.45,
+            "i": 9.98,
+            "p": 74.4
+          },
+          {
+            "v": 7.92,
+            "i": 9.98,
+            "p": 79.0
+          },
+          {
+            "v": 8.38,
+            "i": 9.98,
+            "p": 83.7
+          },
+          {
+            "v": 8.85,
+            "i": 9.98,
+            "p": 88.3
+          },
+          {
+            "v": 9.31,
+            "i": 9.98,
+            "p": 92.9
+          },
+          {
+            "v": 9.78,
+            "i": 9.98,
+            "p": 97.6
+          },
+          {
+            "v": 10.25,
+            "i": 9.98,
+            "p": 102.2
+          },
+          {
+            "v": 10.71,
+            "i": 9.97,
+            "p": 106.8
+          },
+          {
+            "v": 11.18,
+            "i": 9.97,
+            "p": 111.5
+          },
+          {
+            "v": 11.64,
+            "i": 9.97,
+            "p": 116.1
+          },
+          {
+            "v": 12.11,
+            "i": 9.97,
+            "p": 120.7
+          },
+          {
+            "v": 12.57,
+            "i": 9.97,
+            "p": 125.4
+          },
+          {
+            "v": 13.04,
+            "i": 9.97,
+            "p": 130.0
+          },
+          {
+            "v": 13.51,
+            "i": 9.97,
+            "p": 134.6
+          },
+          {
+            "v": 13.97,
+            "i": 9.97,
+            "p": 139.3
+          },
+          {
+            "v": 14.44,
+            "i": 9.97,
+            "p": 143.9
+          },
+          {
+            "v": 14.9,
+            "i": 9.97,
+            "p": 148.5
+          },
+          {
+            "v": 15.37,
+            "i": 9.97,
+            "p": 153.2
+          },
+          {
+            "v": 15.83,
+            "i": 9.96,
+            "p": 157.8
+          },
+          {
+            "v": 16.3,
+            "i": 9.96,
+            "p": 162.4
+          },
+          {
+            "v": 16.77,
+            "i": 9.96,
+            "p": 167.0
+          },
+          {
+            "v": 17.23,
+            "i": 9.96,
+            "p": 171.7
+          },
+          {
+            "v": 17.7,
+            "i": 9.96,
+            "p": 176.3
+          },
+          {
+            "v": 18.16,
+            "i": 9.96,
+            "p": 180.9
+          },
+          {
+            "v": 18.63,
+            "i": 9.96,
+            "p": 185.5
+          },
+          {
+            "v": 19.09,
+            "i": 9.96,
+            "p": 190.1
+          },
+          {
+            "v": 19.56,
+            "i": 9.96,
+            "p": 194.8
+          },
+          {
+            "v": 20.03,
+            "i": 9.96,
+            "p": 199.4
+          },
+          {
+            "v": 20.49,
+            "i": 9.95,
+            "p": 204.0
+          },
+          {
+            "v": 20.96,
+            "i": 9.95,
+            "p": 208.6
+          },
+          {
+            "v": 21.42,
+            "i": 9.95,
+            "p": 213.2
+          },
+          {
+            "v": 21.89,
+            "i": 9.95,
+            "p": 217.8
+          },
+          {
+            "v": 22.35,
+            "i": 9.95,
+            "p": 222.4
+          },
+          {
+            "v": 22.82,
+            "i": 9.95,
+            "p": 227.0
+          },
+          {
+            "v": 23.29,
+            "i": 9.94,
+            "p": 231.5
+          },
+          {
+            "v": 23.75,
+            "i": 9.94,
+            "p": 236.1
+          },
+          {
+            "v": 24.22,
+            "i": 9.94,
+            "p": 240.6
+          },
+          {
+            "v": 24.68,
+            "i": 9.93,
+            "p": 245.2
+          },
+          {
+            "v": 25.15,
+            "i": 9.93,
+            "p": 249.6
+          },
+          {
+            "v": 25.62,
+            "i": 9.92,
+            "p": 254.1
+          },
+          {
+            "v": 26.08,
+            "i": 9.91,
+            "p": 258.5
+          },
+          {
+            "v": 26.55,
+            "i": 9.9,
+            "p": 262.8
+          },
+          {
+            "v": 27.01,
+            "i": 9.88,
+            "p": 266.9
+          },
+          {
+            "v": 27.48,
+            "i": 9.86,
+            "p": 271.0
+          },
+          {
+            "v": 27.94,
+            "i": 9.83,
+            "p": 274.8
+          },
+          {
+            "v": 28.41,
+            "i": 9.8,
+            "p": 278.4
+          },
+          {
+            "v": 28.88,
+            "i": 9.75,
+            "p": 281.6
+          },
+          {
+            "v": 29.34,
+            "i": 9.69,
+            "p": 284.3
+          },
+          {
+            "v": 29.81,
+            "i": 9.61,
+            "p": 286.5
+          },
+          {
+            "v": 30.27,
+            "i": 9.51,
+            "p": 287.8
+          },
+          {
+            "v": 30.74,
+            "i": 9.37,
+            "p": 288.1
+          },
+          {
+            "v": 31.2,
+            "i": 9.2,
+            "p": 287.1
+          },
+          {
+            "v": 31.67,
+            "i": 8.98,
+            "p": 284.4
+          },
+          {
+            "v": 32.14,
+            "i": 8.7,
+            "p": 279.7
+          },
+          {
+            "v": 32.6,
+            "i": 8.36,
+            "p": 272.6
+          },
+          {
+            "v": 33.07,
+            "i": 7.94,
+            "p": 262.6
+          },
+          {
+            "v": 33.53,
+            "i": 7.44,
+            "p": 249.5
+          },
+          {
+            "v": 34.0,
+            "i": 6.84,
+            "p": 232.7
+          },
+          {
+            "v": 34.46,
+            "i": 6.15,
+            "p": 212.0
+          },
+          {
+            "v": 34.93,
+            "i": 5.36,
+            "p": 187.3
+          },
+          {
+            "v": 35.4,
+            "i": 4.47,
+            "p": 158.3
+          },
+          {
+            "v": 35.86,
+            "i": 3.49,
+            "p": 125.0
+          },
+          {
+            "v": 36.33,
+            "i": 2.41,
+            "p": 87.5
+          },
+          {
+            "v": 36.79,
+            "i": 1.24,
+            "p": 45.8
+          },
+          {
+            "v": 37.26,
+            "i": 0.0,
+            "p": 0.0
+          }
+        ],
+        "voc": 37.26,
+        "isc": 10.0,
+        "vmp": 30.74,
+        "imp": 9.37,
+        "pmp": 288.1,
+        "fillFactor": 0.773,
+        "efficiencyPct": 14.4,
+        "irradianceWm2": 1000,
+        "cellTempC": 25,
+        "solverDiagnostics": {
+          "policy": "legacy_extraction_bounded_roots_v1",
+          "unroundedVocV": 37.25828373736189,
+          "openCircuitResidualA": 0,
+          "maxTraceResidualA": 0
+        },
+        "extractedParameters": {
+          "iph": 10.0,
+          "i0": 1e-09,
+          "rs": 0.2,
+          "rsh": 500.0,
+          "n": 1.05,
+          "vt": 1.541554751113802,
+          "cellsPerModule": 60,
+          "moduleAreaM2": 2
+        }
+      },
+      "oracleMaximumResidualA": 4.973799150320701e-14
+    },
+    {
+      "inputs": [
+        50,
+        1000.0,
+        40,
+        9,
+        400,
+        -0.26,
+        0.045,
+        -0.3,
+        1000,
+        25,
+        1,
+        {
+          "iph": 1000.0,
+          "i0": 1e-09,
+          "rs": 0.2,
+          "rsh": 500.0,
+          "n": 1.05,
+          "cellsPerModule": 60,
+          "moduleAreaM2": 2
+        }
+      ],
+      "expected": {
+        "points": [
+          {
+            "v": 0.0,
+            "i": 221.59,
+            "p": 0.0
+          },
+          {
+            "v": 0.56,
+            "i": 218.83,
+            "p": 122.3
+          },
+          {
+            "v": 1.12,
+            "i": 216.06,
+            "p": 241.6
+          },
+          {
+            "v": 1.68,
+            "i": 213.29,
+            "p": 357.7
+          },
+          {
+            "v": 2.24,
+            "i": 210.53,
+            "p": 470.8
+          },
+          {
+            "v": 2.8,
+            "i": 207.76,
+            "p": 580.7
+          },
+          {
+            "v": 3.35,
+            "i": 204.99,
+            "p": 687.6
+          },
+          {
+            "v": 3.91,
+            "i": 202.23,
+            "p": 791.4
+          },
+          {
+            "v": 4.47,
+            "i": 199.46,
+            "p": 892.1
+          },
+          {
+            "v": 5.03,
+            "i": 196.69,
+            "p": 989.7
+          },
+          {
+            "v": 5.59,
+            "i": 193.92,
+            "p": 1084.1
+          },
+          {
+            "v": 6.15,
+            "i": 191.16,
+            "p": 1175.5
+          },
+          {
+            "v": 6.71,
+            "i": 188.39,
+            "p": 1263.8
+          },
+          {
+            "v": 7.27,
+            "i": 185.62,
+            "p": 1349.0
+          },
+          {
+            "v": 7.83,
+            "i": 182.85,
+            "p": 1431.1
+          },
+          {
+            "v": 8.39,
+            "i": 180.09,
+            "p": 1510.2
+          },
+          {
+            "v": 8.94,
+            "i": 177.32,
+            "p": 1586.1
+          },
+          {
+            "v": 9.5,
+            "i": 174.55,
+            "p": 1658.9
+          },
+          {
+            "v": 10.06,
+            "i": 171.78,
+            "p": 1728.6
+          },
+          {
+            "v": 10.62,
+            "i": 169.01,
+            "p": 1795.3
+          },
+          {
+            "v": 11.18,
+            "i": 166.24,
+            "p": 1858.8
+          },
+          {
+            "v": 11.74,
+            "i": 163.48,
+            "p": 1919.2
+          },
+          {
+            "v": 12.3,
+            "i": 160.71,
+            "p": 1976.6
+          },
+          {
+            "v": 12.86,
+            "i": 157.94,
+            "p": 2030.8
+          },
+          {
+            "v": 13.42,
+            "i": 155.17,
+            "p": 2082.0
+          },
+          {
+            "v": 13.98,
+            "i": 152.4,
+            "p": 2130.0
+          },
+          {
+            "v": 14.54,
+            "i": 149.63,
+            "p": 2175.0
+          },
+          {
+            "v": 15.09,
+            "i": 146.86,
+            "p": 2216.8
+          },
+          {
+            "v": 15.65,
+            "i": 144.09,
+            "p": 2255.6
+          },
+          {
+            "v": 16.21,
+            "i": 141.33,
+            "p": 2291.2
+          },
+          {
+            "v": 16.77,
+            "i": 138.56,
+            "p": 2323.8
+          },
+          {
+            "v": 17.33,
+            "i": 135.79,
+            "p": 2353.3
+          },
+          {
+            "v": 17.89,
+            "i": 133.02,
+            "p": 2379.7
+          },
+          {
+            "v": 18.45,
+            "i": 130.25,
+            "p": 2402.9
+          },
+          {
+            "v": 19.01,
+            "i": 127.48,
+            "p": 2423.1
+          },
+          {
+            "v": 19.57,
+            "i": 124.71,
+            "p": 2440.2
+          },
+          {
+            "v": 20.13,
+            "i": 121.94,
+            "p": 2454.1
+          },
+          {
+            "v": 20.68,
+            "i": 119.17,
+            "p": 2465.0
+          },
+          {
+            "v": 21.24,
+            "i": 116.4,
+            "p": 2472.8
+          },
+          {
+            "v": 21.8,
+            "i": 113.63,
+            "p": 2477.5
+          },
+          {
+            "v": 22.36,
+            "i": 110.86,
+            "p": 2479.1
+          },
+          {
+            "v": 22.92,
+            "i": 108.09,
+            "p": 2477.5
+          },
+          {
+            "v": 23.48,
+            "i": 105.32,
+            "p": 2472.9
+          },
+          {
+            "v": 24.04,
+            "i": 102.55,
+            "p": 2465.2
+          },
+          {
+            "v": 24.6,
+            "i": 99.78,
+            "p": 2454.4
+          },
+          {
+            "v": 25.16,
+            "i": 97.01,
+            "p": 2440.5
+          },
+          {
+            "v": 25.72,
+            "i": 94.24,
+            "p": 2423.5
+          },
+          {
+            "v": 26.28,
+            "i": 91.47,
+            "p": 2403.4
+          },
+          {
+            "v": 26.83,
+            "i": 88.7,
+            "p": 2380.1
+          },
+          {
+            "v": 27.39,
+            "i": 85.93,
+            "p": 2353.8
+          },
+          {
+            "v": 27.95,
+            "i": 83.16,
+            "p": 2324.4
+          },
+          {
+            "v": 28.51,
+            "i": 80.38,
+            "p": 2291.9
+          },
+          {
+            "v": 29.07,
+            "i": 77.61,
+            "p": 2256.3
+          },
+          {
+            "v": 29.63,
+            "i": 74.84,
+            "p": 2217.6
+          },
+          {
+            "v": 30.19,
+            "i": 72.07,
+            "p": 2175.8
+          },
+          {
+            "v": 30.75,
+            "i": 69.3,
+            "p": 2130.8
+          },
+          {
+            "v": 31.31,
+            "i": 66.53,
+            "p": 2082.8
+          },
+          {
+            "v": 31.87,
+            "i": 63.76,
+            "p": 2031.7
+          },
+          {
+            "v": 32.43,
+            "i": 60.99,
+            "p": 1977.5
+          },
+          {
+            "v": 32.98,
+            "i": 58.22,
+            "p": 1920.2
+          },
+          {
+            "v": 33.54,
+            "i": 55.44,
+            "p": 1859.8
+          },
+          {
+            "v": 34.1,
+            "i": 52.67,
+            "p": 1796.2
+          },
+          {
+            "v": 34.66,
+            "i": 49.9,
+            "p": 1729.6
+          },
+          {
+            "v": 35.22,
+            "i": 47.13,
+            "p": 1659.9
+          },
+          {
+            "v": 35.78,
+            "i": 44.36,
+            "p": 1587.1
+          },
+          {
+            "v": 36.34,
+            "i": 41.59,
+            "p": 1511.1
+          },
+          {
+            "v": 36.9,
+            "i": 38.81,
+            "p": 1432.1
+          },
+          {
+            "v": 37.46,
+            "i": 36.04,
+            "p": 1350.0
+          },
+          {
+            "v": 38.02,
+            "i": 33.27,
+            "p": 1264.8
+          },
+          {
+            "v": 38.57,
+            "i": 30.5,
+            "p": 1176.4
+          },
+          {
+            "v": 39.13,
+            "i": 27.73,
+            "p": 1085.0
+          },
+          {
+            "v": 39.69,
+            "i": 24.95,
+            "p": 990.5
+          },
+          {
+            "v": 40.25,
+            "i": 22.18,
+            "p": 892.8
+          },
+          {
+            "v": 40.81,
+            "i": 19.41,
+            "p": 792.1
+          },
+          {
+            "v": 41.37,
+            "i": 16.64,
+            "p": 688.2
+          },
+          {
+            "v": 41.93,
+            "i": 13.86,
+            "p": 581.3
+          },
+          {
+            "v": 42.49,
+            "i": 11.09,
+            "p": 471.2
+          },
+          {
+            "v": 43.05,
+            "i": 8.32,
+            "p": 358.1
+          },
+          {
+            "v": 43.61,
+            "i": 5.55,
+            "p": 241.8
+          },
+          {
+            "v": 44.17,
+            "i": 2.77,
+            "p": 122.5
+          },
+          {
+            "v": 44.72,
+            "i": 0.0,
+            "p": 0.0
+          }
+        ],
+        "voc": 44.72,
+        "isc": 1000.0,
+        "vmp": 22.36,
+        "imp": 110.86,
+        "pmp": 2479.1,
+        "fillFactor": 0.055,
+        "efficiencyPct": 123.95,
+        "irradianceWm2": 1000,
+        "cellTempC": 25,
+        "solverDiagnostics": {
+          "policy": "legacy_extraction_bounded_roots_v1",
+          "unroundedVocV": 44.724323682393866,
+          "openCircuitResidualA": 0,
+          "maxTraceResidualA": 0
+        },
+        "extractedParameters": {
+          "iph": 1000.0,
+          "i0": 1e-09,
+          "rs": 0.2,
+          "rsh": 500.0,
+          "n": 1.05,
+          "vt": 1.541554751113802,
+          "cellsPerModule": 60,
+          "moduleAreaM2": 2
+        }
+      },
+      "oracleMaximumResidualA": 4.482103577174712e-11
+    }
+  ]
+}

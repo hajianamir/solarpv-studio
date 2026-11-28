@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 test:cad:browser
+> tsx scripts/test-cad-audit-browser.ts
+
+sh: 1: tsx: not found

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "portfolio-gate-v1",
-  "runtimeTimestamp": "2026-11-24T14:24:35.964Z",
+  "runtimeTimestamp": "2026-11-28T21:39:56.453Z",
   "softwareStatus": "ready-for-review",
   "scope": "Bounded multi-budget UQ, enumerated LP and global finite-horizon MILP design, site/time twin holdout and right-censored cohort survival; not completion of every roadmap requirement",
   "roadmapPhaseStatus": {
@@ -38,7 +38,7 @@
   "referencePolicy": "Two published site-assessment aggregates and one simulated demonstration; no CV inferred, no claim of reproducing the source projects",
   "checks": [
     {
-      "command": "/home/user/solarpv-studio/.venv/bin/python -m unittest scripts.test_portfolio scripts.test_portfolio_advanced scripts.test_survival -v",
+      "command": "/home/user/solarpv-studio/.cache/full-review-venv/bin/python -m unittest scripts.test_portfolio scripts.test_portfolio_advanced scripts.test_survival -v",
       "passed": true,
       "exitCode": 0,
       "signal": null
@@ -93,8 +93,8 @@
     "src/studies/portfolioAnalytics.ts": "b6342b328cb8d48bfe16ac437a55cbe76a656a5f5ed60754d51aa4896ec2efb7",
     "src/studies/portfolioDataAdapters.ts": "d91008fe3ec59d41c1af28e8ebe4dd82752a8c63093e0e876c584fbf6557ae04",
     "src/studies/researchApi.ts": "d632cc71d5b86373014c3b54de5ffac9c4fbf83dd70d95bad9c8cf8ad7cafb5c",
-    "src/server/researchApi.ts": "871ec34f0a178bc2826b4d34dba8c7aefddf6caa1e903a85c6f4b850717130fc",
-    "src/components/ResearchEditor.tsx": "da7a10aae40e8ff7ea351f1acda662ea316cc4ad407ee68287c5b2596f1d670a",
+    "src/server/researchApi.ts": "50727de1d688e32cc3c38193834b5d2434500bdbcc2298deab271ec669dd72ee",
+    "src/components/ResearchEditor.tsx": "f1fa8478d340165c991c62cdea52eebae46eb8c6e6748e7aefb258b52088a6ec",
     "src/capabilities/manifest.json": "38008723ef466957488182995eec1b57991b677d88f4847b4641b2ec26bbd6ce",
     "sdk/solarpv_sdk/__init__.py": "f2a1b2b9b003c3f77224af4fa83cc40aa470051bc4a021fb0cb47777e4458c78",
     "docs/examples/portfolio/literature-references.json": "20d8402be80d17649bf3a0783feddac4ae16030f31e4010a164961b0ec7c2fc9",
@@ -103,11 +103,11 @@
     "docs/examples/portfolio/twin.synthetic.json": "003aef605ee1addcf5739e87934d5a96d90bb83745a11d935bd1a1978830238e",
     "scripts/test_portfolio.py": "6fb97e5c46f4d1bac63fe783b7d4c2568a1819a255fa94dfb31b8357f963501e",
     "scripts/test-portfolio.ts": "14cf44fa15bfed19b5855c658398f3ea757f8d31110e4b65186ab06242260081",
-    "scripts/test-portfolio-browser.ts": "dc206c37647be96f778a866f2c269c23c983c20505fa19f5e816be0696f8a54e",
+    "scripts/test-portfolio-browser.ts": "4e5879c291ea436ba882c032eb8f75fc553cb13e29a93624e975eb51216a8158",
     "scripts/verify-portfolio.ts": "7e076bd83f94227da56057630324a9bba9e632db7709e391760e2a688481707b",
     "docs/features/A1-A3-ANALYTICS.fa.md": "19d6c3907651be51a100f7d3d482f4bfcd70bf4d9283b46ff00aaa2d430940a6",
-    "docs/audit/F0-F1-GATE.json": "d8915396017bc480151da71fc16ac9d68c62ed6a64f00b26b01c5f9e1c05c646",
-    "package.json": "78c39148a054fb3b9b33d233c51406510ca9bdcbe54e72e034fef5cfd6eb4687",
+    "docs/audit/F0-F1-GATE.json": "0d66081f519980588350bdc6c0f61978eb2eeed81c0418a5449abf3d82039e91",
+    "package.json": "10af746243281bd07e369ed36492a79ce1eefe32fc266d07af773d054cf7b3d4",
     ".github/workflows/foundation-acceptance.yml": "282a07fe47534668da2ae1c0c1451d0bed17adc7d3c836f0b0c5c364df49049f"
   }
 }

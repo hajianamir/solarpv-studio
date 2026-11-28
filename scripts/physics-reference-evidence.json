@@ -2468,15 +2468,6 @@
       "referenceLocator": "getenergy: power proportional to flow*head*specific gravity divided by aggregate efficiency (US customary). Here explicit SI work=rho*g*V*H joules; joules/3600000=kWh. Declared pump/motor/drive stage efficiencies are test inputs, not source equipment data."
     },
     {
-      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#09649da10da9",
-      "fixtureFile": "scripts/fixtures/physics/kimber-exact-09649da10da9.json",
-      "productionExport": "calculateKimberSeries",
-      "referenceTitle": "Exact binary-input Kimber policy using Python fractions",
-      "referenceUrl": "https://docs.python.org/3/library/fractions.html",
-      "referenceVersion": "Python3.11 Fraction.from_float; Kimber2006 policy",
-      "referenceLocator": "Fraction.from_float exact representation; right-closed rain window, strict threshold, positive grace per Kimber DOI10.1109/WCPEC.2006.279690; ADR-036 binary-input policy"
-    },
-    {
       "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#219f4f027fc0",
       "fixtureFile": "scripts/fixtures/physics/kimber-exact-219f4f027fc0.json",
       "productionExport": "calculateKimberSeries",
@@ -2513,13 +2504,517 @@
       "referenceLocator": "Fraction.from_float exact representation; right-closed rain window, strict threshold, positive grace per Kimber DOI10.1109/WCPEC.2006.279690; ADR-036 binary-input policy"
     },
     {
-      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#711d35820c98",
-      "fixtureFile": "scripts/fixtures/physics/kimber-exact-711d35820c98.json",
-      "productionExport": "calculateKimberSeries",
-      "referenceTitle": "Exact binary-input Kimber policy using Python fractions",
+      "formulaId": "src/engine/solarPvEngine.ts#calculateSolarPosition#08b4db78a379",
+      "fixtureFile": "scripts/fixtures/physics/m02-rebuild-08b4db78a379.json",
+      "productionExport": "calculateSolarPosition",
+      "referenceTitle": "pvlib NREL SPA geometric position",
+      "referenceUrl": "https://pvlib-python.readthedocs.io/en/v0.13.1/reference/generated/pvlib.solarposition.spa_python.html",
+      "referenceVersion": "pvlib0.13.1",
+      "referenceLocator": "spa_python geometric coordinates, altitude0,pressure101325,temperature12,delta_t67; UTC"
+    },
+    {
+      "formulaId": "src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility#22704cab3105",
+      "fixtureFile": "scripts/fixtures/physics/m02-rebuild-22704cab3105.json",
+      "productionExport": "evaluateMpptCompatibility",
+      "referenceTitle": "Independent Decimal voltage inequalities and quantization",
+      "referenceUrl": "https://docs.python.org/3/library/decimal.html",
+      "referenceVersion": "Python Decimal.from_float",
+      "referenceLocator": "Synthetic voltage/current/power inputs,25C explicit cold/cell temperatures and negative measured coefficient; no product claim"
+    },
+    {
+      "formulaId": "src/engine/solarPvEngine.ts#calculateSolarPosition#2690417760bb",
+      "fixtureFile": "scripts/fixtures/physics/m02-rebuild-2690417760bb.json",
+      "productionExport": "calculateSolarPosition",
+      "referenceTitle": "pvlib NREL SPA geometric position",
+      "referenceUrl": "https://pvlib-python.readthedocs.io/en/v0.13.1/reference/generated/pvlib.solarposition.spa_python.html",
+      "referenceVersion": "pvlib0.13.1",
+      "referenceLocator": "spa_python geometric coordinates, altitude0,pressure101325,temperature12,delta_t67; UTC"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#3b7b23ee13e3",
+      "fixtureFile": "scripts/fixtures/physics/m02-rebuild-3b7b23ee13e3.json",
+      "productionExport": "calculateSingleDiodeCurve",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#3d698d1d3287",
+      "fixtureFile": "scripts/fixtures/physics/m02-rebuild-3d698d1d3287.json",
+      "productionExport": "calculateSingleDiodeCurve",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#3e5afceab547",
+      "fixtureFile": "scripts/fixtures/physics/m02-rebuild-3e5afceab547.json",
+      "productionExport": "calculateSingleDiodeCurve",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility#55f3b3f5c80e",
+      "fixtureFile": "scripts/fixtures/physics/m02-rebuild-55f3b3f5c80e.json",
+      "productionExport": "evaluateMpptCompatibility",
+      "referenceTitle": "Independent Decimal voltage inequalities and quantization",
+      "referenceUrl": "https://docs.python.org/3/library/decimal.html",
+      "referenceVersion": "Python Decimal.from_float",
+      "referenceLocator": "Synthetic voltage/current/power inputs,25C explicit cold/cell temperatures and negative measured coefficient; no product claim"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#5f885e4cc1f5",
+      "fixtureFile": "scripts/fixtures/physics/m02-rebuild-5f885e4cc1f5.json",
+      "productionExport": "calculateSingleDiodeCurve",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#6cf49ff94439",
+      "fixtureFile": "scripts/fixtures/physics/m02-rebuild-6cf49ff94439.json",
+      "productionExport": "calculateSingleDiodeCurve",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/solarPvEngine.ts#calculateSolarPosition#79f3739fa401",
+      "fixtureFile": "scripts/fixtures/physics/m02-rebuild-79f3739fa401.json",
+      "productionExport": "calculateSolarPosition",
+      "referenceTitle": "pvlib NREL SPA geometric position",
+      "referenceUrl": "https://pvlib-python.readthedocs.io/en/v0.13.1/reference/generated/pvlib.solarposition.spa_python.html",
+      "referenceVersion": "pvlib0.13.1",
+      "referenceLocator": "spa_python geometric coordinates, altitude0,pressure101325,temperature12,delta_t67; UTC"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#7ebd4e0b66bb",
+      "fixtureFile": "scripts/fixtures/physics/m02-rebuild-7ebd4e0b66bb.json",
+      "productionExport": "calculateSingleDiodeCurve",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility#8b050308b880",
+      "fixtureFile": "scripts/fixtures/physics/m02-rebuild-8b050308b880.json",
+      "productionExport": "evaluateMpptCompatibility",
+      "referenceTitle": "Independent Decimal voltage inequalities and quantization",
+      "referenceUrl": "https://docs.python.org/3/library/decimal.html",
+      "referenceVersion": "Python Decimal.from_float",
+      "referenceLocator": "Synthetic voltage/current/power inputs,25C explicit cold/cell temperatures and negative measured coefficient; no product claim"
+    },
+    {
+      "formulaId": "src/engine/optical/iamEngine.ts#calculateAshraeIam#8d3ee17e0190",
+      "fixtureFile": "scripts/fixtures/physics/m02-rebuild-8d3ee17e0190.json",
+      "productionExport": "calculateAshraeIam",
+      "referenceTitle": "pvlib ASHRAE IAM",
+      "referenceUrl": "https://pvlib-python.readthedocs.io/en/v0.13.1/reference/generated/pvlib.iam.ashrae.html",
+      "referenceVersion": "pvlib0.13.1",
+      "referenceLocator": "ashrae(60,b=.05); fraction from degrees; six-decimal API rounding"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#96bbd2923f49",
+      "fixtureFile": "scripts/fixtures/physics/m02-rebuild-96bbd2923f49.json",
+      "productionExport": "calculateSingleDiodeCurve",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility#a4a9a13c5b66",
+      "fixtureFile": "scripts/fixtures/physics/m02-rebuild-a4a9a13c5b66.json",
+      "productionExport": "evaluateMpptCompatibility",
+      "referenceTitle": "Independent Decimal voltage inequalities and quantization",
+      "referenceUrl": "https://docs.python.org/3/library/decimal.html",
+      "referenceVersion": "Python Decimal.from_float",
+      "referenceLocator": "Synthetic voltage/current/power inputs,25C explicit cold/cell temperatures and negative measured coefficient; no product claim"
+    },
+    {
+      "formulaId": "src/engine/optical/iamEngine.ts#calculateAshraeIam#b31cdc38c93f",
+      "fixtureFile": "scripts/fixtures/physics/m02-rebuild-b31cdc38c93f.json",
+      "productionExport": "calculateAshraeIam",
+      "referenceTitle": "pvlib ASHRAE IAM",
+      "referenceUrl": "https://pvlib-python.readthedocs.io/en/v0.13.1/reference/generated/pvlib.iam.ashrae.html",
+      "referenceVersion": "pvlib0.13.1",
+      "referenceLocator": "ashrae(60,b=.05); fraction from degrees; six-decimal API rounding"
+    },
+    {
+      "formulaId": "src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility#c81396ae7ee5",
+      "fixtureFile": "scripts/fixtures/physics/m02-rebuild-c81396ae7ee5.json",
+      "productionExport": "evaluateMpptCompatibility",
+      "referenceTitle": "Independent Decimal voltage inequalities and quantization",
+      "referenceUrl": "https://docs.python.org/3/library/decimal.html",
+      "referenceVersion": "Python Decimal.from_float",
+      "referenceLocator": "Synthetic voltage/current/power inputs,25C explicit cold/cell temperatures and negative measured coefficient; no product claim"
+    },
+    {
+      "formulaId": "src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility#d111fb09b4e3",
+      "fixtureFile": "scripts/fixtures/physics/m02-rebuild-d111fb09b4e3.json",
+      "productionExport": "evaluateMpptCompatibility",
+      "referenceTitle": "Independent Decimal voltage inequalities and quantization",
+      "referenceUrl": "https://docs.python.org/3/library/decimal.html",
+      "referenceVersion": "Python Decimal.from_float",
+      "referenceLocator": "Synthetic voltage/current/power inputs,25C explicit cold/cell temperatures and negative measured coefficient; no product claim"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#e5d41af0931b",
+      "fixtureFile": "scripts/fixtures/physics/m02-rebuild-e5d41af0931b.json",
+      "productionExport": "calculateSingleDiodeCurve",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/core/electricalSizingContract.ts#evaluateMpptCompatibility#e828f903d8eb",
+      "fixtureFile": "scripts/fixtures/physics/m02-rebuild-e828f903d8eb.json",
+      "productionExport": "evaluateMpptCompatibility",
+      "referenceTitle": "Independent Decimal voltage inequalities and quantization",
+      "referenceUrl": "https://docs.python.org/3/library/decimal.html",
+      "referenceVersion": "Python Decimal.from_float",
+      "referenceLocator": "Synthetic voltage/current/power inputs,25C explicit cold/cell temperatures and negative measured coefficient; no product claim"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#e9e50fddadfa",
+      "fixtureFile": "scripts/fixtures/physics/m02-rebuild-e9e50fddadfa.json",
+      "productionExport": "calculateSingleDiodeCurve",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/solarPvEngine.ts#calculateSolarPosition#f18beab16bfa",
+      "fixtureFile": "scripts/fixtures/physics/m02-rebuild-f18beab16bfa.json",
+      "productionExport": "calculateSolarPosition",
+      "referenceTitle": "pvlib NREL SPA geometric position",
+      "referenceUrl": "https://pvlib-python.readthedocs.io/en/v0.13.1/reference/generated/pvlib.solarposition.spa_python.html",
+      "referenceVersion": "pvlib0.13.1",
+      "referenceLocator": "spa_python geometric coordinates, altitude0,pressure101325,temperature12,delta_t67; UTC"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#f6adbcd452e0",
+      "fixtureFile": "scripts/fixtures/physics/m02-rebuild-f6adbcd452e0.json",
+      "productionExport": "calculateSingleDiodeCurve",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#00fe70d22055",
+      "fixtureFile": "scripts/fixtures/physics/m02-extracted-00fe70d22055.json",
+      "productionExport": "calculateSingleDiodeCurve",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#28ea89eb5d56",
+      "fixtureFile": "scripts/fixtures/physics/m02-extracted-28ea89eb5d56.json",
+      "productionExport": "calculateSingleDiodeCurve",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#evaluateLegacyDiodeResidual#2df9c064126c",
+      "fixtureFile": "scripts/fixtures/physics/m02-extracted-2df9c064126c.json",
+      "productionExport": "evaluateLegacyDiodeResidual",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#46000d87cca0",
+      "fixtureFile": "scripts/fixtures/physics/m02-extracted-46000d87cca0.json",
+      "productionExport": "solveLegacyDiodeAxis",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#47c199e11687",
+      "fixtureFile": "scripts/fixtures/physics/m02-extracted-47c199e11687.json",
+      "productionExport": "solveLegacyDiodeAxis",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#5308c1724c43",
+      "fixtureFile": "scripts/fixtures/physics/m02-extracted-5308c1724c43.json",
+      "productionExport": "solveLegacyDiodeAxis",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#evaluateLegacyDiodeResidual#592869b750e4",
+      "fixtureFile": "scripts/fixtures/physics/m02-extracted-592869b750e4.json",
+      "productionExport": "evaluateLegacyDiodeResidual",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#evaluateLegacyDiodeResidual#59b285203e86",
+      "fixtureFile": "scripts/fixtures/physics/m02-extracted-59b285203e86.json",
+      "productionExport": "evaluateLegacyDiodeResidual",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#75a1a9117fe5",
+      "fixtureFile": "scripts/fixtures/physics/m02-extracted-75a1a9117fe5.json",
+      "productionExport": "solveLegacyDiodeAxis",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#79d482ac3fc4",
+      "fixtureFile": "scripts/fixtures/physics/m02-extracted-79d482ac3fc4.json",
+      "productionExport": "solveLegacyDiodeAxis",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#evaluateLegacyDiodeAxis#839945bc742d",
+      "fixtureFile": "scripts/fixtures/physics/m02-extracted-839945bc742d.json",
+      "productionExport": "evaluateLegacyDiodeAxis",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#84e234346a56",
+      "fixtureFile": "scripts/fixtures/physics/m02-extracted-84e234346a56.json",
+      "productionExport": "calculateSingleDiodeCurve",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#891f561b0837",
+      "fixtureFile": "scripts/fixtures/physics/m02-extracted-891f561b0837.json",
+      "productionExport": "solveLegacyDiodeAxis",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#985430bdd8f3",
+      "fixtureFile": "scripts/fixtures/physics/m02-extracted-985430bdd8f3.json",
+      "productionExport": "solveLegacyDiodeAxis",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#a90b7766d1bb",
+      "fixtureFile": "scripts/fixtures/physics/m02-extracted-a90b7766d1bb.json",
+      "productionExport": "solveLegacyDiodeAxis",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#b6b8ab03dd8a",
+      "fixtureFile": "scripts/fixtures/physics/m02-extracted-b6b8ab03dd8a.json",
+      "productionExport": "solveLegacyDiodeAxis",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#c136c88bf309",
+      "fixtureFile": "scripts/fixtures/physics/m02-extracted-c136c88bf309.json",
+      "productionExport": "calculateSingleDiodeCurve",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#c2b97f68cb55",
+      "fixtureFile": "scripts/fixtures/physics/m02-extracted-c2b97f68cb55.json",
+      "productionExport": "solveLegacyDiodeAxis",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#d1b7be7834d8",
+      "fixtureFile": "scripts/fixtures/physics/m02-extracted-d1b7be7834d8.json",
+      "productionExport": "solveLegacyDiodeAxis",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#d6f10d2dc8e5",
+      "fixtureFile": "scripts/fixtures/physics/m02-extracted-d6f10d2dc8e5.json",
+      "productionExport": "solveLegacyDiodeAxis",
+      "referenceTitle": "Independent Decimal monotone circuit budget proof",
+      "referenceUrl": "https://docs.python.org/3/library/decimal.html",
+      "referenceVersion": "Decimal precision300",
+      "referenceLocator": "expm1(v)>=v for v>=0;128bisection lower bound; synthetic solver error contract"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#e95883140c65",
+      "fixtureFile": "scripts/fixtures/physics/m02-extracted-e95883140c65.json",
+      "productionExport": "solveLegacyDiodeAxis",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#fbc3a4912395",
+      "fixtureFile": "scripts/fixtures/physics/m02-extracted-fbc3a4912395.json",
+      "productionExport": "solveLegacyDiodeAxis",
+      "referenceTitle": "Independent SciPy Brent circuit solving",
+      "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+      "referenceVersion": "SciPy1.17.1",
+      "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#1898f23787e2",
+      "fixtureFile": "scripts/fixtures/physics/kimber-helper-1898f23787e2.json",
+      "productionExport": "calculateKimberRainUnits",
+      "referenceTitle": "Python Fraction exact binary64 rain units",
       "referenceUrl": "https://docs.python.org/3/library/fractions.html",
-      "referenceVersion": "Python3.11 Fraction.from_float; Kimber2006 policy",
-      "referenceLocator": "Fraction.from_float exact representation; right-closed rain window, strict threshold, positive grace per Kimber DOI10.1109/WCPEC.2006.279690; ADR-036 binary-input policy"
+      "referenceVersion": "Python3.11 Fraction.from_float",
+      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n²) right-closed rain windows and strict thresholds; no bit-decoding"
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#29339f25c9b0",
+      "fixtureFile": "scripts/fixtures/physics/kimber-helper-29339f25c9b0.json",
+      "productionExport": "calculateKimberRainUnits",
+      "referenceTitle": "Python Fraction exact binary64 rain units",
+      "referenceUrl": "https://docs.python.org/3/library/fractions.html",
+      "referenceVersion": "Python3.11 Fraction.from_float",
+      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n²) right-closed rain windows and strict thresholds; no bit-decoding"
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#2bb6388fbbdc",
+      "fixtureFile": "scripts/fixtures/physics/kimber-helper-2bb6388fbbdc.json",
+      "productionExport": "calculateKimberSeries",
+      "referenceTitle": "Python Fraction exact binary64 rain units",
+      "referenceUrl": "https://docs.python.org/3/library/fractions.html",
+      "referenceVersion": "Python3.11 Fraction.from_float",
+      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n²) right-closed rain windows and strict thresholds; no bit-decoding"
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#2c3baf1e82ef",
+      "fixtureFile": "scripts/fixtures/physics/kimber-helper-2c3baf1e82ef.json",
+      "productionExport": "calculateKimberSeries",
+      "referenceTitle": "Python Fraction exact binary64 rain units",
+      "referenceUrl": "https://docs.python.org/3/library/fractions.html",
+      "referenceVersion": "Python3.11 Fraction.from_float",
+      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n²) right-closed rain windows and strict thresholds; no bit-decoding"
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#2f1cfe4d8e5f",
+      "fixtureFile": "scripts/fixtures/physics/kimber-helper-2f1cfe4d8e5f.json",
+      "productionExport": "calculateKimberRainUnits",
+      "referenceTitle": "Python Fraction exact binary64 rain units",
+      "referenceUrl": "https://docs.python.org/3/library/fractions.html",
+      "referenceVersion": "Python3.11 Fraction.from_float",
+      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n²) right-closed rain windows and strict thresholds; no bit-decoding"
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#44800a78eeb3",
+      "fixtureFile": "scripts/fixtures/physics/kimber-helper-44800a78eeb3.json",
+      "productionExport": "calculateKimberRainUnits",
+      "referenceTitle": "Python Fraction exact binary64 rain units",
+      "referenceUrl": "https://docs.python.org/3/library/fractions.html",
+      "referenceVersion": "Python3.11 Fraction.from_float",
+      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n²) right-closed rain windows and strict thresholds; no bit-decoding"
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#488c84e9bb8c",
+      "fixtureFile": "scripts/fixtures/physics/kimber-helper-488c84e9bb8c.json",
+      "productionExport": "calculateKimberRainUnits",
+      "referenceTitle": "Python Fraction exact binary64 rain units",
+      "referenceUrl": "https://docs.python.org/3/library/fractions.html",
+      "referenceVersion": "Python3.11 Fraction.from_float",
+      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n²) right-closed rain windows and strict thresholds; no bit-decoding"
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#52b352abe6ef",
+      "fixtureFile": "scripts/fixtures/physics/kimber-helper-52b352abe6ef.json",
+      "productionExport": "calculateKimberRainUnits",
+      "referenceTitle": "Python Fraction exact binary64 rain units",
+      "referenceUrl": "https://docs.python.org/3/library/fractions.html",
+      "referenceVersion": "Python3.11 Fraction.from_float",
+      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n²) right-closed rain windows and strict thresholds; no bit-decoding"
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#e35d751c1b84",
+      "fixtureFile": "scripts/fixtures/physics/kimber-helper-e35d751c1b84.json",
+      "productionExport": "calculateKimberRainUnits",
+      "referenceTitle": "Python Fraction exact binary64 rain units",
+      "referenceUrl": "https://docs.python.org/3/library/fractions.html",
+      "referenceVersion": "Python3.11 Fraction.from_float",
+      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n²) right-closed rain windows and strict thresholds; no bit-decoding"
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#ee1bf18ca8ba",
+      "fixtureFile": "scripts/fixtures/physics/kimber-helper-ee1bf18ca8ba.json",
+      "productionExport": "calculateKimberRainUnits",
+      "referenceTitle": "Python Fraction exact binary64 rain units",
+      "referenceUrl": "https://docs.python.org/3/library/fractions.html",
+      "referenceVersion": "Python3.11 Fraction.from_float",
+      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n²) right-closed rain windows and strict thresholds; no bit-decoding"
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#f7ed2f843a72",
+      "fixtureFile": "scripts/fixtures/physics/kimber-helper-f7ed2f843a72.json",
+      "productionExport": "calculateKimberSeries",
+      "referenceTitle": "Python Fraction exact binary64 rain units",
+      "referenceUrl": "https://docs.python.org/3/library/fractions.html",
+      "referenceVersion": "Python3.11 Fraction.from_float",
+      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n²) right-closed rain windows and strict thresholds; no bit-decoding"
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#44ed4a00b6dc",
+      "fixtureFile": "scripts/fixtures/physics/kimber-allocation-capacity-reference.json",
+      "productionExport": "calculateKimberSeries",
+      "referenceTitle": "ECMAScript fixed DataView bounds and independent Fraction Kimber policy",
+      "referenceUrl": "https://github.com/tc39/ecma262/blob/84b38ad852ff426795fa29cebc06949027336c64/spec.html",
+      "referenceVersion": "ECMAScript es2025 commit84b38ad852ff426795fa29cebc06949027336c64; Python3.11 Fraction",
+      "referenceLocator": "SetViewValue/GetViewValue;Float64 and BigUint64 element size8;offset0/full fixed view;Fraction.from_float right-closed rain windows and strict threshold"
     },
     {
       "formulaId": "src/engine/financialEngine.ts#performFinancialAnalysis#07cbbf982780",

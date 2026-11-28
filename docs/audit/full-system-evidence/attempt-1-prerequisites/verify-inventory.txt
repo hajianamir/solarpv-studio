@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 verify:inventory
+> tsx scripts/verify-inventory.ts
+
+sh: 1: tsx: not found

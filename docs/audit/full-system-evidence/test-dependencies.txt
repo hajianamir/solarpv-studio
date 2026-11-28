@@ -1,0 +1,6 @@
+
+> solarpv-studio@1.0.3 test:dependencies
+> node scripts/test-pc-launcher.mjs && tsx scripts/test-dependency-modernization.ts
+
+PASS stale/missing packages, exported files, exact pins, batch repair/recheck, direct Node + tsx and spaced-path argument handling
+PASS: Unicode/quoted multiline CSV, malformed CSV rejection, streaming XLSX/unzipper, ordinary XLSX, numeric/zero fidelity, no deprecated lockfile entries.

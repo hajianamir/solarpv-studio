@@ -1,0 +1,3 @@
+Sensitivity witness: src/engine/reference/kimberSeries.ts#calculateKimberSeries#44ed4a00b6dc (expression result; arraybuffer-byte-shortfall-v1)
+Independent fixture executed and sensitivity-checked at src/engine/reference/kimberSeries.ts#calculateKimberSeries: src/engine/reference/kimberSeries.ts#calculateKimberSeries#44ed4a00b6dc
+PASS actual Kimber allocation: independent Fraction full-output baseline,only selected8to7literal mutation,exact-node visits,distinguishable result and unchanged production source.

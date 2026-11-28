@@ -1,0 +1,22 @@
+{
+  "src/engine": {
+    "files": 103,
+    "lines": 39585
+  },
+  "src/server": {
+    "files": 4,
+    "lines": 263
+  },
+  "src/studies": {
+    "files": 60,
+    "lines": 5979
+  },
+  "src/components": {
+    "files": 52,
+    "lines": 24045
+  },
+  "services": {
+    "files": 68,
+    "lines": 8129
+  }
+}

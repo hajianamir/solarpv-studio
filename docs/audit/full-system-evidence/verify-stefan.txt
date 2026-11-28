@@ -1,0 +1,6 @@
+
+> solarpv-studio@1.0.3 verify:stefan
+> tsx scripts/verify-stefan.ts
+
+PASS scripts/build_stefan_reference.py
+PASS -m unittest scripts.test_stefan_spatial -v

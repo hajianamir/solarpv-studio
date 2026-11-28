@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 verify:engine-claims
+> tsx scripts/verify-engine-claims.ts
+
+sh: 1: tsx: not found

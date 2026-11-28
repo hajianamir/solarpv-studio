@@ -1,0 +1,10 @@
+
+> solarpv-studio@1.0.3 verify:science-d
+> tsx scripts/verify-science-d.ts
+
+PASS -m unittest scripts.test_science_d -v
+PASS node_modules/tsx/dist/cli.mjs scripts/test-science-d.ts
+PASS scripts/ci-command.mjs npm run lint:types
+PASS scripts/ci-command.mjs npx eslint --max-warnings=0 src/studies/scienceD.ts src/studies/researchApi.ts src/server/researchApi.ts src/components/ResearchEditor.tsx
+
+AUDIT RUNNER TIMEOUT480s; result not established.

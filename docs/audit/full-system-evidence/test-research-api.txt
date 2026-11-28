@@ -1,0 +1,6 @@
+
+> solarpv-studio@1.0.3 test:research:api
+> tsx scripts/test-research-api.ts
+
+[SolarPV Studio] Restored database from snapshot: 1 projects loaded.
+PASS research: three actual models, binding/tamper, real JWT/auth-before-parser, disabled/body/rate/capacity/cancel/timeout/output/process-tree

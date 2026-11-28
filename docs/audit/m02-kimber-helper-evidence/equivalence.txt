@@ -1,0 +1,1 @@
+PASS136 exact original/candidate full-object comparisons, including annual,binary threshold,subnormal/extreme rain,manual wash,invalid and historical fixture inputs. Not independent physical validation.

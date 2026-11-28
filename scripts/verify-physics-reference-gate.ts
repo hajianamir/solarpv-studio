@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import ts from 'typescript';
+import {decodeExactReferenceValue} from './physics-reference-exact-codec';
 
 export interface FormulaUnit {
   formulaId: string;
@@ -27,6 +28,8 @@ export interface PhysicsReferenceRecord {
   referenceLocator: string;
 }
 
+type ReferenceSensitivityStrategy = 'arraybuffer-byte-shortfall-v1';
+
 interface PhysicsReferenceFixture {
   schemaVersion?: number;
   formulaId?: string;
@@ -34,7 +37,12 @@ interface PhysicsReferenceFixture {
   productionExport?: string;
   inputs?: unknown[];
   expected?: unknown;
-  expectedEncoding?: 'js-undefined-v1';
+  expectedError?: { name: string; message: string };
+  independentErrorJustification?: string;
+  sensitivityStrategy?: ReferenceSensitivityStrategy;
+  independentSensitivityJustification?: string;
+  expectedEncoding?: 'js-undefined-v1' | 'js-exact-values-v1';
+  inputsEncoding?: 'js-exact-values-v1';
   independentCalculation?: string;
   tolerances?: { absolute?: number; relative?: number };
   referenceSource?: { title?: string; url?: string; version?: string; locator?: string };
@@ -417,7 +425,63 @@ function findNodeAtRange(sourceFile: ts.SourceFile, start: number, end: number):
   return match;
 }
 
-function mutateFormulaOperator(sourceText: string, formula: FormulaUnit): { sourceText: string; endDelta: number; mutated: boolean } {
+/** Explicit resource-boundary mutation, never a blanket allocation exemption.
+ * Only a directly selected fixed ArrayBuffer byte-count literal is eligible.
+ * The ordinary oversized numeric probe remains the default for all fixtures.
+ */
+export function mutateArrayBufferByteCapacity(sourceText: string, formula: FormulaUnit): {sourceText: string; endDelta: number; mutated: boolean} {
+  const sourceFile = ts.createSourceFile(formula.sourceFile, sourceText, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+  const node = findNodeAtRange(sourceFile, formula.nodeStart, formula.nodeEnd);
+  assert.ok(node && ts.isNumericLiteral(node), 'Capacity strategy requires the exact numeric literal');
+  const parent = node.parent;
+  assert.ok(ts.isNewExpression(parent) && ts.isIdentifier(parent.expression) && parent.expression.text === 'ArrayBuffer',
+    'Capacity strategy requires new ArrayBuffer with a direct literal');
+  assert.ok(parent.arguments?.length === 1 && parent.arguments[0] === node && !parent.typeArguments?.length,
+    'Capacity strategy requires a fixed single-argument allocation, not resizable/options forms');
+  const size = Number(node.text);
+  assert.ok(Number.isSafeInteger(size) && size >= 1 && size <= 4096, 'Capacity strategy requires a positive bounded integer byte count');
+  let shadowed = false;
+  const isBufferName = (n: ts.Node): boolean => ts.isIdentifier(n) && n.text === 'ArrayBuffer';
+  const isGlobalBuffer = (n: ts.Node): boolean => isBufferName(n)
+    || (ts.isPropertyAccessExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === 'globalThis' && n.name.text === 'ArrayBuffer')
+    || (ts.isElementAccessExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === 'globalThis'
+      && ts.isStringLiteral(n.argumentExpression) && n.argumentExpression.text === 'ArrayBuffer');
+  // Assignment patterns are expressions in the AST, not declarations. Inspect
+  // only their targets, not property keys or unrelated initializer reads.
+  const writesBuffer = (n: ts.Node): boolean => {
+    if (isGlobalBuffer(n)) return true;
+    if (ts.isParenthesizedExpression(n) || ts.isAsExpression(n) || ts.isNonNullExpression(n)) return writesBuffer(n.expression);
+    if (ts.isArrayLiteralExpression(n)) return n.elements.some(writesBuffer);
+    if (ts.isObjectLiteralExpression(n)) return n.properties.some(property =>
+      ts.isShorthandPropertyAssignment(property) ? writesBuffer(property.name)
+        : ts.isPropertyAssignment(property) ? writesBuffer(property.initializer)
+          : ts.isSpreadAssignment(property) && writesBuffer(property.expression));
+    if (ts.isSpreadElement(n)) return writesBuffer(n.expression);
+    if (ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.EqualsToken) return writesBuffer(n.left);
+    return false;
+  };
+  const inspect = (n: ts.Node): void => {
+    if ((ts.isVariableDeclaration(n) || ts.isParameter(n) || ts.isBindingElement(n) || ts.isFunctionDeclaration(n)
+      || ts.isFunctionExpression(n) || ts.isClassDeclaration(n) || ts.isClassExpression(n) || ts.isImportClause(n)
+      || ts.isImportSpecifier(n) || ts.isNamespaceImport(n) || ts.isImportEqualsDeclaration(n)) && n.name && isBufferName(n.name)) shadowed = true;
+    if (ts.isBinaryExpression(n) && n.operatorToken.kind >= ts.SyntaxKind.FirstAssignment
+      && n.operatorToken.kind <= ts.SyntaxKind.LastAssignment && writesBuffer(n.left)) shadowed = true;
+    if ((ts.isPrefixUnaryExpression(n) || ts.isPostfixUnaryExpression(n))
+      && (n.operator === ts.SyntaxKind.PlusPlusToken || n.operator === ts.SyntaxKind.MinusMinusToken)
+      && writesBuffer(n.operand)) shadowed = true;
+    if ((ts.isForOfStatement(n) || ts.isForInStatement(n)) && writesBuffer(n.initializer)) shadowed = true;
+    if (ts.isDeleteExpression(n) && isGlobalBuffer(n.expression)) shadowed = true;
+    ts.forEachChild(n, inspect);
+  };
+  inspect(sourceFile);
+  assert.ok(!shadowed, 'Capacity strategy rejects locally shadowed or explicitly rebound ArrayBuffer');
+  const replacement = String(size - 1);
+  return {sourceText: sourceText.slice(0, formula.nodeStart) + replacement + sourceText.slice(formula.nodeEnd),
+    endDelta: replacement.length - (formula.nodeEnd - formula.nodeStart), mutated: true};
+}
+
+function mutateFormulaOperator(sourceText: string, formula: FormulaUnit, strategy?: ReferenceSensitivityStrategy): { sourceText: string; endDelta: number; mutated: boolean } {
+  if (strategy === 'arraybuffer-byte-shortfall-v1') return mutateArrayBufferByteCapacity(sourceText, formula);
   const sourceFile = ts.createSourceFile(formula.sourceFile, sourceText, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
   const node = findNodeAtRange(sourceFile, formula.nodeStart, formula.nodeEnd);
   if (!node) throw new Error(`${formula.formulaId}: exact AST node could not be resolved for the sensitivity mutation`);
@@ -474,6 +538,10 @@ function perturbFormulaValue(value: unknown): unknown {
     const increased = value + delta;
     return Number.isFinite(increased) && increased !== value ? increased : value - delta;
   }
+  if (typeof value === 'bigint') {
+    const magnitude = value < 0n ? -value : value;
+    return value + (magnitude / 2n || 1n);
+  }
   if (typeof value === 'boolean') return !value;
   if (typeof value === 'string') return `${value}__physics_probe__`;
   if (value === null || value === undefined) return '__physics_probe__';
@@ -522,9 +590,11 @@ async function invokeInstrumentedProduction(
   inputs: unknown[],
   mutateFormula: boolean,
   numericProperty?: string,
-): Promise<{ output: unknown; visits: number; numericProperties: string[] }> {
+  allowExpectedError = false,
+  sensitivityStrategy?: ReferenceSensitivityStrategy,
+): Promise<{ output: unknown; thrown?: {name: string; message: string}; visits: number; numericProperties: string[] }> {
   const mutation = mutateFormula && numericProperty === undefined
-    ? mutateFormulaOperator(sourceText, formula)
+    ? mutateFormulaOperator(sourceText, formula, sensitivityStrategy)
     : { sourceText, endDelta: 0, mutated: false };
   const targetEnd = formula.nodeEnd + mutation.endDelta;
   const instrumentSourceFile = ts.createSourceFile(sourceFile, mutation.sourceText, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
@@ -570,6 +640,7 @@ async function invokeInstrumentedProduction(
     const productionFunction = productionModule[record.productionExport];
     assert.equal(typeof productionFunction, 'function', `${sourceFile}: exported production function ${record.productionExport} was not found`);
     let output: unknown;
+    let thrown: {name: string; message: string} | undefined;
     try {
       const declaration=instrumentSourceFile.statements.find(statement=>
         ts.isFunctionDeclaration(statement)&&statement.name?.text===record.productionExport);
@@ -580,12 +651,20 @@ async function invokeInstrumentedProduction(
       output = await (productionFunction as (...args: unknown[]) => unknown)(...inputs);
       if(declaration&&ts.isFunctionDeclaration(declaration)&&declaration.asteriskToken)output=drainReferenceGenerator(output);
     } catch (error) {
-      // Only an executed mutant's runtime rejection is an output-sensitivity
-      // witness. Baseline failures, import errors and missing exports still fail.
-      if (!mutateFormula || visits.length === 0 || !(error instanceof Error) || error instanceof ReferenceExecutionError) throw error;
-      output = { __physicsMutantRuntimeRejection: { name: error.name, message: error.message } };
+      // Explicit baseline error contracts require exact-node execution. Imports,
+      // missing exports and internal probe-budget failures remain failures.
+      // Ordinary value fixtures retain mutant-only rejection capture.
+      if ((!mutateFormula && !allowExpectedError) || visits.length === 0 || !(error instanceof Error) || error instanceof ReferenceExecutionError) throw error;
+      if (allowExpectedError) {
+        const prototype = Object.getPrototypeOf(error);
+        const name = prototype === RangeError.prototype ? 'RangeError'
+          : prototype === TypeError.prototype ? 'TypeError'
+          : prototype === Error.prototype ? 'Error' : undefined;
+        if (name === undefined) throw error;
+        thrown = {name, message: error.message};
+      } else output = { __physicsMutantRuntimeRejection: { name: error.name, message: error.message } };
     }
-    return { output, visits: visits.length, numericProperties: [...numericProperties] };
+    return { output, thrown, visits: visits.length, numericProperties: [...numericProperties] };
   } finally {
     if (previousProbe === undefined) Reflect.deleteProperty(globalThis, symbol);
     else Reflect.set(globalThis, symbol, previousProbe);
@@ -602,7 +681,18 @@ export async function executeReferenceFixture(record: PhysicsReferenceRecord, re
   assert.equal(fixture.independentOfImplementation, true, `${record.fixtureFile}: reference outputs must be declared independent of this implementation`);
   assert.equal(fixture.productionExport, record.productionExport, `${record.fixtureFile}: production export mismatch`);
   assert.ok(Array.isArray(fixture.inputs), `${record.fixtureFile}: positional production-function inputs are required`);
-  assert.ok(Object.hasOwn(fixture, 'expected'), `${record.fixtureFile}: expected reference output is required`);
+  const expectsError = Object.hasOwn(fixture, 'expectedError');
+  assert.notEqual(Object.hasOwn(fixture, 'expected'), expectsError, `${record.fixtureFile}: exactly one of expected or expectedError is required`);
+  if (expectsError) {
+    const error = fixture.expectedError;
+    assert.ok(error !== null && typeof error === 'object' && !Array.isArray(error), 'expectedError must be an exact name/message object');
+    assert.deepEqual(Object.keys(error).sort(), ['message', 'name'], 'expectedError must contain only name and message');
+    assert.ok(['Error', 'RangeError', 'TypeError'].includes(error.name), 'Unsupported expected error type');
+    assert.ok(typeof error.message === 'string' && error.message.length > 0, 'Expected error message must be nonempty');
+    assert.ok(typeof fixture.independentErrorJustification === 'string' && fixture.independentErrorJustification.trim().length > 0, 'Independent error justification is required');
+    assert.equal(fixture.expectedEncoding, undefined, 'Error fixtures cannot use value encodings');
+    assert.deepEqual(fixture.tolerances, {absolute: 0, relative: 0}, 'Error contracts require exact zero tolerances');
+  }
   assert.ok(typeof fixture.independentCalculation === 'string' && fixture.independentCalculation.trim().length > 0,
     `${record.fixtureFile}: reproducible independent calculation steps are required`);
   const absolute = fixture.tolerances?.absolute;
@@ -620,11 +710,27 @@ export async function executeReferenceFixture(record: PhysicsReferenceRecord, re
   assert.ok(fs.existsSync(modulePath), `${record.formulaId}: production module is missing`);
   const sourceText = fs.readFileSync(modulePath, 'utf8');
   const formula = assertFormulaHasDirectExportBinding(record, sourceText);
+  assert.ok(fixture.sensitivityStrategy === undefined || fixture.sensitivityStrategy === 'arraybuffer-byte-shortfall-v1', 'Unknown sensitivity strategy');
+  if (fixture.sensitivityStrategy !== undefined) {
+    assert.ok(!expectsError, 'Capacity strategy requires an independently checked successful baseline');
+    assert.ok(typeof fixture.independentSensitivityJustification === 'string' && fixture.independentSensitivityJustification.trim().length > 0,
+      'Independent sensitivity justification is required');
+    mutateArrayBufferByteCapacity(sourceText, formula); // Validate AST eligibility before any invocation.
+  } else assert.equal(fixture.independentSensitivityJustification, undefined, 'Sensitivity justification requires an explicit strategy');
 
-  const baseline = await invokeInstrumentedProduction(modulePath, sourceFile, sourceText, formula, record, fixture.inputs, false);
+
+  assert.ok(fixture.inputsEncoding===undefined||fixture.inputsEncoding==='js-exact-values-v1','Unknown inputs encoding');
+  assert.ok(fixture.expectedEncoding===undefined||fixture.expectedEncoding==='js-undefined-v1'||fixture.expectedEncoding==='js-exact-values-v1','Unknown expected encoding');
+  // Decode before invocation, and never share mutable view storage between probes.
+  const inputs = (): unknown[] => fixture.inputsEncoding==='js-exact-values-v1'
+    ? decodeExactReferenceValue(fixture.inputs,'inputs') as unknown[] : fixture.inputs!;
+  const expected = fixture.expectedEncoding==='js-exact-values-v1'
+    ? decodeExactReferenceValue(fixture.expected,'expected')
+    : fixture.expectedEncoding==='js-undefined-v1'?decodeReferenceExpected(fixture.expected):fixture.expected;
+  const baseline = await invokeInstrumentedProduction(modulePath, sourceFile, sourceText, formula, record, inputs(), false, undefined, expectsError, fixture.sensitivityStrategy);
   assert.ok(baseline.visits > 0, `${record.formulaId}: fixture inputs did not execute the exact formula AST node`);
-  assert.ok(fixture.expectedEncoding===undefined||fixture.expectedEncoding==='js-undefined-v1','Unknown expected encoding');
-  assertReferenceValue(baseline.output, fixture.expectedEncoding==='js-undefined-v1'?decodeReferenceExpected(fixture.expected):fixture.expected, absolute, relative);
+  if (expectsError) assert.deepEqual(baseline.thrown, fixture.expectedError, 'Expected exact baseline error type/message');
+  else assertReferenceValue(baseline.output, expected, absolute, relative);
 
   // Object helper results may start with reporting-only fields. Probe each
   // finite numeric property separately; never credit a metadata-only change.
@@ -633,13 +739,15 @@ export async function executeReferenceFixture(record: PhysicsReferenceRecord, re
   let sensitive = false;
   for (const property of targets) {
     const sensitivityProbe = await invokeInstrumentedProduction(
-      modulePath, sourceFile, sourceText, formula, record, fixture.inputs, true, property,
+      modulePath, sourceFile, sourceText, formula, record, inputs(), true, property, expectsError, fixture.sensitivityStrategy,
     );
     assert.ok(sensitivityProbe.visits > 0,
       `${record.formulaId}: exact formula AST node was not reached by the output-sensitivity probe`);
-    if (!isDeepStrictEqual(sensitivityProbe.output, baseline.output)) {
+    if (expectsError
+      ? !isDeepStrictEqual({output:sensitivityProbe.output,thrown:sensitivityProbe.thrown},{output:baseline.output,thrown:baseline.thrown})
+      : !isDeepStrictEqual(sensitivityProbe.output, baseline.output)) {
       sensitive = true;
-      console.log(`Sensitivity witness: ${record.formulaId} (${property ?? 'expression result'})`);
+      console.log(`Sensitivity witness: ${record.formulaId} (${property ?? 'expression result'}${fixture.sensitivityStrategy ? '; ' + fixture.sensitivityStrategy : ''})`);
     }
   }
   assert.ok(sensitive,

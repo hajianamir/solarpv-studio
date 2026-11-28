@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "formulaId": "src/engine/optical/iamEngine.ts#calculateAshraeIam#b31cdc38c93f",
+  "productionExport": "calculateAshraeIam",
+  "independentOfImplementation": true,
+  "inputs": [
+    60,
+    0.05
+  ],
+  "expected": 0.9500000000000001,
+  "tolerances": {
+    "absolute": 5.01e-07,
+    "relative": 0
+  },
+  "referenceSource": {
+    "title": "pvlib ASHRAE IAM",
+    "url": "https://pvlib-python.readthedocs.io/en/v0.13.1/reference/generated/pvlib.iam.ashrae.html",
+    "version": "pvlib0.13.1",
+    "locator": "ashrae(60,b=.05); fraction from degrees; six-decimal API rounding"
+  },
+  "independentCalculation": "Independent M02 rebuild oracles; no application numeric outputs or imports.\nPinned pvlib0.13.1/SciPy1.17.1; Python math/Decimal binary-input arithmetic.\nSource extractor metadata supplies occurrence identities only. Synthetic solver,\nvoltage and angular components are NOT field/product/conformity validation.\nExpected policy strings/object shape are API contract assertions, not physics.\nRun from repository root. --check byte-replays files; --helpers adds extraction\nreferences after detector metadata is saved. Registration is separate.\n Half of six-decimal API quantum plus binary noise. AOI60 reaches both false guards and mutation returns0 instead of.95."
+}

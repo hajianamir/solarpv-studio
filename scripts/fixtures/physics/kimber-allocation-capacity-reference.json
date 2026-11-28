@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#44ed4a00b6dc",
+  "productionExport": "calculateKimberSeries",
+  "independentOfImplementation": true,
+  "inputs": [
+    {
+      "timezone": "UTC",
+      "weatherQuality": "assumed",
+      "parameterQuality": "user_configured",
+      "parameters": {
+        "cleaningThresholdMm": 0,
+        "lossRatePerDay": 0.024,
+        "gracePeriodDays": 0.04,
+        "maxLossFraction": 0.9,
+        "initialLossFraction": 0.1,
+        "rainAccumulationHours": 1
+      },
+      "steps": [
+        {
+          "timestamp": "2025-01-01T01:00:00.000Z",
+          "rainfallMm": 5e-324,
+          "unsoiledEnergyWh": 100
+        },
+        {
+          "timestamp": "2025-01-01T02:00:00.000Z",
+          "rainfallMm": 0,
+          "unsoiledEnergyWh": 100
+        },
+        {
+          "timestamp": "2025-01-01T03:00:00.000Z",
+          "rainfallMm": 5e-324,
+          "unsoiledEnergyWh": 100
+        },
+        {
+          "timestamp": "2025-01-01T04:00:00.000Z",
+          "rainfallMm": 0,
+          "unsoiledEnergyWh": 100
+        }
+      ],
+      "manualWashTimestamps": []
+    }
+  ],
+  "expected": {
+    "modelId": "soiling_kimber_pvlib_0131",
+    "modelVersion": "2.0.0",
+    "algorithmPolicy": "exact-binary64-rain-window-v1",
+    "replayPolicy": "recompute-raw-inputs-with-current-policy; not historical-output replay",
+    "referenceSoftware": "pvlib-python 0.13.1",
+    "validationStatus": "not_field_validated",
+    "units": {
+      "loss": "fraction",
+      "rainfall": "mm/interval",
+      "energy": "Wh"
+    },
+    "limitations": "Site parameters required; positive grace; regular intervals; no missing-rain inference; no annual claim without a full-year energy series; strict threshold uses exact binary64 input sums, not decimal or guaranteed pandas rounding; restored raw inputs recompute under current policy",
+    "status": "computed",
+    "quality": "assumed",
+    "parameterQuality": "user_configured",
+    "timezone": "UTC",
+    "period": {
+      "start": "2025-01-01T01:00:00.000Z",
+      "end": "2025-01-01T04:00:00.000Z"
+    },
+    "appliedParameters": {
+      "cleaningThresholdMm": 0,
+      "lossRatePerDay": 0.024,
+      "gracePeriodDays": 0.04,
+      "maxLossFraction": 0.9,
+      "initialLossFraction": 0.1,
+      "rainAccumulationHours": 1
+    },
+    "samples": [
+      {
+        "timestamp": "2025-01-01T01:00:00.000Z",
+        "lossFraction": 0.0
+      },
+      {
+        "timestamp": "2025-01-01T02:00:00.000Z",
+        "lossFraction": 0.001
+      },
+      {
+        "timestamp": "2025-01-01T03:00:00.000Z",
+        "lossFraction": 0.0
+      },
+      {
+        "timestamp": "2025-01-01T04:00:00.000Z",
+        "lossFraction": 0.001
+      }
+    ],
+    "energyWeightedLossFraction": 0.0005,
+    "energyQuality": "provided_complete"
+  },
+  "tolerances": {
+    "absolute": 1e-12,
+    "relative": 2e-12
+  },
+  "referenceSource": {
+    "title": "ECMAScript fixed DataView bounds and independent Fraction Kimber policy",
+    "url": "https://github.com/tc39/ecma262/blob/84b38ad852ff426795fa29cebc06949027336c64/spec.html",
+    "version": "ECMAScript es2025 commit84b38ad852ff426795fa29cebc06949027336c64; Python3.11 Fraction",
+    "locator": "SetViewValue/GetViewValue;Float64 and BigUint64 element size8;offset0/full fixed view;Fraction.from_float right-closed rain windows and strict threshold"
+  },
+  "independentCalculation": "Independent full-output and resource-boundary evidence for Kimber allocation.\nNo application imports, execution or numeric outputs. Reexecute the independent\nFraction oracle and use commit-pinned ECMAScript byte-access requirements.\nThe default oversized probe remains an unregistered rejected negative control.\n Full numeric losses,events and weighting are freshly computed by Fraction in generate-kimber-helper-exact.py without application outputs. Expected metadata is an explicit API contract. Floating loss budget1e-12+2e-12relative,integer/event decisions exact. No field/whole-model/conformity claim.",
+  "sensitivityStrategy": "arraybuffer-byte-shortfall-v1",
+  "independentSensitivityJustification": "Primary ECMAScript source defines Float64 and BigUint64 element size8. At offset0, SetViewValue/GetViewValue reject index+size>viewSize. The single-argument fixed ArrayBuffer8 gives full DataView length8. Shortening only this exact allocation literal to7 preserves node execution but the subsequent offset0 Float64 write must throw RangeError.8is independently checked against Fraction full-output reference;7crosses the required access boundary. Default8to12is intentionally still rejected as unchanged."
+}

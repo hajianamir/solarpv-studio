@@ -1,0 +1,10 @@
+
+> solarpv-studio@1.0.3 verify:applied
+> tsx scripts/verify-applied.ts
+
+PASS -m unittest scripts.test_applied_research -v
+PASS node_modules/tsx/dist/cli.mjs scripts/test-applied.ts
+PASS scripts/ci-command.mjs npx eslint --max-warnings=0 src/studies/appliedResearch.ts src/studies/researchApi.ts src/server/researchApi.ts src/components/ResearchEditor.tsx
+PASS scripts/ci-command.mjs npm run verify:references
+PASS node_modules/tsx/dist/cli.mjs scripts/test-applied-browser.ts
+PASS scripts/ci-command.mjs git diff --check

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "public-field-candidate-v1",
+  "sourceRelease": "pvanalytics v0.2.2",
+  "files": [
+    {
+      "path": "docs/reference-data/field-pilot/serf-west-15min.csv",
+      "upstreamPath": "pvanalytics/data/serf_west_15min.csv",
+      "repository": "pvlib/pvanalytics",
+      "commit": "028b31afadcb8bc8f4b7d6962a743a1a902fd6b7",
+      "gitBlobSha1": "94b04cf8dac5890891ebda50880b0a387f34227b",
+      "sha256": "1a5f64d62fe09aa4056ca75da70b642e62ed3c4825d1935ccdb717abb27317da",
+      "bytes": 68120,
+      "url": "https://github.com/pvlib/pvanalytics/blob/028b31afadcb8bc8f4b7d6962a743a1a902fd6b7/pvanalytics/data/serf_west_15min.csv"
+    },
+    {
+      "path": "docs/reference-data/field-pilot/rsf-ii.csv",
+      "upstreamPath": "pvanalytics/data/nrel_RSF_II.csv",
+      "repository": "pvlib/pvanalytics",
+      "commit": "028b31afadcb8bc8f4b7d6962a743a1a902fd6b7",
+      "gitBlobSha1": "4badbcbed1bd46724c40582f70b9c6b511e3a26b",
+      "sha256": "8b84d2ba34b3b8fb8c30b8be03b112c4584b72a32fa27aa2aa51c2c317bbb86c",
+      "bytes": 47921,
+      "url": "https://github.com/pvlib/pvanalytics/blob/028b31afadcb8bc8f4b7d6962a743a1a902fd6b7/pvanalytics/data/nrel_RSF_II.csv"
+    },
+    {
+      "path": "docs/reference-data/field-pilot/LICENSE.txt",
+      "upstreamPath": "LICENSE",
+      "repository": "pvlib/pvanalytics",
+      "commit": "028b31afadcb8bc8f4b7d6962a743a1a902fd6b7",
+      "gitBlobSha1": "3557fad76f2a2704dbdeaf005f3a0d47ad5292d6",
+      "sha256": "a06e6ee37c2970c4c6d47e699555b07a14a460d9b6d01f96c7b93ad07585f55f",
+      "bytes": 1164,
+      "url": "https://github.com/pvlib/pvanalytics/blob/028b31afadcb8bc8f4b7d6962a743a1a902fd6b7/LICENSE"
+    },
+    {
+      "path": "docs/reference-data/field-pilot/serf-source-example.py",
+      "upstreamPath": "docs/examples/weather/module-temperature-check.py",
+      "repository": "pvlib/pvanalytics",
+      "commit": "028b31afadcb8bc8f4b7d6962a743a1a902fd6b7",
+      "gitBlobSha1": "ac4ca94323b1aa24275c0afb5bd1774b214f3cb4",
+      "sha256": "fa939e79d1d0f9115d12ee45621f6cf3bff9b55104bf7a9289b908b37ab6a6e1",
+      "bytes": 3407,
+      "url": "https://github.com/pvlib/pvanalytics/blob/028b31afadcb8bc8f4b7d6962a743a1a902fd6b7/docs/examples/weather/module-temperature-check.py"
+    },
+    {
+      "path": "docs/reference-data/field-pilot/rsf-source-example.py",
+      "upstreamPath": "docs/examples/metrics/performance-ratio-nrel.py",
+      "repository": "pvlib/pvanalytics",
+      "commit": "028b31afadcb8bc8f4b7d6962a743a1a902fd6b7",
+      "gitBlobSha1": "e187304aff77edbf3ef3da25811c9c7c4b4d2f64",
+      "sha256": "c0830d508150406339f2957e23ef6eaac71e240f7af76636ae947101f18023b7",
+      "bytes": 3332,
+      "url": "https://github.com/pvlib/pvanalytics/blob/028b31afadcb8bc8f4b7d6962a743a1a902fd6b7/docs/examples/metrics/performance-ratio-nrel.py"
+    }
+  ],
+  "license": "Upstream MIT license retained;no independent warranty of third-party data rights",
+  "scope": "Public measured PVDAQ examples,candidates only;no qualified site yield/calibration/time traceability claim",
+  "automaticAdoption": false
+}

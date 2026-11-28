@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 test:native:safari
+> python scripts/test-native-safari.py
+
+NOT RUN: native Safari requires macOS + safaridriver; WebKit/Linux is not Safari

@@ -46,6 +46,35 @@ const ELECTRON_CHARGE = 1.60217663e-19; // C
 const EG_REF_EV = 1.121; // Bandgap energy for Silicon at 25°C (eV)
 const D_EG_DT = 0.0002677; // Bandgap temperature coefficient (eV/K)
 
+/** Internal numerical evidence seam, not a fitted-parameter/model adoption API. */
+export interface LegacyDiodeCircuit {
+  iph: number; i0: number; rs: number; rsh: number; aActual: number;
+}
+
+export function evaluateLegacyDiodeResidual(parameters: LegacyDiodeCircuit, v: number, i: number): number {
+  const { iph, i0, rs, rsh, aActual } = parameters;
+  return iph - i0 * Math.expm1((v + i * rs) / aActual) - (v + i * rs) / rsh - i;
+}
+
+export function evaluateLegacyDiodeAxis(parameters: LegacyDiodeCircuit, axis: 'voltage' | 'current', fixed: number, x: number): number {
+  return evaluateLegacyDiodeResidual(parameters, axis === 'voltage' ? x : fixed, axis === 'voltage' ? fixed : x);
+}
+
+/** Preserve original endpoint order, budget, arithmetic and exception contract. */
+export function solveLegacyDiodeAxis(parameters: LegacyDiodeCircuit, axis: 'voltage' | 'current', fixed: number, lower: number, upper: number, toleranceA: number): number {
+  const flo = evaluateLegacyDiodeAxis(parameters, axis, fixed, lower), fhi = evaluateLegacyDiodeAxis(parameters, axis, fixed, upper);
+  if (!Number.isFinite(flo) || Number.isNaN(fhi) || flo < -toleranceA || fhi > toleranceA) throw new RangeError('Legacy diode root not bracketed');
+  if (Math.abs(flo) <= toleranceA) return lower;
+  if (Math.abs(fhi) <= toleranceA) return upper;
+  for (let iteration = 0; iteration < 128; iteration++) {
+    const mid = lower + (upper - lower) / 2, value = evaluateLegacyDiodeAxis(parameters, axis, fixed, mid);
+    if (!Number.isFinite(value)) throw new RangeError('Legacy diode root nonfinite');
+    if (Math.abs(value) <= toleranceA) return mid;
+    if (value > 0) lower = mid; else upper = mid;
+  }
+  throw new RangeError('Legacy diode root did not converge');
+}
+
 export function calculateSingleDiodeCurve(
   stcVoc: number,
   stcIsc: number,
@@ -180,27 +209,14 @@ export function calculateSingleDiodeCurve(
   if (![iph, i0, rs, rsh, aActual].every(Number.isFinite) || iph <= 0 || i0 <= 0 || rs < 0 || rsh <= 0 || aActual <= 0) {
     throw new RangeError('Legacy diode translated parameters outside generating domain');
   }
-  const residual = (v: number, i: number) => iph - i0 * Math.expm1((v + i * rs) / aActual) - (v + i * rs) / rsh - i;
+  const parameters: LegacyDiodeCircuit = { iph, i0, rs, rsh, aActual };
   const toleranceA = 1e-10 + 1e-12 * iph;
-  const root = (f: (x: number) => number, lower: number, upper: number): number => {
-    const flo = f(lower), fhi = f(upper);
-    if (!Number.isFinite(flo) || Number.isNaN(fhi) || flo < -toleranceA || fhi > toleranceA) throw new RangeError('Legacy diode root not bracketed');
-    if (Math.abs(flo) <= toleranceA) return lower;
-    if (Math.abs(fhi) <= toleranceA) return upper;
-    for (let iteration = 0; iteration < 128; iteration++) {
-      const mid = lower + (upper - lower) / 2, value = f(mid);
-      if (!Number.isFinite(value)) throw new RangeError('Legacy diode root nonfinite');
-      if (Math.abs(value) <= toleranceA) return mid;
-      if (value > 0) lower = mid; else upper = mid;
-    }
-    throw new RangeError('Legacy diode root did not converge');
-  };
   const idealVoc = aActual * (Math.log(iph + i0) - Math.log(i0));
   if (!Number.isFinite(idealVoc) || idealVoc <= 0) throw new RangeError('Legacy diode invalid Voc bracket');
-  const voc = root(v => residual(v, 0), 0, idealVoc);
+  const voc = solveLegacyDiodeAxis(parameters, 'voltage', 0, 0, idealVoc, toleranceA);
   let maxTraceResidualA = 0;
 
-  // Trace 80 points along the I-V curve using Newton-Raphson
+  // Trace 80 intervals along the I-V curve using the bracketed root solver
   const points: IvPoint[] = [];
   const numSteps = 80;
   let maxP = 0;
@@ -210,8 +226,8 @@ export function calculateSingleDiodeCurve(
   for (let step = 0; step <= numSteps; step++) {
     const v = (voc * step) / numSteps;
     // Evaluate the endpoint residual too; forcing I=0 is not a root check.
-    const currentClamped = step === numSteps ? 0 : root(i => residual(v, i), 0, iph);
-    maxTraceResidualA = Math.max(maxTraceResidualA, Math.abs(residual(v, currentClamped)));
+    const currentClamped = step === numSteps ? 0 : solveLegacyDiodeAxis(parameters, 'current', v, 0, iph, toleranceA);
+    maxTraceResidualA = Math.max(maxTraceResidualA, Math.abs(evaluateLegacyDiodeResidual(parameters, v, currentClamped)));
     const power = v * currentClamped;
 
     if (power > maxP) {
@@ -246,7 +262,7 @@ export function calculateSingleDiodeCurve(
     efficiencyPct: Math.round(efficiencyPct * 100) / 100,
     irradianceWm2,
     cellTempC,
-    solverDiagnostics: { policy: 'legacy_extraction_bounded_roots_v1', unroundedVocV: voc, openCircuitResidualA: residual(voc, 0), maxTraceResidualA },
+    solverDiagnostics: { policy: 'legacy_extraction_bounded_roots_v1', unroundedVocV: voc, openCircuitResidualA: evaluateLegacyDiodeResidual(parameters, voc, 0), maxTraceResidualA },
     extractedParameters: {
       iph,
       i0,

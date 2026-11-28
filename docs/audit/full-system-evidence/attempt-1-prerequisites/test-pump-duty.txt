@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 test:pump:duty
+> tsx scripts/test-pump-duty-energy.ts && tsx scripts/test-pump-duty-settings.ts
+
+sh: 1: tsx: not found

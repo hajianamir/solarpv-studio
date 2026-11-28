@@ -1,0 +1,10 @@
+
+> solarpv-studio@1.0.3 test:physical:python
+> python -m scripts.test_physical_models && python -m scripts.test_physical_mutations
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/solarpv-studio/scripts/test_physical_models.py", line 8, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'

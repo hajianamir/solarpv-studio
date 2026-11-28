@@ -1,6 +1,6 @@
 {
   "schemaVersion": "science-c-kernel-gate-v1",
-  "runtimeTimestamp": "2026-11-24T14:24:47.649884+00:00",
+  "runtimeTimestamp": "2026-11-28T21:40:08.124050+00:00",
   "kernelChecksPassed": true,
   "softwareStatus": "kernel_checks_only_see_C1_C3_INTEGRATION_GATE",
   "fullPhaseStatus": {
@@ -17,7 +17,7 @@
   "checks": [
     {
       "command": [
-        "/home/user/solarpv-studio/.venv/bin/python",
+        "/home/user/solarpv-studio/.cache/full-review-venv/bin/python",
         "-m",
         "unittest",
         "scripts.test_science_c",
@@ -51,7 +51,7 @@
     "scripts/verify_science_c_kernels.py": "896b971f383535fc812596e834446ed87daaab9a9329ee3f2849715f47487ccc",
     "docs/features/C1-C3-SPEC.fa.md": "2e7cc497e37c22ab24e582cff916e0bc2346ccb7e0675d4f14c3a1a0d5adcc4b",
     "docs/features/C1-C3-IMPLEMENTATION.fa.md": "247d4650f68a4a88b9348b26a58fbc374f0a4f76886dd047a99c6d6789e4f920",
-    "docs/audit/B1-B3-GATE.json": "95695f96f9a9557de618e9bcc077f1cc969210321fa07b74bd84ab95bd10c32d",
+    "docs/audit/B1-B3-GATE.json": "6711b46121e933cb51939058412d728f96e0ac08f54ac6825f276e060768c83b",
     "docs/examples/science-c/agri.request.json": "7e12826c16f6963058c4ecdadc0486364a2a291d900f3cb0abcd6352e4421b21",
     "docs/examples/science-c/agri.synthetic.json": "567b91639233bf71a45ebba3a4f19dbe497f1bf4b9e051664b7d09e29eb3c99f",
     "docs/examples/science-c/coupled.request.json": "09a35cb042000f18c40cc623d3d5616a74d7f46c1afde1f074680d63469e88a4",

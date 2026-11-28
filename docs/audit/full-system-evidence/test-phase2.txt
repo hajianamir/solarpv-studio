@@ -1,0 +1,17 @@
+
+> solarpv-studio@1.0.3 test:phase2
+> tsx scripts/test-audit-remaining.ts && tsx scripts/test-audit-priority.ts && tsx scripts/test-thermal-origin.ts && tsx scripts/test-phase2-uplift.ts && tsx scripts/test-phase2-thermal.ts && tsx scripts/test-phase2-lightning.ts && tsx scripts/test-phase2-cable.ts && tsx scripts/test-phase2-broms.ts && tsx scripts/test-phase2-finance.ts && tsx scripts/test-phase2-thermal-owner.ts && tsx scripts/test-phase2-hemisphere.ts && tsx scripts/test-phase2-clipping.ts && tsx scripts/test-phase2-lcoe.ts && tsx scripts/test-phase2-mppt-current.ts && tsx scripts/test-phase2-named-waterfall.ts && tsx scripts/test-phase2-transposition.ts && tsx scripts/test-phase2-iranian-policy.ts && npm run test:iranian:benefits && npm run test:periodic-irr
+
+PASS remaining audit: ASHRAE/MPPT raw boundaries/polar pvlib/claim metadata/shallow history/FIFO attribution; 36 quadratic Kimber comparisons,35040intervals in 189.4ms. Synthetic and independent-component evidence, not field validation.
+/home/user/solarpv-studio/scripts/historical-source.ts:12
+    throw new Error(`HISTORY_PREREQUISITE: exact baseline ${revision} and path are required for this comparison (shallow=${shallow}). No assertion was skipped. From the repository root, fetch trusted origin history: git fetch --unshallow origin (shallow clone), or git fetch origin main (full clone). Then rerun the original command. CI checkout must use fetch-depth: 0. If the object/path is still unavailable, restore the declared baseline; do not substitute HEAD.`);
+          ^
+
+Error: HISTORY_PREREQUISITE: exact baseline 935b01acfb119ebbd0cc9f62fbb0e8a7278cf83b and path are required for this comparison (shallow=true). No assertion was skipped. From the repository root, fetch trusted origin history: git fetch --unshallow origin (shallow clone), or git fetch origin main (full clone). Then rerun the original command. CI checkout must use fetch-depth: 0. If the object/path is still unavailable, restore the declared baseline; do not substitute HEAD.
+    at historicalSource (/home/user/solarpv-studio/scripts/historical-source.ts:12:11)
+    at <anonymous> (/home/user/solarpv-studio/scripts/test-audit-priority.ts:34:24)
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.22.3

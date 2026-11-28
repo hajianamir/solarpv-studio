@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 test:foundation
+> tsx scripts/test-foundation.ts && tsx scripts/test-foundation-browser.ts
+
+sh: 1: tsx: not found

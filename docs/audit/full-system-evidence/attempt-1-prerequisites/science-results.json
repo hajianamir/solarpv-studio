@@ -1,0 +1,130 @@
+[
+  {
+    "command": "npm run verify:references",
+    "started": "2026-11-28T20:36:08.122560+00:00",
+    "seconds": 1.32,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/verify-references.txt"
+  },
+  {
+    "command": "npm run verify:applied",
+    "started": "2026-11-28T20:36:09.441829+00:00",
+    "seconds": 0.27,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/verify-applied.txt"
+  },
+  {
+    "command": "npm run verify:science-b",
+    "started": "2026-11-28T20:36:09.711492+00:00",
+    "seconds": 0.18,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/verify-science-b.txt"
+  },
+  {
+    "command": "npm run verify:science-d",
+    "started": "2026-11-28T20:36:09.887688+00:00",
+    "seconds": 0.17,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/verify-science-d.txt"
+  },
+  {
+    "command": "npm run verify:stefan",
+    "started": "2026-11-28T20:36:10.058350+00:00",
+    "seconds": 0.17,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/verify-stefan.txt"
+  },
+  {
+    "command": "npm run verify:spatial",
+    "started": "2026-11-28T20:36:10.228336+00:00",
+    "seconds": 0.28,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/verify-spatial.txt"
+  },
+  {
+    "command": "npm run verify:incoherent",
+    "started": "2026-11-28T20:36:10.510841+00:00",
+    "seconds": 0.22,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/verify-incoherent.txt"
+  },
+  {
+    "command": "npm run verify:inventory",
+    "started": "2026-11-28T20:36:10.734808+00:00",
+    "seconds": 0.22,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/verify-inventory.txt"
+  },
+  {
+    "command": "npm run verify:coupling",
+    "started": "2026-11-28T20:36:10.952169+00:00",
+    "seconds": 0.17,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/verify-coupling.txt"
+  },
+  {
+    "command": "npm run verify:calibration",
+    "started": "2026-11-28T20:36:11.121144+00:00",
+    "seconds": 0.17,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/verify-calibration.txt"
+  },
+  {
+    "command": "npm run verify:battery-protocol",
+    "started": "2026-11-28T20:36:11.292858+00:00",
+    "seconds": 0.16,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/verify-battery-protocol.txt"
+  },
+  {
+    "command": "npm run test:physical:python",
+    "started": "2026-11-28T20:36:11.458063+00:00",
+    "seconds": 0.22,
+    "exitCode": 1,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-physical-python.txt"
+  },
+  {
+    "command": "npm run test:audit:thermal",
+    "started": "2026-11-28T20:36:11.676383+00:00",
+    "seconds": 0.88,
+    "exitCode": 1,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-audit-thermal.txt"
+  },
+  {
+    "command": "npm run test:study:python",
+    "started": "2026-11-28T20:36:12.554810+00:00",
+    "seconds": 0.27,
+    "exitCode": 1,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-study-python.txt"
+  },
+  {
+    "command": "npm run test:cad:independent",
+    "started": "2026-11-28T20:36:12.820956+00:00",
+    "seconds": 0.12,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-cad-independent.txt"
+  },
+  {
+    "command": "npm run test:container",
+    "started": "2026-11-28T20:36:12.937430+00:00",
+    "seconds": 0.16,
+    "exitCode": 1,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-container.txt"
+  }
+]

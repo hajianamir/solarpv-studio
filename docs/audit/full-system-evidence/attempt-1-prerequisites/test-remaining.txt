@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 test:remaining
+> tsx scripts/test-remaining-product-fixes.ts && tsx scripts/test-remaining-shading-lifecycle.ts && tsx scripts/test-remaining-poa-http.ts && tsx scripts/test-remaining-worker-browser.ts
+
+sh: 1: tsx: not found

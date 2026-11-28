@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 verify:spatial
+> tsx scripts/verify-spatial.ts
+
+sh: 1: tsx: not found

@@ -1,0 +1,41 @@
+
+> solarpv-studio@1.0.3 verify:applied
+> tsx scripts/verify-applied.ts
+
+PASS -m unittest scripts.test_applied_research -v
+PASS node_modules/tsx/dist/cli.mjs scripts/test-applied.ts
+PASS scripts/ci-command.mjs npx eslint --max-warnings=0 src/studies/appliedResearch.ts src/studies/researchApi.ts src/server/researchApi.ts src/components/ResearchEditor.tsx
+FAIL scripts/ci-command.mjs npm run verify:references
+
+> solarpv-studio@1.0.3 verify:references
+> tsx scripts/verify-reference-models.ts
+
+::error title=Bounded command failure::%0A> solarpv-studio@1.0.3 verify:references%0A> tsx scripts/verify-reference-models.ts%0A%0A%0A/home/user/solarpv-studio/scripts/verify-reference-models.ts:6%0Aif(!reference){writeFileSync('docs/audit/REFERENCE-MODELS-GATE.json',JSON.stringify({schemaVersion:'reference-models-gate-v1',runtimeTimestamp:new Date().toISOString(),softwareStatus:'blocked',reason:'PVLIB_REFERENCE_PYTHON must name an explicitly installed separate optional environment',allRemainingItemsCompleted:false,checks:[],fileSha256:{}},null,2)+'\n');throw new Error('PVLIB_REFERENCE_PYTHON required; no auto-install or runtime fallback');}%0A                                                                                                                                                                                                                                                                                                                                                                               ^%0A%0AError: PVLIB_REFERENCE_PYTHON required; no auto-install or runtime fallback%0A    at <anonymous> (/home/user/solarpv-studio/scripts/verify-reference-models.ts:6:368)%0A    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)%0A    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)%0A    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)%0A%0ANode.js v22.22.3%0A%0A
+ /home/user/solarpv-studio/scripts/verify-reference-models.ts:6
+if(!reference){writeFileSync('docs/audit/REFERENCE-MODELS-GATE.json',JSON.stringify({schemaVersion:'reference-models-gate-v1',runtimeTimestamp:new Date().toISOString(),softwareStatus:'blocked',reason:'PVLIB_REFERENCE_PYTHON must name an explicitly installed separate optional environment',allRemainingItemsCompleted:false,checks:[],fileSha256:{}},null,2)+'\n');throw new Error('PVLIB_REFERENCE_PYTHON required; no auto-install or runtime fallback');}
+                                                                                                                                                                                                                                                                                                                                                                               ^
+
+Error: PVLIB_REFERENCE_PYTHON required; no auto-install or runtime fallback
+    at <anonymous> (/home/user/solarpv-studio/scripts/verify-reference-models.ts:6:368)
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.22.3
+
+FAIL node_modules/tsx/dist/cli.mjs scripts/test-applied-browser.ts
+ node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByTestId('workflow-tab-research').locator(':visible').first()
+
+    at <anonymous> (/home/user/solarpv-studio/scripts/test-applied-browser.ts:20:100) {
+  name: 'TimeoutError'
+}
+
+Node.js v22.22.3
+
+PASS scripts/ci-command.mjs git diff --check
