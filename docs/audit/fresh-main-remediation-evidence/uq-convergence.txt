@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 test:uq:convergence
+> tsx scripts/test-financial-uq-convergence.ts
+
+PASS production UQ convergence: repeated seed/budget replay, direct result hashes, independently sorted envelopes, correlation scenarios and fail-closed design

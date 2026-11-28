@@ -35,6 +35,7 @@ export function startFinancialUq(input: FinancialUqRunInput, options: {
         if (settled) return;
         const reply = event.data;
         try {
+          if (reply?.ok === false && reply.error === 'UQ_LCOE_UNDEFINED') { fail('UQ_LCOE_UNDEFINED'); return; }
           if (reply?.ok !== true) throw new Error('UQ_WORKER_FAILED');
           assertFinancialUqResult(reply.value, input.sampleSize ?? 100);
           assertFinancialUqCopulaExecutable(reply.value.copulaFamilyUsed);

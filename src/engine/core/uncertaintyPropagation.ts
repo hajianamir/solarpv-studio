@@ -297,7 +297,13 @@ import { rearGainFraction } from '../bifacialGain';
 
 /**
  * Rational approximation for Inverse Standard Normal Cumulative Distribution Function \Phi^{-1}(p).
- * High-precision Acklam algorithm (absolute error < 1.15e-9).
+ * Acklam rational approximation, without a refinement step. The often-cited
+ * 1.15e-9 figure is NOT an absolute-error guarantee. Independent sampled
+ * SciPy fixtures over [1e-15, 1-1e-15] are checked at 1e-8 absolute error;
+ * this is a tested budget on those samples, not a proven global bound.
+ * Copula sampling clamps probabilities to [1e-5, 1-1e-5]; LHS has its
+ * own finite interior probabilities. Outside (0,1), legacy +/-8 sentinels
+ * are retained, not mathematical infinite quantiles.
  */
 export function inverseStandardNormalCdf(p: number): number {
   if (p <= 0 || p >= 1) {
@@ -498,8 +504,15 @@ export function runFinancialUncertaintyPropagation(input: FinancialUqRunInput): 
       systemMode
     );
 
+    // A rounded-to-zero discounted-energy denominator is undefined, not free
+    // energy. Reject the entire run: silently dropping trials would bias its
+    // distribution, and the current result schema requires all trials defined.
+    if (!trialFin.isLcoeDefined || trialFin.lcoeUsdPerKwh === null
+      || !Number.isFinite(trialFin.lcoeUsdPerKwh * 1000.0)) {
+      throw new Error('UQ_LCOE_UNDEFINED');
+    }
     genMwhSamples.push(trialYieldKwh / 1000.0);
-    lcoeMwhSamples.push((trialFin.lcoeUsdPerKwh ?? 0) * 1000.0);
+    lcoeMwhSamples.push(trialFin.lcoeUsdPerKwh * 1000.0);
     npvUsdSamples.push(trialFin.npvUsd);
 
     if (trialFin.isIrrDefined) irrDefinedCount++;

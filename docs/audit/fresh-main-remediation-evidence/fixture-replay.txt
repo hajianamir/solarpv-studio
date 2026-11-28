@@ -1,0 +1,2 @@
+Generated 3986 independent ppf targets
+scripts/fixtures/uncertainty/inverse-normal-scipy.json: OK

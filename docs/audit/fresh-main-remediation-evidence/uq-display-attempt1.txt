@@ -1,0 +1,32 @@
+
+> solarpv-studio@1.0.3 test:uq:display
+> tsx scripts/test-financial-energy-quantiles.ts && tsx scripts/test-financial-energy-quantiles-browser.ts
+
+PASS UQ-002: legacy SSR fa/en, immutable shared view, invalid data, actual PDF text readback
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByTestId('uq-run')
+    - locator resolved to <button disabled data-testid="uq-run" class="studio-btn-primary text-xs py-1.5 px-3 flex items-center gap-2 rounded-lg font-bold opacity-50 cursor-not-allowed">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+      - waiting 100ms
+    58 × waiting for element to be visible, enabled and stable
+       - element is not enabled
+     - retrying click action
+       - waiting 500ms
+
+    at <anonymous> (/home/user/solarpv-studio/scripts/test-financial-energy-quantiles-browser.ts:92:38) {
+  name: 'TimeoutError'
+}
+
+Node.js v22.22.3

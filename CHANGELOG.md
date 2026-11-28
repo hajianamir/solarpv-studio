@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — fresh-main findings F-01 through F-03
+
+- Reject financial UQ runs with any undefined/nonfinite trial LCOE instead of substituting zero; preserve an allowlisted worker/runner error and bilingual UI disclosure with no partial distribution. Canonical financial rounding and valid distributions are unchanged.
+- Withhold protective coating recipes from every distance-only corrosion band and manual override (`coatingRecommendation: null`); remove prescriptive English/Persian UI and require site-specific engineering assessment. Screening derates remain uncalibrated assumptions, not ISO classifications. Consumers must handle the explicit null.
+- Correct the inverse-normal absolute-error claim without changing its arithmetic; add 3,986 independent SciPy 1.17.1 fixture points and sampled-domain regression checks. This is not a proven global bound, standards/field validation or release acceptance. See ADR-041 and docs/audit/fresh-main-remediation.md.
+
 ## Unreleased — reference-runtime resolution and external-evidence handoff
 
 - Provision and verify separate pinned reference/core runtimes; execute the original science-B, science-D, reference and applied aggregate gates successfully without weakening assertions or internal timeouts. Preserve refreshed and historical gate evidence. Add an actual compiled SSC303/PySAM7.1.0 electrical-boundary comparison and hash-verified public measured-data candidates, explicitly not qualified field evidence. No production numerical changes in this tranche. Licensed normative assessment, supported commercial-tool projects, field qualification and independent acceptance remain open; release is not approved. See docs/audit/reference-runtime-resolution-results.md and docs/audit/external-acceptance-handoff.md.

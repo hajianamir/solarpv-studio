@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 test:audit:remaining
+> tsx scripts/test-audit-remaining.ts
+
+PASS remaining audit: ASHRAE/MPPT raw boundaries/polar pvlib/claim metadata/shallow history/FIFO attribution; 36 quadratic Kimber comparisons,35040intervals in 54.7ms. Synthetic and independent-component evidence, not field validation.
