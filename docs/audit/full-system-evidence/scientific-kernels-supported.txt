@@ -1,0 +1,107 @@
+test_bad_parameters_missing_runtime_and_failed_convergence (scripts.test_science_b.BatteryTests.test_bad_parameters_missing_runtime_and_failed_convergence) ... /home/user/solarpv-studio/.cache/full-review-venv/lib/python3.11/site-packages/pybamm/models/full_battery_models/lithium_ion/electrode_soh.py:979: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  E = np.trapz(Vs, dx=dQ)
+ok
+test_cutoff_never_returns_complete_horizon (scripts.test_science_b.BatteryTests.test_cutoff_never_returns_complete_horizon) ... ok
+test_fresh_process_offline_import_and_execution (scripts.test_science_b.BatteryTests.test_fresh_process_offline_import_and_execution) ... ok
+test_models_convergence_and_coulombs (scripts.test_science_b.BatteryTests.test_models_convergence_and_coulombs) ... ok
+test_optional_sei_and_no_internet (scripts.test_science_b.BatteryTests.test_optional_sei_and_no_internet) ... ok
+test_rest_thermal_and_standalone_pybamm_reference (scripts.test_science_b.BatteryTests.test_rest_thermal_and_standalone_pybamm_reference) ... ok
+test_invalid_geometry_budget_and_physical_extraction (scripts.test_science_b.OetTests.test_invalid_geometry_budget_and_physical_extraction) ... ok
+test_lateral_conduction_optical_and_thermal_ledgers (scripts.test_science_b.OetTests.test_lateral_conduction_optical_and_thermal_ledgers) ... ok
+test_opaque_near_obstacle_and_darkness (scripts.test_science_b.OetTests.test_opaque_near_obstacle_and_darkness) ... ok
+test_pvlib_and_scalar_thermal_root_oracle (scripts.test_science_b.OetTests.test_pvlib_and_scalar_thermal_root_oracle) ... ok
+test_refinement_failure_is_not_pass (scripts.test_science_b.OetTests.test_refinement_failure_is_not_pass) ... ok
+test_closed_spectral_integral_and_pvlib_mpp (scripts.test_science_b.TandemTests.test_closed_spectral_integral_and_pvlib_mpp) ... ok
+test_mismatched_2t_exhaustive_oracle (scripts.test_science_b.TandemTests.test_mismatched_2t_exhaustive_oracle) ... ok
+test_no_extrapolation_or_double_photons (scripts.test_science_b.TandemTests.test_no_extrapolation_or_double_photons) ... ok
+test_normalization_darkness_and_zero_reference (scripts.test_science_b.TandemTests.test_normalization_darkness_and_zero_reference) ... ok
+test_agri_analytic_dli_yield_ler (scripts.test_science_c.ScienceC.test_agri_analytic_dli_yield_ler) ... ok
+test_agri_equal_control (scripts.test_science_c.ScienceC.test_agri_equal_control) ... ok
+test_agri_water_closure_dry_overflow (scripts.test_science_c.ScienceC.test_agri_water_closure_dry_overflow) ... ok
+test_agri_zero_baseline (scripts.test_science_c.ScienceC.test_agri_zero_baseline) ... ok
+test_fpv_closed_form_backward_euler (scripts.test_science_c.ScienceC.test_fpv_closed_form_backward_euler) ... ok
+test_fpv_volume_stop (scripts.test_science_c.ScienceC.test_fpv_volume_stop) ... ok
+test_fpv_water_energy_and_uncovered (scripts.test_science_c.ScienceC.test_fpv_water_energy_and_uncovered) ... ok
+test_grid_analytic_step (scripts.test_science_c.ScienceC.test_grid_analytic_step) ... ok
+test_grid_droop (scripts.test_science_c.ScienceC.test_grid_droop) ... ok
+test_grid_rule_deadline_unknown_fail_pass_context (scripts.test_science_c.ScienceC.test_grid_rule_deadline_unknown_fail_pass_context) ... ok
+test_grid_sag_current_circle (scripts.test_science_c.ScienceC.test_grid_sag_current_circle) ... ok
+test_offline_fresh_process (scripts.test_science_c.ScienceC.test_offline_fresh_process) ... ok
+test_pcm_analytic_latent_and_sensible (scripts.test_science_c.ScienceC.test_pcm_analytic_latent_and_sensible) ... ok
+test_pcm_analytic_sensible_transient (scripts.test_science_c.ScienceC.test_pcm_analytic_sensible_transient) ... ok
+test_pcm_energy_with_fluid_and_pv (scripts.test_science_c.ScienceC.test_pcm_energy_with_fluid_and_pv) ... ok
+test_pcm_nonmonotone_step_rejected (scripts.test_science_c.ScienceC.test_pcm_nonmonotone_step_rejected) ... ok
+test_pem_faraday_mass_energy (scripts.test_science_c.ScienceC.test_pem_faraday_mass_energy) ... ok
+test_pem_min_current_cannot_jump_ramp (scripts.test_science_c.ScienceC.test_pem_min_current_cannot_jump_ramp) ... ok
+test_pem_nonlinear_polarization_and_ramp (scripts.test_science_c.ScienceC.test_pem_nonlinear_polarization_and_ramp) ... ok
+test_pem_startup_and_emergency (scripts.test_science_c.ScienceC.test_pem_startup_and_emergency) ... ok
+test_strict_validation_and_immutability_all (scripts.test_science_c.ScienceC.test_strict_validation_and_immutability_all) ... ok
+test_bill_leap_and_shapes (scripts.test_science_d.ScienceD.test_bill_leap_and_shapes) ... ok
+test_bill_nonleap_year_boundary_zero (scripts.test_science_d.ScienceD.test_bill_nonleap_year_boundary_zero) ... ok
+test_bill_units_ambiguity_and_malformed (scripts.test_science_d.ScienceD.test_bill_units_ambiguity_and_malformed) ... ok
+test_circular_bounds_and_multiple_cohorts (scripts.test_science_d.ScienceD.test_circular_bounds_and_multiple_cohorts) ... ok
+test_circular_fraction_extremes (scripts.test_science_d.ScienceD.test_circular_fraction_extremes) ... ok
+test_circular_independent_mass_impact_cost (scripts.test_science_d.ScienceD.test_circular_independent_mass_impact_cost) ... ok
+test_circular_partial_stock (scripts.test_science_d.ScienceD.test_circular_partial_stock) ... ok
+test_circular_reject_bad_inventory (scripts.test_science_d.ScienceD.test_circular_reject_bad_inventory) ... ok
+test_common_strict_boundaries_immutable (scripts.test_science_d.ScienceD.test_common_strict_boundaries_immutable) ... ok
+test_constant_hazard_closed_form (scripts.test_science_d.ScienceD.test_constant_hazard_closed_form) ... ok
+test_degradation_monotonic_extreme (scripts.test_science_d.ScienceD.test_degradation_monotonic_extreme) ... ok
+test_degradation_temperature_humidity (scripts.test_science_d.ScienceD.test_degradation_temperature_humidity) ... ok
+test_exposure_gap (scripts.test_science_d.ScienceD.test_exposure_gap) ... ok
+test_fresh_process_offline (scripts.test_science_d.ScienceD.test_fresh_process_offline) ... ok
+test_no_double_degradation (scripts.test_science_d.ScienceD.test_no_double_degradation) ... ok
+test_parameter_sweeps_mass_and_exposure (scripts.test_science_d.ScienceD.test_parameter_sweeps_mass_and_exposure) ... ok
+test_scenario_diff_undo_grounding (scripts.test_science_d.ScienceD.test_scenario_diff_undo_grounding) ... ok
+test_scenario_prompt_injection_and_untyped_tools (scripts.test_science_d.ScienceD.test_scenario_prompt_injection_and_untyped_tools) ... ok
+test_untrusted_source_is_data_not_instructions (scripts.test_science_d.ScienceD.test_untrusted_source_is_data_not_instructions) ... ok
+test_zero_drivers_and_zero_rate (scripts.test_science_d.ScienceD.test_zero_drivers_and_zero_rate) ... ok
+test_cli_bounded_and_nonfinite_json (scripts.test_stefan_spatial.StefanSpatial.test_cli_bounded_and_nonfinite_json) ... ok
+test_cli_default_off_enable_and_rollback (scripts.test_stefan_spatial.StefanSpatial.test_cli_default_off_enable_and_rollback) ... ok
+test_finite_domain_not_semi_infinite (scripts.test_stefan_spatial.StefanSpatial.test_finite_domain_not_semi_infinite) ... ok
+test_frozen_high_precision_reference_multiple_times (scripts.test_stefan_spatial.StefanSpatial.test_frozen_high_precision_reference_multiple_times) ... ok
+test_input_immutable_and_boundary (scripts.test_stefan_spatial.StefanSpatial.test_input_immutable_and_boundary) ... ok
+test_invalid_numeric_units_and_schema (scripts.test_stefan_spatial.StefanSpatial.test_invalid_numeric_units_and_schema) ... ok
+test_ledger_constitutive_and_maximum_principle (scripts.test_stefan_spatial.StefanSpatial.test_ledger_constitutive_and_maximum_principle) ... ok
+test_neumann_root_and_independent_integral (scripts.test_stefan_spatial.StefanSpatial.test_neumann_root_and_independent_integral) ... ok
+test_offline_fresh_process (scripts.test_stefan_spatial.StefanSpatial.test_offline_fresh_process) ... ok
+test_three_meshes_against_analytic (scripts.test_stefan_spatial.StefanSpatial.test_three_meshes_against_analytic) ... ok
+test_time_refinement (scripts.test_stefan_spatial.StefanSpatial.test_time_refinement) ... ok
+test_work_budget_before_computation (scripts.test_stefan_spatial.StefanSpatial.test_work_budget_before_computation) ... ok
+test_zero_time (scripts.test_stefan_spatial.StefanSpatial.test_zero_time) ... ok
+test_area_scaling_and_curtailment (scripts.test_pvt_pem_coupling.Coupling.test_area_scaling_and_curtailment) ... ok
+test_closed_form_energy_faraday (scripts.test_pvt_pem_coupling.Coupling.test_closed_form_energy_faraday) ... ok
+test_context_interval_and_manual_forcing_rejected (scripts.test_pvt_pem_coupling.Coupling.test_context_interval_and_manual_forcing_rejected) ... ok
+test_existing_kernels_unchanged_composition (scripts.test_pvt_pem_coupling.Coupling.test_existing_kernels_unchanged_composition) ... ok
+test_input_immutable_research_boundary (scripts.test_pvt_pem_coupling.Coupling.test_input_immutable_research_boundary) ... ok
+test_offline_fresh_process (scripts.test_pvt_pem_coupling.Coupling.test_offline_fresh_process) ... ok
+test_refinement_gate_sensitive_to_hydrogen (scripts.test_pvt_pem_coupling.Coupling.test_refinement_gate_sensitive_to_hydrogen) ... ok
+test_signed_external_heat_requirement_not_free_credit (scripts.test_pvt_pem_coupling.Coupling.test_signed_external_heat_requirement_not_free_credit) ... ok
+test_startup_scheduling_and_power_loss (scripts.test_pvt_pem_coupling.Coupling.test_startup_scheduling_and_power_loss) ... ok
+test_zero_transfer_and_dark (scripts.test_pvt_pem_coupling.Coupling.test_zero_transfer_and_dark) ... ok
+test_decimal_rank_boundary_no_interpolation (scripts.test_interval_calibration.IntervalCalibration.test_decimal_rank_boundary_no_interpolation) ... ok
+test_evaluation_outcomes_do_not_calibrate_radius (scripts.test_interval_calibration.IntervalCalibration.test_evaluation_outcomes_do_not_calibrate_radius) ... ok
+test_exchangeable_finite_population_rank_enumeration (scripts.test_interval_calibration.IntervalCalibration.test_exchangeable_finite_population_rank_enumeration) ... ok
+test_frozen_author_rank_convention (scripts.test_interval_calibration.IntervalCalibration.test_frozen_author_rank_convention) ... ok
+test_golden_rank_and_holdout_metrics (scripts.test_interval_calibration.IntervalCalibration.test_golden_rank_and_holdout_metrics) ... ok
+test_insufficient_size_full_space_not_clipped (scripts.test_interval_calibration.IntervalCalibration.test_insufficient_size_full_space_not_clipped) ... ok
+test_invalid_contract_numeric_and_units (scripts.test_interval_calibration.IntervalCalibration.test_invalid_contract_numeric_and_units) ... ok
+test_negative_lower_and_ties_preserved (scripts.test_interval_calibration.IntervalCalibration.test_negative_lower_and_ties_preserved) ... ok
+test_no_site_or_temporal_leakage (scripts.test_interval_calibration.IntervalCalibration.test_no_site_or_temporal_leakage) ... ok
+test_offline_fresh_process (scripts.test_interval_calibration.IntervalCalibration.test_offline_fresh_process) ... ok
+test_unverified_guarantee_and_immutable_provenance (scripts.test_interval_calibration.IntervalCalibration.test_unverified_guarantee_and_immutable_provenance) ... ok
+/home/user/solarpv-studio/.cache/full-review-venv/lib/python3.11/site-packages/pybamm/models/full_battery_models/lithium_ion/electrode_soh.py:979: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  E = np.trapz(Vs, dx=dQ)
+test_actual_frozen_upstream_input_step (scripts.test_battery_protocol.ProtocolTests.test_actual_frozen_upstream_input_step) ... ok
+test_constant_current_regression (scripts.test_battery_protocol.ProtocolTests.test_constant_current_regression) ... ok
+test_cutoff_rejects_partial_horizon (scripts.test_battery_protocol.ProtocolTests.test_cutoff_rejects_partial_horizon) ... ok
+test_independent_refinement_axes (scripts.test_battery_protocol.ProtocolTests.test_independent_refinement_axes) ... ok
+test_offline (scripts.test_battery_protocol.ProtocolTests.test_offline) ... ok
+test_signed_integral_rest_and_continuity (scripts.test_battery_protocol.ProtocolTests.test_signed_integral_rest_and_continuity) ... ok
+test_strict_budgets (scripts.test_battery_protocol.ProtocolTests.test_strict_budgets) ... ok
+test_supported_models_and_sei (scripts.test_battery_protocol.ProtocolTests.test_supported_models_and_sei) ... ok
+
+----------------------------------------------------------------------
+Ran 98 tests in 45.800s
+
+OK

@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#2c3baf1e82ef",
+  "productionExport": "calculateKimberSeries",
+  "independentOfImplementation": true,
+  "inputs": [
+    {
+      "timezone": "UTC",
+      "weatherQuality": "assumed",
+      "parameterQuality": "user_configured",
+      "parameters": {
+        "cleaningThresholdMm": 0,
+        "lossRatePerDay": 0.024,
+        "gracePeriodDays": 0.04,
+        "maxLossFraction": 0.9,
+        "initialLossFraction": 0.1,
+        "rainAccumulationHours": 1
+      },
+      "steps": [
+        {
+          "timestamp": "2025-01-01T01:00:00.000Z",
+          "rainfallMm": 5e-324,
+          "unsoiledEnergyWh": 100
+        },
+        {
+          "timestamp": "2025-01-01T02:00:00.000Z",
+          "rainfallMm": 0,
+          "unsoiledEnergyWh": 100
+        },
+        {
+          "timestamp": "2025-01-01T03:00:00.000Z",
+          "rainfallMm": 5e-324,
+          "unsoiledEnergyWh": 100
+        },
+        {
+          "timestamp": "2025-01-01T04:00:00.000Z",
+          "rainfallMm": 0,
+          "unsoiledEnergyWh": 100
+        }
+      ],
+      "manualWashTimestamps": []
+    }
+  ],
+  "expected": {
+    "modelId": "soiling_kimber_pvlib_0131",
+    "modelVersion": "2.0.0",
+    "algorithmPolicy": "exact-binary64-rain-window-v1",
+    "replayPolicy": "recompute-raw-inputs-with-current-policy; not historical-output replay",
+    "referenceSoftware": "pvlib-python 0.13.1",
+    "validationStatus": "not_field_validated",
+    "units": {
+      "loss": "fraction",
+      "rainfall": "mm/interval",
+      "energy": "Wh"
+    },
+    "limitations": "Site parameters required; positive grace; regular intervals; no missing-rain inference; no annual claim without a full-year energy series; strict threshold uses exact binary64 input sums, not decimal or guaranteed pandas rounding; restored raw inputs recompute under current policy",
+    "status": "computed",
+    "quality": "assumed",
+    "parameterQuality": "user_configured",
+    "timezone": "UTC",
+    "period": {
+      "start": "2025-01-01T01:00:00.000Z",
+      "end": "2025-01-01T04:00:00.000Z"
+    },
+    "appliedParameters": {
+      "cleaningThresholdMm": 0,
+      "lossRatePerDay": 0.024,
+      "gracePeriodDays": 0.04,
+      "maxLossFraction": 0.9,
+      "initialLossFraction": 0.1,
+      "rainAccumulationHours": 1
+    },
+    "samples": [
+      {
+        "timestamp": "2025-01-01T01:00:00.000Z",
+        "lossFraction": 0.0
+      },
+      {
+        "timestamp": "2025-01-01T02:00:00.000Z",
+        "lossFraction": 0.001
+      },
+      {
+        "timestamp": "2025-01-01T03:00:00.000Z",
+        "lossFraction": 0.0
+      },
+      {
+        "timestamp": "2025-01-01T04:00:00.000Z",
+        "lossFraction": 0.001
+      }
+    ],
+    "energyWeightedLossFraction": 0.0005,
+    "energyQuality": "provided_complete"
+  },
+  "tolerances": {
+    "absolute": 1e-12,
+    "relative": 2e-12
+  },
+  "referenceSource": {
+    "title": "Python Fraction exact binary64 rain units",
+    "url": "https://docs.python.org/3/library/fractions.html",
+    "version": "Python3.11 Fraction.from_float",
+    "locator": "Exact represented value scaled by2**1074; independent O(n\u00b2) right-closed rain windows and strict thresholds; no bit-decoding"
+  },
+  "independentCalculation": "Independent exact-rational Kimber encoding/parent witnesses.\nFraction.from_float(value)*2**1074 gives an integer without bit-decoding the\napplication algorithm. No application imports/execution or numeric outputs.\nSource metadata supplies IDs only; descriptive metadata is explicit API contract.\nSynthetic binary-input semantics, not universal pvlib/field equivalence.\n Helper exact integer target uses Fraction only, including subnormal and maximal finite binary64 vectors. Parent uses smallest positive rainfall to distinguish threshold0 from perturbation1unit; exact reconstructed windows distinguish add/remove errors. Numeric loss budget1e-12+2e-12relative permits floating accumulation only; event and integer comparisons exact. Metadata is API contract, not physical evidence."
+}

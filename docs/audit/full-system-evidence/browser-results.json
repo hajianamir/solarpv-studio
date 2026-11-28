@@ -1,0 +1,58 @@
+[
+  {
+    "command": "npm run test:browser",
+    "started": "2026-11-28T20:37:15.174806+00:00",
+    "seconds": 156.23,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/test-browser.txt"
+  },
+  {
+    "command": "npm run test:ui",
+    "started": "2026-11-28T20:39:51.405697+00:00",
+    "seconds": 63.4,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/test-ui.txt"
+  },
+  {
+    "command": "npm run test:remaining",
+    "started": "2026-11-28T20:40:54.810000+00:00",
+    "seconds": 61.97,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/test-remaining.txt"
+  },
+  {
+    "command": "npm run test:phase1:browser",
+    "started": "2026-11-28T20:41:56.776211+00:00",
+    "seconds": 85.55,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/test-phase1-browser.txt"
+  },
+  {
+    "command": "npm run test:kimber:browser",
+    "started": "2026-11-28T20:43:22.325066+00:00",
+    "seconds": 11.28,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/test-kimber-browser.txt"
+  },
+  {
+    "command": "npm run test:browser:download",
+    "started": "2026-11-28T20:43:33.602520+00:00",
+    "seconds": 0.83,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/test-browser-download.txt"
+  },
+  {
+    "command": "npm run test:cad:browser",
+    "started": "2026-11-28T20:43:34.434027+00:00",
+    "seconds": 11.55,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/test-cad-browser.txt"
+  }
+]

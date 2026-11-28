@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 test:ac-retirement
+> tsx scripts/test-ac-retirement.ts
+
+PASS all three modes: legacy AC data removed with confirmation, identical migrated engineering inputs, live AC references absent, independent feeder safety inputs retained.

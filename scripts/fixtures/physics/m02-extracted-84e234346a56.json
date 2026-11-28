@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 1,
+  "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#84e234346a56",
+  "productionExport": "calculateSingleDiodeCurve",
+  "independentOfImplementation": true,
+  "inputs": [
+    50,
+    10.0,
+    40,
+    9,
+    400,
+    -0.26,
+    0.045,
+    -0.3,
+    1000,
+    25,
+    1,
+    {
+      "iph": 10.0,
+      "i0": 1e-09,
+      "rs": 0.2,
+      "rsh": 500.0,
+      "n": 1.05,
+      "cellsPerModule": 60,
+      "moduleAreaM2": 2
+    }
+  ],
+  "expected": {
+    "points": [
+      {
+        "v": 0.0,
+        "i": 10.0,
+        "p": 0.0
+      },
+      {
+        "v": 0.47,
+        "i": 10.0,
+        "p": 4.7
+      },
+      {
+        "v": 0.93,
+        "i": 9.99,
+        "p": 9.3
+      },
+      {
+        "v": 1.4,
+        "i": 9.99,
+        "p": 14.0
+      },
+      {
+        "v": 1.86,
+        "i": 9.99,
+        "p": 18.6
+      },
+      {
+        "v": 2.33,
+        "i": 9.99,
+        "p": 23.3
+      },
+      {
+        "v": 2.79,
+        "i": 9.99,
+        "p": 27.9
+      },
+      {
+        "v": 3.26,
+        "i": 9.99,
+        "p": 32.6
+      },
+      {
+        "v": 3.73,
+        "i": 9.99,
+        "p": 37.2
+      },
+      {
+        "v": 4.19,
+        "i": 9.99,
+        "p": 41.9
+      },
+      {
+        "v": 4.66,
+        "i": 9.99,
+        "p": 46.5
+      },
+      {
+        "v": 5.12,
+        "i": 9.99,
+        "p": 51.2
+      },
+      {
+        "v": 5.59,
+        "i": 9.98,
+        "p": 55.8
+      },
+      {
+        "v": 6.05,
+        "i": 9.98,
+        "p": 60.4
+      },
+      {
+        "v": 6.52,
+        "i": 9.98,
+        "p": 65.1
+      },
+      {
+        "v": 6.99,
+        "i": 9.98,
+        "p": 69.7
+      },
+      {
+        "v": 7.45,
+        "i": 9.98,
+        "p": 74.4
+      },
+      {
+        "v": 7.92,
+        "i": 9.98,
+        "p": 79.0
+      },
+      {
+        "v": 8.38,
+        "i": 9.98,
+        "p": 83.7
+      },
+      {
+        "v": 8.85,
+        "i": 9.98,
+        "p": 88.3
+      },
+      {
+        "v": 9.31,
+        "i": 9.98,
+        "p": 92.9
+      },
+      {
+        "v": 9.78,
+        "i": 9.98,
+        "p": 97.6
+      },
+      {
+        "v": 10.25,
+        "i": 9.98,
+        "p": 102.2
+      },
+      {
+        "v": 10.71,
+        "i": 9.97,
+        "p": 106.8
+      },
+      {
+        "v": 11.18,
+        "i": 9.97,
+        "p": 111.5
+      },
+      {
+        "v": 11.64,
+        "i": 9.97,
+        "p": 116.1
+      },
+      {
+        "v": 12.11,
+        "i": 9.97,
+        "p": 120.7
+      },
+      {
+        "v": 12.57,
+        "i": 9.97,
+        "p": 125.4
+      },
+      {
+        "v": 13.04,
+        "i": 9.97,
+        "p": 130.0
+      },
+      {
+        "v": 13.51,
+        "i": 9.97,
+        "p": 134.6
+      },
+      {
+        "v": 13.97,
+        "i": 9.97,
+        "p": 139.3
+      },
+      {
+        "v": 14.44,
+        "i": 9.97,
+        "p": 143.9
+      },
+      {
+        "v": 14.9,
+        "i": 9.97,
+        "p": 148.5
+      },
+      {
+        "v": 15.37,
+        "i": 9.97,
+        "p": 153.2
+      },
+      {
+        "v": 15.83,
+        "i": 9.96,
+        "p": 157.8
+      },
+      {
+        "v": 16.3,
+        "i": 9.96,
+        "p": 162.4
+      },
+      {
+        "v": 16.77,
+        "i": 9.96,
+        "p": 167.0
+      },
+      {
+        "v": 17.23,
+        "i": 9.96,
+        "p": 171.7
+      },
+      {
+        "v": 17.7,
+        "i": 9.96,
+        "p": 176.3
+      },
+      {
+        "v": 18.16,
+        "i": 9.96,
+        "p": 180.9
+      },
+      {
+        "v": 18.63,
+        "i": 9.96,
+        "p": 185.5
+      },
+      {
+        "v": 19.09,
+        "i": 9.96,
+        "p": 190.1
+      },
+      {
+        "v": 19.56,
+        "i": 9.96,
+        "p": 194.8
+      },
+      {
+        "v": 20.03,
+        "i": 9.96,
+        "p": 199.4
+      },
+      {
+        "v": 20.49,
+        "i": 9.95,
+        "p": 204.0
+      },
+      {
+        "v": 20.96,
+        "i": 9.95,
+        "p": 208.6
+      },
+      {
+        "v": 21.42,
+        "i": 9.95,
+        "p": 213.2
+      },
+      {
+        "v": 21.89,
+        "i": 9.95,
+        "p": 217.8
+      },
+      {
+        "v": 22.35,
+        "i": 9.95,
+        "p": 222.4
+      },
+      {
+        "v": 22.82,
+        "i": 9.95,
+        "p": 227.0
+      },
+      {
+        "v": 23.29,
+        "i": 9.94,
+        "p": 231.5
+      },
+      {
+        "v": 23.75,
+        "i": 9.94,
+        "p": 236.1
+      },
+      {
+        "v": 24.22,
+        "i": 9.94,
+        "p": 240.6
+      },
+      {
+        "v": 24.68,
+        "i": 9.93,
+        "p": 245.2
+      },
+      {
+        "v": 25.15,
+        "i": 9.93,
+        "p": 249.6
+      },
+      {
+        "v": 25.62,
+        "i": 9.92,
+        "p": 254.1
+      },
+      {
+        "v": 26.08,
+        "i": 9.91,
+        "p": 258.5
+      },
+      {
+        "v": 26.55,
+        "i": 9.9,
+        "p": 262.8
+      },
+      {
+        "v": 27.01,
+        "i": 9.88,
+        "p": 266.9
+      },
+      {
+        "v": 27.48,
+        "i": 9.86,
+        "p": 271.0
+      },
+      {
+        "v": 27.94,
+        "i": 9.83,
+        "p": 274.8
+      },
+      {
+        "v": 28.41,
+        "i": 9.8,
+        "p": 278.4
+      },
+      {
+        "v": 28.88,
+        "i": 9.75,
+        "p": 281.6
+      },
+      {
+        "v": 29.34,
+        "i": 9.69,
+        "p": 284.3
+      },
+      {
+        "v": 29.81,
+        "i": 9.61,
+        "p": 286.5
+      },
+      {
+        "v": 30.27,
+        "i": 9.51,
+        "p": 287.8
+      },
+      {
+        "v": 30.74,
+        "i": 9.37,
+        "p": 288.1
+      },
+      {
+        "v": 31.2,
+        "i": 9.2,
+        "p": 287.1
+      },
+      {
+        "v": 31.67,
+        "i": 8.98,
+        "p": 284.4
+      },
+      {
+        "v": 32.14,
+        "i": 8.7,
+        "p": 279.7
+      },
+      {
+        "v": 32.6,
+        "i": 8.36,
+        "p": 272.6
+      },
+      {
+        "v": 33.07,
+        "i": 7.94,
+        "p": 262.6
+      },
+      {
+        "v": 33.53,
+        "i": 7.44,
+        "p": 249.5
+      },
+      {
+        "v": 34.0,
+        "i": 6.84,
+        "p": 232.7
+      },
+      {
+        "v": 34.46,
+        "i": 6.15,
+        "p": 212.0
+      },
+      {
+        "v": 34.93,
+        "i": 5.36,
+        "p": 187.3
+      },
+      {
+        "v": 35.4,
+        "i": 4.47,
+        "p": 158.3
+      },
+      {
+        "v": 35.86,
+        "i": 3.49,
+        "p": 125.0
+      },
+      {
+        "v": 36.33,
+        "i": 2.41,
+        "p": 87.5
+      },
+      {
+        "v": 36.79,
+        "i": 1.24,
+        "p": 45.8
+      },
+      {
+        "v": 37.26,
+        "i": 0.0,
+        "p": 0.0
+      }
+    ],
+    "voc": 37.26,
+    "isc": 10.0,
+    "vmp": 30.74,
+    "imp": 9.37,
+    "pmp": 288.1,
+    "fillFactor": 0.773,
+    "efficiencyPct": 14.4,
+    "irradianceWm2": 1000,
+    "cellTempC": 25,
+    "solverDiagnostics": {
+      "policy": "legacy_extraction_bounded_roots_v1",
+      "unroundedVocV": 37.25828373736189,
+      "openCircuitResidualA": 0,
+      "maxTraceResidualA": 0
+    },
+    "extractedParameters": {
+      "iph": 10.0,
+      "i0": 1e-09,
+      "rs": 0.2,
+      "rsh": 500.0,
+      "n": 1.05,
+      "vt": 1.541554751113802,
+      "cellsPerModule": 60,
+      "moduleAreaM2": 2
+    }
+  },
+  "tolerances": {
+    "absolute": 2e-09,
+    "relative": 0
+  },
+  "referenceSource": {
+    "title": "Independent SciPy Brent circuit solving",
+    "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+    "version": "SciPy1.17.1",
+    "locator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+  },
+  "independentCalculation": "Independent M02 rebuild oracles; no application numeric outputs or imports.\nPinned pvlib0.13.1/SciPy1.17.1; Python math/Decimal binary-input arithmetic.\nSource extractor metadata supplies occurrence identities only. Synthetic solver,\nvoltage and angular components are NOT field/product/conformity validation.\nExpected policy strings/object shape are API contract assertions, not physics.\nRun from repository root. --check byte-replays files; --helpers adds extraction\nreferences after detector metadata is saved. Registration is separate.\n Fresh SciPy/math scalar or full-output reference. Synthetic linear limit F(v)=1-v has underflowed diode term, not product significance. Initialization bracket[0,2**128] reaches1V on exactly128thmidpoint;0to1 initializer exhausts127. Lower bracket[1,2],tolerance.1 returns1; flo0to1 forces interior1.0625. Exact root expectations use zero tolerance."
+}

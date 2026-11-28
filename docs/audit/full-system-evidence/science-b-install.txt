@@ -1,0 +1,74 @@
+Requirement already satisfied: certifi==2026.10.18 in ./.cache/full-review-venv/lib/python3.11/site-packages (from -r services/pvlib_research/../pvlib_study/requirements.txt (line 1)) (2026.10.18)
+Requirement already satisfied: charset-normalizer==3.4.4 in ./.cache/full-review-venv/lib/python3.11/site-packages (from -r services/pvlib_research/../pvlib_study/requirements.txt (line 2)) (3.4.4)
+Requirement already satisfied: h5py==3.14.0 in ./.cache/full-review-venv/lib/python3.11/site-packages (from -r services/pvlib_research/../pvlib_study/requirements.txt (line 3)) (3.14.0)
+Requirement already satisfied: idna==3.15 in ./.cache/full-review-venv/lib/python3.11/site-packages (from -r services/pvlib_research/../pvlib_study/requirements.txt (line 4)) (3.15)
+Requirement already satisfied: numpy==2.2.6 in ./.cache/full-review-venv/lib/python3.11/site-packages (from -r services/pvlib_research/../pvlib_study/requirements.txt (line 5)) (2.2.6)
+Requirement already satisfied: pandas==2.3.3 in ./.cache/full-review-venv/lib/python3.11/site-packages (from -r services/pvlib_research/../pvlib_study/requirements.txt (line 6)) (2.3.3)
+Requirement already satisfied: pvlib==0.13.1 in ./.cache/full-review-venv/lib/python3.11/site-packages (from -r services/pvlib_research/../pvlib_study/requirements.txt (line 7)) (0.13.1)
+Requirement already satisfied: python-dateutil==2.9.0.post0 in ./.cache/full-review-venv/lib/python3.11/site-packages (from -r services/pvlib_research/../pvlib_study/requirements.txt (line 8)) (2.9.0.post0)
+Requirement already satisfied: pytz==2025.2 in ./.cache/full-review-venv/lib/python3.11/site-packages (from -r services/pvlib_research/../pvlib_study/requirements.txt (line 9)) (2025.2)
+Requirement already satisfied: requests==2.33.0 in ./.cache/full-review-venv/lib/python3.11/site-packages (from -r services/pvlib_research/../pvlib_study/requirements.txt (line 10)) (2.33.0)
+Requirement already satisfied: scipy==1.15.3 in ./.cache/full-review-venv/lib/python3.11/site-packages (from -r services/pvlib_research/../pvlib_study/requirements.txt (line 11)) (1.15.3)
+Requirement already satisfied: six==1.17.0 in ./.cache/full-review-venv/lib/python3.11/site-packages (from -r services/pvlib_research/../pvlib_study/requirements.txt (line 12)) (1.17.0)
+Requirement already satisfied: tzdata==2025.2 in ./.cache/full-review-venv/lib/python3.11/site-packages (from -r services/pvlib_research/../pvlib_study/requirements.txt (line 13)) (2025.2)
+Requirement already satisfied: urllib3==2.8.0 in ./.cache/full-review-venv/lib/python3.11/site-packages (from -r services/pvlib_research/../pvlib_study/requirements.txt (line 14)) (2.8.0)
+Collecting openpyxl==3.1.5
+  Downloading openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 250.9/250.9 kB 26.6 MB/s eta 0:00:00
+Collecting et_xmlfile==2.0.0
+  Downloading et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+Collecting pybamm==25.10.2
+  Downloading pybamm-25.10.2-py3-none-any.whl (849 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.8/849.8 kB 109.6 MB/s eta 0:00:00
+Collecting casadi==3.6.7
+  Downloading casadi-3.6.7-cp311-none-manylinux2014_x86_64.whl (73.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.4/73.4 MB 10.8 MB/s eta 0:00:00
+Collecting pybammsolvers==0.3.3
+  Downloading pybammsolvers-0.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (17.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.0/17.0 MB 21.7 MB/s eta 0:00:00
+Collecting sympy==1.14.0
+  Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 5.1 MB/s eta 0:00:00
+Collecting anytree>=2.8.0
+  Downloading anytree-2.13.0-py3-none-any.whl (45 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.1/45.1 kB 3.2 MB/s eta 0:00:00
+Collecting black
+  Downloading black-26.10.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (2.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 68.5 MB/s eta 0:00:00
+Collecting platformdirs
+  Downloading platformdirs-4.14.9-py3-none-any.whl (94 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.3/94.3 kB 46.1 MB/s eta 0:00:00
+Collecting pooch>=1.8.1
+  Downloading pooch-1.9.0-py3-none-any.whl (67 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.2/67.2 kB 34.1 MB/s eta 0:00:00
+Collecting posthog
+  Downloading posthog-8.4.0-py3-none-any.whl (1.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 24.4 MB/s eta 0:00:00
+Collecting pyyaml
+  Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 79.3 MB/s eta 0:00:00
+Requirement already satisfied: typing-extensions>=4.10.0 in ./.cache/full-review-venv/lib/python3.11/site-packages (from pybamm==25.10.2->-r services/pvlib_research/requirements-science-b.txt (line 3)) (4.14.1)
+Collecting xarray>=2022.6.0
+  Downloading xarray-2026.9.0-py3-none-any.whl (1.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 22.4 MB/s eta 0:00:00
+Collecting mpmath<1.4,>=1.1.0
+  Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 42.3 MB/s eta 0:00:00
+Collecting packaging>=20.0
+  Downloading packaging-26.4-py3-none-any.whl (140 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 5.0 MB/s eta 0:00:00
+Collecting click>=8.0.0
+  Downloading click-8.5.1-py3-none-any.whl (126 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 51.2 MB/s eta 0:00:00
+Collecting mypy-extensions>=0.4.3
+  Downloading mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)
+Collecting pathspec>=1.0.0
+  Downloading pathspec-1.1.1-py3-none-any.whl (57 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.3/57.3 kB 32.0 MB/s eta 0:00:00
+Collecting pytokens~=0.4.0
+  Downloading pytokens-0.4.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (260 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 260.8/260.8 kB 84.2 MB/s eta 0:00:00
+Collecting distro>=1.5.0
+  Downloading distro-1.9.0-py3-none-any.whl (20 kB)
+Installing collected packages: mpmath, sympy, pyyaml, pytokens, platformdirs, pathspec, packaging, mypy-extensions, et_xmlfile, distro, click, casadi, anytree, pybammsolvers, posthog, pooch, openpyxl, black, xarray, pybamm
+Successfully installed anytree-2.13.0 black-26.10.1 casadi-3.6.7 click-8.5.1 distro-1.9.0 et_xmlfile-2.0.0 mpmath-1.3.0 mypy-extensions-1.2.0 openpyxl-3.1.5 packaging-26.4 pathspec-1.1.1 platformdirs-4.14.9 pooch-1.9.0 posthog-8.4.0 pybamm-25.10.2 pybammsolvers-0.3.3 pytokens-0.4.1 pyyaml-6.0.4 sympy-1.14.0 xarray-2026.9.0

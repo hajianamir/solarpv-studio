@@ -1,0 +1,138 @@
+[
+  {
+    "command": "npm run test:dependencies",
+    "started": "2026-11-28T20:36:08.122504+00:00",
+    "seconds": 2.08,
+    "exitCode": 1,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-dependencies.txt"
+  },
+  {
+    "command": "npm run test:skills",
+    "started": "2026-11-28T20:36:10.201554+00:00",
+    "seconds": 0.23,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/test-skills.txt"
+  },
+  {
+    "command": "npm run test:accepted-audit",
+    "started": "2026-11-28T20:36:10.436120+00:00",
+    "seconds": 0.22,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-accepted-audit.txt"
+  },
+  {
+    "command": "npm run test:gateway",
+    "started": "2026-11-28T20:36:10.656762+00:00",
+    "seconds": 0.17,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-gateway.txt"
+  },
+  {
+    "command": "npm run test:recovery",
+    "started": "2026-11-28T20:36:10.830368+00:00",
+    "seconds": 0.22,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-recovery.txt"
+  },
+  {
+    "command": "npm run test:study:workflow",
+    "started": "2026-11-28T20:36:11.047351+00:00",
+    "seconds": 0.17,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-study-workflow.txt"
+  },
+  {
+    "command": "npm run test:research:api",
+    "started": "2026-11-28T20:36:11.222118+00:00",
+    "seconds": 0.17,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-research-api.txt"
+  },
+  {
+    "command": "npm run verify:rate-limit",
+    "started": "2026-11-28T20:36:11.394515+00:00",
+    "seconds": 0.18,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/verify-rate-limit.txt"
+  },
+  {
+    "command": "npm run verify:source-invariants",
+    "started": "2026-11-28T20:36:11.572307+00:00",
+    "seconds": 0.17,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/verify-source-invariants.txt"
+  },
+  {
+    "command": "npm run verify:engine-claims",
+    "started": "2026-11-28T20:36:11.744702+00:00",
+    "seconds": 0.22,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/verify-engine-claims.txt"
+  },
+  {
+    "command": "npm run test:ac-retirement",
+    "started": "2026-11-28T20:36:11.965751+00:00",
+    "seconds": 0.12,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-ac-retirement.txt"
+  },
+  {
+    "command": "npm run verify:f04",
+    "started": "2026-11-28T20:36:12.083057+00:00",
+    "seconds": 0.12,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/verify-f04.txt"
+  },
+  {
+    "command": "npm run test:pdf",
+    "started": "2026-11-28T20:36:12.199910+00:00",
+    "seconds": 0.12,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-pdf.txt"
+  },
+  {
+    "command": "npm run verify:exports",
+    "started": "2026-11-28T20:36:12.315517+00:00",
+    "seconds": 0.11,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/verify-exports.txt"
+  },
+  {
+    "command": "npm run test:foundation",
+    "started": "2026-11-28T20:36:12.429966+00:00",
+    "seconds": 0.12,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-foundation.txt"
+  },
+  {
+    "command": "npm run test:portfolio",
+    "started": "2026-11-28T20:36:12.548120+00:00",
+    "seconds": 0.12,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-portfolio.txt"
+  },
+  {
+    "command": "npm run test:advanced:dispatch",
+    "started": "2026-11-28T20:36:12.664034+00:00",
+    "seconds": 0.12,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-advanced-dispatch.txt"
+  }
+]

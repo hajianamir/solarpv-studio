@@ -1,0 +1,3167 @@
+{
+  "before": [
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#<module>#49a9749ea0f5",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "<module>",
+      "ownerPath": "<module>",
+      "expression": "literal:EG_REF_EV=1.121",
+      "nodeStart": 1869,
+      "nodeEnd": 1874
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#<module>#5e49b11ea5ed",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "<module>",
+      "ownerPath": "<module>",
+      "expression": "literal:D_EG_DT=0.0002677",
+      "nodeStart": 1935,
+      "nodeEnd": 1944
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#<module>#63ae770233a1",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "<module>",
+      "ownerPath": "<module>",
+      "expression": "literal:ELECTRON_CHARGE=1.60217663e-19",
+      "nodeStart": 1830,
+      "nodeEnd": 1844
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#<module>#e8ae3e54ac7c",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "<module>",
+      "ownerPath": "<module>",
+      "expression": "literal:BOLTZMANN=1.380649e-23",
+      "nodeStart": 1785,
+      "nodeEnd": 1797
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.residual#1a3801e6bc41",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "residual",
+      "ownerPath": "calculateSingleDiodeCurve.residual",
+      "expression": "v+i*rs",
+      "nodeStart": 7609,
+      "nodeEnd": 7619
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.residual#6a8f3abdde9f",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "residual",
+      "ownerPath": "calculateSingleDiodeCurve.residual",
+      "expression": "iph-i0*Math.expm1((v+i*rs)/aActual)-(v+i*rs)/rsh-i",
+      "nodeStart": 7586,
+      "nodeEnd": 7656
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.residual#7cfd5f2ad3e3",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "residual",
+      "ownerPath": "calculateSingleDiodeCurve.residual",
+      "expression": "v+i*rs",
+      "nodeStart": 7635,
+      "nodeEnd": 7645
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.root#1b3fcd4f8c11",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "root",
+      "ownerPath": "calculateSingleDiodeCurve.root",
+      "expression": "value>0",
+      "nodeStart": 8353,
+      "nodeEnd": 8362
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.root#3127dcea18e4",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "root",
+      "ownerPath": "calculateSingleDiodeCurve.root",
+      "expression": "Math.abs(flo)<=toleranceA",
+      "nodeStart": 7985,
+      "nodeEnd": 8012
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.root#357cf9ede2d6",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "root",
+      "ownerPath": "calculateSingleDiodeCurve.root",
+      "expression": "literal:iteration=0",
+      "nodeStart": 8104,
+      "nodeEnd": 8105
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.root#4df838756037",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "root",
+      "ownerPath": "calculateSingleDiodeCurve.root",
+      "expression": "Math.abs(value)<=toleranceA",
+      "nodeStart": 8300,
+      "nodeEnd": 8329
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.root#7676a96b24af",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "root",
+      "ownerPath": "calculateSingleDiodeCurve.root",
+      "expression": "iteration<128",
+      "nodeStart": 8107,
+      "nodeEnd": 8122
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.root#7aa200ba5f96",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "root",
+      "ownerPath": "calculateSingleDiodeCurve.root",
+      "expression": "lower+(upper-lower)/2",
+      "nodeStart": 8157,
+      "nodeEnd": 8184
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.root#86f245a5363a",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "root",
+      "ownerPath": "calculateSingleDiodeCurve.root",
+      "expression": "flo<-toleranceA",
+      "nodeStart": 7881,
+      "nodeEnd": 7898
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.root#986b8ee6cd7c",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "root",
+      "ownerPath": "calculateSingleDiodeCurve.root",
+      "expression": "iteration++",
+      "nodeStart": 8124,
+      "nodeEnd": 8135
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.root#a8b133b4cb9b",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "root",
+      "ownerPath": "calculateSingleDiodeCurve.root",
+      "expression": "Math.abs(fhi)<=toleranceA",
+      "nodeStart": 8036,
+      "nodeEnd": 8063
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.root#b639e2135eb8",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "root",
+      "ownerPath": "calculateSingleDiodeCurve.root",
+      "expression": "fhi>toleranceA",
+      "nodeStart": 7902,
+      "nodeEnd": 7918
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.root#b8bcb6c25b88",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "root",
+      "ownerPath": "calculateSingleDiodeCurve.root",
+      "expression": "upper-lower",
+      "nodeStart": 8166,
+      "nodeEnd": 8179
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#00bf79ec14c1",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "tempCoeffIscPct/100.0",
+      "nodeStart": 7057,
+      "nodeEnd": 7080
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#040626fa814e",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "it<30",
+      "nodeStart": 4896,
+      "nodeEnd": 4903
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#044dfd1352f0",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "iphR-stcVoc/rshRefModule",
+      "nodeStart": 5064,
+      "nodeEnd": 5092
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#074c9eee9e4d",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "ELECTRON_CHARGE/BOLTZMANN",
+      "nodeStart": 6875,
+      "nodeEnd": 6902
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#0a9c74bdbd72",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.abs(deltaRs)<1e-6",
+      "nodeStart": 5829,
+      "nodeEnd": 5853
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#0b3ceaab5ccf",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "cellTempC-25.0",
+      "nodeStart": 3246,
+      "nodeEnd": 3262
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#0b9fba3067fe",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "stcVoc/Math.max(1e-6,stcIsc-stcImp)",
+      "nodeStart": 4549,
+      "nodeEnd": 4589
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#0bdc602de18a",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "it++",
+      "nodeStart": 4905,
+      "nodeEnd": 4909
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#0f465f4126ad",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "seriesModulesCount<1",
+      "nodeStart": 3000,
+      "nodeEnd": 3022
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#13506dd8fc48",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.round(vAtMaxP*100)/100",
+      "nodeStart": 10081,
+      "nodeEnd": 10112
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#16352d2605cf",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:p:0",
+      "nodeStart": 2730,
+      "nodeEnd": 2731
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#17215798b3a4",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "customParams?.rs!==undefined?customParams.rs/nSeries:Math.max(0.01,((stcVoc-stcVmp)/stcImp)*0.235)",
+      "nodeStart": 4621,
+      "nodeEnd": 4742
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#1a8cdb7d1b22",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "step<=numSteps",
+      "nodeStart": 8922,
+      "nodeEnd": 8938
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#1b36b8dcde6b",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "customParams?.rsh!==undefined?customParams.rsh/nSeries:Math.max(50.0,(stcVoc/Math.max(1e-6,stcIsc-stcImp))*10.0)",
+      "nodeStart": 4462,
+      "nodeEnd": 4598
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#1bbe6495335b",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.exp(Math.min(60.0,stcVoc/aRefModule))",
+      "nodeStart": 4998,
+      "nodeEnd": 5043
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#1c5b4b4b4587",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "irradianceWm2/1000.0",
+      "nodeStart": 3205,
+      "nodeEnd": 3227
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#1d7fdcbbe07b",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "typeofirradianceWm2!=='number'",
+      "nodeStart": 2414,
+      "nodeEnd": 2447
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#1e228aabf05a",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "(voc*step)/numSteps",
+      "nodeStart": 8964,
+      "nodeEnd": 8987
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#2203ef874210",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:[36,48,54,60,66,72,78,96]",
+      "nodeStart": 3619,
+      "nodeEnd": 3621
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#23fba38c6c70",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "incidentSolarPower>0?(maxP/incidentSolarPower)*100.0:0",
+      "nodeStart": 9906,
+      "nodeEnd": 9970
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#246add05ebf5",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "iphR-i0R*(expMpp-1.0)-vMppInternal/rshRefModule",
+      "nodeStart": 5287,
+      "nodeEnd": 5344
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#24e5989ee1be",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "cellsPerModule*nSeries",
+      "nodeStart": 3820,
+      "nodeEnd": 3844
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#256f602b50c2",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "1.0+rsRefModule/rshRefModule",
+      "nodeStart": 4942,
+      "nodeEnd": 4974
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#27bb816c7b48",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:[36,48,54,60,66,72,78,96]",
+      "nodeStart": 3643,
+      "nodeEnd": 3645
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#27d41ea41c98",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "cellsInSeries*BOLTZMANN*tempK",
+      "nodeStart": 4224,
+      "nodeEnd": 4257
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#2a80d8bb5c43",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "stcVoc-stcVmp",
+      "nodeStart": 4707,
+      "nodeEnd": 4722
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#2b4b11311a64",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.round(isc*100)/100",
+      "nodeStart": 10043,
+      "nodeEnd": 10070
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#2c7f3acb85aa",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "(stcVoc-stcVmp)/stcImp",
+      "nodeStart": 4706,
+      "nodeEnd": 4732
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#3193815ffcdc",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:i:0",
+      "nodeStart": 2694,
+      "nodeEnd": 2695
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#32496db607a1",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "dIph_dRs-di0_dRs*(expMpp-1.0)-i0R*expMpp*(dV_dRs/aRefModule)-dV_dRs/rshRefModule",
+      "nodeStart": 5546,
+      "nodeEnd": 5644
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#33aa85b10e12",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.round(iAtMaxP*100)/100",
+      "nodeStart": 10123,
+      "nodeEnd": 10154
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#346a3e68766b",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "currentAtMpp-stcImp",
+      "nodeStart": 5362,
+      "nodeEnd": 5383
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#34fc17be34b2",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.max(maxTraceResidualA,Math.abs(residual(v,currentClamped)))",
+      "nodeStart": 9175,
+      "nodeEnd": 9241
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#3b0b33c63155",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "(cellsInSeries*BOLTZMANN*tempK)/ELECTRON_CHARGE",
+      "nodeStart": 4223,
+      "nodeEnd": 4276
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#3b7b23ee13e3",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "1e-10+1e-12*iph",
+      "nodeStart": 7679,
+      "nodeEnd": 7698
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#3d698d1d3287",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "iph<=0",
+      "nodeStart": 7386,
+      "nodeEnd": 7394
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#3e0282e5a507",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "typeofseriesModulesCount!=='number'",
+      "nodeStart": 2918,
+      "nodeEnd": 2956
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#3e5afceab547",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "rsh<=0",
+      "nodeStart": 7419,
+      "nodeEnd": 7427
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#3eac9b2d6f4f",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "stcIsc*(1.0+rsRefModule/rshRefModule)",
+      "nodeStart": 4932,
+      "nodeEnd": 4975
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#4375f87501ed",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.floor(seriesModulesCount)",
+      "nodeStart": 3155,
+      "nodeEnd": 3185
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#43926eac30b5",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "expMpp-1.0",
+      "nodeStart": 5301,
+      "nodeEnd": 5313
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#4570ddc73070",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "(n*cellsPerModule*BOLTZMANN*tRefK)/ELECTRON_CHARGE",
+      "nodeStart": 4014,
+      "nodeEnd": 4072
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#45e80f4a0550",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:pmp:0",
+      "nodeStart": 2811,
+      "nodeEnd": 2812
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#45f9be7031d4",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "iphRef-stcVoc/rshRefModule",
+      "nodeStart": 6489,
+      "nodeEnd": 6519
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#49ecf2d218b7",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "step===numSteps?0:root(i=>residual(v,i),0,iph)",
+      "nodeStart": 9092,
+      "nodeEnd": 9149
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#4ae752aec0b5",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:tRefK=298.15",
+      "nodeStart": 3316,
+      "nodeEnd": 3322
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#4b72b8a80a1d",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:[36,48,54,60,66,72,78,96]",
+      "nodeStart": 3623,
+      "nodeEnd": 3625
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#512d75be8d5d",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:iAtMaxP=0",
+      "nodeStart": 8897,
+      "nodeEnd": 8898
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#525998f34827",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "irradianceWm2<0",
+      "nodeStart": 2486,
+      "nodeEnd": 2503
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#55055150afdb",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "voc*step",
+      "nodeStart": 8965,
+      "nodeEnd": 8975
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#578c6982c3e9",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.round(customParams.cellsPerModule)",
+      "nodeStart": 3494,
+      "nodeEnd": 3533
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#597ec34dc6b2",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "stcPmp>0?stcPmp/(1000.0*0.2265):2.5",
+      "nodeStart": 9724,
+      "nodeEnd": 9769
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#59db20edf37d",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.round(v*100)/100",
+      "nodeStart": 9411,
+      "nodeEnd": 9436
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#5f3e5f6a1fff",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:tempCoeffIscPct:number=0.045",
+      "nodeStart": 2193,
+      "nodeEnd": 2198
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#5f72fe4ebbde",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "rsRefModule-=deltaRs",
+      "nodeStart": 5730,
+      "nodeEnd": 5752
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#5f885e4cc1f5",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "i0<=0",
+      "nodeStart": 7398,
+      "nodeEnd": 7405
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#626f9b015f33",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.max(0.001,Math.min(2.0,rsRefModule))",
+      "nodeStart": 5774,
+      "nodeEnd": 5817
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#6333997313a7",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "customParams.moduleAreaM2>0",
+      "nodeStart": 9654,
+      "nodeEnd": 9683
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#6337a0c2ad7a",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.round(fillFactor*1000)/1000",
+      "nodeStart": 10209,
+      "nodeEnd": 10245
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#6362d7c9cd9e",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "tempCoeffIscPct/100.0",
+      "nodeStart": 6687,
+      "nodeEnd": 6710
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#6497da6614c4",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:maxP=0",
+      "nodeStart": 8859,
+      "nodeEnd": 8860
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#66692f1517cc",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:[36,48,54,60,66,72,78,96]",
+      "nodeStart": 3627,
+      "nodeEnd": 3629
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#6a25b4bb8eb6",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:numSteps=80",
+      "nodeStart": 8842,
+      "nodeEnd": 8844
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#6c4fe4308cb3",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "step++",
+      "nodeStart": 8940,
+      "nodeEnd": 8946
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#6c92153916bb",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "(customParams?.moduleAreaM2&&customParams.moduleAreaM2>0)?customParams.moduleAreaM2:(stcPmp>0?stcPmp/(1000.0*0.2265):2.5)",
+      "nodeStart": 9623,
+      "nodeEnd": 9770
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#6cf49ff94439",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:maxTraceResidualA=0",
+      "nodeStart": 8725,
+      "nodeEnd": 8726
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#6e5b6fd1702c",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "irradianceWm2===0",
+      "nodeStart": 2623,
+      "nodeEnd": 2642
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#6ee88aacff1e",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "stcIsc*gRatio*(1.0+(tempCoeffIscPct/100.0)*deltaT)",
+      "nodeStart": 7031,
+      "nodeEnd": 7091
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#74117aa393f5",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.exp(Math.min(60.0,vMppInternal/aRefModule))",
+      "nodeStart": 5207,
+      "nodeEnd": 5258
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#7445c76c2037",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "f/df_dRs",
+      "nodeStart": 5712,
+      "nodeEnd": 5722
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#7898e9c9c544",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.round(voc*100)/100",
+      "nodeStart": 10005,
+      "nodeEnd": 10032
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#789f0104d6cc",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "rshRefModule/gRatio",
+      "nodeStart": 5985,
+      "nodeEnd": 6006
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#793d7edec38b",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "1.0-D_EG_DT*deltaT",
+      "nodeStart": 6197,
+      "nodeEnd": 6219
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#794f6877a58b",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "1.0+(tempCoeffIscPct/100.0)*deltaT",
+      "nodeStart": 7050,
+      "nodeEnd": 7090
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#7cb136d37718",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.round(efficiencyPct*100)/100",
+      "nodeStart": 10266,
+      "nodeEnd": 10303
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#7ce03563663a",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "(iphRef-stcVoc/rshRefModule)/Math.max(1e-12,expVocRef-1.0)",
+      "nodeStart": 6488,
+      "nodeEnd": 6555
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#7e90203f543d",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "aActualModule*nSeries",
+      "nodeStart": 4185,
+      "nodeEnd": 4208
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#7ebd4e0b66bb",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "rs<0",
+      "nodeStart": 7409,
+      "nodeEnd": 7415
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#8254263016b2",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.round(maxP*10)/10",
+      "nodeStart": 10165,
+      "nodeEnd": 10191
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#82756b5c3852",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:v:0",
+      "nodeStart": 2718,
+      "nodeEnd": 2719
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#8763ec84cf5f",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:imp:0",
+      "nodeStart": 2797,
+      "nodeEnd": 2798
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#89d057ac8b8b",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:v:0",
+      "nodeStart": 2688,
+      "nodeEnd": 2689
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#91d4e5a5a988",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.abs(curr-rawCells)<Math.abs(prev-rawCells)?curr:prev",
+      "nodeStart": 3717,
+      "nodeEnd": 3784
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#924a1811eea1",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:efficiencyPct:0",
+      "nodeStart": 2856,
+      "nodeEnd": 2857
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#9363c0a1776a",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "maxP/incidentSolarPower",
+      "nodeStart": 9932,
+      "nodeEnd": 9957
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#96bbd2923f49",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "idealVoc<=0",
+      "nodeStart": 8572,
+      "nodeEnd": 8585
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#9a9957f473bd",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "stcVoc/0.705",
+      "nodeStart": 3567,
+      "nodeEnd": 3581
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#9b0b13256349",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:step=0",
+      "nodeStart": 8919,
+      "nodeEnd": 8920
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#9c632c18af2e",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "-0.30",
+      "nodeStart": 2236,
+      "nodeEnd": 2241
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#9f6149f86851",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.exp(Math.min(60.0,stcVoc/aRefModule))",
+      "nodeStart": 6404,
+      "nodeEnd": 6449
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#a8dda14e97c8",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:residual(voc,0)",
+      "nodeStart": 10466,
+      "nodeEnd": 10467
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#a8ec1a6c0021",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:cellTempC:number=25.0",
+      "nodeStart": 2307,
+      "nodeEnd": 2311
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#ab9595073199",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:[36,48,54,60,66,72,78,96]",
+      "nodeStart": 3639,
+      "nodeEnd": 3641
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#ad85f81af272",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:seriesModulesCount:number=1",
+      "nodeStart": 2344,
+      "nodeEnd": 2345
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#ae9399642f2f",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "maxP>0?maxP/(voc*isc):0",
+      "nodeStart": 9559,
+      "nodeEnd": 9592
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#b0ad074355e9",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "dIph_dRs/Math.max(1e-12,expVoc-1.0)",
+      "nodeStart": 5483,
+      "nodeEnd": 5523
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#b32ce47c5638",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "customParams?.rs===undefined",
+      "nodeStart": 4751,
+      "nodeEnd": 4781
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#b44ced0bbd5e",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "tempK/tRefK",
+      "nodeStart": 4112,
+      "nodeEnd": 4125
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#b7cdac8dea6a",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "power>maxP",
+      "nodeStart": 9290,
+      "nodeEnd": 9302
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#b92bc6c76590",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "singleModuleAreaM2*nSeries",
+      "nodeStart": 9794,
+      "nodeEnd": 9822
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#ba3b95417cac",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.abs(df_dRs)<1e-12",
+      "nodeStart": 5657,
+      "nodeEnd": 5681
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#bc644d115775",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:it=0",
+      "nodeStart": 4893,
+      "nodeEnd": 4894
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#bceb403ce5a8",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "gRatio*(iphRef+(tempCoeffIscPct/100.0)*stcIsc*deltaT)",
+      "nodeStart": 6667,
+      "nodeEnd": 6730
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#bd7a46445772",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "voc*isc",
+      "nodeStart": 9578,
+      "nodeEnd": 9587
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#bf8994132001",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "rsRefModule*nSeries",
+      "nodeStart": 6032,
+      "nodeEnd": 6053
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#bfe0b7934c0f",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "-0.26",
+      "nodeStart": 2150,
+      "nodeEnd": 2155
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#c0b720893396",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "stcIsc*(1.0+rsRefModule/rshRefModule)",
+      "nodeStart": 6338,
+      "nodeEnd": 6381
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#c0cec6098384",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:vAtMaxP=0",
+      "nodeStart": 8878,
+      "nodeEnd": 8879
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#c0f37c50f44a",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:root(v=>residual(v,0),0,idealVoc)",
+      "nodeStart": 8685,
+      "nodeEnd": 8686
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#c2640a4f941e",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "1000.0*0.2265",
+      "nodeStart": 9747,
+      "nodeEnd": 9762
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#c54600aeab52",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "egRef/tRefK-egActual/tempK",
+      "nodeStart": 6907,
+      "nodeEnd": 6939
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#c7a273735d62",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:[36,48,54,60,66,72,78,96]",
+      "nodeStart": 3631,
+      "nodeEnd": 3633
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#c85e51b7208e",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "expMpp-1.0",
+      "nodeStart": 5568,
+      "nodeEnd": 5580
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#cac3409be110",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "iphRef+(tempCoeffIscPct/100.0)*stcIsc*deltaT",
+      "nodeStart": 6677,
+      "nodeEnd": 6729
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#cb79dd477e41",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:irradianceWm2:0",
+      "nodeStart": 2880,
+      "nodeEnd": 2881
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#ce7f161555af",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "irradianceWm2*nominalArea",
+      "nodeStart": 9853,
+      "nodeEnd": 9880
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#d02287eea04d",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "stcVmp+stcImp*rsRefModule",
+      "nodeStart": 5155,
+      "nodeEnd": 5184
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#d034f11e6652",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "customParams.cellsPerModule>0",
+      "nodeStart": 3438,
+      "nodeEnd": 3469
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#d23a70eed3f0",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "1.0+rsRefModule/rshRefModule",
+      "nodeStart": 6348,
+      "nodeEnd": 6380
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#d28a10e47045",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "stcIsc/rshRefModule",
+      "nodeStart": 5438,
+      "nodeEnd": 5459
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#d365918e7a58",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:customParams?.n??1.05",
+      "nodeStart": 3901,
+      "nodeEnd": 3905
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#d86675bd4ba6",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:voc:0",
+      "nodeStart": 2755,
+      "nodeEnd": 2756
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#da2ecf951a0b",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.round(currentClamped*100)/100",
+      "nodeStart": 9447,
+      "nodeEnd": 9485
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#dc623b482755",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:[36,48,54,60,66,72,78,96]",
+      "nodeStart": 3615,
+      "nodeEnd": 3617
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#e04f72fc5eee",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "v*currentClamped",
+      "nodeStart": 9261,
+      "nodeEnd": 9279
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#e0c7d4a5476e",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:p:0",
+      "nodeStart": 2700,
+      "nodeEnd": 2701
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#e3058eccc816",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "cellTempC+273.15",
+      "nodeStart": 3280,
+      "nodeEnd": 3298
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#e3d829f56f45",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "dV_dRs/aRefModule",
+      "nodeStart": 5600,
+      "nodeEnd": 5619
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#e5d41af0931b",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "aActual*(Math.log(iph+i0)-Math.log(i0))",
+      "nodeStart": 8489,
+      "nodeEnd": 8534
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#e8bb0118b95a",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "i0Ref*Math.pow(tempK/tRefK,3.0)*Math.exp((ELECTRON_CHARGE/BOLTZMANN)*(egRef/tRefK-egActual/tempK))",
+      "nodeStart": 6821,
+      "nodeEnd": 6944
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#e90c84b3f3de",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:fillFactor:0",
+      "nodeStart": 2832,
+      "nodeEnd": 2833
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#e9e50fddadfa",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "aActual<=0",
+      "nodeStart": 7431,
+      "nodeEnd": 7443
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#ea73c5aa5fff",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "(iphR-stcVoc/rshRefModule)/Math.max(1e-12,expVoc-1.0)",
+      "nodeStart": 5063,
+      "nodeEnd": 5125
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#ef4e90de8aed",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "(rshRefModule/gRatio)*nSeries",
+      "nodeStart": 5984,
+      "nodeEnd": 6017
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#f0187ccb2adc",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:vmp:0",
+      "nodeStart": 2783,
+      "nodeEnd": 2784
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#f1645ee15741",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:residual(v,0)",
+      "nodeStart": 8681,
+      "nodeEnd": 8682
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#f2775fc4e32c",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "aRefModule*(tempK/tRefK)",
+      "nodeStart": 4098,
+      "nodeEnd": 4126
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#f4bcea1ae0ec",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "n*cellsPerModule*BOLTZMANN*tRefK",
+      "nodeStart": 4015,
+      "nodeEnd": 4053
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#f6adbcd452e0",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.log(iph+i0)-Math.log(i0)",
+      "nodeStart": 8500,
+      "nodeEnd": 8533
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#f6b769ef815f",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:i:0",
+      "nodeStart": 2724,
+      "nodeEnd": 2725
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#f81b27f651e2",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:irradianceWm2:number=1000.0",
+      "nodeStart": 2277,
+      "nodeEnd": 2283
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#f855f615fc75",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:[36,48,54,60,66,72,78,96]",
+      "nodeStart": 3635,
+      "nodeEnd": 3637
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#fc9e9c6ed468",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:isc:0",
+      "nodeStart": 2769,
+      "nodeEnd": 2770
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#fcccdb8c437a",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "egRef*(1.0-D_EG_DT*deltaT)",
+      "nodeStart": 6188,
+      "nodeEnd": 6220
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#fdb5643946a0",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.round(power*10)/10",
+      "nodeStart": 9496,
+      "nodeEnd": 9523
+    }
+  ],
+  "units": [
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#<module>#49a9749ea0f5",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "<module>",
+      "ownerPath": "<module>",
+      "expression": "literal:EG_REF_EV=1.121",
+      "nodeStart": 1869,
+      "nodeEnd": 1874
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#<module>#5e49b11ea5ed",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "<module>",
+      "ownerPath": "<module>",
+      "expression": "literal:D_EG_DT=0.0002677",
+      "nodeStart": 1935,
+      "nodeEnd": 1944
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#<module>#63ae770233a1",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "<module>",
+      "ownerPath": "<module>",
+      "expression": "literal:ELECTRON_CHARGE=1.60217663e-19",
+      "nodeStart": 1830,
+      "nodeEnd": 1844
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#<module>#e8ae3e54ac7c",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "<module>",
+      "ownerPath": "<module>",
+      "expression": "literal:BOLTZMANN=1.380649e-23",
+      "nodeStart": 1785,
+      "nodeEnd": 1797
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#00bf79ec14c1",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "tempCoeffIscPct/100.0",
+      "nodeStart": 8808,
+      "nodeEnd": 8831
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#00fe70d22055",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "step===numSteps?0:solveLegacyDiodeAxis(parameters,'current',v,0,iph,toleranceA)",
+      "nodeStart": 10075,
+      "nodeEnd": 10165
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#040626fa814e",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "it<30",
+      "nodeStart": 6647,
+      "nodeEnd": 6654
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#044dfd1352f0",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "iphR-stcVoc/rshRefModule",
+      "nodeStart": 6815,
+      "nodeEnd": 6843
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#074c9eee9e4d",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "ELECTRON_CHARGE/BOLTZMANN",
+      "nodeStart": 8626,
+      "nodeEnd": 8653
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#0a9c74bdbd72",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.abs(deltaRs)<1e-6",
+      "nodeStart": 7580,
+      "nodeEnd": 7604
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#0b3ceaab5ccf",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "cellTempC-25.0",
+      "nodeStart": 4997,
+      "nodeEnd": 5013
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#0b9fba3067fe",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "stcVoc/Math.max(1e-6,stcIsc-stcImp)",
+      "nodeStart": 6300,
+      "nodeEnd": 6340
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#0bdc602de18a",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "it++",
+      "nodeStart": 6656,
+      "nodeEnd": 6660
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#0f465f4126ad",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "seriesModulesCount<1",
+      "nodeStart": 4751,
+      "nodeEnd": 4773
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#13506dd8fc48",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.round(vAtMaxP*100)/100",
+      "nodeStart": 11128,
+      "nodeEnd": 11159
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#16352d2605cf",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:p:0",
+      "nodeStart": 4481,
+      "nodeEnd": 4482
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#17215798b3a4",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "customParams?.rs!==undefined?customParams.rs/nSeries:Math.max(0.01,((stcVoc-stcVmp)/stcImp)*0.235)",
+      "nodeStart": 6372,
+      "nodeEnd": 6493
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#1a8cdb7d1b22",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "step<=numSteps",
+      "nodeStart": 9905,
+      "nodeEnd": 9921
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#1b36b8dcde6b",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "customParams?.rsh!==undefined?customParams.rsh/nSeries:Math.max(50.0,(stcVoc/Math.max(1e-6,stcIsc-stcImp))*10.0)",
+      "nodeStart": 6213,
+      "nodeEnd": 6349
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#1bbe6495335b",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.exp(Math.min(60.0,stcVoc/aRefModule))",
+      "nodeStart": 6749,
+      "nodeEnd": 6794
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#1c5b4b4b4587",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "irradianceWm2/1000.0",
+      "nodeStart": 4956,
+      "nodeEnd": 4978
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#1d7fdcbbe07b",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "typeofirradianceWm2!=='number'",
+      "nodeStart": 4165,
+      "nodeEnd": 4198
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#1e228aabf05a",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "(voc*step)/numSteps",
+      "nodeStart": 9947,
+      "nodeEnd": 9970
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#2203ef874210",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:[36,48,54,60,66,72,78,96]",
+      "nodeStart": 5370,
+      "nodeEnd": 5372
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#23fba38c6c70",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "incidentSolarPower>0?(maxP/incidentSolarPower)*100.0:0",
+      "nodeStart": 10953,
+      "nodeEnd": 11017
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#246add05ebf5",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "iphR-i0R*(expMpp-1.0)-vMppInternal/rshRefModule",
+      "nodeStart": 7038,
+      "nodeEnd": 7095
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#24e5989ee1be",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "cellsPerModule*nSeries",
+      "nodeStart": 5571,
+      "nodeEnd": 5595
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#256f602b50c2",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "1.0+rsRefModule/rshRefModule",
+      "nodeStart": 6693,
+      "nodeEnd": 6725
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#27bb816c7b48",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:[36,48,54,60,66,72,78,96]",
+      "nodeStart": 5394,
+      "nodeEnd": 5396
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#27d41ea41c98",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "cellsInSeries*BOLTZMANN*tempK",
+      "nodeStart": 5975,
+      "nodeEnd": 6008
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#28ea89eb5d56",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "solveLegacyDiodeAxis(parameters,'voltage',0,0,idealVoc,toleranceA)",
+      "nodeStart": 9595,
+      "nodeEnd": 9666
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#2a80d8bb5c43",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "stcVoc-stcVmp",
+      "nodeStart": 6458,
+      "nodeEnd": 6473
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#2b4b11311a64",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.round(isc*100)/100",
+      "nodeStart": 11090,
+      "nodeEnd": 11117
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#2c7f3acb85aa",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "(stcVoc-stcVmp)/stcImp",
+      "nodeStart": 6457,
+      "nodeEnd": 6483
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#3193815ffcdc",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:i:0",
+      "nodeStart": 4445,
+      "nodeEnd": 4446
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#32496db607a1",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "dIph_dRs-di0_dRs*(expMpp-1.0)-i0R*expMpp*(dV_dRs/aRefModule)-dV_dRs/rshRefModule",
+      "nodeStart": 7297,
+      "nodeEnd": 7395
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#33aa85b10e12",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.round(iAtMaxP*100)/100",
+      "nodeStart": 11170,
+      "nodeEnd": 11201
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#346a3e68766b",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "currentAtMpp-stcImp",
+      "nodeStart": 7113,
+      "nodeEnd": 7134
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#3b0b33c63155",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "(cellsInSeries*BOLTZMANN*tempK)/ELECTRON_CHARGE",
+      "nodeStart": 5974,
+      "nodeEnd": 6027
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#3b7b23ee13e3",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "1e-10+1e-12*iph",
+      "nodeStart": 9385,
+      "nodeEnd": 9404
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#3d698d1d3287",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "iph<=0",
+      "nodeStart": 9137,
+      "nodeEnd": 9145
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#3e0282e5a507",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "typeofseriesModulesCount!=='number'",
+      "nodeStart": 4669,
+      "nodeEnd": 4707
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#3e5afceab547",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "rsh<=0",
+      "nodeStart": 9170,
+      "nodeEnd": 9178
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#3eac9b2d6f4f",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "stcIsc*(1.0+rsRefModule/rshRefModule)",
+      "nodeStart": 6683,
+      "nodeEnd": 6726
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#4375f87501ed",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.floor(seriesModulesCount)",
+      "nodeStart": 4906,
+      "nodeEnd": 4936
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#43926eac30b5",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "expMpp-1.0",
+      "nodeStart": 7052,
+      "nodeEnd": 7064
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#4570ddc73070",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "(n*cellsPerModule*BOLTZMANN*tRefK)/ELECTRON_CHARGE",
+      "nodeStart": 5765,
+      "nodeEnd": 5823
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#45e80f4a0550",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:pmp:0",
+      "nodeStart": 4562,
+      "nodeEnd": 4563
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#45f9be7031d4",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "iphRef-stcVoc/rshRefModule",
+      "nodeStart": 8240,
+      "nodeEnd": 8270
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#4ae752aec0b5",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:tRefK=298.15",
+      "nodeStart": 5067,
+      "nodeEnd": 5073
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#4b72b8a80a1d",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:[36,48,54,60,66,72,78,96]",
+      "nodeStart": 5374,
+      "nodeEnd": 5376
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#512d75be8d5d",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:iAtMaxP=0",
+      "nodeStart": 9880,
+      "nodeEnd": 9881
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#525998f34827",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "irradianceWm2<0",
+      "nodeStart": 4237,
+      "nodeEnd": 4254
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#55055150afdb",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "voc*step",
+      "nodeStart": 9948,
+      "nodeEnd": 9958
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#578c6982c3e9",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.round(customParams.cellsPerModule)",
+      "nodeStart": 5245,
+      "nodeEnd": 5284
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#597ec34dc6b2",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "stcPmp>0?stcPmp/(1000.0*0.2265):2.5",
+      "nodeStart": 10771,
+      "nodeEnd": 10816
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#59db20edf37d",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.round(v*100)/100",
+      "nodeStart": 10458,
+      "nodeEnd": 10483
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#5f3e5f6a1fff",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:tempCoeffIscPct:number=0.045",
+      "nodeStart": 3944,
+      "nodeEnd": 3949
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#5f72fe4ebbde",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "rsRefModule-=deltaRs",
+      "nodeStart": 7481,
+      "nodeEnd": 7503
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#5f885e4cc1f5",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "i0<=0",
+      "nodeStart": 9149,
+      "nodeEnd": 9156
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#626f9b015f33",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.max(0.001,Math.min(2.0,rsRefModule))",
+      "nodeStart": 7525,
+      "nodeEnd": 7568
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#6333997313a7",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "customParams.moduleAreaM2>0",
+      "nodeStart": 10701,
+      "nodeEnd": 10730
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#6337a0c2ad7a",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.round(fillFactor*1000)/1000",
+      "nodeStart": 11256,
+      "nodeEnd": 11292
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#6362d7c9cd9e",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "tempCoeffIscPct/100.0",
+      "nodeStart": 8438,
+      "nodeEnd": 8461
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#6497da6614c4",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:maxP=0",
+      "nodeStart": 9842,
+      "nodeEnd": 9843
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#66692f1517cc",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:[36,48,54,60,66,72,78,96]",
+      "nodeStart": 5378,
+      "nodeEnd": 5380
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#6a25b4bb8eb6",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:numSteps=80",
+      "nodeStart": 9825,
+      "nodeEnd": 9827
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#6c4fe4308cb3",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "step++",
+      "nodeStart": 9923,
+      "nodeEnd": 9929
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#6c92153916bb",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "(customParams?.moduleAreaM2&&customParams.moduleAreaM2>0)?customParams.moduleAreaM2:(stcPmp>0?stcPmp/(1000.0*0.2265):2.5)",
+      "nodeStart": 10670,
+      "nodeEnd": 10817
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#6cf49ff94439",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:maxTraceResidualA=0",
+      "nodeStart": 9694,
+      "nodeEnd": 9695
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#6e5b6fd1702c",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "irradianceWm2===0",
+      "nodeStart": 4374,
+      "nodeEnd": 4393
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#6ee88aacff1e",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "stcIsc*gRatio*(1.0+(tempCoeffIscPct/100.0)*deltaT)",
+      "nodeStart": 8782,
+      "nodeEnd": 8842
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#74117aa393f5",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.exp(Math.min(60.0,vMppInternal/aRefModule))",
+      "nodeStart": 6958,
+      "nodeEnd": 7009
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#7445c76c2037",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "f/df_dRs",
+      "nodeStart": 7463,
+      "nodeEnd": 7473
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#7898e9c9c544",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.round(voc*100)/100",
+      "nodeStart": 11052,
+      "nodeEnd": 11079
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#789f0104d6cc",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "rshRefModule/gRatio",
+      "nodeStart": 7736,
+      "nodeEnd": 7757
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#793d7edec38b",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "1.0-D_EG_DT*deltaT",
+      "nodeStart": 7948,
+      "nodeEnd": 7970
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#794f6877a58b",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "1.0+(tempCoeffIscPct/100.0)*deltaT",
+      "nodeStart": 8801,
+      "nodeEnd": 8841
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#7cb136d37718",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.round(efficiencyPct*100)/100",
+      "nodeStart": 11313,
+      "nodeEnd": 11350
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#7ce03563663a",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "(iphRef-stcVoc/rshRefModule)/Math.max(1e-12,expVocRef-1.0)",
+      "nodeStart": 8239,
+      "nodeEnd": 8306
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#7e90203f543d",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "aActualModule*nSeries",
+      "nodeStart": 5936,
+      "nodeEnd": 5959
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#7ebd4e0b66bb",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "rs<0",
+      "nodeStart": 9160,
+      "nodeEnd": 9166
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#8254263016b2",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.round(maxP*10)/10",
+      "nodeStart": 11212,
+      "nodeEnd": 11238
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#82756b5c3852",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:v:0",
+      "nodeStart": 4469,
+      "nodeEnd": 4470
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#84e234346a56",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.max(maxTraceResidualA,Math.abs(evaluateLegacyDiodeResidual(parameters,v,currentClamped)))",
+      "nodeStart": 10191,
+      "nodeEnd": 10288
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#8763ec84cf5f",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:imp:0",
+      "nodeStart": 4548,
+      "nodeEnd": 4549
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#89d057ac8b8b",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:v:0",
+      "nodeStart": 4439,
+      "nodeEnd": 4440
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#91d4e5a5a988",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.abs(curr-rawCells)<Math.abs(prev-rawCells)?curr:prev",
+      "nodeStart": 5468,
+      "nodeEnd": 5535
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#924a1811eea1",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:efficiencyPct:0",
+      "nodeStart": 4607,
+      "nodeEnd": 4608
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#9363c0a1776a",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "maxP/incidentSolarPower",
+      "nodeStart": 10979,
+      "nodeEnd": 11004
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#96bbd2923f49",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "idealVoc<=0",
+      "nodeStart": 9508,
+      "nodeEnd": 9521
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#9a9957f473bd",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "stcVoc/0.705",
+      "nodeStart": 5318,
+      "nodeEnd": 5332
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#9b0b13256349",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:step=0",
+      "nodeStart": 9902,
+      "nodeEnd": 9903
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#9c632c18af2e",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "-0.30",
+      "nodeStart": 3987,
+      "nodeEnd": 3992
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#9f6149f86851",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.exp(Math.min(60.0,stcVoc/aRefModule))",
+      "nodeStart": 8155,
+      "nodeEnd": 8200
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#a8ec1a6c0021",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:cellTempC:number=25.0",
+      "nodeStart": 4058,
+      "nodeEnd": 4062
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#ab9595073199",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:[36,48,54,60,66,72,78,96]",
+      "nodeStart": 5390,
+      "nodeEnd": 5392
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#ad85f81af272",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:seriesModulesCount:number=1",
+      "nodeStart": 4095,
+      "nodeEnd": 4096
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#ae9399642f2f",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "maxP>0?maxP/(voc*isc):0",
+      "nodeStart": 10606,
+      "nodeEnd": 10639
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#b0ad074355e9",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "dIph_dRs/Math.max(1e-12,expVoc-1.0)",
+      "nodeStart": 7234,
+      "nodeEnd": 7274
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#b32ce47c5638",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "customParams?.rs===undefined",
+      "nodeStart": 6502,
+      "nodeEnd": 6532
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#b44ced0bbd5e",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "tempK/tRefK",
+      "nodeStart": 5863,
+      "nodeEnd": 5876
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#b7cdac8dea6a",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "power>maxP",
+      "nodeStart": 10337,
+      "nodeEnd": 10349
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#b92bc6c76590",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "singleModuleAreaM2*nSeries",
+      "nodeStart": 10841,
+      "nodeEnd": 10869
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#ba3b95417cac",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.abs(df_dRs)<1e-12",
+      "nodeStart": 7408,
+      "nodeEnd": 7432
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#bc644d115775",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:it=0",
+      "nodeStart": 6644,
+      "nodeEnd": 6645
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#bceb403ce5a8",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "gRatio*(iphRef+(tempCoeffIscPct/100.0)*stcIsc*deltaT)",
+      "nodeStart": 8418,
+      "nodeEnd": 8481
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#bd7a46445772",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "voc*isc",
+      "nodeStart": 10625,
+      "nodeEnd": 10634
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#bf8994132001",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "rsRefModule*nSeries",
+      "nodeStart": 7783,
+      "nodeEnd": 7804
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#bfe0b7934c0f",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "-0.26",
+      "nodeStart": 3901,
+      "nodeEnd": 3906
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#c0b720893396",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "stcIsc*(1.0+rsRefModule/rshRefModule)",
+      "nodeStart": 8089,
+      "nodeEnd": 8132
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#c0cec6098384",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:vAtMaxP=0",
+      "nodeStart": 9861,
+      "nodeEnd": 9862
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#c136c88bf309",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "evaluateLegacyDiodeResidual(parameters,voc,0)",
+      "nodeStart": 11499,
+      "nodeEnd": 11546
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#c2640a4f941e",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "1000.0*0.2265",
+      "nodeStart": 10794,
+      "nodeEnd": 10809
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#c54600aeab52",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "egRef/tRefK-egActual/tempK",
+      "nodeStart": 8658,
+      "nodeEnd": 8690
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#c7a273735d62",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:[36,48,54,60,66,72,78,96]",
+      "nodeStart": 5382,
+      "nodeEnd": 5384
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#c85e51b7208e",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "expMpp-1.0",
+      "nodeStart": 7319,
+      "nodeEnd": 7331
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#cac3409be110",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "iphRef+(tempCoeffIscPct/100.0)*stcIsc*deltaT",
+      "nodeStart": 8428,
+      "nodeEnd": 8480
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#cb79dd477e41",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:irradianceWm2:0",
+      "nodeStart": 4631,
+      "nodeEnd": 4632
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#ce7f161555af",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "irradianceWm2*nominalArea",
+      "nodeStart": 10900,
+      "nodeEnd": 10927
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#d02287eea04d",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "stcVmp+stcImp*rsRefModule",
+      "nodeStart": 6906,
+      "nodeEnd": 6935
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#d034f11e6652",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "customParams.cellsPerModule>0",
+      "nodeStart": 5189,
+      "nodeEnd": 5220
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#d23a70eed3f0",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "1.0+rsRefModule/rshRefModule",
+      "nodeStart": 8099,
+      "nodeEnd": 8131
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#d28a10e47045",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "stcIsc/rshRefModule",
+      "nodeStart": 7189,
+      "nodeEnd": 7210
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#d365918e7a58",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:customParams?.n??1.05",
+      "nodeStart": 5652,
+      "nodeEnd": 5656
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#d86675bd4ba6",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:voc:0",
+      "nodeStart": 4506,
+      "nodeEnd": 4507
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#da2ecf951a0b",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.round(currentClamped*100)/100",
+      "nodeStart": 10494,
+      "nodeEnd": 10532
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#dc623b482755",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:[36,48,54,60,66,72,78,96]",
+      "nodeStart": 5366,
+      "nodeEnd": 5368
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#e04f72fc5eee",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "v*currentClamped",
+      "nodeStart": 10308,
+      "nodeEnd": 10326
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#e0c7d4a5476e",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:p:0",
+      "nodeStart": 4451,
+      "nodeEnd": 4452
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#e3058eccc816",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "cellTempC+273.15",
+      "nodeStart": 5031,
+      "nodeEnd": 5049
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#e3d829f56f45",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "dV_dRs/aRefModule",
+      "nodeStart": 7351,
+      "nodeEnd": 7370
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#e5d41af0931b",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "aActual*(Math.log(iph+i0)-Math.log(i0))",
+      "nodeStart": 9425,
+      "nodeEnd": 9470
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#e8bb0118b95a",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "i0Ref*Math.pow(tempK/tRefK,3.0)*Math.exp((ELECTRON_CHARGE/BOLTZMANN)*(egRef/tRefK-egActual/tempK))",
+      "nodeStart": 8572,
+      "nodeEnd": 8695
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#e90c84b3f3de",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:fillFactor:0",
+      "nodeStart": 4583,
+      "nodeEnd": 4584
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#e9e50fddadfa",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "aActual<=0",
+      "nodeStart": 9182,
+      "nodeEnd": 9194
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#ea73c5aa5fff",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "(iphR-stcVoc/rshRefModule)/Math.max(1e-12,expVoc-1.0)",
+      "nodeStart": 6814,
+      "nodeEnd": 6876
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#ef4e90de8aed",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "(rshRefModule/gRatio)*nSeries",
+      "nodeStart": 7735,
+      "nodeEnd": 7768
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#f0187ccb2adc",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:vmp:0",
+      "nodeStart": 4534,
+      "nodeEnd": 4535
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#f2775fc4e32c",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "aRefModule*(tempK/tRefK)",
+      "nodeStart": 5849,
+      "nodeEnd": 5877
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#f4bcea1ae0ec",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "n*cellsPerModule*BOLTZMANN*tRefK",
+      "nodeStart": 5766,
+      "nodeEnd": 5804
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#f6adbcd452e0",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.log(iph+i0)-Math.log(i0)",
+      "nodeStart": 9436,
+      "nodeEnd": 9469
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#f6b769ef815f",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:i:0",
+      "nodeStart": 4475,
+      "nodeEnd": 4476
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#f81b27f651e2",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:irradianceWm2:number=1000.0",
+      "nodeStart": 4028,
+      "nodeEnd": 4034
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#f855f615fc75",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:[36,48,54,60,66,72,78,96]",
+      "nodeStart": 5386,
+      "nodeEnd": 5388
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#fc9e9c6ed468",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "literal:isc:0",
+      "nodeStart": 4520,
+      "nodeEnd": 4521
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#fcccdb8c437a",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "egRef*(1.0-D_EG_DT*deltaT)",
+      "nodeStart": 7939,
+      "nodeEnd": 7971
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#fdb5643946a0",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.round(power*10)/10",
+      "nodeStart": 10543,
+      "nodeEnd": 10570
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#evaluateLegacyDiodeAxis#839945bc742d",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "evaluateLegacyDiodeAxis",
+      "ownerPath": "evaluateLegacyDiodeAxis",
+      "expression": "evaluateLegacyDiodeResidual(parameters,axis==='voltage'?x:fixed,axis==='voltage'?fixed:x)",
+      "nodeStart": 2573,
+      "nodeEnd": 2676
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#evaluateLegacyDiodeResidual#2df9c064126c",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "evaluateLegacyDiodeResidual",
+      "ownerPath": "evaluateLegacyDiodeResidual",
+      "expression": "v+i*rs",
+      "nodeStart": 2401,
+      "nodeEnd": 2411
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#evaluateLegacyDiodeResidual#592869b750e4",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "evaluateLegacyDiodeResidual",
+      "ownerPath": "evaluateLegacyDiodeResidual",
+      "expression": "iph-i0*Math.expm1((v+i*rs)/aActual)-(v+i*rs)/rsh-i",
+      "nodeStart": 2352,
+      "nodeEnd": 2422
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#evaluateLegacyDiodeResidual#59b285203e86",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "evaluateLegacyDiodeResidual",
+      "ownerPath": "evaluateLegacyDiodeResidual",
+      "expression": "v+i*rs",
+      "nodeStart": 2375,
+      "nodeEnd": 2385
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#46000d87cca0",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "evaluateLegacyDiodeAxis(parameters,axis,fixed,mid)",
+      "nodeStart": 3429,
+      "nodeEnd": 3482
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#47c199e11687",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "lower+(upper-lower)/2",
+      "nodeStart": 3392,
+      "nodeEnd": 3419
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#5308c1724c43",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "Math.abs(value)<=toleranceA",
+      "nodeStart": 3578,
+      "nodeEnd": 3607
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#75a1a9117fe5",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "flo<-toleranceA",
+      "nodeStart": 3124,
+      "nodeEnd": 3141
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#79d482ac3fc4",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "value>0",
+      "nodeStart": 3629,
+      "nodeEnd": 3638
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#891f561b0837",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "upper-lower",
+      "nodeStart": 3401,
+      "nodeEnd": 3414
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#985430bdd8f3",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "iteration<128",
+      "nodeStart": 3344,
+      "nodeEnd": 3359
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#a90b7766d1bb",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "Math.abs(flo)<=toleranceA",
+      "nodeStart": 3226,
+      "nodeEnd": 3253
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#b6b8ab03dd8a",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "fhi>toleranceA",
+      "nodeStart": 3145,
+      "nodeEnd": 3161
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#c2b97f68cb55",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "evaluateLegacyDiodeAxis(parameters,axis,fixed,upper)",
+      "nodeStart": 3015,
+      "nodeEnd": 3070
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#d1b7be7834d8",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "evaluateLegacyDiodeAxis(parameters,axis,fixed,lower)",
+      "nodeStart": 2952,
+      "nodeEnd": 3007
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#d6f10d2dc8e5",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "iteration++",
+      "nodeStart": 3361,
+      "nodeEnd": 3372
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#e95883140c65",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "literal:iteration=0",
+      "nodeStart": 3341,
+      "nodeEnd": 3342
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#fbc3a4912395",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "Math.abs(fhi)<=toleranceA",
+      "nodeStart": 3275,
+      "nodeEnd": 3302
+    }
+  ],
+  "added": [
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#00fe70d22055",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "step===numSteps?0:solveLegacyDiodeAxis(parameters,'current',v,0,iph,toleranceA)",
+      "nodeStart": 10075,
+      "nodeEnd": 10165
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#28ea89eb5d56",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "solveLegacyDiodeAxis(parameters,'voltage',0,0,idealVoc,toleranceA)",
+      "nodeStart": 9595,
+      "nodeEnd": 9666
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#84e234346a56",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "Math.max(maxTraceResidualA,Math.abs(evaluateLegacyDiodeResidual(parameters,v,currentClamped)))",
+      "nodeStart": 10191,
+      "nodeEnd": 10288
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#c136c88bf309",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "calculateSingleDiodeCurve",
+      "ownerPath": "calculateSingleDiodeCurve",
+      "expression": "evaluateLegacyDiodeResidual(parameters,voc,0)",
+      "nodeStart": 11499,
+      "nodeEnd": 11546
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#evaluateLegacyDiodeAxis#839945bc742d",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "evaluateLegacyDiodeAxis",
+      "ownerPath": "evaluateLegacyDiodeAxis",
+      "expression": "evaluateLegacyDiodeResidual(parameters,axis==='voltage'?x:fixed,axis==='voltage'?fixed:x)",
+      "nodeStart": 2573,
+      "nodeEnd": 2676
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#evaluateLegacyDiodeResidual#2df9c064126c",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "evaluateLegacyDiodeResidual",
+      "ownerPath": "evaluateLegacyDiodeResidual",
+      "expression": "v+i*rs",
+      "nodeStart": 2401,
+      "nodeEnd": 2411
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#evaluateLegacyDiodeResidual#592869b750e4",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "evaluateLegacyDiodeResidual",
+      "ownerPath": "evaluateLegacyDiodeResidual",
+      "expression": "iph-i0*Math.expm1((v+i*rs)/aActual)-(v+i*rs)/rsh-i",
+      "nodeStart": 2352,
+      "nodeEnd": 2422
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#evaluateLegacyDiodeResidual#59b285203e86",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "evaluateLegacyDiodeResidual",
+      "ownerPath": "evaluateLegacyDiodeResidual",
+      "expression": "v+i*rs",
+      "nodeStart": 2375,
+      "nodeEnd": 2385
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#46000d87cca0",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "evaluateLegacyDiodeAxis(parameters,axis,fixed,mid)",
+      "nodeStart": 3429,
+      "nodeEnd": 3482
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#47c199e11687",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "lower+(upper-lower)/2",
+      "nodeStart": 3392,
+      "nodeEnd": 3419
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#5308c1724c43",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "Math.abs(value)<=toleranceA",
+      "nodeStart": 3578,
+      "nodeEnd": 3607
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#75a1a9117fe5",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "flo<-toleranceA",
+      "nodeStart": 3124,
+      "nodeEnd": 3141
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#79d482ac3fc4",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "value>0",
+      "nodeStart": 3629,
+      "nodeEnd": 3638
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#891f561b0837",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "upper-lower",
+      "nodeStart": 3401,
+      "nodeEnd": 3414
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#985430bdd8f3",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "iteration<128",
+      "nodeStart": 3344,
+      "nodeEnd": 3359
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#a90b7766d1bb",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "Math.abs(flo)<=toleranceA",
+      "nodeStart": 3226,
+      "nodeEnd": 3253
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#b6b8ab03dd8a",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "fhi>toleranceA",
+      "nodeStart": 3145,
+      "nodeEnd": 3161
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#c2b97f68cb55",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "evaluateLegacyDiodeAxis(parameters,axis,fixed,upper)",
+      "nodeStart": 3015,
+      "nodeEnd": 3070
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#d1b7be7834d8",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "evaluateLegacyDiodeAxis(parameters,axis,fixed,lower)",
+      "nodeStart": 2952,
+      "nodeEnd": 3007
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#d6f10d2dc8e5",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "iteration++",
+      "nodeStart": 3361,
+      "nodeEnd": 3372
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#e95883140c65",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "literal:iteration=0",
+      "nodeStart": 3341,
+      "nodeEnd": 3342
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#fbc3a4912395",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "Math.abs(fhi)<=toleranceA",
+      "nodeStart": 3275,
+      "nodeEnd": 3302
+    }
+  ]
+}

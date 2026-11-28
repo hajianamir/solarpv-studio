@@ -1,0 +1,8 @@
+
+> solarpv-studio@1.0.3 test:advanced:dispatch
+> tsx scripts/test-advanced-dispatch.ts
+
+PASS advanced: discrete global optimum vs independent Python enumeration + greedy, diesel curve/start/availability/min-load/dump, battery EFC/calendar/replacements, conservation, SOH, terminal infeasibility, actual-worker annual evidence for all modes
+PASS 20 additional tariff/export/outage/terminal/wear cases vs independent exhaustive Python enumeration; efficiency sensitivity and invalid life domains
+PASS integrated annual advanced source with inverter auxiliaries; explicit oversized optimization rejection without fallback
+PASS phase4 controlled policy comparison: all modes, stable identity, unchanged input, invalid shared evidence and infeasible policies

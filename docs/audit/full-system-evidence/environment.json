@@ -1,0 +1,10 @@
+{
+  "declaredAuditDate": "2026-11-03",
+  "runtimeClock": "2026-11-28T20:42:01.003Z",
+  "clockQualification": "Sandbox wall clock differs from session date;do not use timestamps for audit chronology or acceptance",
+  "node": "v22.22.3",
+  "platform": "linux",
+  "arch": "x64",
+  "head": "7fac7ec064b7c5a769f463b548f4209d588d70a5",
+  "branch": "arena/dac8b35f-solarpv-studio"
+}

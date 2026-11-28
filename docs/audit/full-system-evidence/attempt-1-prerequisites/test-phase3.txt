@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 test:phase3
+> tsx scripts/test-phase3-single-diode.ts && tsx scripts/test-bounded-diode.ts && npm run test:uq:convergence && npm run test:phase3:research && npm run test:uq:retirement
+
+sh: 1: tsx: not found

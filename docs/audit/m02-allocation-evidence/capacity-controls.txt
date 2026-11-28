@@ -1,0 +1,3 @@
+Sensitivity witness: src/engine/capacity.ts#calculate#64e13d657e84 (expression result; arraybuffer-byte-shortfall-v1)
+Independent fixture executed and sensitivity-checked at src/engine/capacity.ts#calculate: src/engine/capacity.ts#calculate#64e13d657e84
+PASS fixed-buffer capacity sweep0..16,separate reads/writes;opt-in8to7sensitivity;default8to12/overprovisioned/unused probes rejected;schema/AST/shadowing/rebinding/options/bounds/baseline/import/unvisited/unchanged controls pass.

@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 test:browser:download
+> tsx scripts/test-browser-download.ts
+
+sh: 1: tsx: not found

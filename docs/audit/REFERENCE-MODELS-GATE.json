@@ -1,6 +1,6 @@
 {
   "schemaVersion": "reference-models-gate-v1",
-  "runtimeTimestamp": "2026-11-24T14:25:41.006Z",
+  "runtimeTimestamp": "2026-11-28T21:40:57.610Z",
   "softwareStatus": "ready-for-review",
   "acceptedScope": [
     "actual pinned PVDeg Arrhenius adapter and 8760-hour upstream weather replay",
@@ -45,7 +45,7 @@
   },
   "checks": [
     {
-      "command": "/home/user/solarpv-studio/.venv/bin/python scripts/acquire_reference_data.py",
+      "command": "/home/user/solarpv-studio/.cache/full-review-venv/bin/python scripts/acquire_reference_data.py",
       "passed": true,
       "exitCode": 0,
       "signal": null
@@ -106,13 +106,13 @@
     "services/pvlib_research/api_worker.py": "6e418ba0051f1982fe765793442f034016babeec8d3f10e24dca4e80fda0a319",
     "src/studies/referenceModels.ts": "f9fb70b9e6eb204cfc19d5ff75ad6d1bb28f459b9560caa8d6026d7b21981bcf",
     "src/studies/researchApi.ts": "d632cc71d5b86373014c3b54de5ffac9c4fbf83dd70d95bad9c8cf8ad7cafb5c",
-    "src/server/researchApi.ts": "871ec34f0a178bc2826b4d34dba8c7aefddf6caa1e903a85c6f4b850717130fc",
-    "src/components/ResearchEditor.tsx": "da7a10aae40e8ff7ea351f1acda662ea316cc4ad407ee68287c5b2596f1d670a",
+    "src/server/researchApi.ts": "50727de1d688e32cc3c38193834b5d2434500bdbcc2298deab271ec669dd72ee",
+    "src/components/ResearchEditor.tsx": "f1fa8478d340165c991c62cdea52eebae46eb8c6e6748e7aefb258b52088a6ec",
     "src/capabilities/manifest.json": "38008723ef466957488182995eec1b57991b677d88f4847b4641b2ec26bbd6ce",
     "sdk/solarpv_sdk/__init__.py": "f2a1b2b9b003c3f77224af4fa83cc40aa470051bc4a021fb0cb47777e4458c78",
     "scripts/test_reference_models.py": "f738d2a0adbf6c0f990e076b718b661707d5371225932474071d2a771e3aa4b8",
     "scripts/test-reference-models.ts": "2efce7d340e46987edeca3d35bdbabed66867621b06d9d1d4c4b323862e859d5",
-    "scripts/test-reference-models-browser.ts": "2c7501a6a0181a8d5f9186e673dee05aef1f8d5b821f5c22c9854cd84e1c093e",
+    "scripts/test-reference-models-browser.ts": "fe68bab5182730d77104335851c1cc8733287309bf686e2da0fec8bee549565d",
     "scripts/acquire_reference_data.py": "6db705665ea2e59fcf9a03da4561910b0d62c73ba2aa5704bd3cbd4e32cb8969",
     "scripts/build_reference_examples.py": "512c28b8fe976a3fa805812907f19b35489e0a307146822b01f7cb66a1307bb6",
     "scripts/verify-reference-models.ts": "d61817387d843031f77cc85284938d2add104be3fe12168461b95377f9aed17b",
@@ -124,8 +124,8 @@
     "docs/features/REFERENCE-ADAPTERS-SPEC.fa.md": "a273bb7703dee5b1e7f0e0b3bb05cb012aba3f0c38ac63060029886e0dff9a67",
     "docs/features/REFERENCE-ADAPTERS.fa.md": "8029336f86d1bcc4f55decfa0072225efdb88b7c3caa3b8d370fa4edb6333e52",
     "docs/features/A1-D3-REMAINING.fa.md": "462fabb57a0e99b6d059d1da0d0ee6422496ceaf656d5dbec01ab502a2ec55d8",
-    "docs/audit/A1-D3-REMAINING-GATE.json": "a3eaf405cfc16fc01b15f466fd34dc7128b30c028435b5d21226ac924ea0d4d9",
-    "package.json": "78c39148a054fb3b9b33d233c51406510ca9bdcbe54e72e034fef5cfd6eb4687",
+    "docs/audit/A1-D3-REMAINING-GATE.json": "57f4e0dda717bee4f7ecdfa26754933527947ca65ce6da4d4be06b9c33ba3c16",
+    "package.json": "10af746243281bd07e369ed36492a79ce1eefe32fc266d07af773d054cf7b3d4",
     ".github/workflows/foundation-acceptance.yml": "282a07fe47534668da2ae1c0c1451d0bed17adc7d3c836f0b0c5c364df49049f",
     "docs/reference-data/pybamm/LICENSE.txt": "586953e8ef87b1fc2c81c27f880dae79c7474c5ff17a8b478ac977c4f4da8361",
     "docs/reference-data/pybamm/Chen2020.txt": "7c360a546a76492585e147231caee2f8f4fe29222b893cb12091dc4d158f62f0",

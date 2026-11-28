@@ -1,0 +1,5 @@
+From https://github.com/hajianamir/solarpv-studio
+ * [new tag]         v1.0.0     -> v1.0.0
+ * [new tag]         v1.0.1     -> v1.0.1
+ * [new tag]         v1.0.2     -> v1.0.2
+ * [new tag]         v1.0.3     -> v1.0.3

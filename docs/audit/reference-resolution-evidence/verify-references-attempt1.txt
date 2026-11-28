@@ -1,0 +1,13 @@
+
+> solarpv-studio@1.0.3 verify:references
+> tsx scripts/verify-reference-models.ts
+
+PASS scripts/acquire_reference_data.py
+PASS scripts/build_reference_examples.py
+PASS -m unittest scripts.test_reference_models -v
+PASS node_modules/tsx/dist/cli.mjs scripts/test-reference-models.ts
+PASS -m pip check
+PASS scripts/ci-command.mjs npx eslint --max-warnings=0 src/studies/referenceModels.ts src/studies/researchApi.ts src/server/researchApi.ts src/components/ResearchEditor.tsx
+PASS scripts/ci-command.mjs npm run verify:remaining
+PASS node_modules/tsx/dist/cli.mjs scripts/test-reference-models-browser.ts
+PASS scripts/ci-command.mjs git diff --check

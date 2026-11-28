@@ -1,0 +1,414 @@
+{
+  "nestedMappings": [
+    {
+      "old": {
+        "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.residual#6a8f3abdde9f",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "residual",
+        "ownerPath": "calculateSingleDiodeCurve.residual",
+        "expression": "iph-i0*Math.expm1((v+i*rs)/aActual)-(v+i*rs)/rsh-i",
+        "nodeStart": 7586,
+        "nodeEnd": 7656
+      },
+      "new": {
+        "formulaId": "src/engine/singleDiodeModel.ts#evaluateLegacyDiodeResidual#592869b750e4",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "evaluateLegacyDiodeResidual",
+        "ownerPath": "evaluateLegacyDiodeResidual",
+        "expression": "iph-i0*Math.expm1((v+i*rs)/aActual)-(v+i*rs)/rsh-i",
+        "nodeStart": 2352,
+        "nodeEnd": 2422
+      },
+      "status": "REPLACED_AND_EXECUTED"
+    },
+    {
+      "old": {
+        "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.residual#1a3801e6bc41",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "residual",
+        "ownerPath": "calculateSingleDiodeCurve.residual",
+        "expression": "v+i*rs",
+        "nodeStart": 7609,
+        "nodeEnd": 7619
+      },
+      "new": {
+        "formulaId": "src/engine/singleDiodeModel.ts#evaluateLegacyDiodeResidual#59b285203e86",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "evaluateLegacyDiodeResidual",
+        "ownerPath": "evaluateLegacyDiodeResidual",
+        "expression": "v+i*rs",
+        "nodeStart": 2375,
+        "nodeEnd": 2385
+      },
+      "status": "REPLACED_AND_EXECUTED"
+    },
+    {
+      "old": {
+        "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.residual#7cfd5f2ad3e3",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "residual",
+        "ownerPath": "calculateSingleDiodeCurve.residual",
+        "expression": "v+i*rs",
+        "nodeStart": 7635,
+        "nodeEnd": 7645
+      },
+      "new": {
+        "formulaId": "src/engine/singleDiodeModel.ts#evaluateLegacyDiodeResidual#2df9c064126c",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "evaluateLegacyDiodeResidual",
+        "ownerPath": "evaluateLegacyDiodeResidual",
+        "expression": "v+i*rs",
+        "nodeStart": 2401,
+        "nodeEnd": 2411
+      },
+      "status": "REPLACED_AND_EXECUTED"
+    },
+    {
+      "old": {
+        "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.root#86f245a5363a",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "root",
+        "ownerPath": "calculateSingleDiodeCurve.root",
+        "expression": "flo<-toleranceA",
+        "nodeStart": 7881,
+        "nodeEnd": 7898
+      },
+      "new": {
+        "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#75a1a9117fe5",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "solveLegacyDiodeAxis",
+        "ownerPath": "solveLegacyDiodeAxis",
+        "expression": "flo<-toleranceA",
+        "nodeStart": 3124,
+        "nodeEnd": 3141
+      },
+      "status": "REPLACED_AND_EXECUTED"
+    },
+    {
+      "old": {
+        "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.root#b639e2135eb8",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "root",
+        "ownerPath": "calculateSingleDiodeCurve.root",
+        "expression": "fhi>toleranceA",
+        "nodeStart": 7902,
+        "nodeEnd": 7918
+      },
+      "new": {
+        "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#b6b8ab03dd8a",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "solveLegacyDiodeAxis",
+        "ownerPath": "solveLegacyDiodeAxis",
+        "expression": "fhi>toleranceA",
+        "nodeStart": 3145,
+        "nodeEnd": 3161
+      },
+      "status": "REPLACED_AND_EXECUTED"
+    },
+    {
+      "old": {
+        "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.root#3127dcea18e4",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "root",
+        "ownerPath": "calculateSingleDiodeCurve.root",
+        "expression": "Math.abs(flo)<=toleranceA",
+        "nodeStart": 7985,
+        "nodeEnd": 8012
+      },
+      "new": {
+        "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#a90b7766d1bb",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "solveLegacyDiodeAxis",
+        "ownerPath": "solveLegacyDiodeAxis",
+        "expression": "Math.abs(flo)<=toleranceA",
+        "nodeStart": 3226,
+        "nodeEnd": 3253
+      },
+      "status": "REPLACED_AND_EXECUTED"
+    },
+    {
+      "old": {
+        "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.root#a8b133b4cb9b",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "root",
+        "ownerPath": "calculateSingleDiodeCurve.root",
+        "expression": "Math.abs(fhi)<=toleranceA",
+        "nodeStart": 8036,
+        "nodeEnd": 8063
+      },
+      "new": {
+        "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#fbc3a4912395",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "solveLegacyDiodeAxis",
+        "ownerPath": "solveLegacyDiodeAxis",
+        "expression": "Math.abs(fhi)<=toleranceA",
+        "nodeStart": 3275,
+        "nodeEnd": 3302
+      },
+      "status": "REPLACED_AND_EXECUTED"
+    },
+    {
+      "old": {
+        "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.root#357cf9ede2d6",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "root",
+        "ownerPath": "calculateSingleDiodeCurve.root",
+        "expression": "literal:iteration=0",
+        "nodeStart": 8104,
+        "nodeEnd": 8105
+      },
+      "new": {
+        "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#e95883140c65",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "solveLegacyDiodeAxis",
+        "ownerPath": "solveLegacyDiodeAxis",
+        "expression": "literal:iteration=0",
+        "nodeStart": 3341,
+        "nodeEnd": 3342
+      },
+      "status": "REPLACED_AND_EXECUTED"
+    },
+    {
+      "old": {
+        "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.root#7676a96b24af",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "root",
+        "ownerPath": "calculateSingleDiodeCurve.root",
+        "expression": "iteration<128",
+        "nodeStart": 8107,
+        "nodeEnd": 8122
+      },
+      "new": {
+        "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#985430bdd8f3",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "solveLegacyDiodeAxis",
+        "ownerPath": "solveLegacyDiodeAxis",
+        "expression": "iteration<128",
+        "nodeStart": 3344,
+        "nodeEnd": 3359
+      },
+      "status": "REPLACED_AND_EXECUTED"
+    },
+    {
+      "old": {
+        "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.root#986b8ee6cd7c",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "root",
+        "ownerPath": "calculateSingleDiodeCurve.root",
+        "expression": "iteration++",
+        "nodeStart": 8124,
+        "nodeEnd": 8135
+      },
+      "new": {
+        "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#d6f10d2dc8e5",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "solveLegacyDiodeAxis",
+        "ownerPath": "solveLegacyDiodeAxis",
+        "expression": "iteration++",
+        "nodeStart": 3361,
+        "nodeEnd": 3372
+      },
+      "status": "REPLACED_AND_EXECUTED"
+    },
+    {
+      "old": {
+        "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.root#7aa200ba5f96",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "root",
+        "ownerPath": "calculateSingleDiodeCurve.root",
+        "expression": "lower+(upper-lower)/2",
+        "nodeStart": 8157,
+        "nodeEnd": 8184
+      },
+      "new": {
+        "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#47c199e11687",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "solveLegacyDiodeAxis",
+        "ownerPath": "solveLegacyDiodeAxis",
+        "expression": "lower+(upper-lower)/2",
+        "nodeStart": 3392,
+        "nodeEnd": 3419
+      },
+      "status": "REPLACED_AND_EXECUTED"
+    },
+    {
+      "old": {
+        "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.root#b8bcb6c25b88",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "root",
+        "ownerPath": "calculateSingleDiodeCurve.root",
+        "expression": "upper-lower",
+        "nodeStart": 8166,
+        "nodeEnd": 8179
+      },
+      "new": {
+        "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#891f561b0837",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "solveLegacyDiodeAxis",
+        "ownerPath": "solveLegacyDiodeAxis",
+        "expression": "upper-lower",
+        "nodeStart": 3401,
+        "nodeEnd": 3414
+      },
+      "status": "REPLACED_AND_EXECUTED"
+    },
+    {
+      "old": {
+        "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.root#4df838756037",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "root",
+        "ownerPath": "calculateSingleDiodeCurve.root",
+        "expression": "Math.abs(value)<=toleranceA",
+        "nodeStart": 8300,
+        "nodeEnd": 8329
+      },
+      "new": {
+        "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#5308c1724c43",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "solveLegacyDiodeAxis",
+        "ownerPath": "solveLegacyDiodeAxis",
+        "expression": "Math.abs(value)<=toleranceA",
+        "nodeStart": 3578,
+        "nodeEnd": 3607
+      },
+      "status": "REPLACED_AND_EXECUTED"
+    },
+    {
+      "old": {
+        "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve.root#1b3fcd4f8c11",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "root",
+        "ownerPath": "calculateSingleDiodeCurve.root",
+        "expression": "value>0",
+        "nodeStart": 8353,
+        "nodeEnd": 8362
+      },
+      "new": {
+        "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#79d482ac3fc4",
+        "sourceFile": "src/engine/singleDiodeModel.ts",
+        "functionName": "solveLegacyDiodeAxis",
+        "ownerPath": "solveLegacyDiodeAxis",
+        "expression": "value>0",
+        "nodeStart": 3629,
+        "nodeEnd": 3638
+      },
+      "status": "REPLACED_AND_EXECUTED"
+    }
+  ],
+  "introducedHelpers": [
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#evaluateLegacyDiodeAxis#839945bc742d",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "evaluateLegacyDiodeAxis",
+      "ownerPath": "evaluateLegacyDiodeAxis",
+      "expression": "evaluateLegacyDiodeResidual(parameters,axis==='voltage'?x:fixed,axis==='voltage'?fixed:x)",
+      "nodeStart": 2573,
+      "nodeEnd": 2676
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#46000d87cca0",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "evaluateLegacyDiodeAxis(parameters,axis,fixed,mid)",
+      "nodeStart": 3429,
+      "nodeEnd": 3482
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#c2b97f68cb55",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "evaluateLegacyDiodeAxis(parameters,axis,fixed,upper)",
+      "nodeStart": 3015,
+      "nodeEnd": 3070
+    },
+    {
+      "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#d1b7be7834d8",
+      "sourceFile": "src/engine/singleDiodeModel.ts",
+      "functionName": "solveLegacyDiodeAxis",
+      "ownerPath": "solveLegacyDiodeAxis",
+      "expression": "evaluateLegacyDiodeAxis(parameters,axis,fixed,lower)",
+      "nodeStart": 2952,
+      "nodeEnd": 3007
+    }
+  ],
+  "retiredRegistrations": [
+    {
+      "old": {
+        "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#34fc17be34b2",
+        "fixtureFile": "scripts/fixtures/physics/m02-rebuild-34fc17be34b2.json",
+        "productionExport": "calculateSingleDiodeCurve",
+        "referenceTitle": "Independent SciPy Brent circuit solving",
+        "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+        "referenceVersion": "SciPy1.17.1",
+        "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+      },
+      "replacements": [
+        "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#84e234346a56"
+      ],
+      "note": "Fresh independent full-output replacement; old fixture retained"
+    },
+    {
+      "old": {
+        "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#49ecf2d218b7",
+        "fixtureFile": "scripts/fixtures/physics/m02-rebuild-49ecf2d218b7.json",
+        "productionExport": "calculateSingleDiodeCurve",
+        "referenceTitle": "Independent SciPy Brent circuit solving",
+        "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+        "referenceVersion": "SciPy1.17.1",
+        "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+      },
+      "replacements": [
+        "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#00fe70d22055"
+      ],
+      "note": "Fresh independent full-output replacement; old fixture retained"
+    },
+    {
+      "old": {
+        "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#a8dda14e97c8",
+        "fixtureFile": "scripts/fixtures/physics/m02-rebuild-a8dda14e97c8.json",
+        "productionExport": "calculateSingleDiodeCurve",
+        "referenceTitle": "Independent SciPy Brent circuit solving",
+        "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+        "referenceVersion": "SciPy1.17.1",
+        "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+      },
+      "replacements": [
+        "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#c136c88bf309"
+      ],
+      "note": "Fresh independent full-output replacement; old fixture retained"
+    },
+    {
+      "old": {
+        "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#c0f37c50f44a",
+        "fixtureFile": "scripts/fixtures/physics/m02-rebuild-c0f37c50f44a.json",
+        "productionExport": "calculateSingleDiodeCurve",
+        "referenceTitle": "Independent SciPy Brent circuit solving",
+        "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+        "referenceVersion": "SciPy1.17.1",
+        "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+      },
+      "replacements": [
+        "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#28ea89eb5d56"
+      ],
+      "note": "Fresh independent full-output replacement; old fixture retained"
+    },
+    {
+      "old": {
+        "formulaId": "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#f1645ee15741",
+        "fixtureFile": "scripts/fixtures/physics/m02-rebuild-f1645ee15741.json",
+        "productionExport": "calculateSingleDiodeCurve",
+        "referenceTitle": "Independent SciPy Brent circuit solving",
+        "referenceUrl": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+        "referenceVersion": "SciPy1.17.1",
+        "referenceLocator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+      },
+      "replacements": [
+        "src/engine/singleDiodeModel.ts#calculateSingleDiodeCurve#28ea89eb5d56",
+        "src/engine/singleDiodeModel.ts#evaluateLegacyDiodeAxis#839945bc742d"
+      ],
+      "note": "Callback literal folded into explicit axis/fixed-coordinate dispatch"
+    }
+  ]
+}

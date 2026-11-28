@@ -1,0 +1,185 @@
+{
+  "branch": "arena/dac8b35f-solarpv-studio",
+  "head": "7fac7ec064b7c5a769f463b548f4209d588d70a5",
+  "scope": "Author-local working-tree evidence;production hashes match preceding helper/rebuild receipts;no independent/native/CI/release acceptance",
+  "registered": 342,
+  "missingByHistoricalBase": [
+    0,
+    0
+  ],
+  "stale": 0,
+  "files": {
+    "CHANGELOG.md": {
+      "bytes": 58815,
+      "sha256": "57c68c0d31796ec2d1463afca84f40f676f43de7c0487d3f7c851c6c40f7d5d8"
+    },
+    "docs/adr/ADR-040-explicit-fixed-buffer-capacity-witness.md": {
+      "bytes": 3926,
+      "sha256": "0d2efb7fdf5a36a075e142681958d1725378fcc3b5f33e60eb12ffc153b53ae6"
+    },
+    "docs/audit/m02-allocation-evidence/actual-mutation.json": {
+      "bytes": 944,
+      "sha256": "1c96c31ee44c02a33e4362b4b04d2cfab2334707c5cf0ced257314bd9fa4168d"
+    },
+    "docs/audit/m02-allocation-evidence/actual-mutation.txt": {
+      "bytes": 513,
+      "sha256": "d9eae45554b20f138b590906ec7e9d4f6734542c9fc99da11c50ddf754565149"
+    },
+    "docs/audit/m02-allocation-evidence/after-inventory.json": {
+      "bytes": 4079,
+      "sha256": "2890a6d8264f74b338dd4c719e2ac005adba7eeaf7868863285c5840a68283c3"
+    },
+    "docs/audit/m02-allocation-evidence/before-inventory.json": {
+      "bytes": 5252,
+      "sha256": "0e48d5c03d6736471ba964d1f71a4134c8226eb55cbfd4b8a100bd00921c32a7"
+    },
+    "docs/audit/m02-allocation-evidence/before-registration.txt": {
+      "bytes": 513,
+      "sha256": "d9eae45554b20f138b590906ec7e9d4f6734542c9fc99da11c50ddf754565149"
+    },
+    "docs/audit/m02-allocation-evidence/build.txt": {
+      "bytes": 11774,
+      "sha256": "cb7cd7378151eece944652c70c7ec238d3dfc56f043df22db02939a1a394543e"
+    },
+    "docs/audit/m02-allocation-evidence/cancellation.txt": {
+      "bytes": 289,
+      "sha256": "6633f736b90e07c6574186f2a6fe18d6bfa2f4ba930f4d369d2787327b6914ea"
+    },
+    "docs/audit/m02-allocation-evidence/capacity-controls.txt": {
+      "bytes": 485,
+      "sha256": "99c5162002134d9b5d7e4e37d17e77d5b8a957c955502d62b540c4b2e3ccddfa"
+    },
+    "docs/audit/m02-allocation-evidence/capacity-sweep.json": {
+      "bytes": 1728,
+      "sha256": "0da2e232dd3ac71d680f09f09a3b28a3be121637dc922b0c42f4b4179be751ca"
+    },
+    "docs/audit/m02-allocation-evidence/core.txt": {
+      "bytes": 76977,
+      "sha256": "29b7bacf6fa4ed858846ca66e2ba16c3ffac8b80911f8a09c6d1d0e7f8ff02e2"
+    },
+    "docs/audit/m02-allocation-evidence/coverage.txt": {
+      "bytes": 80692,
+      "sha256": "572abcaa713419793a1fcaf9ce27bb642af3ae5e0139704776acc1b5204caf31"
+    },
+    "docs/audit/m02-allocation-evidence/ecma-release.json": {
+      "bytes": 2432,
+      "sha256": "8654f94ea9e6f45fce4b75d5e126d1804d2f335d5051c2d755a376471c97bf3e"
+    },
+    "docs/audit/m02-allocation-evidence/ecma-tag.json": {
+      "bytes": 327,
+      "sha256": "9549cf95c1ec875e6259657b2f2035224ec8cd4dad443741678856ed9833b9d4"
+    },
+    "docs/audit/m02-allocation-evidence/exports.txt": {
+      "bytes": 1150,
+      "sha256": "057046decfe2e9670d09cb6f7b9b0889a06d676e18baeb36267817080405e058"
+    },
+    "docs/audit/m02-allocation-evidence/gate-53d3821.txt": {
+      "bytes": 228256,
+      "sha256": "5c37c48d362f48f57ef7fbe7c64ff893b241eb9a3ea45a25a8b9e5b98468c4b9"
+    },
+    "docs/audit/m02-allocation-evidence/gate-935b01a.txt": {
+      "bytes": 228256,
+      "sha256": "f17d56fca26fd08b4e9937987d44482fd4182ddd28db1d23bb5cebfdaa35d5b9"
+    },
+    "docs/audit/m02-allocation-evidence/generation.txt": {
+      "bytes": 256,
+      "sha256": "37186ead0792360818181448b9805e87b88557af2c848eb30411e64c01bf4fb3"
+    },
+    "docs/audit/m02-allocation-evidence/lint.txt": {
+      "bytes": 10416,
+      "sha256": "9ccd8b6ea8d0b16f068a227c0c056bcef50dcac69dfc2f7ab116e53b828a69c8"
+    },
+    "docs/audit/m02-allocation-evidence/oversized-rejection.txt": {
+      "bytes": 251,
+      "sha256": "72c52136f204b7e7b4ec199b5fd4fac0866bca39fc585ea92a124098de5e1caa"
+    },
+    "docs/audit/m02-allocation-evidence/registered-suite.txt": {
+      "bytes": 118791,
+      "sha256": "5beb335a8080013d01890e45ef527a75366fd650a61b422910b653eaadf3b9d3"
+    },
+    "docs/audit/m02-allocation-evidence/registry.txt": {
+      "bytes": 154,
+      "sha256": "94e7288aaf1de9be1efb558f9643804634ef881dc23d8492fb6d056a173bf3c7"
+    },
+    "docs/audit/m02-allocation-evidence/replay.txt": {
+      "bytes": 256,
+      "sha256": "37186ead0792360818181448b9805e87b88557af2c848eb30411e64c01bf4fb3"
+    },
+    "docs/audit/m02-allocation-evidence/smoke.txt": {
+      "bytes": 2432,
+      "sha256": "65e3d5cf0bd30401cb6bda3d25345e52347f7599b29252a8aac1ea3ad9ba2f7b"
+    },
+    "docs/audit/m02-allocation-evidence/standards-research.json": {
+      "bytes": 1058,
+      "sha256": "1f1b065e717ca0b6e478b63fa8c7dad42548020309d669962d640b2b9de1f197"
+    },
+    "docs/audit/m02-allocation-followup.md": {
+      "bytes": 6810,
+      "sha256": "282b7385ba36557626b1ad70f950a118ab161b4311198d630d1784401965345a"
+    },
+    "docs/audit/m02-allocation-plan.md": {
+      "bytes": 1902,
+      "sha256": "7bd7d7d26206162dab184424353540133c447af3147f5e2f858b41d9ae7b6382"
+    },
+    "package.json": {
+      "bytes": 12591,
+      "sha256": "10af746243281bd07e369ed36492a79ce1eefe32fc266d07af773d054cf7b3d4"
+    },
+    "scripts/fixtures/physics/generate-kimber-capacity-reference.py": {
+      "bytes": 2689,
+      "sha256": "fd1986544281aa198c4745ebf844bd6273b0fa7368a9dce5b6afb6538f6e7a9d"
+    },
+    "scripts/fixtures/physics/generate-kimber-helper-exact.py": {
+      "bytes": 5988,
+      "sha256": "fdd829d56de42b9e35bd6801d4e463779cf79c5228a248fba4e1935747e821b9"
+    },
+    "scripts/fixtures/physics/kimber-allocation-capacity-reference.json": {
+      "bytes": 4661,
+      "sha256": "845a6a1a2ada86e1bdf790b5bef3bcae739aa68b5393f275ff1acc431687b2c6"
+    },
+    "scripts/fixtures/physics/kimber-allocation-rejected-draft.json": {
+      "bytes": 3914,
+      "sha256": "fd9cf95921161d9601f142ad35876efebfb3c28bfb2e75dbc421a34f2324c8b7"
+    },
+    "scripts/physics-reference-evidence.json": {
+      "bytes": 247291,
+      "sha256": "33962b407d26ad885a2bd76ffd12a184dd6166d1446731a1ad40965804714030"
+    },
+    "scripts/report-m02-expression-inventory.ts": {
+      "bytes": 3280,
+      "sha256": "9073225a92b7bc9e24ef0da3090d3354ca6cd4c58d7f11d21c99fae7239f4253"
+    },
+    "scripts/research-dataview-capacity.py": {
+      "bytes": 1931,
+      "sha256": "dbb2d8fed6018257299319d129957d519e312f3ea658f338833ea30a31f53d45"
+    },
+    "scripts/test-kimber-allocation-blocker.ts": {
+      "bytes": 1136,
+      "sha256": "87071b0313b85eb055b731832ae7f3331c2fc863cf0f2dabd0dd045a3139235c"
+    },
+    "scripts/test-kimber-capacity-reference.ts": {
+      "bytes": 2740,
+      "sha256": "f918c50d411bad865aebc30e204da3f25016910249ac941dbc0b19f39fecd214"
+    },
+    "scripts/test-m02-rebuild.ts": {
+      "bytes": 4801,
+      "sha256": "e22720687871b4f5ef89231520c6aeb860bc3bd91b1b1e054afebcc9b040b39c"
+    },
+    "scripts/test-physics-reference-capacity.ts": {
+      "bytes": 5832,
+      "sha256": "83e53ab431636726a8ffd1412a0ccbda038548f17d7609a5a9bb99e3234f3eea"
+    },
+    "scripts/verify-physics-reference-gate.ts": {
+      "bytes": 44150,
+      "sha256": "3dffc272dc9939f14ef10037204b857e49d3ef7c57d67404195ccdb513eaf5b5"
+    },
+    "src/engine/reference/kimberSeries.ts": {
+      "bytes": 4756,
+      "sha256": "b2e2a10781faa966f02363c6fe09dbc5124813c95370594b7f792894d71cfcf4"
+    },
+    "src/engine/singleDiodeModel.ts": {
+      "bytes": 11738,
+      "sha256": "7f08d036b6875742f5ca271bc02395a4654e0aa4f7a31bce6c0ce164026f14bb"
+    }
+  }
+}

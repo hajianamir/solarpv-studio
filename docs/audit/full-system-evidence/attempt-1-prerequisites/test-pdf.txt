@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 test:pdf
+> tsx scripts/test-report-pdf.ts
+
+sh: 1: tsx: not found

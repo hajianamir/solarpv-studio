@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 verify:battery-protocol
+> tsx scripts/verify-battery-protocol.ts
+
+sh: 1: tsx: not found

@@ -1,0 +1,11 @@
+# Reference-runtime and external-evidence follow-up —2026-11-03
+
+Preserve branch arena/dac8b35f-solarpv-studio and all inherited work. No production arithmetic or safety/adoption flags change. No commit/push/merge.
+
+RR01: install the exact documented separate requirements-references environment,not into the core/PyBaMM environment;verify pip check,PV ICE/tmm/PVDeg versions,frozen source/data identity and actual isolated adapter tests. Preserve install failures and mismatches;do not silently unpin.
+RR02: rerun the original unmodified verify:science-b and verify:science-d aggregate commands with their supported inner time budgets and an adequate outer budget,serially to avoid port/artifact/build races. Record actual return codes,all child checks and hash-bound gate receipts. Direct tests are not a replacement. Provision production bundle before browsers. Diagnose/fix real failures with regressions,not altered tolerances,skips or cached assertion substitution.
+RR03: run actual reference aggregate and formerly blocked PV ICE/tmm tests with explicit separate interpreter. Preserve and version generated receipts rather than overwriting historical snapshots. Verify no source/example drift silently changes scientific targets.
+RR04: research lawful normative access,available measured reference datasets and executable reference tools. Keep distinctions between normative review,published methods,independent software comparison,measured holdout validation and independent acceptance. Do not acquire paid text without authorized access or bypass licensing. Use actual acquired outputs only. Any measurable comparison needs units,weather/equipment/timestep/model matching,provenance,coverage,tolerance and held-out validation plan before acceptance.
+RR05: document exact outstanding external inputs/operator approvals and provide reproducible handoff. Independent acceptance cannot be conferred by this author rerun. Native/container/jurisdictional obligations remain separate. Implementation/verification/release states reported separately.
+
+Stop/rollback: preserve failing evidence. No engineering/financial adoption of research data. Selectively revert only any new faulty tooling patch after regression;no reset of inherited numerical work. Missing prerequisites remain blocking until actually supplied;documentation alone cannot close them.

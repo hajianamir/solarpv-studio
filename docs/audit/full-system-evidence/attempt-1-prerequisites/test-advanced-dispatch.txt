@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 test:advanced:dispatch
+> tsx scripts/test-advanced-dispatch.ts
+
+sh: 1: tsx: not found

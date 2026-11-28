@@ -1,0 +1,41 @@
+{
+  "selectedBatchUniqueDirectCommands": 52,
+  "selectedBatchFinalExit0": 45,
+  "selectedBatchUnestablished": {
+    "npm run verify:references": 1,
+    "npm run verify:applied": 1,
+    "npm run verify:science-b": 124,
+    "npm run verify:science-d": 124,
+    "npm run test:container": 1,
+    "npm run test:native:safari": 2,
+    "npm run verify:stefan": null
+  },
+  "initialMissingPrerequisiteAttempts": "attempt-1-prerequisites",
+  "additionalDirectCoreChecks": {
+    "lint": "lint-final.txt",
+    "build": "build-final.txt",
+    "test": "core.txt",
+    "test:smoke": "smoke.txt",
+    "test:coverage": "coverage.txt",
+    "verify:physics-reference-gate": "gate-53d3821.txt + gate-935b01a.txt"
+  },
+  "isolatedBrowserReruns": [
+    "applied-browser-isolated.txt",
+    "science-b-browser-isolated.txt",
+    "science-d-browser-isolated.txt"
+  ],
+  "independentComponents": "fresh-components.json",
+  "pythonSupportedKernels": {
+    "tests": 98,
+    "result": "PASS",
+    "log": "scientific-kernels-supported.txt"
+  },
+  "pythonOptionalCombined": {
+    "tests": 110,
+    "errors": 12,
+    "result": "BLOCKED_MISSING_PV_ICE_TMM",
+    "log": "scientific-kernels.txt"
+  },
+  "completeAudit": false,
+  "release": "BLOCKED"
+}

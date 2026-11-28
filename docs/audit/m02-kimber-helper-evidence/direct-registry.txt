@@ -1,0 +1,15 @@
+Sensitivity witness: src/engine/reference/kimberSeries.ts#calculateKimberSeries#219f4f027fc0 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/reference/kimberSeries.ts#calculateKimberSeries: src/engine/reference/kimberSeries.ts#calculateKimberSeries#219f4f027fc0
+Sensitivity witness: src/engine/reference/kimberSeries.ts#calculateKimberSeries#2af80ad22604 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/reference/kimberSeries.ts#calculateKimberSeries: src/engine/reference/kimberSeries.ts#calculateKimberSeries#2af80ad22604
+Sensitivity witness: src/engine/reference/kimberSeries.ts#calculateKimberSeries#2b649c2071f8 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/reference/kimberSeries.ts#calculateKimberSeries: src/engine/reference/kimberSeries.ts#calculateKimberSeries#2b649c2071f8
+Sensitivity witness: src/engine/reference/kimberSeries.ts#calculateKimberSeries#5828c193f6d9 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/reference/kimberSeries.ts#calculateKimberSeries: src/engine/reference/kimberSeries.ts#calculateKimberSeries#5828c193f6d9
+Sensitivity witness: src/engine/reference/kimberSeries.ts#calculateKimberSeries#2bb6388fbbdc (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/reference/kimberSeries.ts#calculateKimberSeries: src/engine/reference/kimberSeries.ts#calculateKimberSeries#2bb6388fbbdc
+Sensitivity witness: src/engine/reference/kimberSeries.ts#calculateKimberSeries#2c3baf1e82ef (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/reference/kimberSeries.ts#calculateKimberSeries: src/engine/reference/kimberSeries.ts#calculateKimberSeries#2c3baf1e82ef
+Sensitivity witness: src/engine/reference/kimberSeries.ts#calculateKimberSeries#f7ed2f843a72 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/reference/kimberSeries.ts#calculateKimberSeries: src/engine/reference/kimberSeries.ts#calculateKimberSeries#f7ed2f843a72
+PASS seven direct Kimber expression witnesses: exact AST reached, independent baseline output checked, executed mutation changes output. Allocation evidence gap remains blocking.

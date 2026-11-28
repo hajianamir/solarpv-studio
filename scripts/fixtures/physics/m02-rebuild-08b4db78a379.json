@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "formulaId": "src/engine/solarPvEngine.ts#calculateSolarPosition#08b4db78a379",
+  "productionExport": "calculateSolarPosition",
+  "independentOfImplementation": true,
+  "inputs": [
+    35.69,
+    0,
+    1750507200.0
+  ],
+  "expected": {
+    "zenithDeg": 12.259237097810612,
+    "azimuthDeg": 177.99303733129204,
+    "elevationDeg": 77.74076290218939,
+    "azimuthSouthDeg": -2.0069626687079563
+  },
+  "tolerances": {
+    "absolute": 0.1,
+    "relative": 0
+  },
+  "referenceSource": {
+    "title": "pvlib NREL SPA geometric position",
+    "url": "https://pvlib-python.readthedocs.io/en/v0.13.1/reference/generated/pvlib.solarposition.spa_python.html",
+    "version": "pvlib0.13.1",
+    "locator": "spa_python geometric coordinates, altitude0,pressure101325,temperature12,delta_t67; UTC"
+  },
+  "independentCalculation": "Independent M02 rebuild oracles; no application numeric outputs or imports.\nPinned pvlib0.13.1/SciPy1.17.1; Python math/Decimal binary-input arithmetic.\nSource extractor metadata supplies occurrence identities only. Synthetic solver,\nvoltage and angular components are NOT field/product/conformity validation.\nExpected policy strings/object shape are API contract assertions, not physics.\nRun from repository root. --check byte-replays files; --helpers adds extraction\nreferences after detector metadata is saved. Registration is separate.\n Predeclared NOAA-vs-SPA model-difference budget0.1degree, not uncertainty/accuracy guarantee. Geometric coordinates and raw-angle checks away from discontinuities/singularities; near-pole direction uses local meridian. API rounding negligible here."
+}

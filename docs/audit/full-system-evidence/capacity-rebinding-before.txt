@@ -1,0 +1,17 @@
+Sensitivity witness: src/engine/capacity.ts#calculate#64e13d657e84 (expression result; arraybuffer-byte-shortfall-v1)
+Independent fixture executed and sensitivity-checked at src/engine/capacity.ts#calculate: src/engine/capacity.ts#calculate#64e13d657e84
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Missing expected exception: ({ArrayBuffer}=globalThis);
+    at <anonymous> (/home/user/solarpv-studio/scripts/test-physics-reference-capacity.ts:53:10) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: /shadowed|rebound/,
+  operator: 'throws',
+  diff: 'simple'
+}
+
+Node.js v22.22.3

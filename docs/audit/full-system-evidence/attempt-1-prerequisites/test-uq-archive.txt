@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 test:uq:archive
+> tsx scripts/test-financial-uq-archive.ts
+
+sh: 1: tsx: not found

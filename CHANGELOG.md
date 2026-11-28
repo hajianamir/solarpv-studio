@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased — reference-runtime resolution and external-evidence handoff
+
+- Provision and verify separate pinned reference/core runtimes; execute the original science-B, science-D, reference and applied aggregate gates successfully without weakening assertions or internal timeouts. Preserve refreshed and historical gate evidence. Add an actual compiled SSC303/PySAM7.1.0 electrical-boundary comparison and hash-verified public measured-data candidates, explicitly not qualified field evidence. No production numerical changes in this tranche. Licensed normative assessment, supported commercial-tool projects, field qualification and independent acceptance remain open; release is not approved. See docs/audit/reference-runtime-resolution-results.md and docs/audit/external-acceptance-handoff.md.
+
+## Unreleased — bounded full-system audit campaign
+
+- Harden the explicit fixed-buffer reference mutation guard against destructuring/update/loop-target rebinding and TypeScript import-equals shadowing, with reproduced negative and unrelated-read positive controls. Production numerical behavior is unchanged. Record broad engineering, workflow/security, Chromium, Python and independent component/CAD checks with preserved failures and open standards, optional-runtime, Docker, native-platform and independent acceptance gaps. This is a partial audit, not exhaustive validation or release approval. See docs/audit/full-system-review.md.
+
+## Unreleased — M02 fixed-buffer boundary evidence
+
+- Add an explicit opt-in fixed ArrayBuffer shortfall mutation, justified by commit-pinned ECMAScript DataView bounds algorithms. Preserve default oversized rejection, strict baseline/owner/visit/error rules and unchanged production. One independent Fraction full-output fixture closes the final local allocation gap:342registered checks PASS, both historical gates PASS,0missing/0stale. No field, independent-auditor, native Safari, remote CI or merge/release acceptance implied. See ADR-040 and docs/audit/m02-allocation-followup.md.
+
+## Unreleased — M02 exact Kimber helper evidence
+
+- Add strict opt-in BigInt/DataView-input fixture encoding and a directly exported rain-unit helper that reuses the original request-owned buffer. Preserve exact threshold/replay policy and tested full outputs. Eleven fresh independent witnesses replace eight nested obligations and two changed parent registrations; all341registered fixtures pass,136exact full-object equivalence cases pass. One allocation-sensitivity gap remains against both historical bases; no exemption or merge acceptance. See ADR-039.
+
+## Unreleased — M02 expression evidence rebuild
+
+- Rebuild missing independent ASHRAE, MPPT voltage/display, SPA geometry and diode full-trace evidence from baseline7fac7ec. Add strict expected-error fixtures with fail-closed controls and directly testable diode residual/axis/root seams; preserve tested outputs/errors across126exact comparisons. All332registered fixtures pass locally; inherited missing expressions reduce51to9,0stale. Remaining9Kimber expressions and native-platform acceptance are not waived. See ADR-038 and docs/audit/m02-rebuild-followup.md.
+
 ## Unreleased — PR56 policy provenance and bounded gate/CI follow-up
 
 - Version Kimber results as2.0.0 with explicit exact-binary algorithm and raw-input recomputation policies, including unavailable leaf results and annual/waterfall serialized metadata. Add visible English/Persian threshold and historical-replay disclosures; retain raw input schema1and historical artifacts. No rainfall arithmetic change.

@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 test:cad:browser
+> tsx scripts/test-cad-audit-browser.ts
+
+PASS production Chromium CAD route: SVG/model polygon parity, all station counts, low-pitch disclosure in fa/en, real DXF download, invalid-site export suppression and recovery. External provider requests blocked; no native-platform/civil approval claimed.

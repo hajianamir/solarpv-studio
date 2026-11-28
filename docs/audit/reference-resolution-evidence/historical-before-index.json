@@ -1,0 +1,86 @@
+[
+  {
+    "path": "docs/audit/A1-A3-GATE.json",
+    "beforeSha256": "d7d6ee6bbae648071b5b9ebc12b0f85978ef632738ad3269e5c87f57a99557c1",
+    "beforeSnapshot": "docs/audit/reference-resolution-evidence/historical-before/A1-A3-GATE.json",
+    "afterSha256": "2157978777e12af5ea98a14be87f5a17ad948c012d34b510c83a45d145f898b7"
+  },
+  {
+    "path": "docs/audit/A1-D3-REMAINING-GATE.json",
+    "beforeSha256": "a3eaf405cfc16fc01b15f466fd34dc7128b30c028435b5d21226ac924ea0d4d9",
+    "beforeSnapshot": "docs/audit/reference-resolution-evidence/historical-before/A1-D3-REMAINING-GATE.json",
+    "afterSha256": "57f4e0dda717bee4f7ecdfa26754933527947ca65ce6da4d4be06b9c33ba3c16"
+  },
+  {
+    "path": "docs/audit/APPLIED-RESEARCH-GATE.json",
+    "beforeSha256": "ed08d628201783cfcfa04c3323709234c16308785ec311ae0739dc1b2f043ba0",
+    "beforeSnapshot": "docs/audit/reference-resolution-evidence/historical-before/APPLIED-RESEARCH-GATE.json",
+    "afterSha256": "070a4acedada1ff6c7b50b05187c4c123d4c2c753a748efeac5eddb7c635c1b7"
+  },
+  {
+    "path": "docs/audit/B1-B3-GATE.json",
+    "beforeSha256": "95695f96f9a9557de618e9bcc077f1cc969210321fa07b74bd84ab95bd10c32d",
+    "beforeSnapshot": "docs/audit/reference-resolution-evidence/historical-before/B1-B3-GATE.json",
+    "afterSha256": "6711b46121e933cb51939058412d728f96e0ac08f54ac6825f276e060768c83b"
+  },
+  {
+    "path": "docs/audit/C1-C3-KERNEL-GATE.json",
+    "beforeSha256": "210746d117719ef2221bfd00b6dc8ed3a60b39b2740077677bc1dec439434d0b",
+    "beforeSnapshot": "docs/audit/reference-resolution-evidence/historical-before/C1-C3-KERNEL-GATE.json",
+    "afterSha256": "85dba15b7cf3349a1072f5073d90a0776e7384fb90a97e8ea86bf2e0e1aee070"
+  },
+  {
+    "path": "docs/audit/D1-D3-GATE.json",
+    "beforeSha256": "fafa6098ac05c49db83000622175c0c02b5d9a2f3cd188a91470d376b2290b38",
+    "beforeSnapshot": "docs/audit/reference-resolution-evidence/historical-before/D1-D3-GATE.json",
+    "afterSha256": "9ed9f290e077c93ef5c633eb20592cbe8083092a25420fc63c624ad5bf602e98"
+  },
+  {
+    "path": "docs/audit/F0-F1-GATE.json",
+    "beforeSha256": "d8915396017bc480151da71fc16ac9d68c62ed6a64f00b26b01c5f9e1c05c646",
+    "beforeSnapshot": "docs/audit/reference-resolution-evidence/historical-before/F0-F1-GATE.json",
+    "afterSha256": "0d66081f519980588350bdc6c0f61978eb2eeed81c0418a5449abf3d82039e91"
+  },
+  {
+    "path": "docs/audit/REFERENCE-MODELS-GATE.json",
+    "beforeSha256": "d6b45d59566c878828d0b671472f674071c684ce70916438e9245de89a5932d8",
+    "beforeSnapshot": "docs/audit/reference-resolution-evidence/historical-before/REFERENCE-MODELS-GATE.json",
+    "afterSha256": "45bad93134a0856fc542025378d89200a2416b2d7e8b18d83b781ca84d374211"
+  },
+  {
+    "path": "docs/audit/UQ-001-GATE.json",
+    "beforeSha256": "3caa9a812ab7604ef5fe67fe3bc0f2f5793064df3936b71744e27c585db7a939",
+    "beforeSnapshot": "docs/audit/reference-resolution-evidence/historical-before/UQ-001-GATE.json",
+    "afterSha256": "bc40f062967c672478cd547f8bdf0d20f471920a608a12696e9bfef2e00b53c1"
+  },
+  {
+    "path": "docs/audit/UQ-002-GATE.json",
+    "beforeSha256": "fcb642e9f6bc25a67d39a3fa841968f15be530abf60c7c50a89f53d1f2dd58cc",
+    "beforeSnapshot": "docs/audit/reference-resolution-evidence/historical-before/UQ-002-GATE.json",
+    "afterSha256": "7d954e0b5c872829fcdcb5abaed34245b5e43bc9b5317e36f24eadc67aecba4b"
+  },
+  {
+    "path": "docs/audit/UQ-003-GATE.json",
+    "beforeSha256": "121f4a54c471457829370c6ff917345ccb1e70d72c211c1a3a7921cab37075d7",
+    "beforeSnapshot": "docs/audit/reference-resolution-evidence/historical-before/UQ-003-GATE.json",
+    "afterSha256": "7acfea9ac1d5ada80681ea2bde3af6df851dc7c3dda8b97004697eff7907d3b3"
+  },
+  {
+    "path": "docs/audit/UQ-004-E2E.json",
+    "beforeSha256": "3a9301c791a6a13ecd1d86281cbfb08e66980c6a584c2a9d2b1a099531de2fcd",
+    "beforeSnapshot": "docs/audit/reference-resolution-evidence/historical-before/UQ-004-E2E.json",
+    "afterSha256": "7255c1b074725dd4bb4f2d6af19a69691b6c1b9c4d3cec389386ccfa340746bb"
+  },
+  {
+    "path": "docs/audit/UQ-004-GATE.json",
+    "beforeSha256": "ac3018ce86689414a68885ecabbd8a7cabf34e9af4e9223d5178908b4420b1dd",
+    "beforeSnapshot": "docs/audit/reference-resolution-evidence/historical-before/UQ-004-GATE.json",
+    "afterSha256": "14b18bb63c4652832209abb3afbf0ec7f398d5ee9530c0fa007875576bfd27dd"
+  },
+  {
+    "path": "docs/audit/UQ-005-GATE.json",
+    "beforeSha256": "d59b0b0627e7bf17b22a5c90329fb958984807c006f5f1b035a75c9b6d729d38",
+    "beforeSnapshot": "docs/audit/reference-resolution-evidence/historical-before/UQ-005-GATE.json",
+    "afterSha256": "4f5d6477fc118a38d8571d86a958d669b0573a051a76070e33b96257437211e9"
+  }
+]

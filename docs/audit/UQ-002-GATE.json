@@ -1,7 +1,7 @@
 {
   "schemaVersion": "feature-gate-v1",
   "feature": "UQ-002",
-  "testedAt": "2026-11-24T14:20:58.135Z",
+  "testedAt": "2026-11-28T21:36:38.340Z",
   "status": "ready-for-review",
   "scope": "Opt-in financial energy card and standalone PDF only; Chromium component harness, not full-app E2E or native Safari.",
   "featureFlag": "Local checkbox; explicit mode true by default since UQ-005, legacy opt-out remains. No persisted preference.",

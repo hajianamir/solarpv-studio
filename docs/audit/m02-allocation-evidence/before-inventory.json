@@ -1,0 +1,85 @@
+{
+  "sourceHead": "7fac7ec064b7c5a769f463b548f4209d588d70a5",
+  "scope": "Registration/source inventory only; exact-node baselines and mutation checks remain separately required",
+  "release": "BLOCKED",
+  "registered": 341,
+  "stale": [],
+  "manifestValidationErrors": [
+    "src/engine/reference/kimberSeries.ts#calculateKimberSeries#44ed4a00b6dc: expected exactly one independent reference fixture record, found 0"
+  ],
+  "manifestSha256": "9bf81661071318e10a7b8b64767d1149e7f9c28cc561ee96a08b724b5cd6bc61",
+  "sources": {
+    "src/engine/core/annualYieldEngine.ts": "a87a818dc710552d6a042e881ae647aecaab80bea92548d45b817ad27ab876c4",
+    "src/engine/core/cableVoltageDrop.ts": "4c71c6dcf2837c7976c066b1849ad1cae02c4c93d80e6088a32c5ee40c4223e9",
+    "src/engine/core/electricalSizingContract.ts": "53dffacd5cd99f5662d477e3ca154517d95787d386a3d43dd983579cf32649c2",
+    "src/engine/core/hourlyThermalEngine.ts": "bb59b07f5bb1bbcf1053d3a67dbe0b7945e4f9ecd1cade1d154cb44207230be9",
+    "src/engine/core/iranianBenefitIndicators.ts": "cb046c19c7558803f9802467a7c6da400806aa5176c0a80ecf209a0cfad62564",
+    "src/engine/core/legacyClippingScreen.ts": "15cbe6d719224f200463694bbb4dbf7d6e66482fa0f1f9a2eb0c2ebb3349b162",
+    "src/engine/core/mpptCurrentComparison.ts": "fe90e0419d72e206ad76f1dd1d496836a87d86024179583208fb7ad5df49d1ff",
+    "src/engine/core/periodicIrr.ts": "aae2f9223eee8245880cb41f638d14c1604f020698bf4f6c291c98f1867c8e88",
+    "src/engine/core/physicalLossContract.ts": "eb876fbce0daf90fe9dd85f5d1714dfb3dc3865c7a3348c24a5fbd1c3716abc2",
+    "src/engine/core/pumpDutyEnergy.ts": "f728c205dd6e3ef4e7af462cf161c2f16d2239ca6698820fb3fa93f615f3108b",
+    "src/engine/core/referenceDiodeSolver.ts": "445412fc03e64cac9b432a2b77e60675bbc6e442f2365299161f08dd5169aa31",
+    "src/engine/core/scalarTransposition.ts": "0114ec9fdf7fcd8d04b985ae8c08c541b4f984d0af67043a06a7b400c83d5636",
+    "src/engine/core/signedThermalStage.ts": "b292335140d08c61d7c45d29cdabda158e306866a6f03c508d0132626e87cbf6",
+    "src/engine/core/simpleLcoe.ts": "a17f34651de2a30606a325447b9ecf5badecf2181e59fb07253f9e40345b9b2c",
+    "src/engine/core/structuralContract.ts": "294991a9a54c85577029ed6b8cb69a4d9a0cd5ad198dfc6fb87d88eac632c78f",
+    "src/engine/core/thermalDerate.ts": "175b793e421dee78f113e55016e2e3cbaf2b19534a32fcbbd237ef0bd26252c0",
+    "src/engine/core/windElevationFactor.ts": "b23aa7573b2142b20ab27eefdaa52bb58f41c8c40fc113043230d59dd578c781",
+    "src/engine/corrosion/saltCorrosionEngine.ts": "5e889438460560a06bc4f2cceedcf5f2b91d4b774cd453effa2342c050fa6fbe",
+    "src/engine/financialEngine.ts": "0cae8745055275b2818e1b72101772d942bdd31781003c9bd28c5d6a5b2a6d84",
+    "src/engine/inverterClustering.ts": "7d93251127d53801df2aa4d134e6a6cf52d3a13dce24e5992fcd779b20400dbb",
+    "src/engine/iranianRegulationsFinancial.ts": "3e5bbbd2a8638574f1fdfc2b8ea33cbd1f80bff4fde52fb25a304981305be4d8",
+    "src/engine/optical/iamEngine.ts": "d46ad4fe9c5a672a0063af04928a84407c4b150db763cdb2755ec7e42963798a",
+    "src/engine/reference/annualReferenceLosses.ts": "746d386000edb3a7e9fc794498859c360452ac0ecf42eda76da7910c2c6d77a7",
+    "src/engine/reference/kimberSeries.ts": "b2e2a10781faa966f02363c6fe09dbc5124813c95370594b7f792894d71cfcf4",
+    "src/engine/reference/snowSeries.ts": "766a3e0d4ab115f90627c987174a1ccd4ca8b8d72cc15af23dab7ae6c54a86f8",
+    "src/engine/roof3dShadingEngine.ts": "10d22e9cb094aad4ded52c67d756a1256486bafffb58430bdb36be73432d1346",
+    "src/engine/scenarioEngine.ts": "8e8caf4394a5ff47d0e9f0df390ea34fa3a6b6a21ee0d5e49e55932125ad12af",
+    "src/engine/singleDiodeModel.ts": "7f08d036b6875742f5ca271bc02395a4654e0aa4f7a31bce6c0ce164026f14bb",
+    "src/engine/solarPvEngine.ts": "c02b74500dcd0898fd08a3a50208c746d9ec3da095e3cd6bc45f0a6925330dd4",
+    "src/engine/waterfallArgs.ts": "9abbb51ebbeef05cd8ec4ebfd3f7c6c698a8deadabe701aeddd66516c17ec31f"
+  },
+  "bases": [
+    {
+      "base": "53d382174fe660313d8a2bae9d1cec2e30705b64",
+      "changedCount": 35,
+      "missingCount": 1,
+      "ambiguousCount": 0,
+      "missing": [
+        {
+          "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#44ed4a00b6dc",
+          "sourceFile": "src/engine/reference/kimberSeries.ts",
+          "functionName": "calculateKimberSeries",
+          "ownerPath": "calculateKimberSeries",
+          "expression": "literal:newArrayBuffer(8)",
+          "nodeStart": 3244,
+          "nodeEnd": 3245,
+          "line": 50,
+          "registrationCount": 0,
+          "blocker": "OUTPUT_INSENSITIVE_ALLOCATION_DRAFT"
+        }
+      ]
+    },
+    {
+      "base": "935b01acfb119ebbd0cc9f62fbb0e8a7278cf83b",
+      "changedCount": 63,
+      "missingCount": 1,
+      "ambiguousCount": 0,
+      "missing": [
+        {
+          "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#44ed4a00b6dc",
+          "sourceFile": "src/engine/reference/kimberSeries.ts",
+          "functionName": "calculateKimberSeries",
+          "ownerPath": "calculateKimberSeries",
+          "expression": "literal:newArrayBuffer(8)",
+          "nodeStart": 3244,
+          "nodeEnd": 3245,
+          "line": 50,
+          "registrationCount": 0,
+          "blocker": "OUTPUT_INSENSITIVE_ALLOCATION_DRAFT"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+
+> solarpv-studio@1.0.3 verify:science-b
+> tsx scripts/verify-science-b.ts
+
+PASS -m unittest scripts.test_science_b -v
+PASS node_modules/tsx/dist/cli.mjs scripts/test-science-b.ts
+PASS scripts/ci-command.mjs npx eslint --max-warnings=0 src/studies/scienceB.ts src/studies/researchApi.ts src/server/researchApi.ts src/components/ResearchEditor.tsx
+PASS scripts/ci-command.mjs npm run verify:portfolio
+PASS node_modules/tsx/dist/cli.mjs scripts/test-science-b-browser.ts
+PASS -m pip check

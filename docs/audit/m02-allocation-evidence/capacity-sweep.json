@@ -1,0 +1,92 @@
+{
+  "scope": "Independent ECMAScript programming-resource contract,not physical PV validation",
+  "node": "v22.22.3",
+  "sweep": [
+    {
+      "capacity": 0,
+      "write": "RangeError",
+      "read": "RangeError"
+    },
+    {
+      "capacity": 1,
+      "write": "RangeError",
+      "read": "RangeError"
+    },
+    {
+      "capacity": 2,
+      "write": "RangeError",
+      "read": "RangeError"
+    },
+    {
+      "capacity": 3,
+      "write": "RangeError",
+      "read": "RangeError"
+    },
+    {
+      "capacity": 4,
+      "write": "RangeError",
+      "read": "RangeError"
+    },
+    {
+      "capacity": 5,
+      "write": "RangeError",
+      "read": "RangeError"
+    },
+    {
+      "capacity": 6,
+      "write": "RangeError",
+      "read": "RangeError"
+    },
+    {
+      "capacity": 7,
+      "write": "RangeError",
+      "read": "RangeError"
+    },
+    {
+      "capacity": 8,
+      "write": "success",
+      "read": "success"
+    },
+    {
+      "capacity": 9,
+      "write": "success",
+      "read": "success"
+    },
+    {
+      "capacity": 10,
+      "write": "success",
+      "read": "success"
+    },
+    {
+      "capacity": 11,
+      "write": "success",
+      "read": "success"
+    },
+    {
+      "capacity": 12,
+      "write": "success",
+      "read": "success"
+    },
+    {
+      "capacity": 13,
+      "write": "success",
+      "read": "success"
+    },
+    {
+      "capacity": 14,
+      "write": "success",
+      "read": "success"
+    },
+    {
+      "capacity": 15,
+      "write": "success",
+      "read": "success"
+    },
+    {
+      "capacity": 16,
+      "write": "success",
+      "read": "success"
+    }
+  ],
+  "checks": "Narrow AST,source edit,eligibility,baseline/visit/sensitivity and fail-closed controls passed"
+}

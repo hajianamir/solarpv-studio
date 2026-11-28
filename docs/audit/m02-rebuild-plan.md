@@ -1,0 +1,11 @@
+# M02 rebuild acceptance plan
+
+Baseline7fac7ec064b7c5a769f463b548f4209d588d70a5 on assigned active branch. Reconstruct missing later work from independent generators and fresh execution, not old local claims.
+
+- B1 refresh actual unchanged reference gates and occurrence inventories against53d382174fe660313d8a2bae9d1cec2e30705b64 and935b01acfb119ebbd0cc9f62fbb0e8a7278cf83b. Missing history fails closed; preserve explicit failure receipts.
+- B2 independently generate output-sensitive ASHRAE2,MPPT7,solar4 and directly owned diode15 evidence. Full-output fixtures, units/domain and tolerance justifications required; no TypeScript numeric output used as target.
+- B3 rebuild strict expected-error fixture capability with mutually exclusive exact value/error contracts, independent applicability proof, actual error type/message, exact-node baseline/mutant visits and distinguishable outcome. Import/probe/unvisited/unchanged/malformed errors fail. Preserve all success-fixture behavior and add CI-wired negative controls.
+- B4 diode-only production helper extraction: preserve arithmetic/order/limits/errors, demonstrate126exact pre/post output/error cases, close endpoint/initialization/exhaustion witness gaps before registration. Retain historical fixtures and old/new-ID ledger. Revert extraction only (not other work) on drift or missing required sensitivity.
+- B5 rerun explicit-base gates, all current registered fixtures, generator byte replay, lint/build/core/smoke/scoped coverage and focused regressions. Counts are evidence inventory only, not whole-model or independent-auditor acceptance. Native Safari/export/UQ not silently credited from old receipts.
+
+Kimber binary threshold/replay policy, historical outputs, allocation behavior, gate scope/extractor/binding and numerical perturbation remain unchanged. Expected-error support is an explicit harness capability addition, not a numerical tolerance or missing-expression waiver. No commit/push/merge without separate instruction; M02 stays release-blocking for unresolved applicable expressions. Stop on independent disagreement, output/error drift, unvisited/wrong/unchanged mutant credited, lost occurrence or stale/ambiguous records.

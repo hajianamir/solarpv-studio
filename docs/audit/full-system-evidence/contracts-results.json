@@ -1,0 +1,138 @@
+[
+  {
+    "command": "npm run test:dependencies",
+    "started": "2026-11-28T20:37:15.108717+00:00",
+    "seconds": 3.52,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/test-dependencies.txt"
+  },
+  {
+    "command": "npm run test:skills",
+    "started": "2026-11-28T20:37:18.624508+00:00",
+    "seconds": 0.54,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/test-skills.txt"
+  },
+  {
+    "command": "npm run test:accepted-audit",
+    "started": "2026-11-28T20:37:19.160994+00:00",
+    "seconds": 3.04,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/test-accepted-audit.txt"
+  },
+  {
+    "command": "npm run test:gateway",
+    "started": "2026-11-28T20:37:22.205601+00:00",
+    "seconds": 4.14,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/test-gateway.txt"
+  },
+  {
+    "command": "npm run test:recovery",
+    "started": "2026-11-28T20:37:26.346232+00:00",
+    "seconds": 15.36,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/test-recovery.txt"
+  },
+  {
+    "command": "npm run test:study:workflow",
+    "started": "2026-11-28T20:37:41.704850+00:00",
+    "seconds": 243.58,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/test-study-workflow.txt"
+  },
+  {
+    "command": "npm run test:research:api",
+    "started": "2026-11-28T20:41:45.284084+00:00",
+    "seconds": 30.69,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/test-research-api.txt"
+  },
+  {
+    "command": "npm run verify:rate-limit",
+    "started": "2026-11-28T20:42:15.978928+00:00",
+    "seconds": 6.87,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/verify-rate-limit.txt"
+  },
+  {
+    "command": "npm run verify:source-invariants",
+    "started": "2026-11-28T20:42:22.853622+00:00",
+    "seconds": 1.02,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/verify-source-invariants.txt"
+  },
+  {
+    "command": "npm run verify:engine-claims",
+    "started": "2026-11-28T20:42:23.877838+00:00",
+    "seconds": 1.94,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/verify-engine-claims.txt"
+  },
+  {
+    "command": "npm run test:ac-retirement",
+    "started": "2026-11-28T20:42:25.816098+00:00",
+    "seconds": 2.24,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/test-ac-retirement.txt"
+  },
+  {
+    "command": "npm run verify:f04",
+    "started": "2026-11-28T20:42:28.057116+00:00",
+    "seconds": 2.53,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/verify-f04.txt"
+  },
+  {
+    "command": "npm run test:pdf",
+    "started": "2026-11-28T20:42:30.591385+00:00",
+    "seconds": 19.6,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/test-pdf.txt"
+  },
+  {
+    "command": "npm run verify:exports",
+    "started": "2026-11-28T20:42:50.192480+00:00",
+    "seconds": 4.97,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/verify-exports.txt"
+  },
+  {
+    "command": "npm run test:foundation",
+    "started": "2026-11-28T20:42:55.163061+00:00",
+    "seconds": 17.07,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/test-foundation.txt"
+  },
+  {
+    "command": "npm run test:portfolio",
+    "started": "2026-11-28T20:43:12.232912+00:00",
+    "seconds": 48.88,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/test-portfolio.txt"
+  },
+  {
+    "command": "npm run test:advanced:dispatch",
+    "started": "2026-11-28T20:44:01.114178+00:00",
+    "seconds": 51.65,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/test-advanced-dispatch.txt"
+  }
+]

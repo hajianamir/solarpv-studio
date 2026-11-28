@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 test:uq:metrics
+> tsx scripts/test-financial-metric-quantiles.ts
+
+PASS UQ-003: known quantiles, signed NPV, reversed cost semantics, actual engine, immutable input, fail-closed validation, fa/en legacy and PDF text

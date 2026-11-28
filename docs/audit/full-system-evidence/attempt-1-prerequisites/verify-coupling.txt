@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 verify:coupling
+> tsx scripts/verify-coupling.ts
+
+sh: 1: tsx: not found

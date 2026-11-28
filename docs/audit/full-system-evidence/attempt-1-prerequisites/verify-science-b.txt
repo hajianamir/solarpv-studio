@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 verify:science-b
+> tsx scripts/verify-science-b.ts
+
+sh: 1: tsx: not found

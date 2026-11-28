@@ -1,0 +1,58 @@
+[
+  {
+    "command": "npm run test:browser",
+    "started": "2026-11-28T20:36:08.122552+00:00",
+    "seconds": 1.42,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-browser.txt"
+  },
+  {
+    "command": "npm run test:ui",
+    "started": "2026-11-28T20:36:09.542004+00:00",
+    "seconds": 0.23,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-ui.txt"
+  },
+  {
+    "command": "npm run test:remaining",
+    "started": "2026-11-28T20:36:09.770567+00:00",
+    "seconds": 0.27,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-remaining.txt"
+  },
+  {
+    "command": "npm run test:phase1:browser",
+    "started": "2026-11-28T20:36:10.044800+00:00",
+    "seconds": 0.32,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-phase1-browser.txt"
+  },
+  {
+    "command": "npm run test:kimber:browser",
+    "started": "2026-11-28T20:36:10.364332+00:00",
+    "seconds": 0.23,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-kimber-browser.txt"
+  },
+  {
+    "command": "npm run test:browser:download",
+    "started": "2026-11-28T20:36:10.592673+00:00",
+    "seconds": 0.17,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-browser-download.txt"
+  },
+  {
+    "command": "npm run test:cad:browser",
+    "started": "2026-11-28T20:36:10.758780+00:00",
+    "seconds": 0.23,
+    "exitCode": 127,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-cad-browser.txt"
+  }
+]

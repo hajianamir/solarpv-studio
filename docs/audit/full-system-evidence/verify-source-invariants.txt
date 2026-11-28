@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 verify:source-invariants
+> tsx scripts/verify-source-invariants.ts
+
+Node-only source invariants passed (tracker UI is engine-driven; retired phantom feature files remain absent).

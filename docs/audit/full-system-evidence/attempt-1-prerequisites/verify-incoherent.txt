@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 verify:incoherent
+> tsx scripts/verify-incoherent.ts
+
+sh: 1: tsx: not found

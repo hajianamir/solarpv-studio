@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 test:cad:independent
+> tsx scripts/test-cad-independent.ts
+
+sh: 1: tsx: not found

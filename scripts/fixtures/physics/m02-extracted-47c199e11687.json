@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "formulaId": "src/engine/singleDiodeModel.ts#solveLegacyDiodeAxis#47c199e11687",
+  "productionExport": "solveLegacyDiodeAxis",
+  "independentOfImplementation": true,
+  "inputs": [
+    {
+      "iph": 10,
+      "i0": 1e-09,
+      "rs": 0.2,
+      "rsh": 500,
+      "aActual": 1.7
+    },
+    "voltage",
+    0,
+    0,
+    39.143946581068775,
+    1.1e-10
+  ],
+  "expected": 39.13058984639069,
+  "tolerances": {
+    "absolute": 2e-09,
+    "relative": 0
+  },
+  "referenceSource": {
+    "title": "Independent SciPy Brent circuit solving",
+    "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html",
+    "version": "SciPy1.17.1",
+    "locator": "Explicit Iph/I0/Rs/Rsh/n and81point sampled trace; no parameter-extraction validation"
+  },
+  "independentCalculation": "Independent M02 rebuild oracles; no application numeric outputs or imports.\nPinned pvlib0.13.1/SciPy1.17.1; Python math/Decimal binary-input arithmetic.\nSource extractor metadata supplies occurrence identities only. Synthetic solver,\nvoltage and angular components are NOT field/product/conformity validation.\nExpected policy strings/object shape are API contract assertions, not physics.\nRun from repository root. --check byte-replays files; --helpers adds extraction\nreferences after detector metadata is saved. Registration is separate.\n Fresh SciPy/math scalar or full-output reference. Synthetic linear limit F(v)=1-v has underflowed diode term, not product significance. Initialization bracket[0,2**128] reaches1V on exactly128thmidpoint;0to1 initializer exhausts127. Lower bracket[1,2],tolerance.1 returns1; flo0to1 forces interior1.0625. Exact root expectations use zero tolerance."
+}

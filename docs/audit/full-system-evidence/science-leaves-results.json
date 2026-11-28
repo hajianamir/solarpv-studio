@@ -1,0 +1,58 @@
+[
+  {
+    "command": "npm run test:science-b",
+    "started": "2026-11-28T20:49:20.328928+00:00",
+    "seconds": 12.06,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/test-science-b.txt"
+  },
+  {
+    "command": "npm run test:physical:python",
+    "started": "2026-11-28T20:49:32.385316+00:00",
+    "seconds": 4.08,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/test-physical-python.txt"
+  },
+  {
+    "command": "npm run test:audit:thermal",
+    "started": "2026-11-28T20:49:36.462233+00:00",
+    "seconds": 1.48,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/test-audit-thermal.txt"
+  },
+  {
+    "command": "npm run test:study:python",
+    "started": "2026-11-28T20:49:37.939019+00:00",
+    "seconds": 89.29,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/test-study-python.txt"
+  },
+  {
+    "command": "npm run test:cad:independent",
+    "started": "2026-11-28T20:51:07.228811+00:00",
+    "seconds": 23.78,
+    "exitCode": 0,
+    "status": "PASS_EXIT_ONLY",
+    "log": "docs/audit/full-system-evidence/test-cad-independent.txt"
+  },
+  {
+    "command": "npm run test:container",
+    "started": "2026-11-28T20:51:31.005915+00:00",
+    "seconds": 0.17,
+    "exitCode": 1,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-container.txt"
+  },
+  {
+    "command": "npm run test:native:safari",
+    "started": "2026-11-28T20:51:31.174217+00:00",
+    "seconds": 0.22,
+    "exitCode": 2,
+    "status": "NEEDS_TRIAGE",
+    "log": "docs/audit/full-system-evidence/test-native-safari.txt"
+  }
+]

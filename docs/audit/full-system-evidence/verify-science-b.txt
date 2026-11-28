@@ -1,0 +1,196 @@
+
+> solarpv-studio@1.0.3 verify:science-b
+> tsx scripts/verify-science-b.ts
+
+FAIL -m unittest scripts.test_science_b -v
+ test_bad_parameters_missing_runtime_and_failed_convergence (scripts.test_science_b.BatteryTests.test_bad_parameters_missing_runtime_and_failed_convergence) ... ERROR
+test_cutoff_never_returns_complete_horizon (scripts.test_science_b.BatteryTests.test_cutoff_never_returns_complete_horizon) ... ERROR
+test_fresh_process_offline_import_and_execution (scripts.test_science_b.BatteryTests.test_fresh_process_offline_import_and_execution) ... FAIL
+test_models_convergence_and_coulombs (scripts.test_science_b.BatteryTests.test_models_convergence_and_coulombs) ... ERROR
+test_optional_sei_and_no_internet (scripts.test_science_b.BatteryTests.test_optional_sei_and_no_internet) ... ERROR
+test_rest_thermal_and_standalone_pybamm_reference (scripts.test_science_b.BatteryTests.test_rest_thermal_and_standalone_pybamm_reference) ... ERROR
+test_invalid_geometry_budget_and_physical_extraction (scripts.test_science_b.OetTests.test_invalid_geometry_budget_and_physical_extraction) ... ok
+test_lateral_conduction_optical_and_thermal_ledgers (scripts.test_science_b.OetTests.test_lateral_conduction_optical_and_thermal_ledgers) ... ok
+test_opaque_near_obstacle_and_darkness (scripts.test_science_b.OetTests.test_opaque_near_obstacle_and_darkness) ... ok
+test_pvlib_and_scalar_thermal_root_oracle (scripts.test_science_b.OetTests.test_pvlib_and_scalar_thermal_root_oracle) ... ok
+test_refinement_failure_is_not_pass (scripts.test_science_b.OetTests.test_refinement_failure_is_not_pass) ... ok
+test_closed_spectral_integral_and_pvlib_mpp (scripts.test_science_b.TandemTests.test_closed_spectral_integral_and_pvlib_mpp) ... ok
+test_mismatched_2t_exhaustive_oracle (scripts.test_science_b.TandemTests.test_mismatched_2t_exhaustive_oracle) ... ok
+test_no_extrapolation_or_double_photons (scripts.test_science_b.TandemTests.test_no_extrapolation_or_double_photons) ... ok
+test_normalization_darkness_and_zero_reference (scripts.test_science_b.TandemTests.test_normalization_darkness_and_zero_reference) ... ok
+
+======================================================================
+ERROR: test_bad_parameters_missing_runtime_and_failed_convergence (scripts.test_science_b.BatteryTests.test_bad_parameters_missing_runtime_and_failed_convergence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/importlib/metadata/__init__.py", line 563, in from_name
+    return next(cls.discover(name=name))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/user/solarpv-studio/scripts/test_science_b.py", line 127, in test_bad_parameters_missing_runtime_and_failed_convergence
+    p['voltageToleranceV']=1e-6;self.assertEqual(battery_pybamm(p)['output']['numericalGate'],'failed_convergence')
+                                                 ^^^^^^^^^^^^^^^^^
+  File "/home/user/solarpv-studio/services/pvlib_research/battery_pybamm.py", line 19, in battery_pybamm
+    if version('pybamm')!='25.10.2' or version('casadi')!='3.6.7':raise RuntimeError('Pinned optional PyBaMM/CasADi runtime required')
+       ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/metadata/__init__.py", line 1008, in version
+    return distribution(distribution_name).version
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/metadata/__init__.py", line 981, in distribution
+    return Distribution.from_name(distribution_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/metadata/__init__.py", line 565, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: No package metadata was found for pybamm
+
+======================================================================
+ERROR: test_cutoff_never_returns_complete_horizon (scripts.test_science_b.BatteryTests.test_cutoff_never_returns_complete_horizon)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/importlib/metadata/__init__.py", line 563, in from_name
+    return next(cls.discover(name=name))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/user/solarpv-studio/scripts/test_science_b.py", line 133, in test_cutoff_never_returns_complete_horizon
+    with self.assertRaises(ValueError):battery_pybamm(p)
+                                       ^^^^^^^^^^^^^^^^^
+  File "/home/user/solarpv-studio/services/pvlib_research/battery_pybamm.py", line 19, in battery_pybamm
+    if version('pybamm')!='25.10.2' or version('casadi')!='3.6.7':raise RuntimeError('Pinned optional PyBaMM/CasADi runtime required')
+       ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/metadata/__init__.py", line 1008, in version
+    return distribution(distribution_name).version
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/metadata/__init__.py", line 981, in distribution
+    return Distribution.from_name(distribution_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/metadata/__init__.py", line 565, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: No package metadata was found for pybamm
+
+======================================================================
+ERROR: test_models_convergence_and_coulombs (scripts.test_science_b.BatteryTests.test_models_convergence_and_coulombs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/importlib/metadata/__init__.py", line 563, in from_name
+    return next(cls.discover(name=name))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/user/solarpv-studio/scripts/test_science_b.py", line 93, in test_models_convergence_and_coulombs
+    p=plan('battery');p['model']=model;before=copy.deepcopy(p);o=battery_pybamm(p)['output'];self.assertEqual(p,before)
+                                                                 ^^^^^^^^^^^^^^^^^
+  File "/home/user/solarpv-studio/services/pvlib_research/battery_pybamm.py", line 19, in battery_pybamm
+    if version('pybamm')!='25.10.2' or version('casadi')!='3.6.7':raise RuntimeError('Pinned optional PyBaMM/CasADi runtime required')
+       ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/metadata/__init__.py", line 1008, in version
+    return distribution(distribution_name).version
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/metadata/__init__.py", line 981, in distribution
+    return Distribution.from_name(distribution_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/metadata/__init__.py", line 565, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: No package metadata was found for pybamm
+
+======================================================================
+ERROR: test_optional_sei_and_no_internet (scripts.test_science_b.BatteryTests.test_optional_sei_and_no_internet)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/importlib/metadata/__init__.py", line 563, in from_name
+    return next(cls.discover(name=name))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/user/solarpv-studio/scripts/test_science_b.py", line 112, in test_optional_sei_and_no_internet
+    with patch('socket.socket.connect',side_effect=AssertionError('Network forbidden')):o=battery_pybamm(p)['output']
+                                                                                          ^^^^^^^^^^^^^^^^^
+  File "/home/user/solarpv-studio/services/pvlib_research/battery_pybamm.py", line 19, in battery_pybamm
+    if version('pybamm')!='25.10.2' or version('casadi')!='3.6.7':raise RuntimeError('Pinned optional PyBaMM/CasADi runtime required')
+       ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/metadata/__init__.py", line 1008, in version
+    return distribution(distribution_name).version
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/metadata/__init__.py", line 981, in distribution
+    return Distribution.from_name(distribution_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/metadata/__init__.py", line 565, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: No package metadata was found for pybamm
+
+======================================================================
+ERROR: test_rest_thermal_and_standalone_pybamm_reference (scripts.test_science_b.BatteryTests.test_rest_thermal_and_standalone_pybamm_reference)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/solarpv-studio/scripts/test_science_b.py", line 103, in test_rest_thermal_and_standalone_pybamm_reference
+    import pybamm
+ModuleNotFoundError: No module named 'pybamm'
+
+======================================================================
+FAIL: test_fresh_process_offline_import_and_execution (scripts.test_science_b.BatteryTests.test_fresh_process_offline_import_and_execution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/solarpv-studio/scripts/test_science_b.py", line 120, in test_fresh_process_offline_import_and_execution
+    self.assertEqual(run.returncode,0,run.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/usr/lib/python3.11/importlib/metadata/__init__.py", line 563, in from_name
+    return next(cls.discover(name=name))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 5, in <module>
+  File "/home/user/solarpv-studio/services/pvlib_research/battery_pybamm.py", line 19, in battery_pybamm
+    if version('pybamm')!='25.10.2' or version('casadi')!='3.6.7':raise RuntimeError('Pinned optional PyBaMM/CasADi runtime required')
+       ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/metadata/__init__.py", line 1008, in version
+    return distribution(distribution_name).version
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/metadata/__init__.py", line 981, in distribution
+    return Distribution.from_name(distribution_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/metadata/__init__.py", line 565, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: No package metadata was found for pybamm
+
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.892s
+
+FAILED (failures=1, errors=5)
+
+FAIL node_modules/tsx/dist/cli.mjs scripts/test-science-b.ts
+ /home/user/solarpv-studio/src/server/researchApi.ts:52
+    if(code!==0)return reject(new StudyError('WORKER_FAILED',502,'Research failed; no fallback'));
+                              ^
+
+StudyError: Research failed; no fallback
+    at ChildProcess.<anonymous> (/home/user/solarpv-studio/src/server/researchApi.ts:52:31)
+    at Object.onceWrapper (node:events:634:26)
+    at ChildProcess.emit (node:events:519:28)
+    at maybeClose (node:internal/child_process:1101:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:304:5) {
+  code: 'WORKER_FAILED',
+  status: 502
+}
+
+Node.js v22.22.3
+
+PASS scripts/ci-command.mjs npx eslint --max-warnings=0 src/studies/scienceB.ts src/studies/researchApi.ts src/server/researchApi.ts src/components/ResearchEditor.tsx
+
+AUDIT RUNNER TIMEOUT480s; result not established.

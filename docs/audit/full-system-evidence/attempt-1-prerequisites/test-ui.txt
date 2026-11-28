@@ -1,0 +1,5 @@
+
+> solarpv-studio@1.0.3 test:ui
+> tsx scripts/test-ui-refresh-browser.ts
+
+sh: 1: tsx: not found

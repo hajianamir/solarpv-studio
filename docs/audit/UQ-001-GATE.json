@@ -1,8 +1,8 @@
 {
   "schemaVersion": "feature-gate-v1",
   "feature": "UQ-001",
-  "testedAt": "2026-11-24T14:20:18.104Z",
-  "baseHead": "0051d3ef224da0a1555d2766e13f5625b103f6ff",
+  "testedAt": "2026-11-28T21:36:02.582Z",
+  "baseHead": "7fac7ec064b7c5a769f463b548f4209d588d70a5",
   "workingTreeChangesIncluded": true,
   "status": "ready-for-review",
   "scope": "Opt-in pure quantile adapter only; not product release or field validation.",

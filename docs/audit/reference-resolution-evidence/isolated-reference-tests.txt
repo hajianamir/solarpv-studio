@@ -1,0 +1,391 @@
+test_actual_upstream_pvice_tests (scripts.test_reference_models.ReferenceModels.test_actual_upstream_pvice_tests) ... /home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='baseline_module_test.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2516: ResourceWarning: unclosed file <_io.TextIOWrapper name='baseline_module_test.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmodulefile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='baseline_material_test.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='baseline_material_test.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='baseline_module_test.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2516: ResourceWarning: unclosed file <_io.TextIOWrapper name='baseline_module_test.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmodulefile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='baseline_material_test.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='baseline_material_test.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='baseline_module_test.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2516: ResourceWarning: unclosed file <_io.TextIOWrapper name='baseline_module_test.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmodulefile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='baseline_material_test.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='baseline_material_test.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_full_year_upstream_pvdeg_chain (scripts.test_reference_models.ReferenceModels.test_full_year_upstream_pvdeg_chain) ... ok
+test_literature_silicon_constants_fresnel_and_film (scripts.test_reference_models.ReferenceModels.test_literature_silicon_constants_fresnel_and_film) ... ok
+test_offline_fresh_process_actual_engines (scripts.test_reference_models.ReferenceModels.test_offline_fresh_process_actual_engines) ... ok
+test_optics_reject_extrapolation_and_clamping (scripts.test_reference_models.ReferenceModels.test_optics_reject_extrapolation_and_clamping) ... ok
+test_pvdeg_closed_form_constant_exposure (scripts.test_reference_models.ReferenceModels.test_pvdeg_closed_form_constant_exposure) ... ok
+test_pvdeg_darkness_and_double_count (scripts.test_reference_models.ReferenceModels.test_pvdeg_darkness_and_double_count) ... ok
+test_pvice_adapter_units_horizon_and_scaling (scripts.test_reference_models.ReferenceModels.test_pvice_adapter_units_horizon_and_scaling) ... /home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/test-module.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2516: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/test-module.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmodulefile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/test-glass.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/test-glass.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/test-module.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2516: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/test-module.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmodulefile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/test-glass.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/test-glass.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_pvice_real_baseline_no_collection (scripts.test_reference_models.ReferenceModels.test_pvice_real_baseline_no_collection) ... /home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-module.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2516: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-module.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmodulefile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-glass.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-glass.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_reference_hashes (scripts.test_reference_models.ReferenceModels.test_reference_hashes) ... PASS frozen reference SHA256: 37
+ok
+test_strict_contract_and_immutable_boundaries (scripts.test_reference_models.ReferenceModels.test_strict_contract_and_immutable_boundaries) ... /home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-module.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2516: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-module.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmodulefile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-glass.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-glass.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_tmm_fresnel_quarter_wave_and_passivity (scripts.test_reference_models.ReferenceModels.test_tmm_fresnel_quarter_wave_and_passivity) ... ok
+test_tmm_mathematica_golden (scripts.test_reference_models.ReferenceModels.test_tmm_mathematica_golden) ... ok
+test_absorbing_slab_independent_series (scripts.test_incoherent_optics.IncoherentOptics.test_absorbing_slab_independent_series) ... ok
+test_exact_trapezoid_and_zero_spectrum (scripts.test_incoherent_optics.IncoherentOptics.test_exact_trapezoid_and_zero_spectrum) ... ok
+test_frozen_engine_relevant_function_bodies (scripts.test_incoherent_optics.IncoherentOptics.test_frozen_engine_relevant_function_bodies) ... ok
+test_frozen_upstream_three_layer_fixture (scripts.test_incoherent_optics.IncoherentOptics.test_frozen_upstream_three_layer_fixture) ... ok
+test_lossless_coherent_phase_average (scripts.test_incoherent_optics.IncoherentOptics.test_lossless_coherent_phase_average) ... ok
+test_lossless_slab_geometric_series (scripts.test_incoherent_optics.IncoherentOptics.test_lossless_slab_geometric_series) ... ok
+test_lossless_thickness_independence (scripts.test_incoherent_optics.IncoherentOptics.test_lossless_thickness_independence) ... ok
+test_multilayer_passivity_and_thickness_loss (scripts.test_incoherent_optics.IncoherentOptics.test_multilayer_passivity_and_thickness_loss) ... ok
+test_no_index_contrast (scripts.test_incoherent_optics.IncoherentOptics.test_no_index_contrast) ... ok
+test_offline_fresh_process (scripts.test_incoherent_optics.IncoherentOptics.test_offline_fresh_process) ... ok
+test_provenance_runtime_and_immutability (scripts.test_incoherent_optics.IncoherentOptics.test_provenance_runtime_and_immutability) ... ok
+test_reject_coherence_clamp_and_extrapolation (scripts.test_incoherent_optics.IncoherentOptics.test_reject_coherence_clamp_and_extrapolation) ... ok
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-module.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2516: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-module.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmodulefile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-glass.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-glass.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-silicon.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-silicon.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-silver.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-silver.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-copper.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-copper.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-aluminium_frames.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-aluminium_frames.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-encapsulant.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-encapsulant.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-backsheet.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-backsheet.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_absent_inventory_not_validated (scripts.test_material_inventory.MaterialInventory.test_absent_inventory_not_validated) ... /home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-module.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2516: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-module.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmodulefile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-glass.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-glass.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-silicon.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-silicon.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-silver.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-silver.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-copper.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-copper.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-aluminium_frames.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-aluminium_frames.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-encapsulant.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-encapsulant.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-backsheet.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-backsheet.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_absolute_tolerance_matches_and_ledger (scripts.test_material_inventory.MaterialInventory.test_absolute_tolerance_matches_and_ledger) ... ok
+test_cwd_input_and_research_boundary (scripts.test_material_inventory.MaterialInventory.test_cwd_input_and_research_boundary) ... /home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-module.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2516: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-module.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmodulefile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-glass.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-glass.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-silicon.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-silicon.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-silver.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-silver.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-copper.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-copper.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-aluminium_frames.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-aluminium_frames.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-encapsulant.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-encapsulant.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-backsheet.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-backsheet.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_glass_regression_against_existing_actual_adapter (scripts.test_material_inventory.MaterialInventory.test_glass_regression_against_existing_actual_adapter) ... /home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-module.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2516: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-module.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmodulefile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-glass.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-glass.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_mismatch_is_not_silently_accepted (scripts.test_material_inventory.MaterialInventory.test_mismatch_is_not_silently_accepted) ... /home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-module.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2516: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-module.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmodulefile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-glass.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-glass.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-silicon.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-silicon.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-silver.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-silver.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-copper.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-copper.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-aluminium_frames.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-aluminium_frames.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-encapsulant.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-encapsulant.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-backsheet.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-backsheet.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_observation_identity_budget_and_domains (scripts.test_material_inventory.MaterialInventory.test_observation_identity_budget_and_domains) ... ok
+test_offline_fresh_process (scripts.test_material_inventory.MaterialInventory.test_offline_fresh_process) ... ok
+test_outside_and_zero_tolerance (scripts.test_material_inventory.MaterialInventory.test_outside_and_zero_tolerance) ... /home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-module.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2516: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-module.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmodulefile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-glass.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-glass.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-silicon.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-silicon.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-silver.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-silver.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-copper.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-copper.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-aluminium_frames.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-aluminium_frames.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-encapsulant.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-encapsulant.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-backsheet.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-backsheet.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_scale_and_selected_material_independence (scripts.test_material_inventory.MaterialInventory.test_scale_and_selected_material_independence) ... /home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-module.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2516: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-module.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmodulefile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:48: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-glass.csv' mode='r' encoding='UTF-8'>
+  csvdata = open(str(file), 'r', encoding="UTF-8-sig")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/solarpv-studio/.cache/reference-env/lib/python3.11/site-packages/PV_ICE/main.py:2671: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/solarpv-studio/docs/reference-data/pvice/us-glass.csv' mode='r' encoding='UTF-8-sig'>
+  data, meta = _readPVICEFile(massmatfile)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_selection_and_schema_fail_closed (scripts.test_material_inventory.MaterialInventory.test_selection_and_schema_fail_closed) ... ok
+test_seven_material_registered_inputs (scripts.test_material_inventory.MaterialInventory.test_seven_material_registered_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 23.672s
+
+OK
+UPSTREAM PVDeg replay AF= 12.838509305802543 VantHoff= 8.178001813388486 Iwa= 240.28437252398794

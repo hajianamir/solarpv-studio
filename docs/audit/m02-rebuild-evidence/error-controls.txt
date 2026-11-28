@@ -1,0 +1,5 @@
+Sensitivity witness: src/engine/errorContract.ts#calculate#3ff956456735 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/errorContract.ts#calculate: src/engine/errorContract.ts#calculate#3ff956456735
+Sensitivity witness: src/engine/errorContract.ts#calculate#3ff956456735 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/errorContract.ts#calculate: src/engine/errorContract.ts#calculate#3ff956456735
+PASS strict error contracts and fail-closed controls: schema, type/message/prototype, justification, tolerances/encoding, baseline success, unchanged mutant, unvisited/import/probe failures, non-Error throw, marker forgery and ordinary success compatibility.

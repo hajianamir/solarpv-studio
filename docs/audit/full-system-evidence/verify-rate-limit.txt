@@ -1,0 +1,9 @@
+
+> solarpv-studio@1.0.3 verify:rate-limit
+> tsx scripts/verify-client-rate-limit.ts && tsx scripts/verify-rate-limit-http.ts && tsx scripts/verify-production-auth-http.ts
+
+Client rate-limit contract passed (window, per-client isolation, 429 headers, expiry, config validation).
+[SolarPV Studio] Restored database from snapshot: 1 projects loaded.
+Mounted HTTP rate-limit gate passed (30 requests allowed to route; 31st receives 429 without upstream access).
+[SolarPV Studio] Restored database from snapshot: 1 projects loaded.
+Production HTTP auth gate passed: JWT issuer/audience are mandatory and exact; gateway-only remains isolated and authenticated.

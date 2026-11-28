@@ -1,0 +1,23 @@
+Sensitivity witness: src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#1898f23787e2 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/reference/kimberSeries.ts#calculateKimberRainUnits: src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#1898f23787e2
+Sensitivity witness: src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#29339f25c9b0 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/reference/kimberSeries.ts#calculateKimberRainUnits: src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#29339f25c9b0
+Sensitivity witness: src/engine/reference/kimberSeries.ts#calculateKimberSeries#2bb6388fbbdc (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/reference/kimberSeries.ts#calculateKimberSeries: src/engine/reference/kimberSeries.ts#calculateKimberSeries#2bb6388fbbdc
+Sensitivity witness: src/engine/reference/kimberSeries.ts#calculateKimberSeries#2c3baf1e82ef (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/reference/kimberSeries.ts#calculateKimberSeries: src/engine/reference/kimberSeries.ts#calculateKimberSeries#2c3baf1e82ef
+Sensitivity witness: src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#2f1cfe4d8e5f (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/reference/kimberSeries.ts#calculateKimberRainUnits: src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#2f1cfe4d8e5f
+Sensitivity witness: src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#44800a78eeb3 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/reference/kimberSeries.ts#calculateKimberRainUnits: src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#44800a78eeb3
+Sensitivity witness: src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#488c84e9bb8c (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/reference/kimberSeries.ts#calculateKimberRainUnits: src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#488c84e9bb8c
+Sensitivity witness: src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#52b352abe6ef (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/reference/kimberSeries.ts#calculateKimberRainUnits: src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#52b352abe6ef
+Sensitivity witness: src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#e35d751c1b84 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/reference/kimberSeries.ts#calculateKimberRainUnits: src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#e35d751c1b84
+Sensitivity witness: src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#ee1bf18ca8ba (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/reference/kimberSeries.ts#calculateKimberRainUnits: src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#ee1bf18ca8ba
+Sensitivity witness: src/engine/reference/kimberSeries.ts#calculateKimberSeries#f7ed2f843a72 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/reference/kimberSeries.ts#calculateKimberSeries: src/engine/reference/kimberSeries.ts#calculateKimberSeries#f7ed2f843a72
+PASS11independent exact-node baseline/mutations and182Fraction binary64 vectors(twice in reverse with reused offset buffer). Full parent threshold/add/remove witnesses pass. Allocation not credited.

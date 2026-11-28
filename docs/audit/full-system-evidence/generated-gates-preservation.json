@@ -1,0 +1,56 @@
+[
+  {
+    "path": "docs/audit/APPLIED-RESEARCH-GATE.json",
+    "localEvidence": "docs/audit/full-system-evidence/generated-gates/APPLIED-RESEARCH-GATE.json",
+    "localSha256": "65ae94178647b8643958e60c99eb875e42f73d3540275a86fe42d5670eef4983",
+    "historicalReportRestored": true
+  },
+  {
+    "path": "docs/audit/F0-F1-GATE.json",
+    "localEvidence": "docs/audit/full-system-evidence/generated-gates/F0-F1-GATE.json",
+    "localSha256": "56e432a35691740d00da2625140d7a8e30efb34b9b35d85b5253b1fb3f823d05",
+    "historicalReportRestored": true
+  },
+  {
+    "path": "docs/audit/REFERENCE-MODELS-GATE.json",
+    "localEvidence": "docs/audit/full-system-evidence/generated-gates/REFERENCE-MODELS-GATE.json",
+    "localSha256": "d8d7461be34bdec0a3d1aebe610565b9dc9fb24e91a93d098e6071d5da6f8d15",
+    "historicalReportRestored": true
+  },
+  {
+    "path": "docs/audit/UQ-001-GATE.json",
+    "localEvidence": "docs/audit/full-system-evidence/generated-gates/UQ-001-GATE.json",
+    "localSha256": "321fa2a8236ca8b38544d676b60952acf64ad4588b55a543f76d58324ce7d260",
+    "historicalReportRestored": true
+  },
+  {
+    "path": "docs/audit/UQ-002-GATE.json",
+    "localEvidence": "docs/audit/full-system-evidence/generated-gates/UQ-002-GATE.json",
+    "localSha256": "da10e891fdf25d55dc5321210fcfc42042dbe0a40e786877990f3d1d0830c642",
+    "historicalReportRestored": true
+  },
+  {
+    "path": "docs/audit/UQ-003-GATE.json",
+    "localEvidence": "docs/audit/full-system-evidence/generated-gates/UQ-003-GATE.json",
+    "localSha256": "618301191d6e759822b9225cd4071dcdb9fac32c65b428b5103e7dfcb87507b3",
+    "historicalReportRestored": true
+  },
+  {
+    "path": "docs/audit/UQ-004-E2E.json",
+    "localEvidence": "docs/audit/full-system-evidence/generated-gates/UQ-004-E2E.json",
+    "localSha256": "884c7c58bd5369406c75d735b307dda166dc0c6569676791414fa65bea966dac",
+    "historicalReportRestored": true
+  },
+  {
+    "path": "docs/audit/UQ-004-GATE.json",
+    "localEvidence": "docs/audit/full-system-evidence/generated-gates/UQ-004-GATE.json",
+    "localSha256": "424376bd87d734394754bb02e9247d02c3eebfcfb067a44acdab9e5cc52a9db7",
+    "historicalReportRestored": true
+  },
+  {
+    "path": "docs/audit/UQ-005-GATE.json",
+    "localEvidence": "docs/audit/full-system-evidence/generated-gates/UQ-005-GATE.json",
+    "localSha256": "01633d63bc55e542b0083d20aef500173e818a334ec37309ecddd8060a271c7e",
+    "historicalReportRestored": true
+  }
+]
