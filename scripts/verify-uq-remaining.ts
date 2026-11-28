@@ -10,6 +10,7 @@ const checks=[];
 for(const [command,args] of commands){const r=spawnSync(command,[...args],{encoding:'utf8',env:{...process.env,VITE_REAL_INTERNET:'false',REAL_INTERNET:'false'},timeout:900000,maxBuffer:16*1024*1024});const passed=r.status===0&&!r.error&&!r.signal;checks.push({command:[command,...args].join(' '),passed,exitCode:r.status,signal:r.signal});console.log(`${passed?'PASS':'FAIL'} ${command} ${args.join(' ')}`);if(!passed)console.error(r.stdout,r.stderr);}
 const chunks=readdirSync('dist/assets').filter(f=>f.endsWith('.js')).map(file=>({file,bytes:statSync(`dist/assets/${file}`).size})).sort((a,b)=>b.bytes-a.bytes);
 const bundleBudget=chunks.every(c=>c.bytes<=1000000);
+console.log(`${bundleBudget?'PASS':'FAIL'} bundle budget: every JS chunk <=1000000 bytes; largest=${JSON.stringify(chunks.slice(0,3))}`);
 const sourceFiles=['src/studies/financialUqArchive.ts','src/components/FinancialUqArchivePanel.tsx','src/components/FinancialTab.tsx','src/components/FinancialEnergyQuantiles.tsx','src/components/FinancialMetricQuantiles.tsx','src/App.tsx','vite.config.ts','scripts/test-financial-uq-archive.ts','scripts/test-financial-uq-e2e.ts','.github/workflows/uq-acceptance.yml','docs/features/UQ-005-REPRODUCIBILITY.fa.md'];
 const fileSha256=Object.fromEntries(sourceFiles.map(f=>[f,createHash('sha256').update(readFileSync(f)).digest('hex')]));
 const passed=checks.every(c=>c.passed)&&bundleBudget;

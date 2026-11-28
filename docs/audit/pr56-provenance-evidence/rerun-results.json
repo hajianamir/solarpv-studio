@@ -1,0 +1,22 @@
+[
+  {
+    "command": "PHYSICS_DIFF_BASE=53d382174fe660313d8a2bae9d1cec2e30705b64 npm run verify:physics-reference-gate",
+    "exitCode": 1,
+    "log": ".cache/pr56-provenance/rerun-0.log"
+  },
+  {
+    "command": "PHYSICS_DIFF_BASE=935b01acfb119ebbd0cc9f62fbb0e8a7278cf83b npm run verify:physics-reference-gate",
+    "exitCode": 1,
+    "log": ".cache/pr56-provenance/rerun-1.log"
+  },
+  {
+    "command": "npm run test:audit",
+    "exitCode": 0,
+    "log": ".cache/pr56-provenance/rerun-2.log"
+  },
+  {
+    "command": "npm run verify:uq:remaining",
+    "exitCode": 1,
+    "log": ".cache/pr56-provenance/rerun-3.log"
+  }
+]

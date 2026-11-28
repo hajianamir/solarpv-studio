@@ -182,15 +182,6 @@
       "referenceLocator": "pvlib/soiling.py@v0.13.1 kimber; rolling windows closed=right, strict rain threshold, initial loss, cap and manual wash"
     },
     {
-      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#3096e08c96b1",
-      "fixtureFile": "scripts/fixtures/physics/kimber-0131-3096e08c96b1.json",
-      "productionExport": "calculateKimberSeries",
-      "referenceTitle": "pvlib.soiling.kimber",
-      "referenceUrl": "https://pvlib-python.readthedocs.io/en/v0.13.1/reference/generated/pvlib.soiling.kimber.html",
-      "referenceVersion": "pvlib-python 0.13.1",
-      "referenceLocator": "pvlib/soiling.py@v0.13.1 kimber; rolling windows closed=right, strict rain threshold, initial loss, cap and manual wash"
-    },
-    {
       "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#39558766fc36",
       "fixtureFile": "scripts/fixtures/physics/kimber-0131-39558766fc36.json",
       "productionExport": "calculateKimberSeries",
@@ -245,26 +236,8 @@
       "referenceLocator": "pvlib/soiling.py@v0.13.1 kimber; rolling windows closed=right, strict rain threshold, initial loss, cap and manual wash"
     },
     {
-      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#7c8d85e86f82",
-      "fixtureFile": "scripts/fixtures/physics/kimber-0131-7c8d85e86f82.json",
-      "productionExport": "calculateKimberSeries",
-      "referenceTitle": "pvlib.soiling.kimber",
-      "referenceUrl": "https://pvlib-python.readthedocs.io/en/v0.13.1/reference/generated/pvlib.soiling.kimber.html",
-      "referenceVersion": "pvlib-python 0.13.1",
-      "referenceLocator": "pvlib/soiling.py@v0.13.1 kimber; rolling windows closed=right, strict rain threshold, initial loss, cap and manual wash"
-    },
-    {
       "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#86d4c9d664d4",
       "fixtureFile": "scripts/fixtures/physics/kimber-0131-86d4c9d664d4.json",
-      "productionExport": "calculateKimberSeries",
-      "referenceTitle": "pvlib.soiling.kimber",
-      "referenceUrl": "https://pvlib-python.readthedocs.io/en/v0.13.1/reference/generated/pvlib.soiling.kimber.html",
-      "referenceVersion": "pvlib-python 0.13.1",
-      "referenceLocator": "pvlib/soiling.py@v0.13.1 kimber; rolling windows closed=right, strict rain threshold, initial loss, cap and manual wash"
-    },
-    {
-      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#9a54916d694f",
-      "fixtureFile": "scripts/fixtures/physics/kimber-0131-9a54916d694f.json",
       "productionExport": "calculateKimberSeries",
       "referenceTitle": "pvlib.soiling.kimber",
       "referenceUrl": "https://pvlib-python.readthedocs.io/en/v0.13.1/reference/generated/pvlib.soiling.kimber.html",
@@ -281,26 +254,8 @@
       "referenceLocator": "pvlib/soiling.py@v0.13.1 kimber; rolling windows closed=right, strict rain threshold, initial loss, cap and manual wash"
     },
     {
-      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#b70a12c317cf",
-      "fixtureFile": "scripts/fixtures/physics/kimber-0131-b70a12c317cf.json",
-      "productionExport": "calculateKimberSeries",
-      "referenceTitle": "pvlib.soiling.kimber",
-      "referenceUrl": "https://pvlib-python.readthedocs.io/en/v0.13.1/reference/generated/pvlib.soiling.kimber.html",
-      "referenceVersion": "pvlib-python 0.13.1",
-      "referenceLocator": "pvlib/soiling.py@v0.13.1 kimber; rolling windows closed=right, strict rain threshold, initial loss, cap and manual wash"
-    },
-    {
       "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#c2035abeaca1",
       "fixtureFile": "scripts/fixtures/physics/kimber-0131-c2035abeaca1.json",
-      "productionExport": "calculateKimberSeries",
-      "referenceTitle": "pvlib.soiling.kimber",
-      "referenceUrl": "https://pvlib-python.readthedocs.io/en/v0.13.1/reference/generated/pvlib.soiling.kimber.html",
-      "referenceVersion": "pvlib-python 0.13.1",
-      "referenceLocator": "pvlib/soiling.py@v0.13.1 kimber; rolling windows closed=right, strict rain threshold, initial loss, cap and manual wash"
-    },
-    {
-      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#d4365bfb021c",
-      "fixtureFile": "scripts/fixtures/physics/kimber-0131-d4365bfb021c.json",
       "productionExport": "calculateKimberSeries",
       "referenceTitle": "pvlib.soiling.kimber",
       "referenceUrl": "https://pvlib-python.readthedocs.io/en/v0.13.1/reference/generated/pvlib.soiling.kimber.html",
@@ -2511,6 +2466,60 @@
       "referenceUrl": "https://github.com/OpenWaterAnalytics/EPANET/blob/4d8d82ddc260fce216af9321fc3d9a4646ac6827/src/hydraul.c",
       "referenceVersion": "EPANET2.2 getenergy reference context; independent Decimal SI identity v1",
       "referenceLocator": "getenergy: power proportional to flow*head*specific gravity divided by aggregate efficiency (US customary). Here explicit SI work=rho*g*V*H joules; joules/3600000=kWh. Declared pump/motor/drive stage efficiencies are test inputs, not source equipment data."
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#09649da10da9",
+      "fixtureFile": "scripts/fixtures/physics/kimber-exact-09649da10da9.json",
+      "productionExport": "calculateKimberSeries",
+      "referenceTitle": "Exact binary-input Kimber policy using Python fractions",
+      "referenceUrl": "https://docs.python.org/3/library/fractions.html",
+      "referenceVersion": "Python3.11 Fraction.from_float; Kimber2006 policy",
+      "referenceLocator": "Fraction.from_float exact representation; right-closed rain window, strict threshold, positive grace per Kimber DOI10.1109/WCPEC.2006.279690; ADR-036 binary-input policy"
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#219f4f027fc0",
+      "fixtureFile": "scripts/fixtures/physics/kimber-exact-219f4f027fc0.json",
+      "productionExport": "calculateKimberSeries",
+      "referenceTitle": "Exact binary-input Kimber policy using Python fractions",
+      "referenceUrl": "https://docs.python.org/3/library/fractions.html",
+      "referenceVersion": "Python3.11 Fraction.from_float; Kimber2006 policy",
+      "referenceLocator": "Fraction.from_float exact representation; right-closed rain window, strict threshold, positive grace per Kimber DOI10.1109/WCPEC.2006.279690; ADR-036 binary-input policy"
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#2af80ad22604",
+      "fixtureFile": "scripts/fixtures/physics/kimber-exact-2af80ad22604.json",
+      "productionExport": "calculateKimberSeries",
+      "referenceTitle": "Exact binary-input Kimber policy using Python fractions",
+      "referenceUrl": "https://docs.python.org/3/library/fractions.html",
+      "referenceVersion": "Python3.11 Fraction.from_float; Kimber2006 policy",
+      "referenceLocator": "Fraction.from_float exact representation; right-closed rain window, strict threshold, positive grace per Kimber DOI10.1109/WCPEC.2006.279690; ADR-036 binary-input policy"
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#2b649c2071f8",
+      "fixtureFile": "scripts/fixtures/physics/kimber-exact-2b649c2071f8.json",
+      "productionExport": "calculateKimberSeries",
+      "referenceTitle": "Exact binary-input Kimber policy using Python fractions",
+      "referenceUrl": "https://docs.python.org/3/library/fractions.html",
+      "referenceVersion": "Python3.11 Fraction.from_float; Kimber2006 policy",
+      "referenceLocator": "Fraction.from_float exact representation; right-closed rain window, strict threshold, positive grace per Kimber DOI10.1109/WCPEC.2006.279690; ADR-036 binary-input policy"
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#5828c193f6d9",
+      "fixtureFile": "scripts/fixtures/physics/kimber-exact-5828c193f6d9.json",
+      "productionExport": "calculateKimberSeries",
+      "referenceTitle": "Exact binary-input Kimber policy using Python fractions",
+      "referenceUrl": "https://docs.python.org/3/library/fractions.html",
+      "referenceVersion": "Python3.11 Fraction.from_float; Kimber2006 policy",
+      "referenceLocator": "Fraction.from_float exact representation; right-closed rain window, strict threshold, positive grace per Kimber DOI10.1109/WCPEC.2006.279690; ADR-036 binary-input policy"
+    },
+    {
+      "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#711d35820c98",
+      "fixtureFile": "scripts/fixtures/physics/kimber-exact-711d35820c98.json",
+      "productionExport": "calculateKimberSeries",
+      "referenceTitle": "Exact binary-input Kimber policy using Python fractions",
+      "referenceUrl": "https://docs.python.org/3/library/fractions.html",
+      "referenceVersion": "Python3.11 Fraction.from_float; Kimber2006 policy",
+      "referenceLocator": "Fraction.from_float exact representation; right-closed rain window, strict threshold, positive grace per Kimber DOI10.1109/WCPEC.2006.279690; ADR-036 binary-input policy"
     },
     {
       "formulaId": "src/engine/financialEngine.ts#performFinancialAnalysis#07cbbf982780",

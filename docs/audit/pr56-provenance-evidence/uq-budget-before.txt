@@ -1,0 +1,101 @@
+
+> solarpv-studio@1.0.3 verify:uq:remaining
+> tsx scripts/verify-uq-remaining.ts
+
+FAIL npm run verify:uq:worker
+
+> solarpv-studio@1.0.3 verify:uq:worker
+> tsx scripts/verify-financial-uq-worker.ts
+
+FAIL npm run verify:uq:metrics
+PASS npx tsx scripts/test-financial-uq-worker.ts
+PASS npx eslint src/studies/uqQuantileContract.ts src/studies/financialEnergyQuantileView.ts src/studies/financialMetricQuantiles.ts src/studies/financialUq.worker.ts src/studies/financialUqRunner.ts src/studies/financialUqResultValidation.ts src/components/FinancialEnergyQuantiles.tsx src/components/FinancialMetricQuantiles.tsx src/components/FinancialTab.tsx
+PASS npm run test:browser
+PASS npm run build
+PASS npx tsx scripts/test-financial-uq-e2e.ts
+ 
+> solarpv-studio@1.0.3 verify:uq:metrics
+> tsx scripts/verify-uq-metric-quantiles.ts
+
+FAIL npm run verify:uq:display
+PASS npx tsx scripts/test-financial-metric-quantiles.ts
+ 
+> solarpv-studio@1.0.3 verify:uq:display
+> tsx scripts/verify-uq-quantile-display.ts
+
+FAIL npm run verify:uq:contract
+PASS npx tsx scripts/test-financial-energy-quantiles.ts
+PASS npx tsx scripts/test-financial-energy-quantiles-browser.ts
+PASS npm run build
+ 
+> solarpv-studio@1.0.3 verify:uq:contract
+> tsx scripts/verify-uq-quantile-contract.ts
+
+PASS npm run test:uq:contract
+FAIL npx tsx scripts/test-energy-uncertainty-review.ts
+FAIL npm run test:operational:energy
+PASS npm test
+PASS npm run lint:types
+  node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"status": "unavailable", "message": "No package metadata was found for certifi"}
+
+
+3 !== 0
+
+    at run (/home/user/solarpv-studio/scripts/test-energy-uncertainty-review.ts:10:180)
+    at <anonymous> (/home/user/solarpv-studio/scripts/test-energy-uncertainty-review.ts:11:14)
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 3,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.22.3
+
+
+> solarpv-studio@1.0.3 test:operational:energy
+> tsx scripts/test-operational-energy.ts
+
+ node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/solarpv-studio/scripts/operational-energy-fixture.py", line 7, in <module>
+    import pandas as pd
+ModuleNotFoundError: No module named 'pandas'
+  signal=null
+
+1 !== 0
+
+    at <anonymous> (/home/user/solarpv-studio/scripts/test-operational-energy.ts:6:141)
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.22.3
+
+
+
+
+
+PASS npm run test:uq:archive
+PASS npx eslint --max-warnings=0 src/components/FinancialTab.tsx src/components/FinancialUqArchivePanel.tsx src/studies/financialUqArchive.ts src/components/FinancialEnergyQuantiles.tsx src/components/FinancialMetricQuantiles.tsx
+PASS bundle budget: every JS chunk <=1000000 bytes; largest=[{"file":"index-KYv7zYoA.js","bytes":991471},{"file":"vendor-spreadsheet-mhZc_zmi.js","bytes":939776},{"file":"vendor-pdf-font-BQ9bhSnR.js","bytes":716784}]

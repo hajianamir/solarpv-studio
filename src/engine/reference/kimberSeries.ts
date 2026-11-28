@@ -13,10 +13,12 @@ export type { KimberRequest, KimberParameters } from '../../referenceModels/kimb
 export function calculateKimberSeries(input: KimberRequest) {
   const checked = checkKimberInput(input);
   const metadata = {
-    modelId: 'soiling_kimber_pvlib_0131', modelVersion: '1.0.0',
+    modelId: 'soiling_kimber_pvlib_0131', modelVersion: '2.0.0',
+    algorithmPolicy: 'exact-binary64-rain-window-v1',
+    replayPolicy: 'recompute-raw-inputs-with-current-policy; not historical-output replay',
     referenceSoftware: 'pvlib-python 0.13.1', validationStatus: 'not_field_validated',
     units: { loss: 'fraction', rainfall: 'mm/interval', energy: 'Wh' },
-    limitations: 'Site parameters required; positive grace; regular intervals; no missing-rain inference; no annual claim without a full-year energy series',
+    limitations: 'Site parameters required; positive grace; regular intervals; no missing-rain inference; no annual claim without a full-year energy series; strict threshold uses exact binary64 input sums, not decimal or guaranteed pandas rounding; restored raw inputs recompute under current policy',
   };
   if (!checked.ok) return { ...metadata, status: 'missing_or_unsupported' as const, quality: 'missing', reason: checked.reason, period: null, appliedParameters: null, parameterQuality: 'missing', timezone: input?.timezone ?? null, samples: null, energyWeightedLossFraction: null };
   const p = input.parameters;

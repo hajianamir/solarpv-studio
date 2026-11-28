@@ -1,6 +1,6 @@
 # ADR-036 — Exact rainfall bookkeeping for Kimber windows
 
-Status: implemented locally; independent expression verification/release blocked.
+Status: implemented; independent expression verification/release blocked. Metadata-version deferral below is historical and superseded by ADR-037; rainfall arithmetic is unchanged.
 
 ## Problem and owner
 

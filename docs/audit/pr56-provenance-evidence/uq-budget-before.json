@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "feature-gate-v1",
+  "feature": "UQ-005",
+  "testedAt": "2026-11-28T14:52:25.944Z",
+  "softwareStatus": "blocked",
+  "overallReleaseStatus": "blocked_external_evidence",
+  "bundleBudget": {
+    "passed": true,
+    "maxBytes": 1000000,
+    "largestChunks": [
+      {
+        "file": "index-KYv7zYoA.js",
+        "bytes": 991471
+      },
+      {
+        "file": "vendor-spreadsheet-mhZc_zmi.js",
+        "bytes": 939776
+      },
+      {
+        "file": "vendor-pdf-font-BQ9bhSnR.js",
+        "bytes": 716784
+      },
+      {
+        "file": "operatingExperiments.worker-DSbk52aN.js",
+        "bytes": 524933
+      },
+      {
+        "file": "advancedDispatch.worker-Cy-tVOsm.js",
+        "bytes": 518667
+      },
+      {
+        "file": "vendor-three-CaFemgdW.js",
+        "bytes": 472696
+      }
+    ]
+  },
+  "externalGates": {
+    "license": "blocked_missing_owner_license_decision",
+    "windows": "not_run_in_this_session; workflow configured",
+    "nativeSafari": "blocked_native_runtime_evidence_not_available",
+    "fieldCalibration": "blocked_independent_project_data_required",
+    "validDecompositionAndP99": "blocked_method_and_tail_evidence_required"
+  },
+  "researchAdoption": "None added; archive replay never mutates finance or project.",
+  "fileSha256": {
+    "src/studies/financialUqArchive.ts": "5740fe0373c4edc36e03b271d519c9cf0a5621f7e1ddbff9fb1d33bfbf4ebd53",
+    "src/components/FinancialUqArchivePanel.tsx": "837f7f8186f46e906c0c1a388070c766c7cd0b285d08c8ef56cbd37854d7389b",
+    "src/components/FinancialTab.tsx": "d1a1bb2e0da0ccb88a12e1528543e2b3cfcc9faa99845e6bd00efb11862d7846",
+    "src/components/FinancialEnergyQuantiles.tsx": "6f6f730ebe75a5bcf25aee327bcad84f1ac223c4b1691788410559b2804b5a66",
+    "src/components/FinancialMetricQuantiles.tsx": "01c16b213f0efabd862a6c2abc6f1f5c1f835e345fc0dc9667e8e12304de268e",
+    "src/App.tsx": "dd11cd4df0db67c16a0b78cbd2fcb9439d18cf47d8a0d4146ab90d6dd36169c9",
+    "vite.config.ts": "1038b06916eb2fe2ea66e1544dd51eb5c7fe71e9f22a77a4543e47bc508089da",
+    "scripts/test-financial-uq-archive.ts": "1932ef12eb50fa0332735886dd3ad8cadad5288b1738968e88359e29a301bb3d",
+    "scripts/test-financial-uq-e2e.ts": "75607a2695af6129d488a4da1d3dd2780f6cfeb02d6745b7a3da23b42e595eca",
+    ".github/workflows/uq-acceptance.yml": "9c996a67a050d6760fe416416e30002a3f321e047e8d09811023d6a7c142a470",
+    "docs/features/UQ-005-REPRODUCIBILITY.fa.md": "8d2be31412cf7c37d48289ec001eee061d8ae4282fafc1ac130d23e509227b73"
+  },
+  "checks": [
+    {
+      "command": "npm run verify:uq:worker",
+      "passed": false,
+      "exitCode": 1,
+      "signal": null
+    },
+    {
+      "command": "npm run test:uq:archive",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "command": "npx eslint --max-warnings=0 src/components/FinancialTab.tsx src/components/FinancialUqArchivePanel.tsx src/studies/financialUqArchive.ts src/components/FinancialEnergyQuantiles.tsx src/components/FinancialMetricQuantiles.tsx",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null
+    }
+  ]
+}

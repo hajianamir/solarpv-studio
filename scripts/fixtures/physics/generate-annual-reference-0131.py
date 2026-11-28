@@ -23,7 +23,7 @@ def expected(req):
     if clean<=0 or (snow and after<=0):
         return dict(status='missing_or_unsupported',reason='No positive energy denominator for requested annual loss',soilingLossPct=None,snowLossPct=None,combinedLossPct=None,metadata=None)
     def meta(result):
-        return {k:result[k] for k in ['modelId','modelVersion','quality','parameterQuality','timezone','units','limitations']}|dict(parameters=result['appliedParameters']) if result else None
+        return {k:result[k] for k in ['modelId','modelVersion','algorithmPolicy','replayPolicy','quality','parameterQuality','timezone','units','limitations'] if k in result}|dict(parameters=result['appliedParameters']) if result else None
     soil_meta=meta(soil)
     if soil_meta is not None:soil_meta['manualWashTimestamps']=req['soiling']['manualWashTimestamps']
     year=req['year'];idx=pd.DatetimeIndex([e['timestamp'] for e in req['energy']])

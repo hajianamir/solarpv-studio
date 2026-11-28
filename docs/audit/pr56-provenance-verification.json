@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "d42dbad3fbfec5d3b30257658ca5183378ec3c7d",
+  "branch": "arena/ad8b2ce9-solarpv-studio",
+  "implementation": "PARTIAL",
+  "verification": "PARTIAL",
+  "release": "BLOCKED",
+  "sourceSha256": {
+    ".github/workflows/ci.yml": "a8be924926d1ec26c7b8d95d24972c5598764b9b2162999a1830394cf76bfda1",
+    "CHANGELOG.md": "636262818832a9a0fda5f57f2ab1c8dfe781f2c451233d24f74b5ea8addf901b",
+    "docs/REFERENCE-TIMESERIES-IMPORT.md": "8145818d7e7088fab48ee541da025fafb1b479741e3096d2d6f48fc5519c6303",
+    "docs/adr/ADR-036-kimber-exact-rain-window.md": "eee71cad19aee98d2656a2ba9031c46508a0c9d20806df82b7c115791c548bd5",
+    "docs/adr/ADR-037-kimber-policy-provenance-and-replay.md": "6c7e24aa0e0b31c36d380700cfe4a9b464ef8bc3687faead36284f0095fc095b",
+    "docs/audit/pr56-provenance-followup.md": "e8e59017d5dca1e450f3c5f2bb0fcb3f899754d920ef39fe6321f3aa7859b946",
+    "scripts/fixtures/kimber-historical-v1.json": "c70534d20fc0c643674df69014290f0769676b0884173ded31a51d68ca8b667c",
+    "scripts/fixtures/physics/annual-reference-15041e19dc16.json": "21de34662d5d25d89e618b4918a3258bc1c372817d5d2429de79cb38a1e6494f",
+    "scripts/fixtures/physics/annual-reference-1a5e60c2a59f.json": "f02b2d09c7b21ee75bd5e5d074e1612e5cff09c35298bafd91d354a1d8d31da7",
+    "scripts/fixtures/physics/annual-reference-2cc8cdd135f2.json": "a8d80a3e8d56e0e002ac7117c3afe1300dcc3bfe14f0a4e052571b69e9a8de46",
+    "scripts/fixtures/physics/annual-reference-309fb24cb9a5.json": "c3016a3a0ba714592068047cd86ccb8b55bb66fbb47a7af97089a484f1198ba2",
+    "scripts/fixtures/physics/annual-reference-31a4ec9d24aa.json": "5b3a509b8a3fc0c680bce215d9dff785562834cf98bee7cd1de9687c679cf02c",
+    "scripts/fixtures/physics/annual-reference-3891f04536ee.json": "8b0fe5c901d16fd98283e64efd6660352519349840132901cd072528b4a38715",
+    "scripts/fixtures/physics/annual-reference-3f0dc394942c.json": "8c414484426573a0f2f8f0b305ef961304b593d246a84893eb6efa305b69d2b3",
+    "scripts/fixtures/physics/annual-reference-425ed87b5309.json": "0c6a6b6840bd33617237bd4171fc6b644935b8e107945872314af2c5ac1f06f4",
+    "scripts/fixtures/physics/annual-reference-4dc3d0d9e0f1.json": "8cf14df21da7e4eaffbdc689ad7f51ef58e93e9b275143d8850b312100c7a002",
+    "scripts/fixtures/physics/annual-reference-53eccebb3715.json": "e62cb0f079e69752e872260d78b8032d520339bf426dbf4f797ad64661037a34",
+    "scripts/fixtures/physics/annual-reference-6827c36617c4.json": "c2f0b6db2dcfd8c681aa7b53fe869613f90e354b73adfcf59c451f077da1a58c",
+    "scripts/fixtures/physics/annual-reference-6b665cec370e.json": "0f70989d18c095eb19677f0908045d45741d1660f6972137fcf6cbb590f222a0",
+    "scripts/fixtures/physics/annual-reference-a44cdbd9213a.json": "2b38c5552dba4d53a89488e9ee4a7fd51d4ca2ed0a1d4f914518a7449b270612",
+    "scripts/fixtures/physics/annual-reference-a501cddad27b.json": "144df9acc67af81c6e5b55ce5130ccd6cba9a903d489ed5d082f30bdb9a7f817",
+    "scripts/fixtures/physics/annual-reference-aedfaac2e805.json": "0dc8277f67affa3b5b1842d15f3d83b25ac13268bdc4df4da28c5bfcd00764ff",
+    "scripts/fixtures/physics/annual-reference-b52b15fab0f0.json": "09d8ac4672097fa21a7a641c6a7f7140d9fe817820290573f71ec27b20807030",
+    "scripts/fixtures/physics/annual-reference-b5a320496268.json": "1fd55f051cdb96b88d4f70ee3b08fdd43be684ad1bb2228867cbc520550ac7fb",
+    "scripts/fixtures/physics/annual-reference-ceae44a92d24.json": "85d60db582f346a809d8a5caa5a339bf7409be262077b200aade9053289ae2e2",
+    "scripts/fixtures/physics/annual-reference-d34b1d92c95c.json": "ab98e07764d52b527422eea987c91ddcc834e76324fc7832b6c6028039ae366e",
+    "scripts/fixtures/physics/annual-reference-dc70474e647d.json": "070b15143688804e1345d26c1580351c89fb7469023d7864d6ed35bd27413b42",
+    "scripts/fixtures/physics/annual-reference-e4df360ed18f.json": "ef3416f0487603084c39d75786560cae4fa0adaac9623c97d0b4d657bf2d4557",
+    "scripts/fixtures/physics/annual-reference-ee1c9bf09fa0.json": "69f2d241939b97032a233ad3505cf51365ff5fff6fa42945961e2b3bdeb8d231",
+    "scripts/fixtures/physics/generate-annual-reference-0131.py": "587a59357d35641c548c4bd99f7807b1813b5927ea48d6f464782ddfdac9611a",
+    "scripts/fixtures/physics/generate-kimber-0131.py": "d699e9a43936a559f669103ee43e683b88f6f164af32e01474b0279020e1ac49",
+    "scripts/fixtures/physics/generate-kimber-exact-rational.py": "8ab9c71dc6c46624b04e53bf2390900d9a518a5c1ac110e9361bb9f44bbee303",
+    "scripts/fixtures/physics/kimber-0131-0bce74d37c79.json": "bbcf8a1afdf91a75c48530fa0cca444b0018072aa14772969bfec3a4073bae16",
+    "scripts/fixtures/physics/kimber-0131-157d7bda6ae4.json": "69405b6f5cd85e11cd1cf7cabbaa2398bd8278a147819120d13a9d80fb947ddc",
+    "scripts/fixtures/physics/kimber-0131-3096e08c96b1.json": "604b7815ea3fcbe83c4006dd1ffccc1b5397042dfb69e4a905801f0d5a857037",
+    "scripts/fixtures/physics/kimber-0131-39558766fc36.json": "165fe3c22c2371d708dbd830fac724fd3cc5d6b80460ebf3a6a67fdf36e4f775",
+    "scripts/fixtures/physics/kimber-0131-46b6b59dced6.json": "347a459218ffacf58bf748e569473230bd66400b810eb04fd1d5e661de984a8a",
+    "scripts/fixtures/physics/kimber-0131-46c35fa66d2a.json": "e09ec2f30b329cd92f320f5414d945bb2faeae9c3d5c9ca3f88dadd3d3b8e40d",
+    "scripts/fixtures/physics/kimber-0131-52e5c1f22168.json": "2a8b1febdbcf412581bb7479e4ffe804f662f49b3da7a2e461d3396110e62fe5",
+    "scripts/fixtures/physics/kimber-0131-68f724d1a893.json": "8ba8bc42d38386342db93098e18b5d5f785d23aa3168b7dcee5d6f9874417009",
+    "scripts/fixtures/physics/kimber-0131-77c7dcf4d76a.json": "ef129c59f96a58260eac273e42fe03c6d7f2248cf00e03b3dc25eeb7c914c962",
+    "scripts/fixtures/physics/kimber-0131-7c8d85e86f82.json": "422fb0754e94d464d765eca8f7f333d19dec084c8968f95283a19b91f8f8f721",
+    "scripts/fixtures/physics/kimber-0131-86d4c9d664d4.json": "a7e00ef73cd58dd84a77bc4c46cfd727603d0c87a4c5e5509f47853ce6144912",
+    "scripts/fixtures/physics/kimber-0131-9a54916d694f.json": "3eb50e876c82ef3b32d025d6d6de034b5fcc2885b723c701d23979392d5d1d6c",
+    "scripts/fixtures/physics/kimber-0131-b53f4c427aeb.json": "bbcba3ad1786b42d2bf504b4f83e2694af9842c791ab0725e997b2d53e4bb19d",
+    "scripts/fixtures/physics/kimber-0131-b70a12c317cf.json": "9955689210662ed75b811e48b4ea60cc87f77136c9e0806f45d8c925846c0adb",
+    "scripts/fixtures/physics/kimber-0131-c2035abeaca1.json": "65e407e569fba86d2cecb72acd7733ced0597aeb70e1e693c96e53b1ba3da6f1",
+    "scripts/fixtures/physics/kimber-0131-d4365bfb021c.json": "50c3efaabed11c68884c4e74948d5fac8d78848676708faad406d7f64e457104",
+    "scripts/fixtures/physics/kimber-0131-d61a5e8ff68b.json": "5fa989e7ff804eb1936237e8fe65bafc1426e5ddda51fd2d81f545e97e6ac13c",
+    "scripts/fixtures/physics/kimber-0131-d8a555ab23d2.json": "e0369a1941e3d99506abc5cfc6655aeb77ef5ad20ac7d86b2d34b0b1fae119e8",
+    "scripts/fixtures/physics/kimber-0131-da472b5deb07.json": "4effac376158051828857b5f12e9b8f608841a5ce9259945e0e19b171bc6bd28",
+    "scripts/fixtures/physics/kimber-0131-e33ba0103f90.json": "47cb4f85afc7f7d3f31fe90b66b88da2a4822e545ef7a0db4ba01ec32540a894",
+    "scripts/fixtures/physics/kimber-exact-09649da10da9.json": "11f131194f159284c9ae98b665cb75a85b3cc3fa1355b9dc6475969592bab3f3",
+    "scripts/fixtures/physics/kimber-exact-219f4f027fc0.json": "e321c9005bce944c9d661be6331769e2a54b9bcaacc0b7b0e5ef41b03c4e15af",
+    "scripts/fixtures/physics/kimber-exact-2af80ad22604.json": "e277921ef0e4642136d4df7fa4bd08540d2365a54f411b875e07327be011e32a",
+    "scripts/fixtures/physics/kimber-exact-2b649c2071f8.json": "149bfb3ff6762dacf494f78720bb90829538e23abf6a2cd75c47df45b5782000",
+    "scripts/fixtures/physics/kimber-exact-5828c193f6d9.json": "52c158445f34fabe2d86ed43b2073b9ea924911bce7f4ca9b0bedc509a8b863a",
+    "scripts/fixtures/physics/kimber-exact-711d35820c98.json": "932a14b98219bc0f5697f2dfd24d5d7212d2092c310362a5beb158c07b2078ca",
+    "scripts/fixtures/physics/reference-timeseries-pvlib-0131.json": "5ce102c765186e8d5cbe27ed47d4f794449c282d171fe136750614924c265eda",
+    "scripts/physics-reference-evidence.json": "f80c2375bad1c67c570cf3c6771fc5034c8d3d7b9adf29b94f27828e2ed3b6ce",
+    "scripts/run-all-benchmarks.ts": "5f420135e01b67dc9966981c91ef2c53946fe199e1d5b8a4c83b6e7fceed9ae1",
+    "scripts/test-kimber-cancellation-browser.ts": "f4e7e690fd42679322ec85485a2ff54f6db2eb29dc9d19a2a01bb5dd82e16eb4",
+    "scripts/test-kimber-exact-registry.ts": "8939676971f7374e1be5bfe2e5d4362d3bf5d432159c80c54ca0b4adb6d9bf43",
+    "scripts/test-reference-policy.ts": "39173dbc5f22cad3d5a08f388ccc8277976c5af6a729d97b1c00f202438a13bc",
+    "scripts/verify-export-artifact-readback.ts": "64b5aaea28ed4024f9f4fbf16a053fffcc6c835db780ace2e760b82f042dc802",
+    "scripts/verify-uq-remaining.ts": "9f2bd26e17915e1c7235fa6c5072a41612e3e7da77ceb4bfa2d98062442e5fda",
+    "src/components/ReferenceLossStatus.tsx": "7337bdeb6eef79da6b48ef2fbaf1a03ddef9e916e2ce27f7de9ba6777c6c5d33",
+    "src/engine/provenance/referenceLossLabels.ts": "2cf6d78d81a749d764e72525a83008d52aa832372a81df5e6e8bc9ff8dbcaab5",
+    "src/engine/reference/annualReferenceLosses.ts": "746d386000edb3a7e9fc794498859c360452ac0ecf42eda76da7910c2c6d77a7",
+    "src/engine/reference/kimberSeries.ts": "45cbd09eb5c4c298dfad9fdcaad6efa8e943f0c983f80798da305787905145dc",
+    "vite.config.ts": "1038b06916eb2fe2ea66e1544dd51eb5c7fe71e9f22a77a4543e47bc508089da"
+  },
+  "acceptance": {
+    "P1": "local PASS",
+    "P2": "local PASS; recomputation, not generic historical numeric replay",
+    "P3": "PARTIAL:6direct witnesses;9main-base/51parent-base missing records remain",
+    "P4": "PARTIAL:local audit/UQ pass; remote old-head failures and native Safari unresolved"
+  },
+  "finalCheckExits": {
+    "lint": 0,
+    "build": 0,
+    "core": 0,
+    "smoke": 0,
+    "scopedCoverage": 0,
+    "priorityMutations": 0,
+    "bilingualChromiumImport": 0,
+    "physicsRegistry": 0,
+    "sixExactNodeFixtures": 0,
+    "rationalFixtureGeneratorReplay": 0,
+    "defaultHeadEngineeringAudit": 0,
+    "artifactExportsReadback": 0,
+    "explicitPinnedNestedUq": 0,
+    "mainBasePhysicsGate": 1,
+    "parentBasePhysicsGate": 1
+  },
+  "commandEvidence": {
+    "applicationChecks": "final-results.json (first10commands); later failure attempts superseded as documented",
+    "defaultHeadAudit": "audit-six-final.txt",
+    "explicitPinnedNestedUq": "uq-explicit-pinned.txt; explicit PVLIB_PYTHON prefix required",
+    "exports": "exports-final.txt",
+    "directReferences": "exact-six-final.txt",
+    "mainGate": "gate-main-final.txt",
+    "parentGate": "gate-parent-final.txt"
+  },
+  "fixtureMigration": {
+    "documents": 43,
+    "scientificTargetsAndNonPolicyContentUnchanged": true,
+    "proof": "fixture-metadata-migration.json"
+  },
+  "remoteSnapshot": {
+    "head": "d42dbad3fbfec5d3b30257658ca5183378ec3c7d",
+    "base": "53d382174fe660313d8a2bae9d1cec2e30705b64",
+    "successfulChecks": 15,
+    "failedChecks": 10,
+    "draft": true,
+    "state": "OPEN/UNSTABLE",
+    "newLocalPatchNotPublished": true
+  },
+  "notRun": [
+    "native Mac/Safari reproduction",
+    "fresh remote exact-source matrix",
+    "full optional foundation verify:references",
+    "Windows local-patch execution",
+    "independent field/proprietary-tool/complete standards audit"
+  ],
+  "qualifications": [
+    "No production rainfall arithmetic change.",
+    "Default HEAD reference/audit pass does not waive actual PR/push base failures.",
+    "Contract-only fixture updates are not new independent scientific evidence.",
+    "Output-insensitive allocation draft rejected and not credited.",
+    "Two environment-misconfigured UQ attempts retained; explicit pinned invocation passes.",
+    "Historic UQ receipts restored; newly generated receipts archived separately.",
+    "Raw logs may contain trailing whitespace; source patch whitespace checks pass.",
+    "Runner timestamps are not trusted calendar evidence."
+  ],
+  "artifacts": [
+    {
+      "path": "docs/audit/pr56-provenance-evidence/audit-local.txt",
+      "bytes": 94389,
+      "sha256": "9b7211db94ae51b0a45827f982310ab96881ee0416b86f6105511ce63f242472"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/audit-six-final.txt",
+      "bytes": 186358,
+      "sha256": "01ef1fadbaffc017c33df65cf0f44e591cda78ba5c1b86c0fcbcf0dc28e6e905"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/checks-before.json",
+      "bytes": 10186,
+      "sha256": "08da7ccd737bd48d6e42032ad01a182360ed2e45c8ebef63cc5b2ee4e6be2c90"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/checks-final.json",
+      "bytes": 8406,
+      "sha256": "e0cf5ae66fdbb4e6e3288de9fe881f31848ca68aa38ac9b2e3af1cdb9a465604"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/exact-reference-execution.txt",
+      "bytes": 945,
+      "sha256": "af633eecdf39a3ac335814f54a21c9708a15836c554fc736120acf211f487df6"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/exact-reference-final.txt",
+      "bytes": 903,
+      "sha256": "12f21fa552c4e183774ff2e72519280eb560cdda61c12324a40d3f419ea874a6"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/exact-six-final.txt",
+      "bytes": 2011,
+      "sha256": "6f8380f7a355573cd51ed8a5c29e8a4137e45ce76b9a9d1f9111e06f61bb918c"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/exports-final.txt",
+      "bytes": 1150,
+      "sha256": "057046decfe2e9670d09cb6f7b9b0889a06d676e18baeb36267817080405e058"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/expression-gap-inventory.json",
+      "bytes": 29974,
+      "sha256": "acf5080df3ad31bdb54076c59a8efb78ea19d217ee63a9592f13d56f3a2cad3b"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/final-0.txt",
+      "bytes": 287,
+      "sha256": "a383f1c96e06e46c6acde608fcae0e17c2aab8c4f81986357ec810559b68b0d4"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/final-1.txt",
+      "bytes": 1110,
+      "sha256": "6450ee28e71b18ebfcc3991bca640ccaeac8046a1f5296a6e37daf0265540717"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/final-10.txt",
+      "bytes": 91393,
+      "sha256": "9e6a70f6fb33e90ab0ebbb44e953dc7d4170927e4162caa6320fbf4ca291dd00"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/final-11.txt",
+      "bytes": 333,
+      "sha256": "b870d3e5a16a7b065a0c07d28f13afbd07334db93e13ec346b7235e773e01761"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/final-12.txt",
+      "bytes": 333,
+      "sha256": "b870d3e5a16a7b065a0c07d28f13afbd07334db93e13ec346b7235e773e01761"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/final-13.txt",
+      "bytes": 3659,
+      "sha256": "39ff63fe213cecd87d3e14fbefd2c2ae177c7f43cd29481aa56c5ff0aa3a3b7a"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/final-2.txt",
+      "bytes": 312,
+      "sha256": "49105c032b28008ad43bf2da9bcbfccdc38c51b83c4200155821eeaa2d0a0b80"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/final-3.txt",
+      "bytes": 10416,
+      "sha256": "9ccd8b6ea8d0b16f068a227c0c056bcef50dcac69dfc2f7ab116e53b828a69c8"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/final-4.txt",
+      "bytes": 11774,
+      "sha256": "ab6b94e4cf699a31fa42fed557649f990ca5aac9ac0673e54ef12f206767ba72"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/final-5.txt",
+      "bytes": 76976,
+      "sha256": "1223400c5c59265f00f05e65413e49d51725a3a14c5cfc4081f946aaa764315d"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/final-6.txt",
+      "bytes": 2433,
+      "sha256": "48eeadc05b2261483b45b322288fec536ef6215d9dd3c6733effb739296684a4"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/final-7.txt",
+      "bytes": 80690,
+      "sha256": "471959cb3fc0772c40b66c157c7cb459217a17f4e18eec2189c964e66ae85415"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/final-8.txt",
+      "bytes": 850,
+      "sha256": "f9f0ff008bf4bf7275f45530601841e2f0adefc6d8a658c51e5665b29c66243b"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/final-9.txt",
+      "bytes": 154,
+      "sha256": "94e7288aaf1de9be1efb558f9643804634ef881dc23d8492fb6d056a173bf3c7"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/final-results.json",
+      "bytes": 1836,
+      "sha256": "e58bc6a9d1afbd4c6d801868ab0a9fe296d5ae16480350fc94bbe9880d9204d5"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/fixture-metadata-migration.json",
+      "bytes": 22331,
+      "sha256": "7c2ef742ec7c9c8be1d00f2cf1ed6b8a87404e0fda8b52d718a07f0389b6cd1f"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/foundation-annotations.json",
+      "bytes": 16968,
+      "sha256": "5d7a26e7d555de64142f09c7db20a44aecbd540516256b9a1ff447a8b0ea843a"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/foundation-job.json",
+      "bytes": 3342,
+      "sha256": "8eeb47ca1aa09eafabde8426e808e2bd47c5dd131365be1c90614cb59d494589"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/gate-main-final.txt",
+      "bytes": 4049,
+      "sha256": "e35570261be9e4962d59fb522252e74ddcd61dec74e0dfa9cea1681790bc919e"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/gate-parent-final.txt",
+      "bytes": 7184,
+      "sha256": "9a976147b0b31882c8eff23c2e2f180630031c16c3ab284fb7e7e6bf44ed7e4b"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/generated-UQ-001-GATE.json",
+      "bytes": 1232,
+      "sha256": "7321fa8b9ba86df582eb54935f3a63a4daa5bb626ced9794d25afa8cdfff7240"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/generated-UQ-002-GATE.json",
+      "bytes": 1090,
+      "sha256": "c5a205e0388660009c8202c9929b6796dcd0810c4db244dfd8a2ce88d4f5e0c4"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/generated-UQ-003-GATE.json",
+      "bytes": 1508,
+      "sha256": "c6bec85f02010d0bdaf5daa3566222046b37715d00185973e0ce8f1cb6afb2fa"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/generated-UQ-004-E2E.json",
+      "bytes": 792,
+      "sha256": "884c7c58bd5369406c75d735b307dda166dc0c6569676791414fa65bea966dac"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/generated-UQ-004-GATE.json",
+      "bytes": 3019,
+      "sha256": "a638febfc07fed6fb23ab3e6008d42ffacf2e1fe09ccd2b0b5eaa2efca4bf13a"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/generated-UQ-005-GATE.json",
+      "bytes": 3086,
+      "sha256": "4378ea218aaff2b36c7c45024f8d91a2403bd54b72097d73ecb0e6464879d308"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/node-annotations.json",
+      "bytes": 4365,
+      "sha256": "8cd1d9e414c72653fb0559a1e9d2ad5447d30dd6d64101205be4c3544ef74166"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/node-job.json",
+      "bytes": 6298,
+      "sha256": "2feb89e07b10d23d0352a22525495eaf012e4058210c2da39e4c611c6b25517d"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/pr-base-final.json",
+      "bytes": 130,
+      "sha256": "70ace9b0a481c6c4358a0a480607ae2d70b2844ef0645e87204c776f625d5ca5"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/python-preflight.json",
+      "bytes": 216,
+      "sha256": "0ee6a7a3773509643c775d2ed0dd15872b08e3563c982d19668037e544ee3922"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/rational-generator-replay.txt",
+      "bytes": 148,
+      "sha256": "822e743f64443fc246a06407118e4b0fddf92b3874e9ffbfb1f08ccc2bc745c8"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/remote-log-download.json",
+      "bytes": 359,
+      "sha256": "81c3da067a43ebdb528547daaed0f12b8df678a8077a1cc1e49b065c89da009a"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/rerun-0.txt",
+      "bytes": 4049,
+      "sha256": "e35570261be9e4962d59fb522252e74ddcd61dec74e0dfa9cea1681790bc919e"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/rerun-1.txt",
+      "bytes": 7175,
+      "sha256": "163cf9b97eae8aa4ddd1ed7954ab4153ed737685684e10f1e2f4b49ce8220bf3"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/rerun-2.txt",
+      "bytes": 185455,
+      "sha256": "2691bf264a3a9d0dd3a509f0834ce7c8ca8ebee1d730ffe779f08ec7d14710e0"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/rerun-3.txt",
+      "bytes": 3659,
+      "sha256": "39ff63fe213cecd87d3e14fbefd2c2ae177c7f43cd29481aa56c5ff0aa3a3b7a"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/rerun-results.json",
+      "bytes": 619,
+      "sha256": "3516f91c9996a43562e7a07b547458651bf572eda6be3c67f4b788d7edf21ab8"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/retired-records.json",
+      "bytes": 2912,
+      "sha256": "755676433b9131db4e352d3f4a93afc7fcc33870b0fdae10fda9af359e9d1a5b"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/safari-annotations.json",
+      "bytes": 2238,
+      "sha256": "156f4c3d7243143c3982b55046b5a982567de5f09aebfa705e548f83ed367622"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/safari-job.json",
+      "bytes": 3805,
+      "sha256": "781f3f72d6c43bad095a2148767a519281d3d285fe6b0a3dec36f7b9cd925a89"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/uq-budget-after.json",
+      "bytes": 3078,
+      "sha256": "2fb84437b57664f9756db03d35b1686b8316f99fd7049b1ac07bce8af1bc1ed8"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/uq-budget-before.json",
+      "bytes": 3078,
+      "sha256": "92239908087ee881c3f7edb03b4cb6f21022238bc2072c594b180e6c7600defb"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/uq-budget-before.txt",
+      "bytes": 3659,
+      "sha256": "39ff63fe213cecd87d3e14fbefd2c2ae177c7f43cd29481aa56c5ff0aa3a3b7a"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/uq-explicit-pinned.txt",
+      "bytes": 588,
+      "sha256": "c80de4933102a28cef059baf70b3373c8477eaa1d096ebc1e610c0fd3144129c"
+    },
+    {
+      "path": "docs/audit/pr56-provenance-evidence/uq-final-pinned.json",
+      "bytes": 3086,
+      "sha256": "4378ea218aaff2b36c7c45024f8d91a2403bd54b72097d73ecb0e6464879d308"
+    }
+  ]
+}

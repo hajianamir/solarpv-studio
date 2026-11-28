@@ -38,7 +38,15 @@ try {
  const match=result.match(/Soiling \/ Snow loss \(%\): ([\d.]+) \/ screening/);assert.ok(match,result);
  // Independent pvlib/hand sequence target; percentage-point budget for annual summation.
  assert.ok(Math.abs(Number(match[1])-85.36130136986304)<1e-9,result);
- console.log(JSON.stringify({language:'en',annualIntervals:8760,site:data.site,uiStatus:result,
+ assert.match(await status.getByTestId('kimber-policy-disclosure').innerText(),/not historical output replay/);
+ await status.locator('summary').click();
+ const metadata=JSON.parse(await status.locator('pre').innerText());
+ assert.equal(metadata.soiling.modelVersion,'2.0.0');
+ assert.equal(metadata.soiling.algorithmPolicy,'exact-binary64-rain-window-v1');
+ assert.match(metadata.soiling.replayPolicy,/not historical-output replay/);
+ await page.getByRole('button',{name:'فا',exact:true}).click();
+ assert.match(await status.getByTestId('kimber-policy-disclosure').innerText(),/نه بازپخش خروجی تاریخی/);
+ console.log(JSON.stringify({language:'en/fa',annualIntervals:8760,site:data.site,uiStatus:result,metadataPolicy:metadata.soiling.algorithmPolicy,
   independentPvlibSoilingPct:85.36130136986304,scope:'Synthetic extreme input, not field validation; production Chromium UI import.'}));
 } finally {
  await browser?.close();

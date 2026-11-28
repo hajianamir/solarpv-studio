@@ -66,7 +66,7 @@
       },
       "expected": {
         "modelId": "soiling_kimber_pvlib_0131",
-        "modelVersion": "1.0.0",
+        "modelVersion": "2.0.0",
         "referenceSoftware": "pvlib-python 0.13.1",
         "validationStatus": "not_field_validated",
         "units": {
@@ -74,7 +74,7 @@
           "rainfall": "mm/interval",
           "energy": "Wh"
         },
-        "limitations": "Site parameters required; positive grace; regular intervals; no missing-rain inference; no annual claim without a full-year energy series",
+        "limitations": "Site parameters required; positive grace; regular intervals; no missing-rain inference; no annual claim without a full-year energy series; strict threshold uses exact binary64 input sums, not decimal or guaranteed pandas rounding; restored raw inputs recompute under current policy",
         "status": "computed",
         "quality": "measured",
         "parameterQuality": "user_configured",
@@ -130,7 +130,9 @@
           }
         ],
         "energyWeightedLossFraction": 0.004148148148148147,
-        "energyQuality": "provided_complete"
+        "energyQuality": "provided_complete",
+        "algorithmPolicy": "exact-binary64-rain-window-v1",
+        "replayPolicy": "recompute-raw-inputs-with-current-policy; not historical-output replay"
       }
     },
     {
@@ -198,7 +200,7 @@
       },
       "expected": {
         "modelId": "soiling_kimber_pvlib_0131",
-        "modelVersion": "1.0.0",
+        "modelVersion": "2.0.0",
         "referenceSoftware": "pvlib-python 0.13.1",
         "validationStatus": "not_field_validated",
         "units": {
@@ -206,7 +208,7 @@
           "rainfall": "mm/interval",
           "energy": "Wh"
         },
-        "limitations": "Site parameters required; positive grace; regular intervals; no missing-rain inference; no annual claim without a full-year energy series",
+        "limitations": "Site parameters required; positive grace; regular intervals; no missing-rain inference; no annual claim without a full-year energy series; strict threshold uses exact binary64 input sums, not decimal or guaranteed pandas rounding; restored raw inputs recompute under current policy",
         "status": "computed",
         "quality": "measured",
         "parameterQuality": "user_configured",
@@ -262,7 +264,9 @@
           }
         ],
         "energyWeightedLossFraction": 0.004074074074074074,
-        "energyQuality": "provided_complete"
+        "energyQuality": "provided_complete",
+        "algorithmPolicy": "exact-binary64-rain-window-v1",
+        "replayPolicy": "recompute-raw-inputs-with-current-policy; not historical-output replay"
       }
     },
     {

@@ -10,6 +10,7 @@ import './test-priority-audit';
 
 import './test-reference-kimber';
 import './test-kimber-cancellation';
+import './test-reference-policy';
 import './test-reference-snow';
 import './test-reference-integration';
 import { runLhsVsCmcBenchmark } from '../src/engine/core/benchmarks/lhsBenchmark';

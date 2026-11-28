@@ -1,0 +1,47 @@
+[
+  {
+    "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#3096e08c96b1",
+    "fixtureFile": "scripts/fixtures/physics/kimber-0131-3096e08c96b1.json",
+    "productionExport": "calculateKimberSeries",
+    "referenceTitle": "pvlib.soiling.kimber",
+    "referenceUrl": "https://pvlib-python.readthedocs.io/en/v0.13.1/reference/generated/pvlib.soiling.kimber.html",
+    "referenceVersion": "pvlib-python 0.13.1",
+    "referenceLocator": "pvlib/soiling.py@v0.13.1 kimber; rolling windows closed=right, strict rain threshold, initial loss, cap and manual wash"
+  },
+  {
+    "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#7c8d85e86f82",
+    "fixtureFile": "scripts/fixtures/physics/kimber-0131-7c8d85e86f82.json",
+    "productionExport": "calculateKimberSeries",
+    "referenceTitle": "pvlib.soiling.kimber",
+    "referenceUrl": "https://pvlib-python.readthedocs.io/en/v0.13.1/reference/generated/pvlib.soiling.kimber.html",
+    "referenceVersion": "pvlib-python 0.13.1",
+    "referenceLocator": "pvlib/soiling.py@v0.13.1 kimber; rolling windows closed=right, strict rain threshold, initial loss, cap and manual wash"
+  },
+  {
+    "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#9a54916d694f",
+    "fixtureFile": "scripts/fixtures/physics/kimber-0131-9a54916d694f.json",
+    "productionExport": "calculateKimberSeries",
+    "referenceTitle": "pvlib.soiling.kimber",
+    "referenceUrl": "https://pvlib-python.readthedocs.io/en/v0.13.1/reference/generated/pvlib.soiling.kimber.html",
+    "referenceVersion": "pvlib-python 0.13.1",
+    "referenceLocator": "pvlib/soiling.py@v0.13.1 kimber; rolling windows closed=right, strict rain threshold, initial loss, cap and manual wash"
+  },
+  {
+    "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#b70a12c317cf",
+    "fixtureFile": "scripts/fixtures/physics/kimber-0131-b70a12c317cf.json",
+    "productionExport": "calculateKimberSeries",
+    "referenceTitle": "pvlib.soiling.kimber",
+    "referenceUrl": "https://pvlib-python.readthedocs.io/en/v0.13.1/reference/generated/pvlib.soiling.kimber.html",
+    "referenceVersion": "pvlib-python 0.13.1",
+    "referenceLocator": "pvlib/soiling.py@v0.13.1 kimber; rolling windows closed=right, strict rain threshold, initial loss, cap and manual wash"
+  },
+  {
+    "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#d4365bfb021c",
+    "fixtureFile": "scripts/fixtures/physics/kimber-0131-d4365bfb021c.json",
+    "productionExport": "calculateKimberSeries",
+    "referenceTitle": "pvlib.soiling.kimber",
+    "referenceUrl": "https://pvlib-python.readthedocs.io/en/v0.13.1/reference/generated/pvlib.soiling.kimber.html",
+    "referenceVersion": "pvlib-python 0.13.1",
+    "referenceLocator": "pvlib/soiling.py@v0.13.1 kimber; rolling windows closed=right, strict rain threshold, initial loss, cap and manual wash"
+  }
+]

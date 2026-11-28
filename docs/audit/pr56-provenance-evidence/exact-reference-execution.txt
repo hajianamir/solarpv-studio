@@ -1,0 +1,18 @@
+Sensitivity witness: src/engine/reference/kimberSeries.ts#calculateKimberSeries#09649da10da9 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/reference/kimberSeries.ts#calculateKimberSeries: src/engine/reference/kimberSeries.ts#calculateKimberSeries#09649da10da9
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: src/engine/reference/kimberSeries.ts#calculateKimberSeries#44ed4a00b6dc: perturbing the exact formula AST result did not change the production output; tested expression result; choose an input that exercises an output-sensitive path
+    at executeReferenceFixture (/home/user/solarpv-studio/scripts/verify-physics-reference-gate.ts:645:10)
+    at async [eval]:26:185 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.22.3

@@ -117,6 +117,9 @@ export default defineConfig(({ mode }) => {
         output: {
           manualChunks: {
             'research-forcing': ['./docs/reference-data/pvlib/forcing.json'],
+            // Shared pure reference kernels; preserve the existing per-file bundle
+            // budget without claiming fewer total startup bytes or lazy execution.
+            'engineering-reference': ['./src/engine/reference/annualReferenceLosses.ts'],
             'vendor-three': ['three'],
             'vendor-leaflet': ['leaflet'],
             'vendor-react': ['react', 'react-dom'],

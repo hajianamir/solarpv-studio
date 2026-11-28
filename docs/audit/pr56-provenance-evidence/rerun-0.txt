@@ -1,0 +1,37 @@
+
+> solarpv-studio@1.0.3 verify:physics-reference-gate
+> python scripts/fixtures/physics/generate-grid-import-ledger.py --check && npm run test:physics-reference-gate && tsx scripts/verify-physics-reference-gate.ts
+
+
+> solarpv-studio@1.0.3 test:physics-reference-gate
+> tsx scripts/test-physics-reference-gate.ts
+
+Sensitivity witness: src/engine/exampleEngine.ts#calculate#2559bb687b8f (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/exampleEngine.ts#calculate: src/engine/exampleEngine.ts#calculate#2559bb687b8f
+Sensitivity witness: src/engine/exampleEngine.ts#calculate#4a498fab2fc9 (iamCoupled)
+Independent fixture executed and sensitivity-checked at src/engine/exampleEngine.ts#calculate: src/engine/exampleEngine.ts#calculate#4a498fab2fc9
+Sensitivity witness: src/engine/exampleEngine.ts#calculate#4a498fab2fc9 (angleIncidenceDeg)
+Sensitivity witness: src/engine/exampleEngine.ts#calculate#4a498fab2fc9 (iamCoupled)
+Independent fixture executed and sensitivity-checked at src/engine/exampleEngine.ts#calculate: src/engine/exampleEngine.ts#calculate#4a498fab2fc9
+Sensitivity witness: src/engine/exampleEngine.ts#accumulate#60469748c2d8 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/exampleEngine.ts#accumulate: src/engine/exampleEngine.ts#accumulate#60469748c2d8
+Sensitivity witness: src/engine/exampleEngine.ts#guarded#570c37003eeb (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/exampleEngine.ts#guarded: src/engine/exampleEngine.ts#guarded#570c37003eeb
+Sensitivity witness: src/engine/exampleEngine.ts#increment#912133bd03f5 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/exampleEngine.ts#increment: src/engine/exampleEngine.ts#increment#912133bd03f5
+Sensitivity witness: src/engine/exampleEngine.ts#calculate#2559bb687b8f (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/exampleEngine.ts#calculate: src/engine/exampleEngine.ts#calculate#2559bb687b8f
+Sensitivity witness: src/engine/exampleEngine.ts#calculate#2559bb687b8f (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/exampleEngine.ts#calculate: src/engine/exampleEngine.ts#calculate#2559bb687b8f
+Physics reference gate tests passed (formula mutations fail closed; prose-only edits do not; CI wiring is present).
+Independent physics reference gate FAILED: every changed/new formula expression needs an independently sourced fixture and executable assertion.
+- src/engine/reference/kimberSeries.ts#calculateKimberSeries.rainUnits#1ddc9fa62dc5: expected exactly one independent reference fixture record, found 0
+- src/engine/reference/kimberSeries.ts#calculateKimberSeries.rainUnits#5ef937f2611a: expected exactly one independent reference fixture record, found 0
+- src/engine/reference/kimberSeries.ts#calculateKimberSeries.rainUnits#72ed76f61ec7: expected exactly one independent reference fixture record, found 0
+- src/engine/reference/kimberSeries.ts#calculateKimberSeries.rainUnits#82fb7cadce1e: expected exactly one independent reference fixture record, found 0
+- src/engine/reference/kimberSeries.ts#calculateKimberSeries.rainUnits#9066ada5e189: expected exactly one independent reference fixture record, found 0
+- src/engine/reference/kimberSeries.ts#calculateKimberSeries.rainUnits#b58dc6d791f0: expected exactly one independent reference fixture record, found 0
+- src/engine/reference/kimberSeries.ts#calculateKimberSeries.rainUnits#e0448314061d: expected exactly one independent reference fixture record, found 0
+- src/engine/reference/kimberSeries.ts#calculateKimberSeries.rainUnits#e98963c4bcdb: expected exactly one independent reference fixture record, found 0
+- src/engine/reference/kimberSeries.ts#calculateKimberSeries#44ed4a00b6dc: expected exactly one independent reference fixture record, found 0
+Do not substitute checked-in targets, labels, copied implementation outputs, or analytic self-comparisons for independent reference data.
