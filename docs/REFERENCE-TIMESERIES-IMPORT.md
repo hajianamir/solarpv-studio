@@ -91,3 +91,13 @@ Let `E` be clean DC energy per interval, `s` Kimber loss fraction and `n` pvlib 
 The standalone 3D shading diagnostic keeps its original screening defaults; it is not the project's primary annual-energy report and has not been relabeled as a reference run. BIPVT's 3.5% screening soiling assumption is unchanged. Structural snow loading, tracker/transposition, thermal offsets and unrelated constants are unchanged.
 
 Reproducible independent numerical evidence: install `pvlib==0.13.1` in a separate Python environment, then run `python scripts/fixtures/physics/generate-annual-reference-0131.py` from the repository root. The generator uses Python pvlib results and independent energy sums. Report text/metadata templates are API contracts, not physical evidence. Synthetic fixture weather is for numerical testing only and is never supplied to the live project. No field MBE/MAE/RMSE or annual site-validity claim is made.
+
+## Corrected rainfall-window numerical policy (M-01)
+
+Rain accumulates over `(t-window,t]`; cleaning requires **strictly greater than** the supplied threshold, including a supported zero threshold. The corrected implementation sums the accepted binary64 values exactly internally, so subtraction cannot leave invented rainfall in a dry window. No epsilon, inferred rainfall or measurement rounding is applied. Even subnormal positive input is retained. This is binary-input rather than decimal-string equality: .1+.2 can strictly exceed binary .3; pandas floating rolling summation need not classify every near-equality identically. Grace/wash and validation rules are unchanged.
+
+Raw imported inputs are unchanged and recompute on use/restore; historic exported totals may differ. The prior d42dbad candidate retained ambiguous modelVersion1.0.0. Current results use modelVersion2.0.0 and algorithmPolicy `exact-binary64-rain-window-v1`, with an explicit replayPolicy in leaf and annual/report metadata. See ADR-036 for arithmetic derivation and ADR-037 for the superseding provenance/replay decision, tests and unresolved gates. This correction does not validate site parameters or annual field accuracy.
+
+### Historical inputs versus historical results
+
+Restoring raw project/annual input JSON **recomputes with the installed current policy**. It is not historical numeric-output replay; the UI and waterfall descriptions explicitly say so in English and Persian. No defective legacy arithmetic fallback is added. Old exported files are not edited or relabeled as version2.0.0, and old totals may differ on recomputation. Keep original source/commit identity and export artifacts when comparing prior results, especially ambiguous version1.0.0 outputs. No input schema migration or automatic research adoption is introduced.

@@ -1,0 +1,10 @@
+{"conclusion":"failure","html_url":"https://github.com/hajianamir/solarpv-studio/actions/runs/46140709268/job/140965771121","name":"Build and Validate SolarPV Studio (Node 24)","status":"completed"}
+{"conclusion":"failure","html_url":"https://github.com/hajianamir/solarpv-studio/actions/runs/46140709268/job/140965771095","name":"Build and Validate SolarPV Studio (Node 20)","status":"completed"}
+{"conclusion":"success","html_url":"https://github.com/hajianamir/solarpv-studio/actions/runs/46140709268/job/140965771067","name":"Direct pvlib study (ubuntu-latest, Python 3.11)","status":"completed"}
+{"conclusion":"failure","html_url":"https://github.com/hajianamir/solarpv-studio/actions/runs/46140709268/job/140965771050","name":"Physics Registry \u0026 Independent Reference Gate","status":"completed"}
+{"conclusion":"success","html_url":"https://github.com/hajianamir/solarpv-studio/actions/runs/46140709268/job/140965771045","name":"Windows operational validation (Node 22)","status":"completed"}
+{"conclusion":"success","html_url":"https://github.com/hajianamir/solarpv-studio/actions/runs/46140709268/job/140965771038","name":"Direct pvlib study (windows-2022, Python 3.11)","status":"completed"}
+{"conclusion":"failure","html_url":"https://github.com/hajianamir/solarpv-studio/actions/runs/46140709325/job/140965771035","name":"foundation","status":"completed"}
+{"conclusion":"failure","html_url":"https://github.com/hajianamir/solarpv-studio/actions/runs/46140709268/job/140965771033","name":"Build and Validate SolarPV Studio (Node 22)","status":"completed"}
+{"conclusion":"success","html_url":"https://github.com/hajianamir/solarpv-studio/actions/runs/46140709268/job/140965770987","name":"Independent DXF and GEOS geometry verification","status":"completed"}
+{"conclusion":"success","html_url":"https://github.com/hajianamir/solarpv-studio/actions/runs/46140709268/job/140965770774","name":"Standalone production container health","status":"completed"}

@@ -1,0 +1,1 @@
+PASS versioned Kimber policy: current/unavailable outputs, historic fixture unchanged, exact-binary compatibility witness, raw project restore/current-policy recomputation, serialized waterfall metadata and English/Persian rendered disclosures. Not historic numeric-output reproduction.

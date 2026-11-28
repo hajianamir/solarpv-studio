@@ -68,7 +68,7 @@
   ],
   "expected": {
     "modelId": "soiling_kimber_pvlib_0131",
-    "modelVersion": "1.0.0",
+    "modelVersion": "2.0.0",
     "referenceSoftware": "pvlib-python 0.13.1",
     "validationStatus": "not_field_validated",
     "units": {
@@ -76,7 +76,7 @@
       "rainfall": "mm/interval",
       "energy": "Wh"
     },
-    "limitations": "Site parameters required; positive grace; regular intervals; no missing-rain inference; no annual claim without a full-year energy series",
+    "limitations": "Site parameters required; positive grace; regular intervals; no missing-rain inference; no annual claim without a full-year energy series; strict threshold uses exact binary64 input sums, not decimal or guaranteed pandas rounding; restored raw inputs recompute under current policy",
     "status": "computed",
     "quality": "measured",
     "parameterQuality": "user_configured",
@@ -132,7 +132,9 @@
       }
     ],
     "energyWeightedLossFraction": 0.0768888888888889,
-    "energyQuality": "provided_complete"
+    "energyQuality": "provided_complete",
+    "algorithmPolicy": "exact-binary64-rain-window-v1",
+    "replayPolicy": "recompute-raw-inputs-with-current-policy; not historical-output replay"
   },
   "independentCalculation": "Generated independently with Python pvlib==0.13.1 soiling.kimber using the explicit JSON parameters and timezone-aware UTC timestamps. The first sample is initial_soiling; rainfall and grace windows are right-closed and cleaning uses strict >. Manual washes here are UTC-midnight sample timestamps, matching pvlib date semantics. Energy aggregation independently uses sum(pvlib_loss * unsoiledEnergyWh) / sum(unsoiledEnergyWh), not daily mean. The remaining expected metadata asserts the published application API contract; it is not scientific validation. Reproduce: python scripts/fixtures/physics/generate-kimber-0131.py. No TS engine imported or executed to compute expected values.",
   "tolerances": {

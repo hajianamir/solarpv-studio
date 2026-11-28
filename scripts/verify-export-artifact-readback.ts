@@ -8,6 +8,7 @@ import { createProjectTransferEnvelope, restoreProjectTransferEnvelope } from '.
 import { getDefaultClimateCity } from '../src/engine/climaticData';
 import { buildProjectProvenanceSnapshot } from '../src/engine/provenance/projectProvenance';
 import { generateDocxBlob, generateXlsxBlob } from '../src/engine/reportingEngine';
+import {evaluateAnnualReferenceLosses,type AnnualReferenceInput} from '../src/engine/reference/annualReferenceLosses';
 
 const reportCity = getDefaultClimateCity();
 reportCity.peakSunHours = 4.25;
@@ -56,11 +57,19 @@ const check = (label: string, fn: () => void) => {
 async function main() {
   const tempDir = await mkdtemp(path.join(os.tmpdir(), 'solarpv-export-readback-'));
   try {
+    const referenceFixture=JSON.parse(await readFile('scripts/fixtures/physics/annual-reference-15041e19dc16.json','utf8'));
+    const referenceInput:AnnualReferenceInput=structuredClone(referenceFixture.inputs[0]);
+    referenceInput.site={latitude:reportCity.latitude,longitude:reportCity.longitude};
+    reportCity.annualReferenceLosses=referenceInput;
+    const reference=evaluateAnnualReferenceLosses(referenceInput,referenceInput.site);
+    assert.equal(reference.status,'computed');
+    const policy=reference.metadata!.soiling!;
     // DOCX: write the actual generated OOXML artifact, reopen its document part, and
     // verify report metadata plus the prepared/review/client sign-off fields survive.
     const docxBlob = await generateDocxBlob(
       `<h1>${fixture.projectName}</h1>` +
       `<p>Document ID: ${fixture.metadata.docId}</p>` +
+      `<p>Kimber ${policy.modelVersion}; ${policy.algorithmPolicy}; ${policy.replayPolicy}</p>` +
       `<p>Version / Revision: ${fixture.metadata.docVersion}</p>` +
       `<p>Approval Status: ${fixture.metadata.approvalStatus}</p>` +
       `<p>PREPARED BY (DESIGN ENGINEER): ${fixture.metadata.leadEngineer}</p>` +
@@ -83,6 +92,9 @@ async function main() {
       assert.ok(docxXml.includes(String(pshProvenance.value)));
       assert.ok(docxXml.includes(pshProvenance.unit));
       assert.ok(docxXml.includes(pshProvenance.provider));
+    });
+    check('DOCX read-back retains versioned Kimber algorithm/replay identity',()=>{
+      assert.ok(docxXml.includes(policy.modelVersion));assert.ok(docxXml.includes(policy.algorithmPolicy));assert.ok(docxXml.includes(policy.replayPolicy));
     });
     check('DOCX read-back retains preparer, reviewer, and client sign-off names', () => {
       for (const field of [fixture.metadata.leadEngineer, fixture.metadata.companyName, fixture.metadata.clientName]) {
@@ -115,10 +127,13 @@ async function main() {
           [pshProvenance.key, pshProvenance.value, pshProvenance.unit, pshProvenance.provider, pshProvenance.sourceKind, pshProvenance.confidence],
         ],
       },
+      {sheetName:'Reference Models',rows:[['Field','Value'],['Annual reference metadata',JSON.stringify(reference.metadata)]]},
     ]);
     const xlsxBuffer = Buffer.from(await xlsxBlob.arrayBuffer());
     const workbook = new ExcelJS.Workbook();
     await workbook.xlsx.load(xlsxBuffer as any);
+    const exportedReference=JSON.parse(String(workbook.getWorksheet('Reference Models')!.getRow(2).getCell(2).value));
+    check('XLSX read-back retains full Kimber policy metadata',()=>assert.deepEqual(exportedReference.soiling,policy));
     const summary = workbook.getWorksheet('Project Summary');
     assert.ok(summary, 'XLSX Project Summary sheet missing');
     const provenanceSheet = workbook.getWorksheet('Data Provenance');
@@ -148,7 +163,7 @@ async function main() {
 
     // JSON: serialize the actual versioned transfer envelope, parse it back, and
     // verify the envelope contract, full project fields, revision, and sign-off metadata.
-    const envelope = createProjectTransferEnvelope(fixture);
+    const envelope = createProjectTransferEnvelope({...fixture,projectData:{...fixture.projectData,waterfallReport:{annualReference:reference}}});
     const jsonPath = path.join(tempDir, 'project.solarpv.json');
     await writeFile(jsonPath, JSON.stringify(envelope, null, 2));
     const readBack = JSON.parse(await readFile(jsonPath, 'utf8'));
@@ -171,6 +186,9 @@ async function main() {
       assert.equal(readBack.metadata.clientName, fixture.metadata.clientName);
       assert.equal(readBack.metadata.engineerNotes, fixture.metadata.engineerNotes);
     });
+    check('JSON report metadata retains current policy and explicit non-replay contract',()=>{
+      assert.deepEqual(readBack.projectData.waterfallReport.annualReference.metadata.soiling,policy);
+    });
     const restored = restoreProjectTransferEnvelope(readBack);
     check('Re-import of the real serialized JSON restores site coordinates, PSH, and override scope', () => {
       assert.equal(restored.success, true, restored.migrationResult.warnings.join('; '));
@@ -178,6 +196,10 @@ async function main() {
       assert.equal(restored.project.city.longitude, reportCity.longitude);
       assert.equal(restored.project.city.peakSunHours, reportCity.peakSunHours);
       assert.deepEqual(restored.project.siteOverrides, {});
+      assert.deepEqual(restored.project.city.annualReferenceLosses,referenceInput);
+      const recomputed=evaluateAnnualReferenceLosses(restored.project.city.annualReferenceLosses!,restored.project.city);
+      assert.equal(recomputed.metadata!.soiling!.modelVersion,'2.0.0');
+      assert.equal(recomputed.metadata!.soiling!.replayPolicy,policy.replayPolicy);
     });
 
     console.log('Export artifact read-back verification: all checks PASS (DOCX, XLSX, JSON + re-import)');

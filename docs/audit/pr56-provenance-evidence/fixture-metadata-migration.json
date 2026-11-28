@@ -1,0 +1,306 @@
+{
+  "scope": "Contract metadata only, not newly regenerated numerical or expression evidence",
+  "files": [
+    {
+      "path": "scripts/fixtures/physics/annual-reference-15041e19dc16.json",
+      "numericProjectionSha256Before": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "numericProjectionSha256After": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "nonPolicyProjectionSha256Before": "8131e2bc1341de075f3b33af337b9ccfd0e4547e4f037f2ab53ea31f7bde2198",
+      "nonPolicyProjectionSha256After": "8131e2bc1341de075f3b33af337b9ccfd0e4547e4f037f2ab53ea31f7bde2198"
+    },
+    {
+      "path": "scripts/fixtures/physics/annual-reference-1a5e60c2a59f.json",
+      "numericProjectionSha256Before": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "numericProjectionSha256After": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "nonPolicyProjectionSha256Before": "e56ed69efaeb20d8bbd959989626e26eb7c0bd99d01daccd15c75a0c7c341081",
+      "nonPolicyProjectionSha256After": "e56ed69efaeb20d8bbd959989626e26eb7c0bd99d01daccd15c75a0c7c341081"
+    },
+    {
+      "path": "scripts/fixtures/physics/annual-reference-2cc8cdd135f2.json",
+      "numericProjectionSha256Before": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "numericProjectionSha256After": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "nonPolicyProjectionSha256Before": "dc9e1d7c19d210518898fee286aff20adcfff06879edf3abd21914e944b14af1",
+      "nonPolicyProjectionSha256After": "dc9e1d7c19d210518898fee286aff20adcfff06879edf3abd21914e944b14af1"
+    },
+    {
+      "path": "scripts/fixtures/physics/annual-reference-309fb24cb9a5.json",
+      "numericProjectionSha256Before": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "numericProjectionSha256After": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "nonPolicyProjectionSha256Before": "c70fe0b5f395551152bee03d5d70feee5d4001126e87f9cbc800d3d3620a9fd2",
+      "nonPolicyProjectionSha256After": "c70fe0b5f395551152bee03d5d70feee5d4001126e87f9cbc800d3d3620a9fd2"
+    },
+    {
+      "path": "scripts/fixtures/physics/annual-reference-31a4ec9d24aa.json",
+      "numericProjectionSha256Before": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "numericProjectionSha256After": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "nonPolicyProjectionSha256Before": "a5919db5d169957d5a9b6f55f1108957a9a47b6995a7b1197f6c849695837425",
+      "nonPolicyProjectionSha256After": "a5919db5d169957d5a9b6f55f1108957a9a47b6995a7b1197f6c849695837425"
+    },
+    {
+      "path": "scripts/fixtures/physics/annual-reference-3891f04536ee.json",
+      "numericProjectionSha256Before": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "numericProjectionSha256After": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "nonPolicyProjectionSha256Before": "985a02e0f2129cf3af7da309037849b6939679a71acf0f297307eac24936045a",
+      "nonPolicyProjectionSha256After": "985a02e0f2129cf3af7da309037849b6939679a71acf0f297307eac24936045a"
+    },
+    {
+      "path": "scripts/fixtures/physics/annual-reference-3f0dc394942c.json",
+      "numericProjectionSha256Before": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "numericProjectionSha256After": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "nonPolicyProjectionSha256Before": "eab523715ab6a9358a3626a92fe2a5d6b010b59ccde1633c83f1fae543c68159",
+      "nonPolicyProjectionSha256After": "eab523715ab6a9358a3626a92fe2a5d6b010b59ccde1633c83f1fae543c68159"
+    },
+    {
+      "path": "scripts/fixtures/physics/annual-reference-425ed87b5309.json",
+      "numericProjectionSha256Before": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "numericProjectionSha256After": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "nonPolicyProjectionSha256Before": "7f3212d77a9823a8de726c3b1aa6f6b2b46746daa6398c403a0b408723debc64",
+      "nonPolicyProjectionSha256After": "7f3212d77a9823a8de726c3b1aa6f6b2b46746daa6398c403a0b408723debc64"
+    },
+    {
+      "path": "scripts/fixtures/physics/annual-reference-4dc3d0d9e0f1.json",
+      "numericProjectionSha256Before": "c420cfa32897fdb007967eaa31ee9dac0f9bae6f04c449c68c2958fc68940ff5",
+      "numericProjectionSha256After": "c420cfa32897fdb007967eaa31ee9dac0f9bae6f04c449c68c2958fc68940ff5",
+      "nonPolicyProjectionSha256Before": "452e6daf0d9b6154ecf61bf6d9c15945ae7144722b09776638ba3b42abbd2aba",
+      "nonPolicyProjectionSha256After": "452e6daf0d9b6154ecf61bf6d9c15945ae7144722b09776638ba3b42abbd2aba"
+    },
+    {
+      "path": "scripts/fixtures/physics/annual-reference-53eccebb3715.json",
+      "numericProjectionSha256Before": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "numericProjectionSha256After": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "nonPolicyProjectionSha256Before": "600c82a107f088314167d643dd1d7840f6aac2c20d510282944c635e69749f85",
+      "nonPolicyProjectionSha256After": "600c82a107f088314167d643dd1d7840f6aac2c20d510282944c635e69749f85"
+    },
+    {
+      "path": "scripts/fixtures/physics/annual-reference-6827c36617c4.json",
+      "numericProjectionSha256Before": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "numericProjectionSha256After": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "nonPolicyProjectionSha256Before": "fbfb0e97f07d1c421d0c21e8b7c1f631ff656a5a3f0727668b88041764f067e0",
+      "nonPolicyProjectionSha256After": "fbfb0e97f07d1c421d0c21e8b7c1f631ff656a5a3f0727668b88041764f067e0"
+    },
+    {
+      "path": "scripts/fixtures/physics/annual-reference-6b665cec370e.json",
+      "numericProjectionSha256Before": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "numericProjectionSha256After": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "nonPolicyProjectionSha256Before": "f578dd1d112c317c50cb9f4c875a5eaf8d6f2c5cfe0d9dee800d88d2bf8c6c45",
+      "nonPolicyProjectionSha256After": "f578dd1d112c317c50cb9f4c875a5eaf8d6f2c5cfe0d9dee800d88d2bf8c6c45"
+    },
+    {
+      "path": "scripts/fixtures/physics/annual-reference-a44cdbd9213a.json",
+      "numericProjectionSha256Before": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "numericProjectionSha256After": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "nonPolicyProjectionSha256Before": "8ae6112dc0461672813a934d07c96d595319ea2082b76a1818c9887252350e34",
+      "nonPolicyProjectionSha256After": "8ae6112dc0461672813a934d07c96d595319ea2082b76a1818c9887252350e34"
+    },
+    {
+      "path": "scripts/fixtures/physics/annual-reference-a501cddad27b.json",
+      "numericProjectionSha256Before": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "numericProjectionSha256After": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "nonPolicyProjectionSha256Before": "b925d39aeb337fde05a0e9a0beeeddef21e803decfd229052ae61fefe4c39721",
+      "nonPolicyProjectionSha256After": "b925d39aeb337fde05a0e9a0beeeddef21e803decfd229052ae61fefe4c39721"
+    },
+    {
+      "path": "scripts/fixtures/physics/annual-reference-aedfaac2e805.json",
+      "numericProjectionSha256Before": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "numericProjectionSha256After": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "nonPolicyProjectionSha256Before": "d8def9439acb4b186fff21440abc8a16597dee0d69f6725976e035066c1c18a7",
+      "nonPolicyProjectionSha256After": "d8def9439acb4b186fff21440abc8a16597dee0d69f6725976e035066c1c18a7"
+    },
+    {
+      "path": "scripts/fixtures/physics/annual-reference-b52b15fab0f0.json",
+      "numericProjectionSha256Before": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "numericProjectionSha256After": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "nonPolicyProjectionSha256Before": "fed41347e74958c1369b483f1b4a98c79a4edf2cd67fba7a62ea14455780edd8",
+      "nonPolicyProjectionSha256After": "fed41347e74958c1369b483f1b4a98c79a4edf2cd67fba7a62ea14455780edd8"
+    },
+    {
+      "path": "scripts/fixtures/physics/annual-reference-b5a320496268.json",
+      "numericProjectionSha256Before": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "numericProjectionSha256After": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "nonPolicyProjectionSha256Before": "319d3dacc9a0278367d3ddaf6ae0d38b82a858ce8932c0488fe3ea9b5367efae",
+      "nonPolicyProjectionSha256After": "319d3dacc9a0278367d3ddaf6ae0d38b82a858ce8932c0488fe3ea9b5367efae"
+    },
+    {
+      "path": "scripts/fixtures/physics/annual-reference-ceae44a92d24.json",
+      "numericProjectionSha256Before": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "numericProjectionSha256After": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "nonPolicyProjectionSha256Before": "40df7d96ac84c52bdd32e53c8819af40144db57729a0951c8cd7d397d6c04b42",
+      "nonPolicyProjectionSha256After": "40df7d96ac84c52bdd32e53c8819af40144db57729a0951c8cd7d397d6c04b42"
+    },
+    {
+      "path": "scripts/fixtures/physics/annual-reference-d34b1d92c95c.json",
+      "numericProjectionSha256Before": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "numericProjectionSha256After": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "nonPolicyProjectionSha256Before": "06898eb77ae5a588b11cf2535467bd6cc8348571d7006c5a5151a2355c058ff8",
+      "nonPolicyProjectionSha256After": "06898eb77ae5a588b11cf2535467bd6cc8348571d7006c5a5151a2355c058ff8"
+    },
+    {
+      "path": "scripts/fixtures/physics/annual-reference-dc70474e647d.json",
+      "numericProjectionSha256Before": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "numericProjectionSha256After": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "nonPolicyProjectionSha256Before": "c9f90f62cf880679dc3db75002040d2af28cb59c78823cc89730f692d9709b66",
+      "nonPolicyProjectionSha256After": "c9f90f62cf880679dc3db75002040d2af28cb59c78823cc89730f692d9709b66"
+    },
+    {
+      "path": "scripts/fixtures/physics/annual-reference-e4df360ed18f.json",
+      "numericProjectionSha256Before": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "numericProjectionSha256After": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "nonPolicyProjectionSha256Before": "b87f77bb04b0defbed3f0ed4265927deb0a36e9f474a2655cbf4c2192d17ec98",
+      "nonPolicyProjectionSha256After": "b87f77bb04b0defbed3f0ed4265927deb0a36e9f474a2655cbf4c2192d17ec98"
+    },
+    {
+      "path": "scripts/fixtures/physics/annual-reference-ee1c9bf09fa0.json",
+      "numericProjectionSha256Before": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "numericProjectionSha256After": "5916aefb1a07c5c7f62d53e91783d5eb8b4f4bbf4fd71a18b971eddb35eb8d1b",
+      "nonPolicyProjectionSha256Before": "8e699619a274428974c48d7fd8abbeb94d68db9f79275c7a33f8d5c303946b7c",
+      "nonPolicyProjectionSha256After": "8e699619a274428974c48d7fd8abbeb94d68db9f79275c7a33f8d5c303946b7c"
+    },
+    {
+      "path": "scripts/fixtures/physics/kimber-0131-0bce74d37c79.json",
+      "numericProjectionSha256Before": "0d47699afb794ed3a90dee99e3ecb3dedce453672dc659946cbb71d05940cc88",
+      "numericProjectionSha256After": "0d47699afb794ed3a90dee99e3ecb3dedce453672dc659946cbb71d05940cc88",
+      "nonPolicyProjectionSha256Before": "83e77010464fd34f3b2984da30424fb7853ca400c8f86e778e60d17f100ac502",
+      "nonPolicyProjectionSha256After": "83e77010464fd34f3b2984da30424fb7853ca400c8f86e778e60d17f100ac502"
+    },
+    {
+      "path": "scripts/fixtures/physics/kimber-0131-157d7bda6ae4.json",
+      "numericProjectionSha256Before": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "numericProjectionSha256After": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "nonPolicyProjectionSha256Before": "c3280786a0b7d71e7fc60da003c3c170718853ea4b3c9d8d944742ed741a0d61",
+      "nonPolicyProjectionSha256After": "c3280786a0b7d71e7fc60da003c3c170718853ea4b3c9d8d944742ed741a0d61"
+    },
+    {
+      "path": "scripts/fixtures/physics/kimber-0131-3096e08c96b1.json",
+      "numericProjectionSha256Before": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "numericProjectionSha256After": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "nonPolicyProjectionSha256Before": "f742f5411bac71ea2a83da7cf9eb03a71bfe0e00da867a42d12c75b2710d73b4",
+      "nonPolicyProjectionSha256After": "f742f5411bac71ea2a83da7cf9eb03a71bfe0e00da867a42d12c75b2710d73b4"
+    },
+    {
+      "path": "scripts/fixtures/physics/kimber-0131-39558766fc36.json",
+      "numericProjectionSha256Before": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "numericProjectionSha256After": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "nonPolicyProjectionSha256Before": "e894c70de1514897d6f3dea37ba3ad81722bf9d6cbacf8806e15ac688bb39509",
+      "nonPolicyProjectionSha256After": "e894c70de1514897d6f3dea37ba3ad81722bf9d6cbacf8806e15ac688bb39509"
+    },
+    {
+      "path": "scripts/fixtures/physics/kimber-0131-46b6b59dced6.json",
+      "numericProjectionSha256Before": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "numericProjectionSha256After": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "nonPolicyProjectionSha256Before": "343c2b9e7c8ca6096971a52478c7f8ac57648fbbebf11a542d139fa21e6e65e2",
+      "nonPolicyProjectionSha256After": "343c2b9e7c8ca6096971a52478c7f8ac57648fbbebf11a542d139fa21e6e65e2"
+    },
+    {
+      "path": "scripts/fixtures/physics/kimber-0131-46c35fa66d2a.json",
+      "numericProjectionSha256Before": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "numericProjectionSha256After": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "nonPolicyProjectionSha256Before": "1c60a28104f1f82f98013790aaaa91851ef287dd99f13de52dc4c7bea60baa52",
+      "nonPolicyProjectionSha256After": "1c60a28104f1f82f98013790aaaa91851ef287dd99f13de52dc4c7bea60baa52"
+    },
+    {
+      "path": "scripts/fixtures/physics/kimber-0131-52e5c1f22168.json",
+      "numericProjectionSha256Before": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "numericProjectionSha256After": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "nonPolicyProjectionSha256Before": "b22d8be1be4b3fc362098aa3577836024ddc2a0d163a46c9b2981571d9161fa9",
+      "nonPolicyProjectionSha256After": "b22d8be1be4b3fc362098aa3577836024ddc2a0d163a46c9b2981571d9161fa9"
+    },
+    {
+      "path": "scripts/fixtures/physics/kimber-0131-68f724d1a893.json",
+      "numericProjectionSha256Before": "64fc9a1b9360b3d25d63e6d4c77b64f0f1ceb3a8f858fe26057f860d42c6c2e3",
+      "numericProjectionSha256After": "64fc9a1b9360b3d25d63e6d4c77b64f0f1ceb3a8f858fe26057f860d42c6c2e3",
+      "nonPolicyProjectionSha256Before": "802fba56abf2a9cef1c61a320a69cdb7d8ffa40ed1e38ca1658f7035c89a423d",
+      "nonPolicyProjectionSha256After": "802fba56abf2a9cef1c61a320a69cdb7d8ffa40ed1e38ca1658f7035c89a423d"
+    },
+    {
+      "path": "scripts/fixtures/physics/kimber-0131-77c7dcf4d76a.json",
+      "numericProjectionSha256Before": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "numericProjectionSha256After": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "nonPolicyProjectionSha256Before": "a49561ac5e2a34264dfad10a37d9edc04acafcc79676df7a09effd1dec00fa5d",
+      "nonPolicyProjectionSha256After": "a49561ac5e2a34264dfad10a37d9edc04acafcc79676df7a09effd1dec00fa5d"
+    },
+    {
+      "path": "scripts/fixtures/physics/kimber-0131-7c8d85e86f82.json",
+      "numericProjectionSha256Before": "0d47699afb794ed3a90dee99e3ecb3dedce453672dc659946cbb71d05940cc88",
+      "numericProjectionSha256After": "0d47699afb794ed3a90dee99e3ecb3dedce453672dc659946cbb71d05940cc88",
+      "nonPolicyProjectionSha256Before": "c505bc84c626b350edf5f34873cdd2354b100a12a74ac1b050149c649fc8191f",
+      "nonPolicyProjectionSha256After": "c505bc84c626b350edf5f34873cdd2354b100a12a74ac1b050149c649fc8191f"
+    },
+    {
+      "path": "scripts/fixtures/physics/kimber-0131-86d4c9d664d4.json",
+      "numericProjectionSha256Before": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "numericProjectionSha256After": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "nonPolicyProjectionSha256Before": "56cfd2e6340ab76d46c632feac2aa4cd1a4cd6754f4593e3668fc60c2b804736",
+      "nonPolicyProjectionSha256After": "56cfd2e6340ab76d46c632feac2aa4cd1a4cd6754f4593e3668fc60c2b804736"
+    },
+    {
+      "path": "scripts/fixtures/physics/kimber-0131-9a54916d694f.json",
+      "numericProjectionSha256Before": "0d47699afb794ed3a90dee99e3ecb3dedce453672dc659946cbb71d05940cc88",
+      "numericProjectionSha256After": "0d47699afb794ed3a90dee99e3ecb3dedce453672dc659946cbb71d05940cc88",
+      "nonPolicyProjectionSha256Before": "d00a431b4ef625edc12cd596438dd5a6c7857d829955c70fdfce488e12e6ad03",
+      "nonPolicyProjectionSha256After": "d00a431b4ef625edc12cd596438dd5a6c7857d829955c70fdfce488e12e6ad03"
+    },
+    {
+      "path": "scripts/fixtures/physics/kimber-0131-b53f4c427aeb.json",
+      "numericProjectionSha256Before": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "numericProjectionSha256After": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "nonPolicyProjectionSha256Before": "7db86b6ab7b89c2f32a6b63dc17f90ab5bd5336ff3cd515275b64aeb537d62bb",
+      "nonPolicyProjectionSha256After": "7db86b6ab7b89c2f32a6b63dc17f90ab5bd5336ff3cd515275b64aeb537d62bb"
+    },
+    {
+      "path": "scripts/fixtures/physics/kimber-0131-b70a12c317cf.json",
+      "numericProjectionSha256Before": "110df9b5118d8ca07714307bc5eaf46a21bf368150d6f6564e1ea7f6090ca174",
+      "numericProjectionSha256After": "110df9b5118d8ca07714307bc5eaf46a21bf368150d6f6564e1ea7f6090ca174",
+      "nonPolicyProjectionSha256Before": "5c10beb920e7ed271e50daf4e6509e8570f4b00332a37e1a7590844c239e2ee2",
+      "nonPolicyProjectionSha256After": "5c10beb920e7ed271e50daf4e6509e8570f4b00332a37e1a7590844c239e2ee2"
+    },
+    {
+      "path": "scripts/fixtures/physics/kimber-0131-c2035abeaca1.json",
+      "numericProjectionSha256Before": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "numericProjectionSha256After": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "nonPolicyProjectionSha256Before": "97751ae3bf078df8e534deec67bf9a8c8754359df5fa5a4ca125a8967f786b30",
+      "nonPolicyProjectionSha256After": "97751ae3bf078df8e534deec67bf9a8c8754359df5fa5a4ca125a8967f786b30"
+    },
+    {
+      "path": "scripts/fixtures/physics/kimber-0131-d4365bfb021c.json",
+      "numericProjectionSha256Before": "0d47699afb794ed3a90dee99e3ecb3dedce453672dc659946cbb71d05940cc88",
+      "numericProjectionSha256After": "0d47699afb794ed3a90dee99e3ecb3dedce453672dc659946cbb71d05940cc88",
+      "nonPolicyProjectionSha256Before": "5d1bde2e86d2d16637c63e2e4383e1ee3c2419ca0dfc95fc598c4c6439f26466",
+      "nonPolicyProjectionSha256After": "5d1bde2e86d2d16637c63e2e4383e1ee3c2419ca0dfc95fc598c4c6439f26466"
+    },
+    {
+      "path": "scripts/fixtures/physics/kimber-0131-d61a5e8ff68b.json",
+      "numericProjectionSha256Before": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "numericProjectionSha256After": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "nonPolicyProjectionSha256Before": "5d36d6b0dfc4ab2253bd3f80e96010d29d4e76952e53dbdf5e1d597dc7259398",
+      "nonPolicyProjectionSha256After": "5d36d6b0dfc4ab2253bd3f80e96010d29d4e76952e53dbdf5e1d597dc7259398"
+    },
+    {
+      "path": "scripts/fixtures/physics/kimber-0131-d8a555ab23d2.json",
+      "numericProjectionSha256Before": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "numericProjectionSha256After": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "nonPolicyProjectionSha256Before": "0376f55cb1d4410bad3d826acf994419ad23fa5e582d3eb917e8865879a07b01",
+      "nonPolicyProjectionSha256After": "0376f55cb1d4410bad3d826acf994419ad23fa5e582d3eb917e8865879a07b01"
+    },
+    {
+      "path": "scripts/fixtures/physics/kimber-0131-da472b5deb07.json",
+      "numericProjectionSha256Before": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "numericProjectionSha256After": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "nonPolicyProjectionSha256Before": "651c66dcc5b4b5284d9ff19de99a3dbe9c8bdf5cec7067789d9e98f90287ed5f",
+      "nonPolicyProjectionSha256After": "651c66dcc5b4b5284d9ff19de99a3dbe9c8bdf5cec7067789d9e98f90287ed5f"
+    },
+    {
+      "path": "scripts/fixtures/physics/kimber-0131-e33ba0103f90.json",
+      "numericProjectionSha256Before": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "numericProjectionSha256After": "45200845d41a1640e170a3579eb97f0855f00cb4a77050624640af3ebee40ede",
+      "nonPolicyProjectionSha256Before": "eae0d06aa4599667e97414efffc24410a48c8c4c04e5ec7598bb9ccf88ad9c97",
+      "nonPolicyProjectionSha256After": "eae0d06aa4599667e97414efffc24410a48c8c4c04e5ec7598bb9ccf88ad9c97"
+    },
+    {
+      "path": "scripts/fixtures/physics/reference-timeseries-pvlib-0131.json",
+      "numericProjectionSha256Before": "60eb725d9507f6e7964c992088456ab20a587d55773250e8001aadcc257f3ee9",
+      "numericProjectionSha256After": "60eb725d9507f6e7964c992088456ab20a587d55773250e8001aadcc257f3ee9",
+      "nonPolicyProjectionSha256Before": "dce269fa179e109252d528463d5f82d991fca8b99712169b82c166324b86e40e",
+      "nonPolicyProjectionSha256After": "dce269fa179e109252d528463d5f82d991fca8b99712169b82c166324b86e40e"
+    }
+  ]
+}

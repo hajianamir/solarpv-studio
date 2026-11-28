@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "feature-gate-v1",
+  "feature": "UQ-004",
+  "testedAt": "2026-11-28T15:05:49.741Z",
+  "status": "ready-for-review",
+  "scope": "Full-App Chromium UQ E2E and existing broad browser suite; not all possible app cases or native Safari.",
+  "boundary": true,
+  "documentation": true,
+  "offlineWorker": true,
+  "featureFlag": "VITE_FINANCIAL_UQ_WORKER=false disables jobs without synchronous fallback; tested in isolated build.",
+  "researchGate": "Unchanged; operational energy regressions included via upstream gates.",
+  "fileSha256": {
+    "src/components/FinancialTab.tsx": "d1a1bb2e0da0ccb88a12e1528543e2b3cfcc9faa99845e6bd00efb11862d7846",
+    "src/studies/financialUq.worker.ts": "7582360c2445f4cae0ed04eee9a372a51f1c28157ce18c5a2fd7cca52dd9517a",
+    "src/studies/financialUqRunner.ts": "5eecacf57da080ebdc97aefa593fe4c75c8bd1b814eb37ebdfcb8f26ea9649e8",
+    "vite.config.ts": "1038b06916eb2fe2ea66e1544dd51eb5c7fe71e9f22a77a4543e47bc508089da",
+    "scripts/test-financial-uq-worker.ts": "d06ca962b1fb184a16fee33ee2b4193dbb09f9bd930920373132238351a507b2",
+    "scripts/test-financial-uq-e2e.ts": "75607a2695af6129d488a4da1d3dd2780f6cfeb02d6745b7a3da23b42e595eca",
+    "docs/features/UQ-004-WORKER-E2E.fa.md": "096a5996dabeac707e3230c148ccecf528a36e4dba674eb9d4ea9e6ead878852",
+    "src/studies/financialUqResultValidation.ts": "969abd53548c6956508ff0063841419ca9a42012e1990121db84143faaf5852c",
+    "src/components/FinancialEnergyQuantiles.tsx": "6f6f730ebe75a5bcf25aee327bcad84f1ac223c4b1691788410559b2804b5a66",
+    "src/components/FinancialMetricQuantiles.tsx": "01c16b213f0efabd862a6c2abc6f1f5c1f835e345fc0dc9667e8e12304de268e",
+    "scripts/test-financial-energy-quantiles-browser.ts": "0f8dd1b1db2f31f63decac8551f488b873c57614820e53d648f4e5fe1601e92c"
+  },
+  "checks": [
+    {
+      "command": "npm run verify:uq:metrics",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "command": "npx tsx scripts/test-financial-uq-worker.ts",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "command": "npx eslint src/studies/uqQuantileContract.ts src/studies/financialEnergyQuantileView.ts src/studies/financialMetricQuantiles.ts src/studies/financialUq.worker.ts src/studies/financialUqRunner.ts src/studies/financialUqResultValidation.ts src/components/FinancialEnergyQuantiles.tsx src/components/FinancialMetricQuantiles.tsx src/components/FinancialTab.tsx",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "command": "npm run test:browser",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "command": "npm run build",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "command": "npx tsx scripts/test-financial-uq-e2e.ts",
+      "passed": true,
+      "exitCode": 0,
+      "signal": null,
+      "error": null
+    }
+  ]
+}

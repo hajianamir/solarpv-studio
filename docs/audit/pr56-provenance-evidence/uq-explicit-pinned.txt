@@ -1,0 +1,8 @@
+
+> solarpv-studio@1.0.3 verify:uq:remaining
+> tsx scripts/verify-uq-remaining.ts
+
+PASS npm run verify:uq:worker
+PASS npm run test:uq:archive
+PASS npx eslint --max-warnings=0 src/components/FinancialTab.tsx src/components/FinancialUqArchivePanel.tsx src/studies/financialUqArchive.ts src/components/FinancialEnergyQuantiles.tsx src/components/FinancialMetricQuantiles.tsx
+PASS bundle budget: every JS chunk <=1000000 bytes; largest=[{"file":"index-KYv7zYoA.js","bytes":991471},{"file":"vendor-spreadsheet-mhZc_zmi.js","bytes":939776},{"file":"vendor-pdf-font-BQ9bhSnR.js","bytes":716784}]

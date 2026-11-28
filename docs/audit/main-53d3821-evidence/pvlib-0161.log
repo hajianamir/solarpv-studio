@@ -1,0 +1,1 @@
+{"python": "3.11.2 (main, Apr  8 2026, 01:58:00) [GCC 12.2.0]", "pvlib": "0.16.1", "numpy": "2.4.6", "pandas": "3.1.1", "cases": 75, "maxLossFractionDelta": 2.220446049250313e-16, "annualLossPct": 85.36130136986301, "scope": "Synthetic reference software agreement; not field validation or expression-gate closure"}

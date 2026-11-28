@@ -1,5 +1,7 @@
 /**
- * Kimber time-series algorithm, explicitly matched to pvlib-python 0.13.1.
+ * Kimber time-series algorithm with bounded pvlib-python 0.13.1 comparisons.
+ * Rolling rain uses exact IEEE754-input sums; pandas threshold-edge rounding
+ * is not reproduced. See docs/adr/ADR-036-kimber-exact-rain-window.md.
  * Reference: pvlib/soiling.py@v0.13.1, kimber; Kimber et al. (2006),
  * DOI 10.1109/WCPEC.2006.279690. Software equivalence is NOT field validation.
  * Rain/grace windows: (t-window,t]; strict rain > threshold; first sample is
@@ -11,10 +13,12 @@ export type { KimberRequest, KimberParameters } from '../../referenceModels/kimb
 export function calculateKimberSeries(input: KimberRequest) {
   const checked = checkKimberInput(input);
   const metadata = {
-    modelId: 'soiling_kimber_pvlib_0131', modelVersion: '1.0.0',
+    modelId: 'soiling_kimber_pvlib_0131', modelVersion: '2.0.0',
+    algorithmPolicy: 'exact-binary64-rain-window-v1',
+    replayPolicy: 'recompute-raw-inputs-with-current-policy; not historical-output replay',
     referenceSoftware: 'pvlib-python 0.13.1', validationStatus: 'not_field_validated',
     units: { loss: 'fraction', rainfall: 'mm/interval', energy: 'Wh' },
-    limitations: 'Site parameters required; positive grace; regular intervals; no missing-rain inference; no annual claim without a full-year energy series',
+    limitations: 'Site parameters required; positive grace; regular intervals; no missing-rain inference; no annual claim without a full-year energy series; strict threshold uses exact binary64 input sums, not decimal or guaranteed pandas rounding; restored raw inputs recompute under current policy',
   };
   if (!checked.ok) return { ...metadata, status: 'missing_or_unsupported' as const, quality: 'missing', reason: checked.reason, period: null, appliedParameters: null, parameterQuality: 'missing', timezone: input?.timezone ?? null, samples: null, energyWeightedLossFraction: null };
   const p = input.parameters;
@@ -25,25 +29,31 @@ export function calculateKimberSeries(input: KimberRequest) {
   let weightedLoss = 0;
   let totalEnergy = 0;
   const washes = new Set(input.manualWashTimestamps);
-  let left = 0, accumulatedRain = 0;
-  // Compensated rolling sum limits cancellation drift at strict rain thresholds.
-  let rainCorrection = 0;
-  const addRain = (value: number) => {
-    const adjusted = value - rainCorrection;
-    const next = accumulatedRain + adjusted;
-    rainCorrection = (next - accumulatedRain) - adjusted;
-    accumulatedRain = next;
+  let left = 0, accumulatedRain = 0n;
+  // Exact bookkeeping in units of the smallest binary64 value (2^-1074 mm).
+  // Validation guarantees finite nonnegative numbers. No epsilon or rounding:
+  // dry windows are exactly zero and even subnormal positive rain is preserved.
+  // Strict comparison is of represented IEEE754 inputs, not decimal strings;
+  // boundary classifications can differ from pandas' floating rolling sum.
+  const bits = new DataView(new ArrayBuffer(8));
+  const rainUnits = (value: number): bigint => {
+    bits.setFloat64(0, value);
+    const word = bits.getBigUint64(0);
+    const exponent = Number((word >> 52n) & 0x7ffn);
+    const fraction = word & ((1n << 52n) - 1n);
+    return exponent === 0 ? fraction : ((1n << 52n) | fraction) << BigInt(exponent - 1);
   };
+  const threshold = rainUnits(p.cleaningThresholdMm);
   for (const [index, step] of input.steps.entries()) {
     const now = checked.timeHours[index];
-    addRain(step.rainfallMm!);
+    accumulatedRain += rainUnits(step.rainfallMm!);
     while (checked.timeHours[left] <= now - p.rainAccumulationHours) {
-      addRain(-input.steps[left].rainfallMm!);
+      accumulatedRain -= rainUnits(input.steps[left].rainfallMm!);
       left++;
     }
     if (!first) rawLoss += p.lossRatePerDay * checked.stepDays;
     first = false;
-    if (accumulatedRain > p.cleaningThresholdMm) lastRainTime = now;
+    if (accumulatedRain > threshold) lastRainTime = now;
     const inGrace = lastRainTime !== null && now - lastRainTime < p.gracePeriodDays * 24;
     if (inGrace || washes.has(step.timestamp)) rawLoss = 0;
     const lossFraction = Math.min(rawLoss, p.maxLossFraction);

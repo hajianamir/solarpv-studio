@@ -27,9 +27,10 @@ def expected(req):
     complete=all(s.get('unsoiledEnergyWh') is not None for s in req['steps'])
     total=sum(s['unsoiledEnergyWh'] for s in req['steps']) if complete else 0
     weighted=sum(float(l)*s['unsoiledEnergyWh'] for l,s in zip(loss,req['steps']))/total if total>0 else None
-    return dict(modelId='soiling_kimber_pvlib_0131',modelVersion='1.0.0',referenceSoftware='pvlib-python 0.13.1',
+    return dict(modelId='soiling_kimber_pvlib_0131',modelVersion='2.0.0',algorithmPolicy='exact-binary64-rain-window-v1',
+        replayPolicy='recompute-raw-inputs-with-current-policy; not historical-output replay',referenceSoftware='pvlib-python 0.13.1',
         validationStatus='not_field_validated',units=dict(loss='fraction',rainfall='mm/interval',energy='Wh'),
-        limitations='Site parameters required; positive grace; regular intervals; no missing-rain inference; no annual claim without a full-year energy series',
+        limitations='Site parameters required; positive grace; regular intervals; no missing-rain inference; no annual claim without a full-year energy series; strict threshold uses exact binary64 input sums, not decimal or guaranteed pandas rounding; restored raw inputs recompute under current policy',
         status='computed',quality=req['weatherQuality'],parameterQuality=req['parameterQuality'],timezone=req['timezone'],
         period=dict(start=req['steps'][0]['timestamp'],end=req['steps'][-1]['timestamp']),appliedParameters=p,
         samples=[dict(timestamp=s['timestamp'],lossFraction=float(l)) for s,l in zip(req['steps'],loss)],

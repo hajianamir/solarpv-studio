@@ -1,0 +1,8 @@
+{
+  "command": "gh run view 46154156532 --job 141006990644 --log-failed",
+  "exitCode": 1,
+  "redirectedLogHost": "results-receiver.actions.githubusercontent.com",
+  "containsEOF": true,
+  "signedRedirectUrlsRetained": false,
+  "qualification": "Full log download unavailable; failure step or truncated annotations alone are not complete root-cause proof."
+}

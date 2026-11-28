@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased — PR56 policy provenance and bounded gate/CI follow-up
+
+- Version Kimber results as2.0.0 with explicit exact-binary algorithm and raw-input recomputation policies, including unavailable leaf results and annual/waterfall serialized metadata. Add visible English/Persian threshold and historical-replay disclosures; retain raw input schema1and historical artifacts. No rainfall arithmetic change.
+- Update existing fixture contract metadata only, retaining numeric targets; preserve a separate historical v1example and add the independently supplied [.1,.4,0] threshold-compatibility regression, restore/serialization and bilingual browser checks.
+- Add6independent Python Fraction direct-expression witnesses with executed exact-node sensitivity. Retire5registrations for absent expressions without deleting old fixture files. Remaining nested/allocation and inherited expression gaps still block release; no reference-harness weakening.
+- Expose UQ bundle-budget outcomes, split shared pure reference kernels without raising the existing per-chunk limit, and expose bounded Node audit failure annotations. These changes do not establish fresh remote/native Safari acceptance. See ADR-037 and the PR56 follow-up receipt.
+
+## Unreleased — main audit M-01 / M-03 bounded repairs
+
+- Fix false Kimber rain cleaning after rolling-window cancellation, including zero thresholds, using exact accumulation of finite IEEE754 rainfall inputs. Keep strict rain-threshold and grace/wash semantics; near decimal threshold equalities are explicitly binary-input policy, not guaranteed pandas rounding parity. Existing model metadata version alone does not distinguish the correction; see ADR-036 and source identity.
+- Add minimal/drought, threshold/extreme-scale, exact-rational cadence/grace/wash, annual energy/waterfall and actual Chromium annual-import regressions; register numerical checks in core tests and the browser regression in CI.
+- Repair the stale priority solar mutation target with actual polar-direction mutants and an explicitly passing periodic-equivalence control.
+- Independent expression evidence gate M-02 remains open and release-blocking. No claim of complete audit, field validation, standards conformity or native-platform acceptance.
+
 ## Unreleased — remaining partial-audit repairs (F01–04/F07–12/F15–20)
 
 - Qualify scalar POA in both report languages, correct annual-yield route comments, label coastal bands as internal/ISO unassessed, and remove unsupported PVGIS monitoring Class A metadata. Retain unvalidated screening assumptions rather than invent weather/site evidence.

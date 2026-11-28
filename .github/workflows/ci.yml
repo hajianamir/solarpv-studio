@@ -58,6 +58,8 @@ jobs:
         run: npm ci
       - name: Verify model registry contract and implementation metadata
         run: npm run verify:physics-registry
+      - name: Execute direct Kimber exact-expression reference witnesses
+        run: npx tsx scripts/test-kimber-exact-registry.ts
       - name: Require independent reference fixtures for every changed formula expression
         run: npx tsx scripts/verify-physics-reference-gate.ts
         env:
@@ -140,6 +142,8 @@ jobs:
 
       - name: Targeted priority mutation gate
         run: npx tsx scripts/test-priority-audit-mutations.ts
+      - name: Kimber zero-threshold annual import regression
+        run: npm run test:kimber:browser
       - name: Priority audit API screening contract
         run: npx tsx scripts/test-priority-audit-http.ts
       - name: Responsive workspace design acceptance
@@ -152,7 +156,7 @@ jobs:
         run: npm run test:remediation
 
       - name: Run Engineering Audit Remediation Tests (R01-R07, R08-R13, Areas 1-10)
-        run: npm run test:audit
+        run: node scripts/ci-command.mjs npm run test:audit
 
   windows-operational-validation:
     name: Windows operational validation (Node 22)

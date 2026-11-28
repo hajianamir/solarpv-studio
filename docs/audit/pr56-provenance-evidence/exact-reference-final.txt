@@ -1,0 +1,6 @@
+Sensitivity witness: src/engine/reference/kimberSeries.ts#calculateKimberSeries#09649da10da9 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/reference/kimberSeries.ts#calculateKimberSeries: src/engine/reference/kimberSeries.ts#calculateKimberSeries#09649da10da9
+Sensitivity witness: src/engine/reference/kimberSeries.ts#calculateKimberSeries#5828c193f6d9 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/reference/kimberSeries.ts#calculateKimberSeries: src/engine/reference/kimberSeries.ts#calculateKimberSeries#5828c193f6d9
+Sensitivity witness: src/engine/reference/kimberSeries.ts#calculateKimberSeries#711d35820c98 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/reference/kimberSeries.ts#calculateKimberSeries: src/engine/reference/kimberSeries.ts#calculateKimberSeries#711d35820c98

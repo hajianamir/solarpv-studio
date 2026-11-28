@@ -34,7 +34,7 @@ export function evaluateAnnualReferenceLosses(input: AnnualReferenceInput, site?
       intervalCount:energy.length,intervalHours:dt/3600000,coverage:'complete_utc_calendar_year',
       aggregation:'Soiling weighted by clean DC energy; snow weighted by post-soiling DC energy. Each replaces one waterfall loss stage. Other hourly loss interactions are not resolved.',
       validationStatus:'not_field_validated',
-      soiling:soil?{modelId:soil.modelId,modelVersion:soil.modelVersion,quality:soil.quality,parameterQuality:soil.parameterQuality,timezone:soil.timezone,manualWashTimestamps:input.soiling!.manualWashTimestamps,parameters:soil.appliedParameters,units:soil.units,limitations:soil.limitations}:null,
+      soiling:soil?{modelId:soil.modelId,modelVersion:soil.modelVersion,algorithmPolicy:soil.algorithmPolicy,replayPolicy:soil.replayPolicy,quality:soil.quality,parameterQuality:soil.parameterQuality,timezone:soil.timezone,manualWashTimestamps:input.soiling!.manualWashTimestamps,parameters:soil.appliedParameters,units:soil.units,limitations:soil.limitations}:null,
       snow:snow?{modelId:snow.modelId,modelVersion:snow.modelVersion,quality:snow.quality,parameterQuality:snow.parameterQuality,timezone:snow.timezone,parameters:snow.appliedParameters,units:snow.units,limitations:snow.limitations}:null}};
 }
 export type AnnualReferenceEvaluation = ReturnType<typeof evaluateAnnualReferenceLosses>;
