@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "formulaId": "src/engine/loadProfiles.ts#resolveLoadPhaseTopology#1eb28491c97b",
+  "productionExport": "resolveLoadPhaseTopology",
+  "independentOfImplementation": true,
+  "inputs": [
+    [
+      {
+        "id": "three",
+        "name": "synthetic topology witness",
+        "category": "other",
+        "ratedWatts": 3000,
+        "surgeMultiplier": 1,
+        "quantity": 1,
+        "dayHours": 2,
+        "nightHours": 1,
+        "isDc": false,
+        "acPhase": "three"
+      }
+    ]
+  ],
+  "expected": {
+    "hasThreePhaseAcLoad": true,
+    "legs": [
+      "L1",
+      "L2",
+      "L3"
+    ]
+  },
+  "tolerances": {
+    "absolute": 0,
+    "relative": 0
+  },
+  "referenceSource": {
+    "title": "Equipment-driven AC topology software contract",
+    "url": "https://tc39.es/ecma262/#sec-relational-operators",
+    "version": "ECMA-262 value comparisons; ADR-043 project policy",
+    "locator": "Project requirement: valid AC three-phase equipment selects three legs; absent/DC/zero entries do not. ECMAScript comparisons implement this software contract,not utility-service or design certification."
+  },
+  "independentCalculation": "Independent project-policy truth-table witness, NOT a field/standards oracle.\nNo application import/execution. A finite, positive-quantity AC three-phase\nitem requires L1/L2/L3 regardless of hours. Inputs and expected topology below\nare explicit requested software policy, not inferred from app outputs.\n The fixture quantity=1>0,power=3000>0,isDc=false,acPhase=three meets every policy predicate,so expected topology is explicitly three legs. Separate runtime tests cover absence,DC,zero,phase transitions,energy/current and persistence. Generator uses no implementation-derived numeric output."
+}

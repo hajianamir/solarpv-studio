@@ -3053,6 +3053,33 @@
       "referenceLocator": "Number.isFinite and nonnegative observed distances; undefined denotes absent input. Supplied-unverified is an application provenance label,not a physical measurement claim."
     },
     {
+      "formulaId": "src/engine/loadProfiles.ts#resolveLoadPhaseTopology#10274b628197",
+      "fixtureFile": "scripts/fixtures/physics/load-phase-10274b628197.json",
+      "productionExport": "resolveLoadPhaseTopology",
+      "referenceTitle": "Equipment-driven AC topology software contract",
+      "referenceUrl": "https://tc39.es/ecma262/#sec-relational-operators",
+      "referenceVersion": "ECMA-262 value comparisons; ADR-043 project policy",
+      "referenceLocator": "Project requirement: valid AC three-phase equipment selects three legs; absent/DC/zero entries do not. ECMAScript comparisons implement this software contract,not utility-service or design certification."
+    },
+    {
+      "formulaId": "src/engine/loadProfiles.ts#resolveLoadPhaseTopology#1eb28491c97b",
+      "fixtureFile": "scripts/fixtures/physics/load-phase-1eb28491c97b.json",
+      "productionExport": "resolveLoadPhaseTopology",
+      "referenceTitle": "Equipment-driven AC topology software contract",
+      "referenceUrl": "https://tc39.es/ecma262/#sec-relational-operators",
+      "referenceVersion": "ECMA-262 value comparisons; ADR-043 project policy",
+      "referenceLocator": "Project requirement: valid AC three-phase equipment selects three legs; absent/DC/zero entries do not. ECMAScript comparisons implement this software contract,not utility-service or design certification."
+    },
+    {
+      "formulaId": "src/engine/loadProfiles.ts#resolveLoadPhaseTopology#255a7f633892",
+      "fixtureFile": "scripts/fixtures/physics/load-phase-255a7f633892.json",
+      "productionExport": "resolveLoadPhaseTopology",
+      "referenceTitle": "Equipment-driven AC topology software contract",
+      "referenceUrl": "https://tc39.es/ecma262/#sec-relational-operators",
+      "referenceVersion": "ECMA-262 value comparisons; ADR-043 project policy",
+      "referenceLocator": "Project requirement: valid AC three-phase equipment selects three legs; absent/DC/zero entries do not. ECMAScript comparisons implement this software contract,not utility-service or design certification."
+    },
+    {
       "formulaId": "src/engine/financialEngine.ts#performFinancialAnalysis#07cbbf982780",
       "fixtureFile": "scripts/fixtures/physics/grid-import-07cbbf982780.json",
       "productionExport": "performFinancialAnalysis",

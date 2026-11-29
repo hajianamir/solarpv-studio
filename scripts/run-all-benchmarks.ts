@@ -1,3 +1,4 @@
+import './test-load-phase-topology';
 import './test-cad-audit-remediation';
 import './test-remaining-product-fixes';
 import './test-priority-structural-claims';

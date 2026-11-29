@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — equipment-driven AC phase selection
+
+- Use a single AC leg unless valid installed AC three-phase equipment exists; prevent automatic/manual L2/L3 allocation from implying three-phase service. Show single-phase current and inapplicable inter-phase balance correctly in Persian/English, retaining saved assignments for future three-phase topology. Preserve energy and selected inverter/feeder hardware constraints. See ADR-043 and `docs/audit/load-phase-selection.md` for tests and qualifications.
+
 ## Unreleased — PR59 independent review R-01/R-02 follow-up
 
 - Remove the adjacent groundwater helper’s driven-pile safety assertion for every depth; show unknown/unassessed versus supplied-unverified guidance in English/Persian. Stabilize fallback city identity so clearing a supplied depth is not undone by an internal rerender. Extend actual browser checks beyond the scenario container to missing, shallow, deep, supplied and cleared input states.
