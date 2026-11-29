@@ -1,0 +1,23 @@
+
+> solarpv-studio@1.0.3 test:uq:display
+> tsx scripts/test-financial-energy-quantiles.ts && tsx scripts/test-financial-energy-quantiles-browser.ts
+
+PASS UQ-002: legacy SSR fa/en, immutable shared view, invalid data, actual PDF text readback
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok((await helper.innerText()).includes(lang==='en'?'Unknown groundwater depth':'عمق آب زیرزمینی نامشخص'))
+
+    at <anonymous> (/home/user/solarpv-studio/scripts/test-financial-energy-quantiles-browser.ts:152:12) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.22.3

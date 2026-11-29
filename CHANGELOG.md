@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — PR59 independent review R-01/R-02 follow-up
+
+- Remove the adjacent groundwater helper’s driven-pile safety assertion for every depth; show unknown/unassessed versus supplied-unverified guidance in English/Persian. Stabilize fallback city identity so clearing a supplied depth is not undone by an internal rerender. Extend actual browser checks beyond the scenario container to missing, shallow, deep, supplied and cleared input states.
+- Give the Node20/22/24 build/audit matrix a full-history checkout and explicit checks for both required historical audit commits; retain all gate rules and steps. Reproduce depth-one failure and full-history success with the exact CI audit command in an isolated local clone. Remote all-green status and native Safari disk-access preflight remain separate obligations; no merge/release approval. See docs/audit/pr59-independent-review-followup.md.
+
 ## Unreleased — continued fresh-main findings F-01 through F-04
 
 - Consolidate financial UQ LCOE unit conversion in a directly testable boundary helper; add four independently derived scalar exact-node fixtures for conversion/null, coastline validity and input provenance. Retain all gate rules and zero-gap assertions; registry now has 346 records.

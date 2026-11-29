@@ -76,11 +76,10 @@ interface StructuralFoundationTabProps {
   lang?: 'fa' | 'en';
 }
 
-export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = ({
-  totalModulesCount = 140,
-  selectedModule,
-  arrayTiltDeg = 28,
-  city = {
+// Stable fallback identity: an internal field edit must not look like a new
+// city prop and reapply supplied overrides after the user clears a field.
+// Preserve the legacy fallback's absent design-hour fields; do not invent them.
+const DEFAULT_STRUCTURAL_CITY: Omit<ClimateCity, 'daylightHoursDesign' | 'nightHoursDesign'> = {
     id: 'tehran',
     nameFa: 'تهران',
     nameEn: 'Tehran',
@@ -112,7 +111,13 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
     dataSourceFa: 'مبحث ۶ مقررات ملی ساختمان و مرکز تحقیقات راه، مسکن و شهرسازی',
     dataSourceEn: 'INBC Part 6 & Road, Housing and Urban Dev. Research Center (BHRC)',
     dataRetrievalDate: '2024-06-15',
-  },
+  };
+
+export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = ({
+  totalModulesCount = 140,
+  selectedModule,
+  arrayTiltDeg = 28,
+  city = DEFAULT_STRUCTURAL_CITY,
   siteOverrides,
   onUpdateSiteOverrides,
   onUpdateStructuralSnapshot,
@@ -1119,10 +1124,10 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
               />
               <span className="text-slate-400 text-[10px]">m</span>
             </div>
-            <span className="text-[9px] text-slate-500 block mt-1">
-              {(groundwaterDepthM ?? Infinity) <= 2.0
-                ? (isEn ? '⚠ Shallow water table (<2m) — buoyancy risk' : '⚠ تراز آب بالا (<۲ متر) — خطر شناوری شمع')
-                : (isEn ? 'Deep water table — safe for driven piles' : 'تراز آب عمیق — ایمن برای کوبش شمع')}
+            <span data-testid="groundwater-input-guidance" className="text-[9px] text-slate-500 block mt-1">
+              {groundwaterDepthM === undefined
+                ? (isEn ? 'Unknown groundwater depth — site investigation required. Pile suitability and safety are not assessed.' : 'عمق آب زیرزمینی نامشخص است — بررسی سایت لازم است. مناسب بودن و ایمنی شمع ارزیابی نشده است.')
+                : (isEn ? 'Supplied groundwater depth is unverified. Pile suitability and safety require site-specific engineering; this input does not establish either.' : 'عمق آب زیرزمینی ارائه‌شده تأیید نشده است. مناسب بودن و ایمنی شمع نیازمند بررسی مهندسی ویژه سایت است؛ این ورودی هیچ‌یک را احراز نمی‌کند.')}
             </span>
           </div>
         </div>

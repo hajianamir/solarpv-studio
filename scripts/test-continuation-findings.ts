@@ -33,3 +33,11 @@ try{
  assert.equal(rows.length,2000);fs.mkdirSync('.cache',{recursive:true});fs.writeFileSync('.cache/continuation-soiling-observed.json',JSON.stringify(rows));
 }finally{fs.rmSync(tmp,{force:true});Reflect.deleteProperty(globalThis,key);}
 console.log('PASS continuation boundaries, import finite/nonnegative checks, drainage provenance/withheld design, 2000 actual pipeline samples captured for separate independent SciPy comparison');
+
+// Workflow structure regression: the full matrix audit must retain both bases.
+const ci=fs.readFileSync('.github/workflows/ci.yml','utf8');
+const matrixJob=ci.split('  build-and-test:')[1].split('\n  windows-')[0];
+assert.match(matrixJob,/uses: actions\/checkout@v4\s+with:[\s\S]*?fetch-depth: 0/);
+for(const base of ['53d382174fe660313d8a2bae9d1cec2e30705b64','935b01acfb119ebbd0cc9f62fbb0e8a7278cf83b'])assert.ok(matrixJob.includes(`git cat-file -e ${base}^{commit}`));
+assert.ok(matrixJob.includes('node scripts/ci-command.mjs npm run test:audit'));
+console.log('PASS static workflow contract: full-history checkout and explicit required-object preflight for matrix audit; not a remote CI pass');
