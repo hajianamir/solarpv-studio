@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "formulaId": "src/engine/corrosion/saltCorrosionEngine.ts#requireCoastlineDistance#970a7d6eb6a9",
+  "productionExport": "requireCoastlineDistance",
+  "independentOfImplementation": true,
+  "inputs": [
+    1
+  ],
+  "expected": {
+    "$undefined": true
+  },
+  "tolerances": {
+    "absolute": 0,
+    "relative": 0
+  },
+  "referenceSource": {
+    "title": "ECMAScript finite-value semantics and explicit screening-input contract",
+    "url": "https://tc39.es/ecma262/#sec-number.isfinite",
+    "version": "ECMA-262; ADR-042 application contract",
+    "locator": "Number.isFinite and nonnegative observed distances; undefined denotes absent input. Supplied-unverified is an application provenance label,not a physical measurement claim."
+  },
+  "independentCalculation": "Independent boundary contract, not a financial/geotechnical model oracle. SI prefix arithmetic: 2 USD/kWh * (1000 kWh/MWh) = 2000 USD/MWh, exactly representable. Positive finite distance 1 km passes a nonnegative finite-observation boundary and returns undefined. A supplied value 5 is explicitly unverified, not absent. These scalar expectations derive from units and declared API contracts, never application outputs. Null/overflow/invalid inputs are separately regressed. Exact owner, visit and standard mutation requirements are unchanged.",
+  "expectedEncoding": "js-undefined-v1"
+}

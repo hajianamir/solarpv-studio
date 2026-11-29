@@ -3017,6 +3017,42 @@
       "referenceLocator": "SetViewValue/GetViewValue;Float64 and BigUint64 element size8;offset0/full fixed view;Fraction.from_float right-closed rain windows and strict threshold"
     },
     {
+      "formulaId": "src/engine/core/uncertaintyPropagation.ts#requireFinancialTrialLcoeMwh#07e42755a51c",
+      "fixtureFile": "scripts/fixtures/physics/continuation-07e42755a51c.json",
+      "productionExport": "requireFinancialTrialLcoeMwh",
+      "referenceTitle": "SI prefix conversion and ECMAScript boundary contracts",
+      "referenceUrl": "https://www.bipm.org/en/publications/si-brochure",
+      "referenceVersion": "SI Brochure ninth edition; application boundary contract ADR-042",
+      "referenceLocator": "kilo=10^3, mega=10^6; 1 MWh=1000 kWh. Unknown values are not finite measurements; supplied values are not authenticated evidence."
+    },
+    {
+      "formulaId": "src/engine/core/uncertaintyPropagation.ts#requireFinancialTrialLcoeMwh#86b8dde541f6",
+      "fixtureFile": "scripts/fixtures/physics/continuation-86b8dde541f6.json",
+      "productionExport": "requireFinancialTrialLcoeMwh",
+      "referenceTitle": "SI prefix conversion and ECMAScript boundary contracts",
+      "referenceUrl": "https://www.bipm.org/en/publications/si-brochure",
+      "referenceVersion": "SI Brochure ninth edition; application boundary contract ADR-042",
+      "referenceLocator": "kilo=10^3, mega=10^6; 1 MWh=1000 kWh. Unknown values are not finite measurements; supplied values are not authenticated evidence."
+    },
+    {
+      "formulaId": "src/engine/corrosion/saltCorrosionEngine.ts#requireCoastlineDistance#970a7d6eb6a9",
+      "fixtureFile": "scripts/fixtures/physics/continuation-970a7d6eb6a9.json",
+      "productionExport": "requireCoastlineDistance",
+      "referenceTitle": "ECMAScript finite-value semantics and explicit screening-input contract",
+      "referenceUrl": "https://tc39.es/ecma262/#sec-number.isfinite",
+      "referenceVersion": "ECMA-262; ADR-042 application contract",
+      "referenceLocator": "Number.isFinite and nonnegative observed distances; undefined denotes absent input. Supplied-unverified is an application provenance label,not a physical measurement claim."
+    },
+    {
+      "formulaId": "src/engine/corrosion/saltCorrosionEngine.ts#screeningInputProvenance#173d70eea366",
+      "fixtureFile": "scripts/fixtures/physics/continuation-173d70eea366.json",
+      "productionExport": "screeningInputProvenance",
+      "referenceTitle": "ECMAScript finite-value semantics and explicit screening-input contract",
+      "referenceUrl": "https://tc39.es/ecma262/#sec-number.isfinite",
+      "referenceVersion": "ECMA-262; ADR-042 application contract",
+      "referenceLocator": "Number.isFinite and nonnegative observed distances; undefined denotes absent input. Supplied-unverified is an application provenance label,not a physical measurement claim."
+    },
+    {
       "formulaId": "src/engine/financialEngine.ts#performFinancialAnalysis#07cbbf982780",
       "fixtureFile": "scripts/fixtures/physics/grid-import-07cbbf982780.json",
       "productionExport": "performFinancialAnalysis",

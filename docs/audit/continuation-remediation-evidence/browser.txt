@@ -1,0 +1,6 @@
+
+> solarpv-studio@1.0.3 test:uq:display
+> tsx scripts/test-financial-energy-quantiles.ts && tsx scripts/test-financial-energy-quantiles-browser.ts
+
+PASS UQ-002: legacy SSR fa/en, immutable shared view, invalid data, actual PDF text readback
+PASS Chromium: UQ quantiles/PDF regression, canonical tiny-energy disabled, unrounded positive worker failure/no distribution fa/en, structural protective design withheld in automatic/all manual bands fa/en

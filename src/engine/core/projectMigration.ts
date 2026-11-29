@@ -114,7 +114,7 @@ export const ClimateCitySchema = z.object({
   dataRetrievalDate: z.string().optional(),
   confidence: z.enum(['measured', 'reanalysis', 'analytical_estimate', 'hub_calibrated']).optional(),
   fieldProvenance: z.record(z.string(), z.unknown()).optional(),
-  distanceToCoastKm: z.number().nonnegative().optional(),
+  distanceToCoastKm: z.number().finite().nonnegative().optional(),
   drainageCondition: z.enum(['well_drained', 'moderate', 'poor_flood_prone']).optional(),
   groundwaterDepthM: z.number().nonnegative().optional(),
 });
@@ -157,7 +157,7 @@ export const SiteGeotechnicalOverridesSchema = z.object({
   soilDensityKnM3: z.number().optional(),
   frostDepthCm: z.number().optional(),
   seismicZoneCoefficientA: z.number().optional(),
-  distanceToCoastKm: z.number().nonnegative().optional(),
+  distanceToCoastKm: z.number().finite().nonnegative().optional(),
   drainageCondition: z.enum(['well_drained', 'moderate', 'poor_flood_prone']).optional(),
   groundwaterDepthM: z.number().nonnegative().optional(),
   foundationType: z.string().optional(),

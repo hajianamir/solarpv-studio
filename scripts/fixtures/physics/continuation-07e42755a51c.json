@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "formulaId": "src/engine/core/uncertaintyPropagation.ts#requireFinancialTrialLcoeMwh#07e42755a51c",
+  "productionExport": "requireFinancialTrialLcoeMwh",
+  "independentOfImplementation": true,
+  "inputs": [
+    2
+  ],
+  "expected": 2000,
+  "tolerances": {
+    "absolute": 0,
+    "relative": 0
+  },
+  "referenceSource": {
+    "title": "SI prefix conversion and ECMAScript boundary contracts",
+    "url": "https://www.bipm.org/en/publications/si-brochure",
+    "version": "SI Brochure ninth edition; application boundary contract ADR-042",
+    "locator": "kilo=10^3, mega=10^6; 1 MWh=1000 kWh. Unknown values are not finite measurements; supplied values are not authenticated evidence."
+  },
+  "independentCalculation": "Independent boundary contract, not a financial/geotechnical model oracle. SI prefix arithmetic: 2 USD/kWh * (1000 kWh/MWh) = 2000 USD/MWh, exactly representable. Positive finite distance 1 km passes a nonnegative finite-observation boundary and returns undefined. A supplied value 5 is explicitly unverified, not absent. These scalar expectations derive from units and declared API contracts, never application outputs. Null/overflow/invalid inputs are separately regressed. Exact owner, visit and standard mutation requirements are unchanged."
+}

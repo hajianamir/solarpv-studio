@@ -352,6 +352,16 @@ export interface FinancialUqRunInput {
   groundCoverRatio?: number;
 }
 
+/** Unit-boundary contract, independently testable without stochastic finance.
+ * Null denotes an unresolved denominator; overflow is not a finite cost.
+ */
+export function requireFinancialTrialLcoeMwh(lcoeUsdPerKwh: number | null): number {
+  if (lcoeUsdPerKwh === null) throw new Error('UQ_LCOE_UNDEFINED');
+  const lcoeUsdPerMwh = lcoeUsdPerKwh * 1000.0;
+  if (!Number.isFinite(lcoeUsdPerMwh)) throw new Error('UQ_LCOE_UNDEFINED');
+  return lcoeUsdPerMwh;
+}
+
 /**
  * Executable Latin Hypercube Sampling (LHS) & Copula-driven Monte Carlo Pipeline
  * Passes each stratified sample through the canonical yield & financial analysis engine.
@@ -431,7 +441,10 @@ export function runFinancialUncertaintyPropagation(input: FinancialUqRunInput): 
     const ghiFactor = Math.max(0.80, Math.min(1.25, 1.0 + zGhi * 0.045));
     ghiDeviations.push(ghiFactor - 1.0);
 
-    // Soiling: Lognormal (mean=4.0%, stdDev=1.0%), strictly clamped [1.0%, 15.0%]
+    // Soiling percentage points: 4*exp(0.20*z), median 4 (not mean 4/SD 1).
+    // Unbounded mean ~4.08080536, SD ~0.82439111 percentage points;
+    // copula probability clamp and [1,15] loss clamp modify tail moments.
+    // Existing distribution is authoritative, not an empirical calibration.
     const zSoiling = inverseStandardNormalCdf(copulaSamples[i].u2);
     const soilingPct = Math.max(1.0, Math.min(15.0, 4.0 * Math.exp(zSoiling * 0.20)));
     soilingDeviations.push(soilingPct - 4.0);
@@ -462,6 +475,8 @@ export function runFinancialUncertaintyPropagation(input: FinancialUqRunInput): 
     discountDeviations.push(discountRatePct - basePricing.discountRatePct);
 
     // 3. Compute sampled annual generation incorporating GHI, soiling derate, and ground albedo:
+    // Assumes base yield already includes 4.5% soiling; no project-match
+    // verification is implied. At 4% the relative factor is 0.96/0.955.
     const soilingDerateRatio = (1.0 - soilingPct / 100.0) / (1.0 - 0.045);
     const isBifacial = input.isBifacial ?? false;
     const bifaciality = input.bifacialityFactor ?? 0.80;
@@ -504,15 +519,10 @@ export function runFinancialUncertaintyPropagation(input: FinancialUqRunInput): 
       systemMode
     );
 
-    // A rounded-to-zero discounted-energy denominator is undefined, not free
-    // energy. Reject the entire run: silently dropping trials would bias its
-    // distribution, and the current result schema requires all trials defined.
-    if (!trialFin.isLcoeDefined || trialFin.lcoeUsdPerKwh === null
-      || !Number.isFinite(trialFin.lcoeUsdPerKwh * 1000.0)) {
-      throw new Error('UQ_LCOE_UNDEFINED');
-    }
+    if (!trialFin.isLcoeDefined) throw new Error('UQ_LCOE_UNDEFINED');
+    const trialLcoeMwh = requireFinancialTrialLcoeMwh(trialFin.lcoeUsdPerKwh);
     genMwhSamples.push(trialYieldKwh / 1000.0);
-    lcoeMwhSamples.push(trialFin.lcoeUsdPerKwh * 1000.0);
+    lcoeMwhSamples.push(trialLcoeMwh);
     npvUsdSamples.push(trialFin.npvUsd);
 
     if (trialFin.isIrrDefined) irrDefinedCount++;

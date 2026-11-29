@@ -52,7 +52,7 @@
     "verify:uq:display": "tsx scripts/verify-uq-quantile-display.ts",
     "test:uq:metrics": "tsx scripts/test-financial-metric-quantiles.ts",
     "verify:uq:metrics": "tsx scripts/verify-uq-metric-quantiles.ts",
-    "test:audit-findings": "tsx scripts/test-audit-finding-remediation.ts && npm run test:uq:worker",
+    "test:audit-findings": "tsx scripts/test-continuation-findings.ts && tsx scripts/test-audit-finding-remediation.ts && npm run test:uq:worker",
     "test:uq:worker": "tsx scripts/test-financial-uq-worker.ts",
     "test:uq:e2e": "tsx scripts/test-financial-uq-e2e.ts",
     "verify:uq:worker": "tsx scripts/verify-financial-uq-worker.ts",

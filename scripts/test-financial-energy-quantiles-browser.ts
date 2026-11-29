@@ -107,6 +107,18 @@ try {
     await page.goto(`${base}/?structural=1&lang=${lang}`);
     const withheld=page.getByTestId('corrosion-design-withheld'); await withheld.waitFor();
     assert.ok((await withheld.innerText()).includes(lang==='en'?'Not assessed':'ارزیابی نشده'));
+    const drainage=page.getByTestId('drainage-screen');
+    await drainage.waitFor();
+    assert.ok((await page.getByTestId('drainage-provenance').innerText()).includes('default_assumption'));
+    assert.ok(!(await drainage.innerText()).includes('no heavy civil ditching required'));
+    await page.locator('#struct-groundwater-depth').fill('1');
+    assert.ok(!(await drainage.innerText()).includes('15-20%'));
+    await page.waitForFunction(()=>document.querySelector('[data-testid="drainage-provenance"]')?.textContent?.includes('supplied_unverified'));
+    await page.locator('#struct-distance-coastline').fill('-1');
+    await page.getByTestId('coastline-input-error').waitFor();
+    assert.equal(await page.getByTestId('drainage-screen').count(),0);
+    await page.locator('#struct-distance-coastline').fill('0.5');
+    await withheld.waitFor();
     for (const band of ['C1','C2','C3','C4','C5','auto']) {
       await page.locator('#struct-corrosion-category').selectOption(band);
       await withheld.waitFor();

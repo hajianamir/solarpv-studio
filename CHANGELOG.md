@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — continued fresh-main findings F-01 through F-04
+
+- Consolidate financial UQ LCOE unit conversion in a directly testable boundary helper; add four independently derived scalar exact-node fixtures for conversion/null, coastline validity and input provenance. Retain all gate rules and zero-gap assertions; registry now has 346 records.
+- Mark drainage/groundwater outputs as unassessed scenarios with per-input default/supplied-unverified provenance, preserve unknown UI inputs, and remove unsupported civil-work, pile-depth and safety-factor prescriptions.
+- Reject nonfinite/negative coastline distances at directly invoked engine boundaries and persisted schemas; UI invalid drafts no longer silently clamp to a low band.
+- Preserve the existing soiling marginal and 4.5% normalization arithmetic while correcting the documented median/moments/percentage-point units and baseline assumption. Add independent SciPy quadrature and actual-pipeline downstream comparisons. No site/standards/field or independent release acceptance implied. See ADR-042 and docs/audit/continuation-remediation.md.
+
 ## Unreleased — fresh-main findings F-01 through F-03
 
 - Reject financial UQ runs with any undefined/nonfinite trial LCOE instead of substituting zero; preserve an allowlisted worker/runner error and bilingual UI disclosure with no partial distribution. Canonical financial rounding and valid distributions are unchanged.
