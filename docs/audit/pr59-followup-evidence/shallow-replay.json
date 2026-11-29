@@ -1,0 +1,25 @@
+{
+  "before": {
+    "command": [
+      "node",
+      "scripts/ci-command.mjs",
+      "npm",
+      "run",
+      "test:audit"
+    ],
+    "seconds": 24.0,
+    "exitCode": 1
+  },
+  "after": {
+    "command": [
+      "node",
+      "scripts/ci-command.mjs",
+      "npm",
+      "run",
+      "test:audit"
+    ],
+    "seconds": 39.93,
+    "exitCode": 0
+  },
+  "qualification": "Local isolated depth-one clone then full-history fetch,actual CI command with patched files and shared dependency installation;not a remote Actions pass"
+}

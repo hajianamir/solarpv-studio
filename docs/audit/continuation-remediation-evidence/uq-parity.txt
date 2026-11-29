@@ -1,0 +1,1 @@
+PASS 27 pre/post full-output/error comparisons,excluding dynamic trace ID only. Implementation equivalence,not independent physics.

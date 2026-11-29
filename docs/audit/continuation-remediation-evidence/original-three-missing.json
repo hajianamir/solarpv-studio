@@ -1,0 +1,33 @@
+{
+  "target": "1dd5568bcba287d9d7ecb1a0c5cddfa73d56aaad",
+  "base": "908ad8f9dcabdfe3c42dc3b72479afa3c9ced5d1",
+  "missing": [
+    {
+      "formulaId": "src/engine/core/uncertaintyPropagation.ts#runFinancialUncertaintyPropagation#2271b45514fa",
+      "sourceFile": "src/engine/core/uncertaintyPropagation.ts",
+      "functionName": "runFinancialUncertaintyPropagation",
+      "ownerPath": "runFinancialUncertaintyPropagation",
+      "expression": "trialFin.lcoeUsdPerKwh*1000.0",
+      "nodeStart": 19645,
+      "nodeEnd": 19676
+    },
+    {
+      "formulaId": "src/engine/core/uncertaintyPropagation.ts#runFinancialUncertaintyPropagation#9fbd65839cd7",
+      "sourceFile": "src/engine/core/uncertaintyPropagation.ts",
+      "functionName": "runFinancialUncertaintyPropagation",
+      "ownerPath": "runFinancialUncertaintyPropagation",
+      "expression": "trialFin.lcoeUsdPerKwh*1000.0",
+      "nodeStart": 19487,
+      "nodeEnd": 19518
+    },
+    {
+      "formulaId": "src/engine/core/uncertaintyPropagation.ts#runFinancialUncertaintyPropagation#c4b60c2d5ad3",
+      "sourceFile": "src/engine/core/uncertaintyPropagation.ts",
+      "functionName": "runFinancialUncertaintyPropagation",
+      "ownerPath": "runFinancialUncertaintyPropagation",
+      "expression": "trialFin.lcoeUsdPerKwh===null",
+      "nodeStart": 19429,
+      "nodeEnd": 19460
+    }
+  ]
+}

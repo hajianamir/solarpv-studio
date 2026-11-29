@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "scipy": "1.17.1",
+  "samples": 2000,
+  "clampedTheoreticalMeanPct": 4.080801873818263,
+  "clampedTheoreticalSdPercentagePoints": 0.8243599616913515,
+  "observedSeed42MeanPct": 4.06123184007075,
+  "observedSeed42SdPercentagePoints": 0.818520299701443,
+  "maxSampleLossDeltaPercentagePoints": 4.127827857303146e-09,
+  "maxSampleRatioDelta": 4.3223202794706594e-11,
+  "maxSampleYieldDeltaKwh": 7.950870895001572e-08,
+  "referenceFactorAt4Pct": 1.0052356020942408,
+  "qualification": "Input-conditioned independent mathematical comparison and quadrature,not empirical calibration or proof of project base-yield match. GHI is held at each actual sample to isolate soiling downstream sensitivity."
+}

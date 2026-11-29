@@ -45,6 +45,7 @@ import {
 } from '../engine/structureRecommendationEngine';
 import {
   assessSaltCorrosion,
+  requireCoastlineDistance,
   type SaltCorrosionOutput,
   type Iso9223Category,
   CATEGORY_META,
@@ -75,11 +76,10 @@ interface StructuralFoundationTabProps {
   lang?: 'fa' | 'en';
 }
 
-export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = ({
-  totalModulesCount = 140,
-  selectedModule,
-  arrayTiltDeg = 28,
-  city = {
+// Stable fallback identity: an internal field edit must not look like a new
+// city prop and reapply supplied overrides after the user clears a field.
+// Preserve the legacy fallback's absent design-hour fields; do not invent them.
+const DEFAULT_STRUCTURAL_CITY: Omit<ClimateCity, 'daylightHoursDesign' | 'nightHoursDesign'> = {
     id: 'tehran',
     nameFa: 'تهران',
     nameEn: 'Tehran',
@@ -111,7 +111,13 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
     dataSourceFa: 'مبحث ۶ مقررات ملی ساختمان و مرکز تحقیقات راه، مسکن و شهرسازی',
     dataSourceEn: 'INBC Part 6 & Road, Housing and Urban Dev. Research Center (BHRC)',
     dataRetrievalDate: '2024-06-15',
-  },
+  };
+
+export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = ({
+  totalModulesCount = 140,
+  selectedModule,
+  arrayTiltDeg = 28,
+  city = DEFAULT_STRUCTURAL_CITY,
   siteOverrides,
   onUpdateSiteOverrides,
   onUpdateStructuralSnapshot,
@@ -148,6 +154,8 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
     )
   );
   const [showReportModal, setShowReportModal] = useState<boolean>(false);
+  const [distanceInputDraft, setDistanceInputDraft] = useState<string | undefined>(undefined);
+  const [coastlineInputInvalid, setCoastlineInputInvalid] = useState(false);
   const [corrosion, setCorrosion] = useState<SaltCorrosionOutput | null>(null);
 
   // User structural adjustment overrides (when FoS needs remediation or customization)
@@ -169,6 +177,8 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
   const [groundSnowLoadKgM2, setGroundSnowLoadKgM2] = useState<number>(
     siteOverrides?.groundSnowLoadKgM2 ?? city.groundSnowLoadKgM2 ?? 50
   );
+  const [rainfallIsAssumed, setRainfallIsAssumed] = useState((siteOverrides?.annualRainfallMm ?? city.annualRainfallMm) === undefined);
+  const [soilIsAssumed, setSoilIsAssumed] = useState((siteOverrides?.soilType ?? city.soilType) === undefined);
   const [annualRainfallMm, setAnnualRainfallMm] = useState<number>(
     siteOverrides?.annualRainfallMm ?? city.annualRainfallMm ?? 200
   );
@@ -196,11 +206,11 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
   const [distanceToSeaKm, setDistanceToSeaKm] = useState<number | undefined>(
     siteOverrides?.distanceToCoastKm ?? city.distanceToCoastKm
   );
-  const [drainageCondition, setDrainageCondition] = useState<SiteDrainageCondition>(
-    siteOverrides?.drainageCondition ?? city.drainageCondition ?? 'well_drained'
+  const [drainageCondition, setDrainageCondition] = useState<SiteDrainageCondition | undefined>(
+    siteOverrides?.drainageCondition ?? city.drainageCondition
   );
-  const [groundwaterDepthM, setGroundwaterDepthM] = useState<number>(
-    siteOverrides?.groundwaterDepthM ?? city.groundwaterDepthM ?? 5.0
+  const [groundwaterDepthM, setGroundwaterDepthM] = useState<number | undefined>(
+    siteOverrides?.groundwaterDepthM ?? city.groundwaterDepthM
   );
   const [manualCorrosionCategory, setManualCorrosionCategory] = useState<Iso9223Category | 'auto'>('auto');
 
@@ -224,6 +234,9 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
       Math.abs(lastLocationRef.current.lng - city.longitude) > 0.0001;
 
     if (isNewLocation) {
+      setDistanceInputDraft(undefined); setCoastlineInputInvalid(false);
+      setRainfallIsAssumed((siteOverrides?.annualRainfallMm ?? city.annualRainfallMm) === undefined);
+      setSoilIsAssumed((siteOverrides?.soilType ?? city.soilType) === undefined);
       lastLocationRef.current = { id: city.id, lat: city.latitude, lng: city.longitude };
       // A new physical site resets only values that were not explicitly imported or
       // retained by the parent. Never clear a freshly committed site's overrides here.
@@ -238,8 +251,8 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
       setFrostDepthCm(siteOverrides?.frostDepthCm ?? city.frostDepthCm ?? 30);
       setSeismicZoneA(siteOverrides?.seismicZoneCoefficientA ?? city.seismicZoneCoefficientA ?? 0.30);
       setDistanceToSeaKm(siteOverrides?.distanceToCoastKm ?? city.distanceToCoastKm);
-      setDrainageCondition(siteOverrides?.drainageCondition ?? city.drainageCondition ?? 'well_drained');
-      setGroundwaterDepthM(siteOverrides?.groundwaterDepthM ?? city.groundwaterDepthM ?? 5.0);
+      setDrainageCondition(siteOverrides?.drainageCondition ?? city.drainageCondition);
+      setGroundwaterDepthM(siteOverrides?.groundwaterDepthM ?? city.groundwaterDepthM);
       setFoundationType(resolveFoundationType(
         siteOverrides?.foundationType,
         siteOverrides?.installationEnvironment,
@@ -255,8 +268,8 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
     } else if (siteOverrides && Object.keys(siteOverrides).length > 0) {
       if (siteOverrides.basicWindSpeedKmh !== undefined) setBasicWindSpeedKmh(siteOverrides.basicWindSpeedKmh);
       if (siteOverrides.groundSnowLoadKgM2 !== undefined) setGroundSnowLoadKgM2(siteOverrides.groundSnowLoadKgM2);
-      if (siteOverrides.annualRainfallMm !== undefined) setAnnualRainfallMm(siteOverrides.annualRainfallMm);
-      if (siteOverrides.soilType !== undefined) setSoilType(siteOverrides.soilType as SoilType);
+      if (siteOverrides.annualRainfallMm !== undefined) { setRainfallIsAssumed(false); setAnnualRainfallMm(siteOverrides.annualRainfallMm); }
+      if (siteOverrides.soilType !== undefined) { setSoilIsAssumed(false); setSoilType(siteOverrides.soilType as SoilType); }
       if (siteOverrides.soilBearingCapacityKpa !== undefined) setSoilBearingCapacityKpa(siteOverrides.soilBearingCapacityKpa);
       if (siteOverrides.soilInternalFrictionAngleDeg !== undefined) setSoilFrictionAngleDeg(siteOverrides.soilInternalFrictionAngleDeg);
       if (siteOverrides.soilCohesionKpa !== undefined) setSoilCohesionKpa(siteOverrides.soilCohesionKpa);
@@ -290,8 +303,8 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
       resolveDistance: true,
       drainageCondition,
       groundwaterDepthM,
-      soilClassification: soilType,
-      annualRainfallMm,
+      soilClassification: soilIsAssumed ? undefined : soilType,
+      annualRainfallMm: rainfallIsAssumed ? undefined : annualRainfallMm,
     })
       .then((res) => {
         if (mounted) {
@@ -318,7 +331,7 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
         }
       })
       .catch(() => {
-        if (mounted) setCorrosion(null);
+        if (mounted) { setCorrosion(null); setCoastlineInputInvalid(true); }
       });
 
     return () => {
@@ -331,6 +344,8 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
     distanceToSeaKm,
     siteOverrides?.distanceToCoastKm,
     manualCorrosionCategory,
+    rainfallIsAssumed,
+    soilIsAssumed,
     drainageCondition,
     groundwaterDepthM,
     soilType,
@@ -384,6 +399,8 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
   };
 
   const handleResetToDefaults = () => {
+    setDistanceInputDraft(undefined); setCoastlineInputInvalid(false);
+    setRainfallIsAssumed(city.annualRainfallMm === undefined); setSoilIsAssumed(city.soilType === undefined);
     setBasicWindSpeedKmh(city.basicWindSpeedKmh ?? 120);
     setGroundSnowLoadKgM2(city.groundSnowLoadKgM2 ?? 50);
     setAnnualRainfallMm(city.annualRainfallMm ?? 200);
@@ -395,8 +412,8 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
     setFrostDepthCm(city.frostDepthCm ?? 30);
     setSeismicZoneA(city.seismicZoneCoefficientA ?? 0.30);
     setDistanceToSeaKm(city.distanceToCoastKm);
-    setDrainageCondition(city.drainageCondition ?? 'well_drained');
-    setGroundwaterDepthM(city.groundwaterDepthM ?? 5.0);
+    setDrainageCondition(city.drainageCondition);
+    setGroundwaterDepthM(city.groundwaterDepthM);
     setManualCorrosionCategory('auto');
     setCustomEmbedmentDepthM(null);
     setCustomPostsPerTable(null);
@@ -860,6 +877,7 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
                 value={annualRainfallMm}
                 onChange={(e) => {
                   const val = parseFloat(e.target.value) || 100;
+                  setRainfallIsAssumed(false);
                   setAnnualRainfallMm(val);
                   handleUpdateParam({ annualRainfallMm: val });
                 }}
@@ -903,6 +921,7 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
               value={soilType}
               onChange={(e) => {
                 const val = e.target.value as SoilType;
+                setSoilIsAssumed(false);
                 setSoilType(val);
                 handleUpdateParam({ soilType: val });
               }}
@@ -965,9 +984,13 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
                 step="0.5"
                 min="0"
                 max="2500"
-                value={distanceToSeaKm !== undefined ? distanceToSeaKm : (corrosion?.distanceToSeaKm ?? 50)}
+                value={distanceInputDraft ?? (distanceToSeaKm !== undefined ? distanceToSeaKm : (corrosion?.distanceToSeaKm ?? 50))}
                 onChange={(e) => {
-                  const val = Math.max(0, parseFloat(e.target.value) || 0);
+                  setDistanceInputDraft(e.currentTarget.value);
+                  const val = e.currentTarget.valueAsNumber;
+                  try { requireCoastlineDistance(val); } catch { setCoastlineInputInvalid(true); return; }
+                  setDistanceInputDraft(undefined);
+                  setCoastlineInputInvalid(false);
                   setDistanceToSeaKm(val);
                   handleUpdateParam({ distanceToCoastKm: val });
                 }}
@@ -979,6 +1002,8 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
               <button
                 type="button"
                 onClick={() => {
+                  setDistanceInputDraft(undefined);
+                  setCoastlineInputInvalid(false);
                   setDistanceToSeaKm(0.0);
                   handleUpdateParam({ distanceToCoastKm: 0.0 });
                 }}
@@ -989,6 +1014,8 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
               <button
                 type="button"
                 onClick={() => {
+                  setDistanceInputDraft(undefined);
+                  setCoastlineInputInvalid(false);
                   setDistanceToSeaKm(2.5);
                   handleUpdateParam({ distanceToCoastKm: 2.5 });
                 }}
@@ -999,6 +1026,8 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
               <button
                 type="button"
                 onClick={() => {
+                  setDistanceInputDraft(undefined);
+                  setCoastlineInputInvalid(false);
                   setDistanceToSeaKm(25.0);
                   handleUpdateParam({ distanceToCoastKm: 25.0 });
                 }}
@@ -1009,6 +1038,8 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
               <button
                 type="button"
                 onClick={() => {
+                  setDistanceInputDraft(undefined);
+                  setCoastlineInputInvalid(false);
                   setDistanceToSeaKm(100.0);
                   handleUpdateParam({ distanceToCoastKm: 100.0 });
                 }}
@@ -1051,14 +1082,15 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
             </label>
             <select
               id="struct-drainage-condition"
-              value={drainageCondition}
+              value={drainageCondition ?? ''}
               onChange={(e) => {
-                const val = e.target.value as SiteDrainageCondition;
+                const val = (e.target.value || undefined) as SiteDrainageCondition | undefined;
                 setDrainageCondition(val);
                 handleUpdateParam({ drainageCondition: val });
               }}
               className="w-full bg-industrial-surface border border-industrial-border rounded px-2 py-1 text-xs text-theme-strong"
             >
+              <option value="">{isEn ? 'Unknown — assumed scenario only' : 'نامشخص — صرفاً سناریوی فرضی'}</option>
               <option value="well_drained">{isEn ? 'Well-Drained (Natural Runoff)' : 'زهکشی عالی و رواناب طبیعی (بدون مانداب)'}</option>
               <option value="moderate">{isEn ? 'Moderate (Typical Flat Runoff)' : 'زهکشی متوسط (رواناب فصلی ملایم)'}</option>
               <option value="poor_flood_prone">{isEn ? 'Poor / Flood Prone (Ditching needed)' : 'زهکشی ضعیف / مستعد آب‌گرفتگی'}</option>
@@ -1081,9 +1113,10 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
                 step="0.5"
                 min="0.3"
                 max="30"
-                value={groundwaterDepthM}
+                value={groundwaterDepthM ?? ''}
+                placeholder={isEn ? 'Unknown' : 'نامشخص'}
                 onChange={(e) => {
-                  const val = Math.max(0.3, parseFloat(e.target.value) || 1.0);
+                  const val = e.target.value ? Math.max(0.3, Number(e.target.value)) : undefined;
                   setGroundwaterDepthM(val);
                   handleUpdateParam({ groundwaterDepthM: val });
                 }}
@@ -1091,16 +1124,17 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
               />
               <span className="text-slate-400 text-[10px]">m</span>
             </div>
-            <span className="text-[9px] text-slate-500 block mt-1">
-              {groundwaterDepthM <= 2.0
-                ? (isEn ? '⚠ Shallow water table (<2m) — buoyancy risk' : '⚠ تراز آب بالا (<۲ متر) — خطر شناوری شمع')
-                : (isEn ? 'Deep water table — safe for driven piles' : 'تراز آب عمیق — ایمن برای کوبش شمع')}
+            <span data-testid="groundwater-input-guidance" className="text-[9px] text-slate-500 block mt-1">
+              {groundwaterDepthM === undefined
+                ? (isEn ? 'Unknown groundwater depth — site investigation required. Pile suitability and safety are not assessed.' : 'عمق آب زیرزمینی نامشخص است — بررسی سایت لازم است. مناسب بودن و ایمنی شمع ارزیابی نشده است.')
+                : (isEn ? 'Supplied groundwater depth is unverified. Pile suitability and safety require site-specific engineering; this input does not establish either.' : 'عمق آب زیرزمینی ارائه‌شده تأیید نشده است. مناسب بودن و ایمنی شمع نیازمند بررسی مهندسی ویژه سایت است؛ این ورودی هیچ‌یک را احراز نمی‌کند.')}
             </span>
           </div>
         </div>
 
         {/* Telemetry & Engineering Impact Grid */}
-        {corrosion ? (
+        {coastlineInputInvalid && <p role="alert" data-testid="coastline-input-error">{isEn ? 'Invalid coastline distance: enter a finite, nonnegative number. No distance band is displayed.' : 'فاصله ساحلی نامعتبر است: عدد متناهی و نامنفی وارد کنید. باند فاصله نمایش داده نمی‌شود.'}</p>}
+        {corrosion && !coastlineInputInvalid ? (
           <>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
               <div className="p-2.5 bg-industrial-surface/80 rounded-lg border border-industrial-border">
@@ -1158,12 +1192,13 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
                 <div className="flex items-center gap-2 pb-1 border-b border-industrial-border/60">
                   <Droplets className="w-4 h-4 text-cyan-400" />
                   <strong className="text-slate-200 text-xs">
-                    {isEn ? 'Site Drainage & Groundwater Hydrology:' : 'هیدرولوژی زهکشی و ارزیابی آب زیرزمینی:'}
+                    {isEn ? 'Unassessed Drainage & Groundwater Scenario:' : 'سناریوی ارزیابی‌نشده زهکشی و آب زیرزمینی:'}
                   </strong>
                 </div>
-                <div className="text-[11px] space-y-1 pt-1">
+                <div data-testid="drainage-screen" className="text-[11px] space-y-1 pt-1">
+                  <p data-testid="drainage-provenance">{isEn ? 'Input provenance (supplied is unverified; defaults are not site observations): ' : 'منشأ ورودی (ورودی تأییدنشده است؛ پیش‌فرض مشاهده سایت نیست): '}{JSON.stringify(corrosion.drainageAssessment.inputProvenance)}</p>
                   <div className="flex justify-between items-center">
-                    <span className="text-slate-400">{isEn ? 'Drainage Classification:' : 'رده زهکشی ساختگاه:'}</span>
+                    <span className="text-slate-400">{isEn ? 'Scenario (not site classification):' : 'سناریو (نه رده‌بندی سایت):'}</span>
                     <span className="text-slate-200 font-medium">{isEn ? corrosion.drainageAssessment.drainageConditionLabelEn : corrosion.drainageAssessment.drainageConditionLabelFa}</span>
                   </div>
                   <div className="flex justify-between items-center">

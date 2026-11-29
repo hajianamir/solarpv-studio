@@ -82,6 +82,14 @@ jobs:
         node-version: ['20', '22', '24']
     steps:
       - uses: actions/checkout@v4
+        with:
+          # test:audit executes exact-node witnesses against historical bases.
+          # A depth-one checkout cannot establish those required comparisons.
+          fetch-depth: 0
+      - name: Verify required historical audit objects are present
+        run: |
+          git cat-file -e 53d382174fe660313d8a2bae9d1cec2e30705b64^{commit}
+          git cat-file -e 935b01acfb119ebbd0cc9f62fbb0e8a7278cf83b^{commit}
 
       - uses: actions/setup-node@v4
         with:

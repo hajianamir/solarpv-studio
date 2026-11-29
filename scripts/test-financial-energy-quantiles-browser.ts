@@ -8,7 +8,7 @@ const params=new URLSearchParams(location.search); const energy={p10:params.has(
 const root=createRoot(document.getElementById('root'));
 function Full(){const [pricing,setPricing]=React.useState(DEFAULT_FINANCIAL_PRICING);return React.createElement(FinancialTab,{financial:{...performFinancialAnalysis(1000,0,1000,params.has('tiny')?1e-9:1800000,pricing),...(params.has('unrounded')?{annualEnergyYieldKwh:1e-9}:{})},pricing,onPricingChange:setPricing,lang:params.get('lang')||'en'});}
 function renderFixture(traceId='SYNTHETIC-browser'){
-const metric=params.get('metric');root.render(params.has('structural')?React.createElement(StructuralFoundationTab,{siteOverrides:{distanceToCoastKm:.5},lang:params.get('lang')||'en'}):params.has('full')?React.createElement(Full):metric?React.createElement(FinancialMetricQuantiles,{metric,value:metric==='lcoe'?{...energy,p10:130,p90:70,unit:'$/MWh'}:{...energy,unit:'USD'},traceId,lang:'en',children:'LEGACY'}):React.createElement(FinancialEnergyQuantiles,{energy:{...energy},traceId,lang:params.get('lang')||'en'}));}
+const metric=params.get('metric');root.render(params.has('structural')?React.createElement(StructuralFoundationTab,{siteOverrides:{distanceToCoastKm:.5,...(params.has('groundwater')?{groundwaterDepthM:Number(params.get('groundwater'))}:{})},lang:params.get('lang')||'en'}):params.has('full')?React.createElement(Full):metric?React.createElement(FinancialMetricQuantiles,{metric,value:metric==='lcoe'?{...energy,p10:130,p90:70,unit:'$/MWh'}:{...energy,unit:'USD'},traceId,lang:'en',children:'LEGACY'}):React.createElement(FinancialEnergyQuantiles,{energy:{...energy},traceId,lang:params.get('lang')||'en'}));}
 window.replaceFixture=()=>renderFixture('NEW-RESULT');renderFixture();`, resolveDir: process.cwd(), loader: 'tsx' }, bundle: true, write: false, format: 'esm', platform: 'browser' });
 const workerBundle = await build({entryPoints:['src/studies/financialUq.worker.ts'],bundle:true,write:false,format:'esm',platform:'browser'});
 const server = createServer(async (req, res) => {
@@ -107,6 +107,31 @@ try {
     await page.goto(`${base}/?structural=1&lang=${lang}`);
     const withheld=page.getByTestId('corrosion-design-withheld'); await withheld.waitFor();
     assert.ok((await withheld.innerText()).includes(lang==='en'?'Not assessed':'ارزیابی نشده'));
+    const drainage=page.getByTestId('drainage-screen');
+    await drainage.waitFor();
+    assert.ok((await page.getByTestId('drainage-provenance').innerText()).includes('default_assumption'));
+    assert.ok(!(await drainage.innerText()).includes('no heavy civil ditching required'));
+    const groundwater=page.locator('#struct-groundwater-depth');
+    const guidance=page.getByTestId('groundwater-input-guidance');
+    assert.equal(await groundwater.inputValue(),'');
+    assert.equal(await groundwater.getAttribute('placeholder'),lang==='en'?'Unknown':'نامشخص');
+    assert.ok((await guidance.innerText()).includes(lang==='en'?'Unknown groundwater depth':'عمق آب زیرزمینی نامشخص'));
+    // Inspect the adjacent helper, not only the separate scenario container.
+    for(const depth of ['1','5','']) {
+      await groundwater.fill(depth);
+      const text=await guidance.innerText();
+      assert.ok(text.includes(depth===''?(lang==='en'?'Unknown groundwater depth':'عمق آب زیرزمینی نامشخص'):(lang==='en'?'Supplied groundwater depth is unverified':'عمق آب زیرزمینی ارائه‌شده تأیید نشده')));
+      assert.ok(!text.includes('safe for driven piles'));assert.ok(!text.includes('ایمن برای کوبش شمع'));
+      assert.ok(text.includes(lang==='en'?'Pile suitability and safety':'مناسب بودن و ایمنی شمع'));
+    }
+    await groundwater.fill('1');
+    assert.ok(!(await drainage.innerText()).includes('15-20%'));
+    await page.waitForFunction(()=>document.querySelector('[data-testid="drainage-provenance"]')?.textContent?.includes('supplied_unverified'));
+    await page.locator('#struct-distance-coastline').fill('-1');
+    await page.getByTestId('coastline-input-error').waitFor();
+    assert.equal(await page.getByTestId('drainage-screen').count(),0);
+    await page.locator('#struct-distance-coastline').fill('0.5');
+    await withheld.waitFor();
     for (const band of ['C1','C2','C3','C4','C5','auto']) {
       await page.locator('#struct-corrosion-category').selectOption(band);
       await withheld.waitFor();
@@ -118,6 +143,16 @@ try {
       assert.ok(!text.includes('µm'));
     }
   }
+  for(const lang of ['en','fa']) {
+    await page.goto(`${base}/?structural=1&groundwater=5&lang=${lang}`);
+    const field=page.locator('#struct-groundwater-depth'),helper=page.getByTestId('groundwater-input-guidance');
+    assert.equal(await field.inputValue(),'5');
+    assert.ok((await helper.innerText()).includes(lang==='en'?'Supplied groundwater depth is unverified':'عمق آب زیرزمینی ارائه‌شده تأیید نشده'));
+    await field.fill('');
+    assert.ok((await helper.innerText()).includes(lang==='en'?'Unknown groundwater depth':'عمق آب زیرزمینی نامشخص'));
+    assert.ok(!(await page.locator('body').innerText()).includes('safe for driven piles'));
+    assert.ok(!(await page.locator('body').innerText()).includes('ایمن برای کوبش شمع'));
+  }
   assert.deepEqual(errors, []);
-  console.log('PASS Chromium: UQ quantiles/PDF regression, canonical tiny-energy disabled, unrounded positive worker failure/no distribution fa/en, structural protective design withheld in automatic/all manual bands fa/en');
+  console.log('PASS Chromium: adjacent groundwater helper missing/supplied/shallow/deep/cleared states fa/en with no pile-safety assertions; UQ quantiles/PDF regression, canonical tiny-energy disabled, unrounded positive worker failure/no distribution fa/en, structural protective design withheld in automatic/all manual bands fa/en');
 } finally { await browser?.close(); await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve())); }

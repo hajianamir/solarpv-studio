@@ -1,0 +1,170 @@
+{
+  "schemaVersion": "continuation-remediation-receipt-v1",
+  "base": "1dd5568bcba287d9d7ecb1a0c5cddfa73d56aaad",
+  "branch": "arena/5cde4a22-solarpv-studio",
+  "scope": "F-01 through F-04 author implementation and local verification;not independent acceptance",
+  "treeState": "Uncommitted patch; HEAD alone does not identify tested tree",
+  "releaseApproved": false,
+  "files": {
+    "CHANGELOG.md": {
+      "bytes": 62344,
+      "sha256": "91f39b719670599beed1003530a0337a318d75057055c1373b2d4f2c8f6339e1"
+    },
+    "docs/adr/ADR-042-continuation-boundaries-and-screening-provenance.md": {
+      "bytes": 5180,
+      "sha256": "aef2066390251c749a7461084f37d7bd0606b0d90bb2690402c596280a39d299"
+    },
+    "docs/audit/continuation-remediation-evidence/browser-attempt1.txt": {
+      "bytes": 588,
+      "sha256": "a06d03f920702c5add60f593ba673c049175d2ddfbec379183e3989dee6e6c5e"
+    },
+    "docs/audit/continuation-remediation-evidence/browser.txt": {
+      "bytes": 448,
+      "sha256": "ff35a22883a61ff2829d86a026eaf732e87d57fd8e49efef09c8ef2678e92dcc"
+    },
+    "docs/audit/continuation-remediation-evidence/build.txt": {
+      "bytes": 11774,
+      "sha256": "19cbbf97f73c71afcebc7d3eab2c3ebe58cd9ead8dedfcc41cfa92605aa42b6c"
+    },
+    "docs/audit/continuation-remediation-evidence/coverage.txt": {
+      "bytes": 80692,
+      "sha256": "f8b1ca1353a9529b5ecdd62905469be239b493880701522ac960f1d9761f50b1"
+    },
+    "docs/audit/continuation-remediation-evidence/final-types.txt": {
+      "bytes": 234,
+      "sha256": "6630b4873247b6b923b8b408d635c8350b803eef379efaf90e0f4528b3ff87c9"
+    },
+    "docs/audit/continuation-remediation-evidence/fixture-replay.txt": {
+      "bytes": 284,
+      "sha256": "99a83a7b9fc3b8179436c8bf1b57c82825488a4172fbc9c91e09a8ac3d617ca5"
+    },
+    "docs/audit/continuation-remediation-evidence/gate-1dd5568bcba287d9d7ecb1a0c5cddfa73d56aaad.txt": {
+      "bytes": 110585,
+      "sha256": "b697f5b3c32e3a4a0093ea45091300a6f1a1f2fd6f6e11dbdb9e28e09fb23096"
+    },
+    "docs/audit/continuation-remediation-evidence/gate-53d382174fe660313d8a2bae9d1cec2e30705b64.txt": {
+      "bytes": 110586,
+      "sha256": "4fcf31743608cfeff833b7878008d06aeb23245e6ee36c3384d289232087d88a"
+    },
+    "docs/audit/continuation-remediation-evidence/gate-908ad8f9dcabdfe3c42dc3b72479afa3c9ced5d1.txt": {
+      "bytes": 110585,
+      "sha256": "b697f5b3c32e3a4a0093ea45091300a6f1a1f2fd6f6e11dbdb9e28e09fb23096"
+    },
+    "docs/audit/continuation-remediation-evidence/gate-935b01acfb119ebbd0cc9f62fbb0e8a7278cf83b.txt": {
+      "bytes": 110586,
+      "sha256": "183ef9a5f9462c37996f90f514917b5d3a6673d25e8118f35aa770ef8dd82093"
+    },
+    "docs/audit/continuation-remediation-evidence/inventory.json": {
+      "bytes": 4307,
+      "sha256": "bfaf2a1b9919770def7d901250e2c4156fe1649acf52cab61a738a2705cb7c03"
+    },
+    "docs/audit/continuation-remediation-evidence/lint.txt": {
+      "bytes": 10416,
+      "sha256": "9ccd8b6ea8d0b16f068a227c0c056bcef50dcac69dfc2f7ab116e53b828a69c8"
+    },
+    "docs/audit/continuation-remediation-evidence/original-three-missing.json": {
+      "bytes": 1359,
+      "sha256": "312b7a7529f7344f772d108261d10348909f9d6831c47dac7e99c1294120919c"
+    },
+    "docs/audit/continuation-remediation-evidence/parity-eslint.txt": {
+      "bytes": 180,
+      "sha256": "dcf957a1029ae7cd9527740df800ab40b11e3fad6d0b9c6f2fe1afe4effd5883"
+    },
+    "docs/audit/continuation-remediation-evidence/reference-freeze.txt": {
+      "bytes": 27,
+      "sha256": "6afb83d59515deb526c4879fe45c151289c53c8b2bd6c073dfcd3702132e51ac"
+    },
+    "docs/audit/continuation-remediation-evidence/smoke.txt": {
+      "bytes": 2433,
+      "sha256": "9d6e59be0c77cd6fb28c4e7688999a1e4b1b5723209a98250b6c96feb9f21a55"
+    },
+    "docs/audit/continuation-remediation-evidence/soiling-reference.json": {
+      "bytes": 719,
+      "sha256": "dc35520d820210eb7121a9d2576f1e4bcaa59423edb32041f17d81c6a0d748ad"
+    },
+    "docs/audit/continuation-remediation-evidence/test-all-attempt1.txt": {
+      "bytes": 169047,
+      "sha256": "7f1b11f559f19c06d587b6bba5001e1b7f8a52a446c3bb71079c05ccee26b86c"
+    },
+    "docs/audit/continuation-remediation-evidence/test-all.txt": {
+      "bytes": 399936,
+      "sha256": "6bc8761a042891e8bca0b73931a849338f180b82652048293f65fb5d62da45ba"
+    },
+    "docs/audit/continuation-remediation-evidence/toolchain.txt": {
+      "bytes": 30,
+      "sha256": "bfb8b39a31f5a583f1618cb26395244e2195d113906b6ab3c0fc2a1d6929188e"
+    },
+    "docs/audit/continuation-remediation-evidence/uq-parity.txt": {
+      "bytes": 132,
+      "sha256": "aabbc59ba51b94ff26387a7791511d341948d11766d9c028b4154782cf851580"
+    },
+    "docs/audit/continuation-remediation.md": {
+      "bytes": 9699,
+      "sha256": "84fcda69b324e0d8e97ae982f60bff71a7a926fe05737c16651b06d27999a2ff"
+    },
+    "package.json": {
+      "bytes": 12769,
+      "sha256": "3195b9ecebb291eb8450cadd3b995fb7c40f6dd3dfe164761e48e0be33b5249a"
+    },
+    "scripts/fixtures/physics/continuation-07e42755a51c.json": {
+      "bytes": 1292,
+      "sha256": "638f48842a53b7ed132793e376cc870789657bc3af0eb5805a358bc0359594b4"
+    },
+    "scripts/fixtures/physics/continuation-173d70eea366.json": {
+      "bytes": 1333,
+      "sha256": "3a1de032405f650b2a8d634ee7285405881b9bee8206643dec9eb0376d9ddf24"
+    },
+    "scripts/fixtures/physics/continuation-86b8dde541f6.json": {
+      "bytes": 1292,
+      "sha256": "5ed300d755ac87f2b6dcc3435f83b6beda6adc482b3d8ec6a12b48f7fa83199a"
+    },
+    "scripts/fixtures/physics/continuation-970a7d6eb6a9.json": {
+      "bytes": 1381,
+      "sha256": "4d44bacbf8550868d5b6042599dfe6d8560a98f5a5ddb7a820f1fe379e31489f"
+    },
+    "scripts/fixtures/physics/generate-continuation-boundaries.py": {
+      "bytes": 3161,
+      "sha256": "cde810de71357c50b5513553bfeeaca519f7e82d70e02bdc6505d856f4fd2c26"
+    },
+    "scripts/physics-reference-evidence.json": {
+      "bytes": 249999,
+      "sha256": "61e6e66ae994ec0edaf790b659f1a4c5b96f051c95c174556b92e7f581e86a6b"
+    },
+    "scripts/test-continuation-findings.ts": {
+      "bytes": 3463,
+      "sha256": "a31576ecbbbbbdfe5c63fa5ae438cce8ef6edec2b71ec253d36e8b867da8d511"
+    },
+    "scripts/test-continuation-soiling-reference.py": {
+      "bytes": 1967,
+      "sha256": "c041e7d7108dee5b1fe1fc775e660b7e836af6bcfbe7acf848c4df9957511568"
+    },
+    "scripts/test-continuation-uq-parity.ts": {
+      "bytes": 1287,
+      "sha256": "58f2f7737d1ece377b9109724f5746ef2456c02e3c0dd4c950ddf58927be22e7"
+    },
+    "scripts/test-financial-energy-quantiles-browser.ts": {
+      "bytes": 10994,
+      "sha256": "3816346d9c538887c7367ac557e70bf5d78217b59c22d99e82102fc3cb142e76"
+    },
+    "scripts/test-m02-rebuild.ts": {
+      "bytes": 4801,
+      "sha256": "fe45cdcd8833131fc2ad239853ca8e3b66a3a3ab4d392ea953746d52e349ef83"
+    },
+    "src/components/StructuralFoundationTab.tsx": {
+      "bytes": 151685,
+      "sha256": "68b9c941e3a7ec4aad5c708744426d4d5075eaed726649573fadb91102df32fe"
+    },
+    "src/engine/core/projectMigration.ts": {
+      "bytes": 48184,
+      "sha256": "592fceefdd2a606ffddbd33a5e49368073bd4d3f2a6b16d53bb39e30336b88a1"
+    },
+    "src/engine/core/uncertaintyPropagation.ts": {
+      "bytes": 28702,
+      "sha256": "33c515883661242e142b1af032f4f8d3de7c0948fd46c8b7e33282cdad13dceb"
+    },
+    "src/engine/corrosion/saltCorrosionEngine.ts": {
+      "bytes": 17857,
+      "sha256": "f782d4160111f00618e36163a2c80d63cdb184390da20f3e43ea05f272980633"
+    }
+  }
+}

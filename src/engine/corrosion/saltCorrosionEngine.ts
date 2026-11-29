@@ -29,6 +29,8 @@ export interface ProtectiveCoatingRecommendation {
 }
 
 export interface SiteDrainageAssessment {
+  assessmentStatus: 'unassessed_screening_only';
+  inputProvenance: Record<'drainageCondition' | 'groundwaterDepthM' | 'annualRainfallMm' | 'soilClassification', 'supplied_unverified' | 'default_assumption'>;
   drainageCondition: SiteDrainageCondition;
   drainageConditionLabelEn: string;
   drainageConditionLabelFa: string;
@@ -183,14 +185,27 @@ function resolveTraceId(): string {
   return `TRC-COR-${Date.now().toString(36).toUpperCase()}`;
 }
 
+/** Reject invalid observations rather than mapping them to a low screen band. */
+export function requireCoastlineDistance(distanceToSeaKm: number): void {
+  if (!Number.isFinite(distanceToSeaKm) || distanceToSeaKm < 0) {
+    throw new Error('CORROSION_INVALID_COASTLINE_DISTANCE');
+  }
+}
+
 /**
  * Internal distance-band selection only; no atmospheric classification.
  */
 export function classifyCorrosionCategory(distanceToSeaKm: number): Iso9223Category {
+  requireCoastlineDistance(distanceToSeaKm);
   for (const band of ISO9223_BANDS) {
     if (distanceToSeaKm <= band.maxKm) return band.category;
   }
   return 'C1';
+}
+
+/** Supplied is not measured/verified. Undefined remains an explicit assumption. */
+export function screeningInputProvenance(value: unknown): 'default_assumption' | 'supplied_unverified' {
+  return value === undefined ? 'default_assumption' : 'supplied_unverified';
 }
 
 /**
@@ -239,67 +254,29 @@ export function assessDrainageAndGroundwater(params: {
 
   // Risk classification
   let waterTableRisk: 'low' | 'moderate' | 'high' = 'low';
-  let waterTableRiskLabelEn = 'Deep Groundwater Table (Low Risk)';
-  let waterTableRiskLabelFa = 'تراز آب زیرزمینی عمیق (ریسک پایین - پایدار)';
+  let waterTableRiskLabelEn = 'Assumed/supplied deep-water scenario (not a site risk assessment)';
+  let waterTableRiskLabelFa = 'سناریوی آب عمیق؛ نه ارزیابی ریسک سایت';
   const submergedSoilRisk = gwl <= 2.0;
 
   if (gwl <= 2.0) {
     waterTableRisk = 'high';
-    waterTableRiskLabelEn = 'Shallow High Water Table (< 2.0m) - Critical Risk';
-    waterTableRiskLabelFa = 'تراز آب زیرزمینی بالا و کم‌عمق (< ۲ متر) - ریسک بحرانی شناوری و خوردگی';
+    waterTableRiskLabelEn = 'Assumed/supplied shallow-water scenario (site investigation needed)';
+    waterTableRiskLabelFa = 'سناریوی آب کم‌عمق؛ نیازمند بررسی سایت';
   } else if (gwl <= 4.0) {
     waterTableRisk = 'moderate';
-    waterTableRiskLabelEn = 'Moderate Water Table (2.0 - 4.0m)';
-    waterTableRiskLabelFa = 'تراز آب زیرزمینی متوسط (۲ الی ۴ متر) - پایش فصلی رطوبت';
+    waterTableRiskLabelEn = 'Assumed/supplied intermediate-water scenario (unassessed)';
+    waterTableRiskLabelFa = 'سناریوی آب متوسط؛ ارزیابی نشده';
   }
 
-  // Engineering recommendations
-  const recommendationsEn: string[] = [];
-  const recommendationsFa: string[] = [];
-
-  if (drainage === 'poor_flood_prone') {
-    recommendationsEn.push(
-      'Construct engineered perimeter swales and pre-cast concrete drainage ditches to convey 50-year storm runoff away from PV arrays.'
-    );
-    recommendationsEn.push(
-      'Elevate module lower edge clearance (ground clearance) to >= 0.80 m to avoid splash-back and flood submersion.'
-    );
-    recommendationsFa.push(
-      'احداث کانال‌های زهکشی سطحی (Drainage Swales / Ditches) بتنی پیش‌ساخته جهت هدایت رواناب سیلاب دوره بازگشت ۵۰ ساله الزامی است.'
-    );
-    recommendationsFa.push(
-      'افزایش ارتفاع پاکینس پنل‌ها (Ground Clearance) حداقل تا ۰.۸ الی ۱.۰ متر به منظور جلوگیری از مانداب و پاشش گل‌ولای به ماژول‌ها.'
-    );
-  } else if (drainage === 'moderate') {
-    recommendationsEn.push(
-      'Implement gentle surface grading (1-2% grade) toward natural retention basins to prevent localized ponding.'
-    );
-    recommendationsFa.push(
-      'اجرای شیب‌بندی ملایم سطحی (۱ الی ۲ درصد) به سمت حوضچه‌های آرامش طبیعی جهت ممانعت از تجمع موضعی آب باران.'
-    );
-  } else {
-    recommendationsEn.push(
-      'Site exhibits natural gravity drainage and high permeability; no heavy civil ditching required.'
-    );
-    recommendationsFa.push(
-      'ساختگاه دارای زهکشی ثقلی طبیعی مناسب و نفوذپذیری مطلوب خاک است؛ بدون نیاز به احداث کانال‌های سنگین بتنی.'
-    );
-  }
-
-  if (submergedSoilRisk) {
-    recommendationsEn.push(
-      'Submerged pile embedment: apply effective unit weight gamma_sub = gamma_sat - 9.81 kN/m3; increase pile depth by 15-20% to satisfy Broms lateral FoS.'
-    );
-    recommendationsEn.push(
-      'Subterranean steel protection: apply coal-tar epoxy or bitumen coating on buried pile length to prevent underground electrolytic corrosion.'
-    );
-    recommendationsFa.push(
-      'غوطه‌وری شمع در آب: اعمال وزن مخصوص مستغرق خاک (کاهش تنش مؤثر)؛ لزوم افزایش ۱۵ الی ۲۰ درصدی عمق کوبش شمع جهت تأمین ضریب اطمینان برومز.'
-    );
-    recommendationsFa.push(
-      'حفاظت شمع در خاک: اجرای پوشش قیراندود اصلاح‌شده یا اپوکسی کول‌تار روی بخش مدفون شمع فولادی جهت ممانعت از خوردگی الکترولیتی زیرسطحی.'
-    );
-  }
+  // No site/design conclusions follow from assumed or unverified inputs.
+  const recommendationsEn = [
+    'Unassessed screening scenario only: drainage condition, permeability and seasonal groundwater require site investigation. Supplied inputs are not authenticated measurements.',
+    'A qualified site engineer must assess storm runoff, flood levels, infiltration and groundwater before selecting drainage works, clearances, foundation depth or buried-steel protection. This screen establishes neither ditching necessity nor Broms safety-factor satisfaction.',
+  ];
+  const recommendationsFa = [
+    'صرفاً سناریوی غربالگری ارزیابی‌نشده: وضعیت زهکشی، نفوذپذیری و آب زیرزمینی فصلی نیازمند بررسی سایت است. ورودی ارائه‌شده به معنی اندازه‌گیری تأییدشده نیست.',
+    'پیش از انتخاب زهکش، ارتفاع آزاد، عمق پی یا حفاظت فولاد مدفون، مهندس واجد صلاحیت باید رواناب، سیلاب، نفوذ و آب زیرزمینی را بررسی کند. این غربالگری ضرورت کانال یا تأمین ضریب اطمینان برومز را تعیین نمی‌کند.',
+  ];
 
   const drainageLabels = {
     well_drained: { en: 'Well-Drained (Natural Runoff)', fa: 'زهکشی عالی و رواناب طبیعی (بدون آب‌ماندگی)' },
@@ -308,6 +285,13 @@ export function assessDrainageAndGroundwater(params: {
   };
 
   return {
+    assessmentStatus: 'unassessed_screening_only',
+    inputProvenance: {
+      drainageCondition: screeningInputProvenance(params.drainageCondition),
+      groundwaterDepthM: screeningInputProvenance(params.groundwaterDepthM),
+      annualRainfallMm: screeningInputProvenance(params.annualRainfallMm),
+      soilClassification: screeningInputProvenance(params.soilClassification),
+    },
     drainageCondition: drainage,
     drainageConditionLabelEn: drainageLabels[drainage].en,
     drainageConditionLabelFa: drainageLabels[drainage].fa,
@@ -367,6 +351,7 @@ export async function assessSaltCorrosion(input: SaltCorrosionInput): Promise<Sa
     );
   }
 
+  requireCoastlineDistance(distanceKm);
   const category = classifyCorrosionCategory(distanceKm);
   const meta = CATEGORY_META[category];
 

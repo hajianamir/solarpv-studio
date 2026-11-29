@@ -1,0 +1,13 @@
+
+> solarpv-studio@1.0.3 lint
+> npm run lint:types && npm run lint:eslint
+
+
+> solarpv-studio@1.0.3 lint:types
+> npm run lint:types:client && npm run lint:types:node
+
+
+> solarpv-studio@1.0.3 lint:types:client
+> tsc --noEmit
+
+src/components/StructuralFoundationTab.tsx(81,7): error TS2739: Type '{ id: string; nameFa: string; nameEn: string; provinceFa: string; provinceEn: string; latitude: number; longitude: number; elevationM: number; peakSunHours: number; tempMinC: number; tempMaxC: number; ... 19 more ...; dataRetrievalDate: string; }' is missing the following properties from type 'ClimateCity': daylightHoursDesign, nightHoursDesign

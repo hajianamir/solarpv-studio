@@ -1,0 +1,106 @@
+{
+  "scope": "PR59 R-01/R-02 author follow-up;not remote CI or independent acceptance",
+  "base": "36a744add34a2b21d04b893845387c8ecf46054a",
+  "branch": "arena/5cde4a22-solarpv-studio",
+  "node": "v22.22.3",
+  "tree": "Pre-publication working tree,file hashes bind this evidence;not an authenticated signature",
+  "releaseApproved": false,
+  "files": {
+    ".github/workflows/ci.yml": {
+      "sha256": "457506f07be72e8ed5123e6937f491ba2a9ce974ae18fe50956744a955ed406e",
+      "bytes": 10415
+    },
+    "CHANGELOG.md": {
+      "sha256": "f9e1add21979af76f08f92502c0d2b0184b63f7c429abe0f43ecced976aca4cb",
+      "bytes": 63250
+    },
+    "docs/audit/pr59-followup-evidence/browser-attempt1.txt": {
+      "sha256": "bd0e3faedff93e40c1186b1b985b0fed03e7f37c71cf7ccef6553840ebd6c9b7",
+      "bytes": 772
+    },
+    "docs/audit/pr59-followup-evidence/browser.txt": {
+      "sha256": "2e24f432f40dd1f5b1ade6ff4db8c43c17b1329b4cfa3c893712504c5e58191e",
+      "bytes": 559
+    },
+    "docs/audit/pr59-followup-evidence/build.txt": {
+      "sha256": "e422295bc6985b0b9d1800f3305a29564733215da5c16f94548a3a8d8741f9f0",
+      "bytes": 11774
+    },
+    "docs/audit/pr59-followup-evidence/ci-before.json": {
+      "sha256": "d45c678782b48e3be3983eeac641554d25673452e34d6b84607f332b11708c44",
+      "bytes": 8679
+    },
+    "docs/audit/pr59-followup-evidence/coverage.txt": {
+      "sha256": "9dfed5599c4db6a06dc7eef1f8d7a01b0f41b2ffadb45a91a62b58b0b5160654",
+      "bytes": 80692
+    },
+    "docs/audit/pr59-followup-evidence/depth-one-audit.txt": {
+      "sha256": "2e85cc571f678b162e4caf3e36073f3793bc06082e57852088c20a89a8a0e74c",
+      "bytes": 113236
+    },
+    "docs/audit/pr59-followup-evidence/full-history-audit.txt": {
+      "sha256": "7032713fb85bc01ba40bb09c827cf3cb8b8bddb1f1eec6173057eb561fdccd07",
+      "bytes": 323279
+    },
+    "docs/audit/pr59-followup-evidence/lint-attempt1.txt": {
+      "sha256": "e2cfd664f9571e3a695cc65510f209a534449ca54804bb948ac7a21bdbd47c79",
+      "bytes": 640
+    },
+    "docs/audit/pr59-followup-evidence/lint-attempt2.txt": {
+      "sha256": "87a46080086d6c98501b4a5fd4d240a58643ad42e63691e8f0eea835b57dae95",
+      "bytes": 7879
+    },
+    "docs/audit/pr59-followup-evidence/lint.txt": {
+      "sha256": "9ccd8b6ea8d0b16f068a227c0c056bcef50dcac69dfc2f7ab116e53b828a69c8",
+      "bytes": 10416
+    },
+    "docs/audit/pr59-followup-evidence/node22-job.json": {
+      "sha256": "d06bed48b9420da130faad3574cad8d4d685fd1585d18bb74b7eb27a6e913308",
+      "bytes": 114
+    },
+    "docs/audit/pr59-followup-evidence/safari-annotations.json": {
+      "sha256": "40c6022e001ef127db0b1af9b9b921e1df084a6896afadc8773ad977f27e8a82",
+      "bytes": 1617
+    },
+    "docs/audit/pr59-followup-evidence/shallow-replay.json": {
+      "sha256": "016366ec070c4eb0847a3e7ec25c91d0683e1feef30acf784fba2094e126b417",
+      "bytes": 524
+    },
+    "docs/audit/pr59-followup-evidence/smoke.txt": {
+      "sha256": "49186b05d27721f9400403bedb2babe6abc83f260dd243e835665fa983ee84a3",
+      "bytes": 2431
+    },
+    "docs/audit/pr59-followup-evidence/test-all.txt": {
+      "sha256": "2d2423f889ea128a14f140857b3f5491912bc7e98f0fbe7a3dfd88c5ea29687f",
+      "bytes": 400063
+    },
+    "docs/audit/pr59-independent-review-followup.md": {
+      "sha256": "95173130d5493d0e59dc0d2349fccbab1e1e2eaa5f7792e53fe66a50452832db",
+      "bytes": 7095
+    },
+    "scripts/physics-reference-evidence.json": {
+      "sha256": "61e6e66ae994ec0edaf790b659f1a4c5b96f051c95c174556b92e7f581e86a6b",
+      "bytes": 249999
+    },
+    "scripts/test-ci-history-replay.py": {
+      "sha256": "3ca87f89ec2385c3324da080f9821cd094d1e14fc08beba64ee7b0b95120fe0c",
+      "bytes": 2409
+    },
+    "scripts/test-continuation-findings.ts": {
+      "sha256": "925991dbaa98596c2573e48fe1d7ea26ec40f780ed84670edb201ee5eca63d79",
+      "bytes": 4165
+    },
+    "scripts/test-financial-energy-quantiles-browser.ts": {
+      "sha256": "7a5ef5460ed7b4e17f16c022075a224bc87d344a3bf235cfe8a8a74fd78d8a9a",
+      "bytes": 13102
+    },
+    "scripts/verify-physics-reference-gate.ts": {
+      "sha256": "d1286730c33c40ab0cecc86c2f69a2813c228945f3261674019920532be7a2fe",
+      "bytes": 45496
+    },
+    "src/components/StructuralFoundationTab.tsx": {
+      "sha256": "97f46153b2ac14b0bd4b839b4bff7d006bcf1f8063e12a1657d5dceea52cf2af",
+      "bytes": 152510
+    }
+  }
+}
