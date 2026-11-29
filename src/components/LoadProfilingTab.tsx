@@ -211,15 +211,17 @@ export const LoadProfilingTab: React.FC<LoadProfilingTabProps> = ({
         </div>
       </div>
 
-      <div className="studio-card flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+      <div data-testid="load-phase-summary" className="studio-card flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+        <strong data-testid="load-supply-phase" className="text-sky-300">{analysisResult.hasThreePhaseAcLoad ? (isFa ? 'سه‌فاز — بر اساس تجهیزات AC سه‌فاز' : 'Three-phase — from installed AC equipment') : (isFa ? 'تک‌فاز — بدون تجهیز AC سه‌فاز' : 'Single-phase — no three-phase AC equipment')}</strong>
         <strong className="text-sky-300">{isFa ? `توزیع فاز AC (${analysisResult.phaseCurrentBasis?.isConfirmed ? 'ورودی تأییدشده' : 'فرض نمایشی'}، ${analysisResult.phaseCurrentBasis?.phaseNeutralVolts ?? 230} ولت فاز-نول، PF=${analysisResult.phaseCurrentBasis?.powerFactor ?? 1}):` : `AC phase allocation (${analysisResult.phaseCurrentBasis?.isConfirmed ? 'confirmed inputs' : 'illustrative assumptions'}, ${analysisResult.phaseCurrentBasis?.phaseNeutralVolts ?? 230} V L-N, PF=${analysisResult.phaseCurrentBasis?.powerFactor ?? 1}):`}</strong>
-        {(['L1', 'L2', 'L3'] as const).map((leg) => (
-          <span key={leg} className="font-mono text-slate-200">{leg}: {Math.round(analysisResult.phaseLegWatts?.[leg] ?? 0)} W / {Math.round(analysisResult.phaseLegAmps?.[leg] ?? 0)} A</span>
+        {(analysisResult.hasThreePhaseAcLoad ? ['L1', 'L2', 'L3'] as const : ['L1'] as const).map((leg) => (
+          <span data-testid={`load-phase-summary-${leg}`} key={leg} className="font-mono text-slate-200">{leg}: {Math.round(analysisResult.phaseLegWatts?.[leg] ?? 0)} W / {Math.round(analysisResult.phaseLegAmps?.[leg] ?? 0)} A</span>
         ))}
         <span className="text-amber-300">{isFa ? 'بار سه‌فاز:' : '3-phase:'} {Math.round(analysisResult.threePhaseLoadWatts ?? 0)} W</span>
+        {!analysisResult.hasThreePhaseAcLoad && <span className="text-[10px] text-slate-500">{isFa ? 'در حالت تک‌فاز، تخصیص‌های ذخیره‌شدهٔ L2/L3 اعمال نمی‌شوند. اینورتر و فیدر انتخابی باید جداگانه با اتصال تک‌فاز سازگار باشند.' : 'In single-phase mode, saved L2/L3 assignments are not applied. Selected inverter and feeder hardware must independently support the single-phase connection.'}</span>}
         <span className="text-slate-300">{isFa ? 'بیشینه فاز:' : 'Max leg:'} {Math.round(analysisResult.maxPhaseLoadWatts ?? 0)} W</span>
-        <span className="text-slate-300">{isFa ? 'عدم تعادل:' : 'Unbalance:'} {(analysisResult.phaseUnbalancePct ?? 0).toFixed(1)}%</span>
-        <span className="text-[10px] text-slate-500">{analysisResult.phaseCurrentBasis?.isConfirmed ? (isFa ? 'از مبنای ولتاژ و ضریب توان ارائه‌شده به موتور محاسبه شده؛ تأیید طراحی نیست.' : 'Calculated from the voltage/PF basis supplied to the engine; not design approval.') : (isFa ? 'جریان صرفاً نمایشی با ۲۳۰/۴۰۰ ولت و PF=1 است؛ برای طراحی از ورودی‌های مستقل فیدر و مطالعهٔ واقعی شبکه استفاده کنید.' : 'Illustrative only at 230/400 V and PF=1; use independent feeder inputs and an actual network study for design.')}</span>
+        <span className="text-slate-300">{isFa ? 'عدم تعادل:' : 'Unbalance:'} {analysisResult.hasThreePhaseAcLoad ? `${(analysisResult.phaseUnbalancePct ?? 0).toFixed(1)}%` : (isFa ? 'موضوعیت ندارد (تک‌فاز)' : 'Not applicable (single-phase)')}</span>
+        <span className="text-[10px] text-slate-500">{analysisResult.phaseCurrentBasis?.isConfirmed ? (isFa ? 'از مبنای ولتاژ و ضریب توان ارائه‌شده به موتور محاسبه شده؛ تأیید طراحی نیست.' : 'Calculated from the voltage/PF basis supplied to the engine; not design approval.') : (isFa ? `جریان صرفاً نمایشی با ${analysisResult.hasThreePhaseAcLoad ? '۲۳۰/۴۰۰' : '۲۳۰'} ولت و PF=1 است؛ برای طراحی از ورودی‌های مستقل فیدر و مطالعهٔ واقعی شبکه استفاده کنید.` : `Illustrative only at ${analysisResult.hasThreePhaseAcLoad ? '230/400' : '230'} V and PF=1; use independent feeder inputs and an actual network study for design.`)}</span>
       </div>
 
       {/* Preset Selector & Action Bar */}
@@ -350,7 +352,8 @@ export const LoadProfilingTab: React.FC<LoadProfilingTabProps> = ({
                             <select
                               aria-label={isFa ? `تخصیص فاز ${item.name}` : `${item.name} phase leg`}
                               data-testid={`load-leg-${item.id}`}
-                              value={item.phaseAssignment ?? 'auto'}
+                              disabled={!analysisResult.hasThreePhaseAcLoad}
+                              value={analysisResult.hasThreePhaseAcLoad ? (item.phaseAssignment ?? 'auto') : 'L1'}
                               onChange={(e) => handleUpdateItem(item.id, 'phaseAssignment', e.target.value as PhaseAssignment)}
                               className="bg-industrial-surface border border-industrial-border rounded px-1 py-0.5 text-[10px]"
                             >
@@ -548,7 +551,7 @@ export const LoadProfilingTab: React.FC<LoadProfilingTabProps> = ({
                       <option value="three">{isFa ? 'سه‌فاز' : 'Three-phase'}</option>
                     </select>
                   </label>
-                  <div className="text-[10px] text-slate-500 self-end pb-2">{isFa ? 'بار تک‌فاز به‌صورت خودکار متعادل می‌شود؛ تخصیص بعداً قابل تغییر است.' : 'Single-phase loads are auto-balanced; assignment can be edited later.'}</div>
+                  <div className="text-[10px] text-slate-500 self-end pb-2">{isFa ? 'بدون تجهیز AC سه‌فاز، همهٔ بارهای AC روی تک‌فاز قرار می‌گیرند؛ بالانس بین فازها فقط با وجود تجهیز سه‌فاز انجام می‌شود.' : 'Without three-phase AC equipment, all AC loads share one leg; inter-phase balancing applies only when three-phase equipment is present.'}</div>
                 </div>
               )}
 

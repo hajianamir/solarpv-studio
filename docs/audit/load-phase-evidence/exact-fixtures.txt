@@ -1,0 +1,6 @@
+Sensitivity witness: src/engine/loadProfiles.ts#resolveLoadPhaseTopology#10274b628197 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/loadProfiles.ts#resolveLoadPhaseTopology: src/engine/loadProfiles.ts#resolveLoadPhaseTopology#10274b628197
+Sensitivity witness: src/engine/loadProfiles.ts#resolveLoadPhaseTopology#1eb28491c97b (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/loadProfiles.ts#resolveLoadPhaseTopology: src/engine/loadProfiles.ts#resolveLoadPhaseTopology#1eb28491c97b
+Sensitivity witness: src/engine/loadProfiles.ts#resolveLoadPhaseTopology#255a7f633892 (expression result)
+Independent fixture executed and sensitivity-checked at src/engine/loadProfiles.ts#resolveLoadPhaseTopology: src/engine/loadProfiles.ts#resolveLoadPhaseTopology#255a7f633892

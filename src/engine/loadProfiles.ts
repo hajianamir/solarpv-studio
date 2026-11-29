@@ -30,8 +30,23 @@ export interface ElectricalLoadItem {
   isDc: boolean;      // AC vs DC load
   /** Missing legacy values resolve conservatively to single-phase for AC; DC ignores this field. */
   acPhase?: AcLoadPhase;
-  /** Single-phase leg; auto assignments are deterministically rebalanced from active load power. */
+  /** Requested leg: used only in three-leg topology. Single-leg topology uses L1 without mutating this saved value. */
   phaseAssignment?: PhaseAssignment;
+}
+
+/** Inventory topology, not a confirmed utility-service specification. A valid
+ * installed AC three-phase item requires three legs even when its schedule is
+ * temporarily zero. DC/zero-quantity/zero-power entries cannot create AC legs.
+ */
+export function resolveLoadPhaseTopology(items: ElectricalLoadItem[]): { hasThreePhaseAcLoad: boolean; legs: PhaseLeg[] } {
+  for (const item of items) {
+    if (item.isDc || item.acPhase !== 'three') continue;
+    if (!Number.isFinite(item.quantity) || !Number.isFinite(item.ratedWatts)) continue;
+    if (item.quantity <= 0) continue;
+    if (item.ratedWatts <= 0) continue;
+    return { hasThreePhaseAcLoad: true, legs: ['L1', 'L2', 'L3'] };
+  }
+  return { hasThreePhaseAcLoad: false, legs: ['L1'] };
 }
 
 export interface LoadCurrentBasis {
@@ -522,13 +537,19 @@ export function analyzeLoadProfile(
     itemAnalysisList.push(itemAnalysis);
   }
 
+  const { hasThreePhaseAcLoad, legs } = resolveLoadPhaseTopology(items);
+  // Without installed three-phase AC equipment, all AC loads share the single
+  // supply leg. Do not mutate saved assignments: they are restored when a
+  // three-phase item is added, but cannot create phantom L2/L3 on their own.
+  if (!hasThreePhaseAcLoad) {
+    for (const entry of phaseAwareItems) entry.item = { ...entry.item, phaseAssignment: 'L1' };
+  }
   // AC leg allocation is power-aware: explicit assignments are retained and auto loads
   // are greedily placed on the currently lightest leg. Three-phase loads are shared equally.
   const phaseLegWatts: Record<PhaseLeg, number> = { L1: 0, L2: 0, L3: 0 };
   const singlePhaseLegWatts: Record<PhaseLeg, number> = { L1: 0, L2: 0, L3: 0 };
   let singlePhaseLoadWatts = 0;
   let threePhaseLoadWatts = 0;
-  const legs: PhaseLeg[] = ['L1', 'L2', 'L3'];
   const autoLoads = phaseAwareItems
     .filter(({ item }) => (item.acPhase ?? 'single') === 'single' && (!item.phaseAssignment || item.phaseAssignment === 'auto'))
     .sort((a, b) => b.watts - a.watts);
@@ -550,7 +571,10 @@ export function analyzeLoadProfile(
     singlePhaseLegWatts[leastLoaded] += watts;
   }
   const maxPhaseLoadWatts = Math.max(...Object.values(phaseLegWatts));
-  const minPhaseLoadWatts = Math.min(...Object.values(phaseLegWatts));
+  // The minimum over the energized supply legs equals the maximum for a
+  // one-leg supply; unused L2/L3 must not create a spurious 100% imbalance.
+  let minPhaseLoadWatts = maxPhaseLoadWatts;
+  if (hasThreePhaseAcLoad) minPhaseLoadWatts = Math.min(...Object.values(phaseLegWatts));
   const phaseUnbalancePct = maxPhaseLoadWatts > 0
     ? ((maxPhaseLoadWatts - minPhaseLoadWatts) / maxPhaseLoadWatts) * 100
     : 0;
@@ -567,9 +591,9 @@ export function analyzeLoadProfile(
     lineToLineVolts,
     phaseNeutralVolts,
     powerFactor,
-    isConfirmed: Boolean(currentBasis?.phaseNeutralVolts && currentBasis?.lineToLineVolts && currentBasis?.powerFactor),
+    isConfirmed: Boolean(currentBasis?.phaseNeutralVolts && currentBasis?.powerFactor),
   };
-  const hasThreePhaseAcLoad = threePhaseLoadWatts > 0;
+  if (hasThreePhaseAcLoad && !currentBasis?.lineToLineVolts) phaseCurrentBasis.isConfirmed = false;
   if (hasThreePhaseAcLoad) warnings.push('وجود بار AC سه‌فاز، خروجی اینورتر سه‌فاز را الزامی می‌کند.');
   if (phaseUnbalancePct > 10) warnings.push(`عدم تعادل تقریبی بار فازی ${phaseUnbalancePct.toFixed(1)}٪ است؛ تخصیص فازها را بازبینی کنید.`);
 

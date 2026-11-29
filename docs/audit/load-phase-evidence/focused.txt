@@ -1,0 +1,12 @@
+
+> solarpv-studio@1.0.3 test:load:phase
+> tsx scripts/test-load-phase-topology.ts && tsx scripts/test-load-phase-topology-browser.ts
+
+PASS equipment-driven AC topology, single-leg current/conservation, mixed balance, transitions, DC/zero/legacy/import controls and downstream inverter constraints
+PASS actual React/Chromium fa/en: single -> mixed three-phase -> single, effective leg controls, unchanged energy and downstream inverter phase
+
+> solarpv-studio@1.0.3 test:load:phase
+> tsx scripts/test-load-phase-topology.ts && tsx scripts/test-load-phase-topology-browser.ts
+
+PASS equipment-driven AC topology, single-leg current/conservation, mixed balance, transitions, DC/zero/legacy/import controls and downstream inverter constraints
+PASS actual React/Chromium fa/en: single -> mixed three-phase -> single, effective leg controls, unchanged energy and downstream inverter phase

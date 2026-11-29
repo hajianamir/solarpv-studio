@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import {analyzeLoadProfile,resolveLoadPhaseTopology,type ElectricalLoadItem} from '../src/engine/loadProfiles';
+import {evaluateInverterClustering} from '../src/engine/inverterClustering';
+import {ElectricalLoadItemSchema} from '../src/engine/core/projectMigration';
+const one:ElectricalLoadItem={id:'one',name:'single',category:'other',ratedWatts:1000,surgeMultiplier:1,quantity:1,dayHours:2,nightHours:1,isDc:false};
+const two={...one,id:'two',ratedWatts:2000};
+const three={...one,id:'three',ratedWatts:3000,acPhase:'three' as const};
+const input=[one,two];const frozen=JSON.stringify(input);
+const single=analyzeLoadProfile(input,undefined,{phaseNeutralVolts:230,powerFactor:1});
+assert.equal(single.hasThreePhaseAcLoad,false);assert.deepEqual(single.phaseLegWatts,{L1:3000,L2:0,L3:0});
+assert.equal(single.phaseLegAmps.L1,3000/230);assert.equal(single.phaseLegAmps.L2,0);assert.equal(single.phaseUnbalancePct,0);assert.equal(single.maxPhaseLoadWatts,3000);assert.ok(single.phaseCurrentBasis.isConfirmed);
+assert.equal(single.totalDailyEnergyWh,9000);assert.equal(JSON.stringify(input),frozen);
+assert.deepEqual(analyzeLoadProfile([{...one,phaseAssignment:'L2'}, {...two,phaseAssignment:'L3'}]).phaseLegWatts,single.phaseLegWatts);
+const mixed=analyzeLoadProfile([...input,three],undefined,{phaseNeutralVolts:230,lineToLineVolts:400,powerFactor:.8});
+assert.ok(mixed.hasThreePhaseAcLoad);assert.deepEqual(mixed.phaseLegWatts,{L1:3000,L2:2000,L3:1000});
+assert.equal(mixed.totalDailyEnergyWh,18000);assert.equal(mixed.phaseLegAmps.L3,3000/(Math.sqrt(3)*400*.8));
+assert.equal(mixed.phaseUnbalancePct,2000/3000*100);
+assert.equal(analyzeLoadProfile([...input,{...three,acPhase:'single'}]).totalDailyEnergyWh,mixed.totalDailyEnergyWh);
+assert.deepEqual(analyzeLoadProfile(input).phaseLegWatts,single.phaseLegWatts);
+for(const item of [{...three,isDc:true},{...three,quantity:0},{...three,ratedWatts:0}])assert.equal(resolveLoadPhaseTopology([one,item]).hasThreePhaseAcLoad,false);
+assert.ok(resolveLoadPhaseTopology([{...three,dayHours:0,nightHours:0}]).hasThreePhaseAcLoad,'installed equipment determines topology,not temporary schedule');
+assert.equal(analyzeLoadProfile([{...one,ratedWatts:100000}]).hasThreePhaseAcLoad,false,'high power alone must not infer three phases');
+assert.equal(analyzeLoadProfile([]).phaseUnbalancePct,0);
+for(const loads of [[],[one],[{...three,isDc:true}]])assert.equal(analyzeLoadProfile(loads).phaseLegAmps.L3,0);
+const restored=input.map(x=>ElectricalLoadItemSchema.parse(JSON.parse(JSON.stringify({...x,phaseAssignment:'L3'}))));
+assert.deepEqual(analyzeLoadProfile(restored).phaseLegWatts,single.phaseLegWatts);
+assert.equal(restored[0].phaseAssignment,'L3','stored assignments retained for future three-phase topology');
+assert.equal(analyzeLoadProfile([...restored,three]).phaseLegWatts.L3,4000);
+const cluster=evaluateInverterClustering(single.acGoverningContinuousWatts,single.acGoverningSurgeWatts,5,500,'single',false,single.maxPhaseLoadWatts);
+assert.equal(cluster.acPhaseType,'single');assert.equal(cluster.requiredContinuousKw,3);
+const mismatch=evaluateInverterClustering(mixed.acGoverningContinuousWatts,mixed.acGoverningSurgeWatts,5,500,'three',false,mixed.maxPhaseLoadWatts);
+assert.equal(mismatch.healthStatus,'phase_incompatible');
+// A physically selected three-phase inverter still has a per-leg capacity
+// limit: do NOT relabel that equipment single-phase to hide the constraint.
+assert.equal(evaluateInverterClustering(3000,3000,5,500,'single',true,3000).requiredContinuousKw,9);
+console.log('PASS equipment-driven AC topology, single-leg current/conservation, mixed balance, transitions, DC/zero/legacy/import controls and downstream inverter constraints');
