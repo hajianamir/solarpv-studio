@@ -14,6 +14,16 @@ export type SoilClassification =
   | 'loose_sand'
   | 'rocky_limestone';
 
+/** Qualified design strength is unavailable until an authenticated site-evidence
+ * adoption contract exists. Legacy numeric fields are diagnostic inputs only. */
+export interface SoilStrengthAssessment {
+  schemaVersion: 1;
+  status: 'unassessed';
+  designEligible: false;
+  designValues: null;
+  reason: 'texture_only' | 'analytical_estimate' | 'legacy_snapshot' | 'supplied_unverified';
+}
+
 export type SiteDrainageCondition = 'well_drained' | 'moderate' | 'poor_flood_prone';
 
 export type InstallationEnvironment =
@@ -83,7 +93,9 @@ export interface ClimateCity {
   basicWindSpeedKmh: number;         // Basic 3-sec gust wind speed (km/h)
   groundSnowLoadKgM2: number;        // Ground snow load S_k (kg/m²)
   annualRainfallMm: number;          // Annual precipitation (mm/year)
-  soilType: SoilClassification;      // Soil geotechnical category
+  /** Optional only for legacy snapshots; absence is unassessed, never eligible. */
+  soilStrengthAssessment?: SoilStrengthAssessment;
+  soilType: SoilClassification;      // Legacy screening category, not verified geology
   soilBearingCapacityKpa: number;    // Allowable soil bearing capacity q_a (kPa / kN/m²)
   soilInternalFrictionAngleDeg: number; // Angle of internal friction phi (deg)
   soilCohesionKpa: number;           // Cohesion c (kPa)

@@ -1,3 +1,4 @@
+import { resolveSoilStrengthAssessment, unassessedSoilStrength } from '../contracts/soilStrength';
 // Climatic & Geotechnical API-Driven Engine
 // SolarPV Studio v3.0 - ADR-005: Removal of Climate Hubs & Pure API-Driven Architecture
 // Conforming to NASA POWER v2.0, PVGIS (SARAH-2/ERA5), NSRDB, INBC Part 6, ASCE 7-22, Eurocode 1 & 7
@@ -30,7 +31,7 @@ export function applyGeotechnicalOverrides(
   baseCity: ClimateCity,
   overrides?: SiteGeotechnicalOverrides
 ): ClimateCity {
-  if (!overrides) return baseCity;
+  if (!overrides) return { ...baseCity, soilStrengthAssessment: resolveSoilStrengthAssessment(baseCity) };
 
   const updatedProvenance = { ...(baseCity.fieldProvenance || {}) };
   const now = new Date().toISOString();
@@ -108,6 +109,7 @@ export function applyGeotechnicalOverrides(
 
   return {
     ...baseCity,
+    soilStrengthAssessment: resolveSoilStrengthAssessment(baseCity, overrides),
     basicWindSpeedKmh: overrides.basicWindSpeedKmh ?? baseCity.basicWindSpeedKmh,
     groundSnowLoadKgM2: overrides.groundSnowLoadKgM2 ?? baseCity.groundSnowLoadKgM2,
     annualRainfallMm: overrides.annualRainfallMm ?? baseCity.annualRainfallMm,
@@ -319,6 +321,7 @@ export function getClimateData(lat: number, lng: number): ClimateCity {
     basicWindSpeedKmh: windKmh,
     groundSnowLoadKgM2: snowKgM2,
     annualRainfallMm: absLat > 45 ? 750 : isMENA ? 180 : 450,
+    soilStrengthAssessment: unassessedSoilStrength('analytical_estimate'),
     soilType,
     soilBearingCapacityKpa: qaKpa,
     soilInternalFrictionAngleDeg: phiDeg,
