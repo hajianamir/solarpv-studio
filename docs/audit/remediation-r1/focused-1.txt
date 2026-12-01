@@ -1,0 +1,1 @@
+PASS R1: unsupported texture fails closed; no rock/strength substitution, transport-breaker bypass or cached unsafe result; supported, recovered, cached, transport-fallback and offline paths retained.

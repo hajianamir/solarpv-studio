@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — R1 unsupported soil-strength containment
+
+- Reject unsupported texture-to-strength inference with a typed unassessed error instead of assigning rock/limestone and 350 kPa bearing capacity. Parse provider evidence outside transport failover so repeated unsupported responses cannot silently become analytical strengths or cached successes. Preserve supported screening branches, qualified offline/transport fallback, and existing saved snapshots. Add parser, repeated-request/recovery/cache, actual HTTP rejection/no-persistence, and legacy-vector regressions to `test:gateway`. This is safety containment, not a validated soil model or full R1 closure; unsupported comprehensive site queries can now fail explicitly. See ADR-046 and `docs/audit/remediation-r1/README.md`.
+
 ## Unreleased — equipment-driven AC phase selection
 
 - Use a single AC leg unless valid installed AC three-phase equipment exists; prevent automatic/manual L2/L3 allocation from implying three-phase service. Show single-phase current and inapplicable inter-phase balance correctly in Persian/English, retaining saved assignments for future three-phase topology. Preserve energy and selected inverter/feeder hardware constraints. See ADR-043 and `docs/audit/load-phase-selection.md` for tests and qualifications.

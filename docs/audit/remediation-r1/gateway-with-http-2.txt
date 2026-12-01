@@ -1,0 +1,29 @@
+
+> solarpv-studio@1.0.3 test:gateway
+> tsx scripts/test-soil-unassessed.ts && tsx scripts/test-soil-unassessed-http.ts && tsx scripts/test-data-gateway-regressions.ts
+
+PASS R1: unsupported texture fails closed; no rock/strength substitution, transport-breaker bypass or cached unsafe result; supported, recovered, cached, transport-fallback and offline paths retained.
+[gateway] FAILED lat=35 lng=51: Soil strength is unassessed for this texture. Supply site-specific geotechnical evidence; texture alone cannot establish rock or allowable bearing capacity.
+[gateway] FAILED lat=35 lng=51: Soil strength is unassessed for this texture. Supply site-specific geotechnical evidence; texture alone cannot establish rock or allowable bearing capacity.
+[gateway] FAILED lat=35 lng=51: Soil strength is unassessed for this texture. Supply site-specific geotechnical evidence; texture alone cannot establish rock or allowable bearing capacity.
+[gateway] FAILED lat=35 lng=51: Soil strength is unassessed for this texture. Supply site-specific geotechnical evidence; texture alone cannot establish rock or allowable bearing capacity.
+[gateway] lat=35 lng=51 solarLive=false soilLive=false 99ms trace=TRC-GW-MX3RHGG9-7444
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Read-only gateway must not persist a project
+
+true !== false
+
+    at <anonymous> (/home/user/solarpv-studio/scripts/test-soil-unassessed-http.ts:58:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.22.3

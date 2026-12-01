@@ -17,6 +17,31 @@ import { combineProviderSignals, fetchProvider } from './providerRequestLimiter'
 
 const PROVIDER_TIMEOUT_MS = 12000;
 
+/**
+ * A complete texture can be outside the legacy screening correlations. That is
+ * missing geotechnical evidence, not evidence of rock or a transport failure.
+ * Preserve the normalized inputs without inventing a strength or classification.
+ */
+export class UnsupportedSoilTextureError extends Error {
+  readonly code = 'SOIL_STRENGTH_UNASSESSED';
+  readonly assessmentStatus = 'unassessed';
+  readonly texture: Readonly<{
+    clayPercent: number;
+    sandPercent: number;
+    siltPercent: number;
+    bulkDensityGPerCm3: number;
+  }>;
+
+  constructor(clay: number, sand: number, silt: number, bulkDensity: number) {
+    super('Soil strength is unassessed for this texture. Supply site-specific geotechnical evidence; texture alone cannot establish rock or allowable bearing capacity.');
+    this.name = 'UnsupportedSoilTextureError';
+    this.texture = Object.freeze({
+      clayPercent: clay, sandPercent: sand, siltPercent: silt,
+      bulkDensityGPerCm3: bulkDensity,
+    });
+  }
+}
+
 interface SoilCacheEntry {
   data: SoilPropertiesData;
   timestamp: number;
@@ -62,7 +87,10 @@ export class SoilDataProvider {
       return fallback;
     }
 
-    return this.circuitBreaker.execute(
+    return this.circuitBreaker.execute<
+      | { kind: 'provider_payload'; payload: unknown }
+      | { kind: 'analytical_fallback'; data: SoilPropertiesData }
+    >(
       async () => {
         // Query ISRIC SoilGrids REST API across topsoil standard depths (0-5cm, 5-15cm, 15-30cm)
         const url = `https://rest.isric.org/soilgrids/v2.0/properties/query?lat=${lat.toFixed(4)}&lon=${lng.toFixed(4)}&property=bdod&property=clay&property=sand&property=silt&property=phh2o&depth=0-5cm&depth=5-15cm&depth=15-30cm&value=mean`;
@@ -77,7 +105,7 @@ export class SoilDataProvider {
             throw new Error(`ISRIC SoilGrids returned HTTP ${resp.status}`);
           }
           const json = await resp.json();
-          return this.parseSoilGridsResponse(lat, lng, json);
+          return { kind: 'provider_payload' as const, payload: json };
         } catch (fetchErr) {
           if (options?.signal?.aborted) {
             const abortError = new Error('Soil property query aborted by caller');
@@ -94,9 +122,14 @@ export class SoilDataProvider {
       },
       () => {
         // Analytical geotechnical fallback based on geomorphic / climatic zones
-        return this.computeAnalyticalSoilProperties(lat, lng, true);
+        return { kind: 'analytical_fallback' as const, data: this.computeAnalyticalSoilProperties(lat, lng, true) };
       }
-    ).then((result) => {
+    ).then((response) => {
+      // Interpret provider evidence outside transport failover. An unsupported
+      // texture must not become an analytical success or consume breaker trials.
+      const result = response.kind === 'provider_payload'
+        ? this.parseSoilGridsResponse(lat, lng, response.payload)
+        : response.data;
       const isFallback = result.metadata.isEstimatedFromGlobalModel;
       this.cache.set(cacheKey, {
         data: result,
@@ -637,21 +670,9 @@ export class SoilDataProvider {
         disclaimer,
       };
     } else {
-      // Weathered Rock / Limestone / Hardpan
-      const nominalPhi = 38;
-      const nominalQa = 350;
-
-      return {
-        classification: 'rocky_limestone',
-        bearingKpa: nominalQa,
-        phiDeg: nominalPhi,
-        bearingRangeKpa: { min: 280, nominal: nominalQa, max: 450 },
-        frictionRangeDeg: { min: 35, nominal: nominalPhi, max: 42 },
-        cohesionKpa: 45,
-        densityKnM3: 20.0,
-        densityDerivationMethod: 'Standard engineering unit weight for weathered rock / limestone hardpan: 20.0 kN/m³',
-        disclaimer,
-      };
+      // The complementary texture region is not a rock-identification rule.
+      // No new empirical correlation is introduced without independent evidence.
+      throw new UnsupportedSoilTextureError(clay, sand, silt, bdod);
     }
   }
 }
