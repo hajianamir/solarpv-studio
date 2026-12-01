@@ -163,7 +163,7 @@ jobs:
         run: npm run verify:exports
 
       - name: Run Audit Remediation Verification Suite
-        run: npm run test:remediation
+        run: node scripts/ci-command.mjs npm run test:remediation
 
       - name: Run Engineering Audit Remediation Tests (R01-R07, R08-R13, Areas 1-10)
         run: node scripts/ci-command.mjs npm run test:audit
@@ -193,7 +193,7 @@ jobs:
         run: npm run build
 
       - name: Engineering calculations and core regressions
-        run: npm test
+        run: node scripts/ci-command.mjs npm test
 
       - name: User-flow smoke tests
         run: npm run test:smoke
