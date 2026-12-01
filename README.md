@@ -7,6 +7,12 @@ platform.
 
 > **Current release:** v1.0.3 · **Test suites:** run separately with the documented npm scripts (no aggregate 297/297 baseline is claimed) · **TypeScript:** `strict: true` · **Post-strict audit:** [READY](docs/evidence/post-strict-audit.md)
 
+## Soil-data availability and structural-use limitations
+
+A complete provider soil texture outside the supported screening branches now causes a comprehensive site query to fail explicitly (`502`, `ok:false`, no city/soil-strength payload). The application does **not** identify that texture as rock or assign a replacement bearing capacity. Because the current site response is atomic, this can also prevent climate data from being returned for that query. Retrying the same unsupported site currently performs another provider request; negative caching is not implemented.
+
+A provider network/HTTP failure is a **different** condition: the current service can return `200` with explicitly estimated analytical soil values (`estimatedFromGlobalModel:true`, `isSoilLive:false`). Estimated values, including those already saved in projects, are not site geotechnical evidence and must not be used as construction approval. The label alone does not enforce downstream design eligibility. Unknown-strength schemas, legacy snapshot handling and consumer enforcement remain open; see [remediation follow-up](docs/audit/remediation-followup/README.md). Unsupported-evidence rejection does not establish structural suitability of supported branches or existing projects.
+
 ## Actual Stack (this repository)
 
 | Layer       | Technology                                    |

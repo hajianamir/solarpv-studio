@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — R3 lifecycle and R4 convergence validity
+
+- Return canceled half-open circuit-breaker probe capacity without counting provider failures or invoking fallback. Track state-cycle ownership so stale request success/failure/cancellation cannot corrupt recovery after reset/reopen; reset success quotas at transitions.
+- Require all five named finite nonnegative paths in the convergence diagnostic; report invalid inputs and zero-energy coverage as explicitly unassessed/non-converged instead of dropping failed paths. Preserve the positive-energy 1.05 ratio policy; this is not a production five-path parity gate.
+- Add maintained concurrent/state-generation and invalid-path regressions to `test:gateway`, and actual application HTTP coverage distinguishing unsupported-soil 502 rejection from retained estimated transport-fallback 200. Publish the soil-query availability limitations in README. Full R1 schema/migration, owner sign-off and R2/model/remote-CI acceptance remain open. See ADR-047 and `docs/audit/remediation-followup/README.md`.
+
 ## Unreleased — R1 unsupported soil-strength containment
 
 - Reject unsupported texture-to-strength inference with a typed unassessed error instead of assigning rock/limestone and 350 kPa bearing capacity. Parse provider evidence outside transport failover so repeated unsupported responses cannot silently become analytical strengths or cached successes. Preserve supported screening branches, qualified offline/transport fallback, and existing saved snapshots. Add parser, repeated-request/recovery/cache, actual HTTP rejection/no-persistence, and legacy-vector regressions to `test:gateway`. This is safety containment, not a validated soil model or full R1 closure; unsupported comprehensive site queries can now fail explicitly. See ADR-046 and `docs/audit/remediation-r1/README.md`.

@@ -470,6 +470,8 @@ export interface FivePathConvergenceReport {
   dispersionRatio: number;
   relativeSpreadPct: number;
   isConverged: boolean;
+  evaluationStatus: 'evaluated' | 'invalid_paths' | 'zero_energy_unassessed';
+  invalidPathNames: string[];
 }
 
 export function reconcile5PathConvergence(paths: {
@@ -479,17 +481,32 @@ export function reconcile5PathConvergence(paths: {
   quickSizingKwh: number;
   serverIndependentKwh: number;
 }): FivePathConvergenceReport {
-  const vals = Object.values(paths).filter((v) => Number.isFinite(v) && v > 0);
+  // Require every named path: filtering invalid samples can turn a failed or
+  // absent calculation into apparent agreement. Zero is not missing, but does
+  // not establish comparable annual-energy coverage without a separate contract.
+  const names = ['mainWaterfallKwh', 'pvEngineAdvancedKwh', 'simulation24hKwh', 'quickSizingKwh', 'serverIndependentKwh'] as const;
+  const invalidPathNames = names.filter((name) => !Number.isFinite(paths[name]) || paths[name] < 0);
+  const vals = names.map((name) => paths[name]);
+  if (invalidPathNames.length > 0) {
+    return {
+      paths: { ...paths }, meanKwh: NaN, minKwh: NaN, maxKwh: NaN,
+      spreadKwh: NaN, dispersionRatio: Infinity, relativeSpreadPct: NaN,
+      isConverged: false, evaluationStatus: 'invalid_paths', invalidPathNames,
+    };
+  }
   const minKwh = Math.min(...vals);
   const maxKwh = Math.max(...vals);
   const spreadKwh = maxKwh - minKwh;
   const meanKwh = vals.reduce((a, b) => a + b, 0) / (vals.length || 1);
   const dispersionRatio = minKwh > 0 ? maxKwh / minKwh : Infinity;
   const relativeSpreadPct = meanKwh > 0 ? (spreadKwh / meanKwh) * 100.0 : 0;
-  const isConverged = dispersionRatio <= 1.05;
+  const evaluationStatus = vals.some((value) => value === 0) ? 'zero_energy_unassessed' : 'evaluated';
+  const isConverged = evaluationStatus === 'evaluated' && dispersionRatio <= 1.05;
 
   return {
-    paths,
+    paths: { ...paths },
+    evaluationStatus,
+    invalidPathNames,
     meanKwh: Number(meanKwh.toFixed(2)),
     minKwh: Number(minKwh.toFixed(2)),
     maxKwh: Number(maxKwh.toFixed(2)),

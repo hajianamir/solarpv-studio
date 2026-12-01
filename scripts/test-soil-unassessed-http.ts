@@ -19,11 +19,13 @@ gateway.climateProvider.reverseGeocodeNominatim = async () => 'Synthetic soil bo
 gateway.structuralProvider.fetchStructuralHazard = async (lat, lng) => gateway.structuralProvider.computeAnalyticalHazard(lat, lng, true);
 let providerCalls = 0;
 let useSupportedTexture = false;
+let upstreamUnavailable = false;
 globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   const url = new URL(String(input));
   if (url.hostname === '127.0.0.1') return originalFetch(input, init);
   assert.equal(url.hostname, 'rest.isric.org', 'Unexpected external request');
   providerCalls++;
+  if (upstreamUnavailable) return new Response('{}', { status: 503 });
   const values = { clay: 100, sand: useSupportedTexture ? 700 : 500, silt: useSupportedTexture ? 200 : 400, phh2o: 70 };
   return new Response(JSON.stringify({ properties: { layers: Object.entries(values).map(([name, mean]) => ({
     name, depths: [{ label: '0-30cm', values: { mean } }],
@@ -58,8 +60,24 @@ try {
   assert.equal(body.climateCity.soilType, 'loose_sand');
   assert.equal(body.soilProperties.soilClassification, 'loose_sand');
   assert.equal(providerCalls, 5);
+  // Criterion R1-C4 concerns unsupported evidence, not transport unavailability.
+  // Freeze the different, explicitly estimated transport-fallback contract at
+  // the actual HTTP boundary so future reports cannot conflate the two cases.
+  upstreamUnavailable = true;
+  const unavailable = await fetch(url.replace('lat=35&', 'lat=36&'));
+  assert.equal(unavailable.status, 200);
+  assert.match(unavailable.headers.get('cache-control') ?? '', /no-store/);
+  const fallback = await unavailable.json();
+  assert.equal(fallback.ok, true);
+  assert.equal(fallback.isSoilLive, false);
+  assert.equal(fallback.live, false);
+  assert.equal(fallback.soilProperties.estimatedFromGlobalModel, true);
+  assert.equal(fallback.soilProperties.metadata.sourceProvider, 'REGIONAL_ANALYTICAL_MODEL');
+  assert.equal(fallback.soilProperties.fieldProvenance.soilBearingCapacityKpa.sourceKind, 'local_model');
+  assert.equal(fallback.climateCity.soilBearingCapacityKpa, fallback.soilProperties.soilBearingCapacityKpa);
+  assert.equal(providerCalls, 6);
   assert.deepEqual(existsSync(database) ? readFileSync(database) : null, initialDatabase, 'Read-only gateway must preserve initialized database bytes');
-  console.log('PASS R1 HTTP: repeated unsupported provider texture cannot publish a ClimateCity/soil strength; no-cache 502; supported recovery returns 200; disposable database untouched.');
+  console.log('PASS R1 HTTP: repeated unsupported provider texture cannot publish a ClimateCity/soil strength; no-cache 502; supported recovery returns 200; upstream 503 is distinctly estimated/non-live HTTP 200; disposable database untouched.');
 } finally {
   globalThis.fetch = originalFetch;
   server.closeAllConnections();

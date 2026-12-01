@@ -1,0 +1,1 @@
+PASS R3/R4: cancellation recovery, concurrent quotas, stale generations; all five paths required, invalid/zero-energy explicit, existing 1.05 threshold retained.
