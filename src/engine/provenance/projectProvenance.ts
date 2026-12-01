@@ -1,6 +1,8 @@
 import type { ClimateCity, ParameterProvenance, SiteGeotechnicalOverrides } from '../types/climateTypes';
 
 export interface ProjectProvenanceRecord {
+  designAssessment?: 'unassessed';
+  designValue?: null;
   key: string;
   parameter: string;
   parameterFa: string;
@@ -57,6 +59,7 @@ export function buildProjectProvenanceSnapshot(
 ): ProjectProvenanceRecord[] {
   const source = city.fieldProvenance || {};
   return FIELD_DEFINITIONS.map(({ key, parameter, unit }) => {
+    const strengthField = ['soilBearingCapacityKpa', 'soilInternalFrictionAngleDeg', 'soilCohesionKpa', 'soilDensityKnM3'].includes(String(key));
     const overrideValue = overrides[key as keyof SiteGeotechnicalOverrides];
     const hasOverride = typeof overrideValue === 'number';
     const value = hasOverride ? overrideValue as number : city[key];
@@ -64,6 +67,7 @@ export function buildProjectProvenanceSnapshot(
     const matches = typeof value === 'number' && prov?.value === value && prov?.unit === unit;
     const verifiedRegulatory = !hasOverride && typeof value === 'number' && evidenceIsValid(prov, value, unit);
     return {
+      ...(strengthField ? { designAssessment: 'unassessed' as const, designValue: null } : {}),
       key: String(key),
       parameter,
       parameterFa: parameter,
@@ -76,7 +80,9 @@ export function buildProjectProvenanceSnapshot(
       endpointOrVersion: hasOverride ? undefined : matches ? prov?.endpointOrVersion : undefined,
       retrievedAt: hasOverride ? undefined : matches ? prov?.retrievedAt : undefined,
       derivationMethod: hasOverride ? 'Explicit user override' : matches ? prov?.derivationMethod : undefined,
-      qualityNote: hasOverride
+      qualityNote: strengthField
+        ? 'UNASSESSED design strength (null). Numeric value is a diagnostic screening input, regardless of provider or user provenance.'
+        : hasOverride
         ? 'User supplied; not independently verified.'
         : matches
           ? prov?.qualityNote

@@ -1,0 +1,12 @@
+{
+  "checkedPreexistingFiles": 3089,
+  "changedPreexistingFiles": [
+    "CHANGELOG.md",
+    "package.json",
+    "scripts/test-data-gateway-regressions.ts",
+    "src/engine/dataGateway/soilDataProvider.ts"
+  ],
+  "allOtherPreexistingFilesByteIdentical": true,
+  "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+  "node": "v22.22.3"
+}

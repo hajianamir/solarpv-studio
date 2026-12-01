@@ -1,0 +1,150 @@
+{
+  "recoveryRevision": "447e3515082c64104b54763cbad6e45588f64bd6",
+  "scan": "Tracked and nonignored worktree text; basename/path inbound references checked. Historical pre-audit hash index is a snapshot catalog, not an executable input; it is retained unchanged. External references cannot be ruled out.",
+  "removed": [
+    {
+      "path": "docs/audit/PR21-REVIEW-307b056.fa.md",
+      "bytes": 6278,
+      "sha256": "2181a24a75028f6833a6e00eb9b90a62b457bc89f6c9a16f0f40672ad35081c8",
+      "historicalHashIndexReferences": [
+        "docs/audit/reverification-2026-11-03/pre-audit-source-identity.json"
+      ],
+      "reason": "Superseded PR21–25 narrative snapshot. No executable, navigation or current requirement reference; historical snapshot hash index retained unchanged."
+    },
+    {
+      "path": "docs/audit/PR21-REVIEW-7f9e237.fa.md",
+      "bytes": 9337,
+      "sha256": "c025e67438637e79309658b15fe6a103cbc9e6bd9d46ce8f230fe20cc968dae8",
+      "historicalHashIndexReferences": [
+        "docs/audit/reverification-2026-11-03/pre-audit-source-identity.json"
+      ],
+      "reason": "Superseded PR21–25 narrative snapshot. No executable, navigation or current requirement reference; historical snapshot hash index retained unchanged."
+    },
+    {
+      "path": "docs/audit/PR21-REVIEW-88cb9d6.fa.md",
+      "bytes": 6499,
+      "sha256": "1f9673f3dbd4a4a6ea337ff4502ece4ee58f4452c8817f4a8a732a2d61c44f89",
+      "historicalHashIndexReferences": [
+        "docs/audit/reverification-2026-11-03/pre-audit-source-identity.json"
+      ],
+      "reason": "Superseded PR21–25 narrative snapshot. No executable, navigation or current requirement reference; historical snapshot hash index retained unchanged."
+    },
+    {
+      "path": "docs/audit/PR21-REVIEW-89d1c76.fa.md",
+      "bytes": 9169,
+      "sha256": "f5228949c6ae7bede40657ac7cc19c346ebbd94a6b2f03c12b3540395b3ff6c1",
+      "historicalHashIndexReferences": [
+        "docs/audit/reverification-2026-11-03/pre-audit-source-identity.json"
+      ],
+      "reason": "Superseded PR21–25 narrative snapshot. No executable, navigation or current requirement reference; historical snapshot hash index retained unchanged."
+    },
+    {
+      "path": "docs/audit/PR21-REVIEW-93701cc.fa.md",
+      "bytes": 9173,
+      "sha256": "70bb4620578b409135a498af2a9186884dd36cd8a4bd61d070aad3df6faec842",
+      "historicalHashIndexReferences": [
+        "docs/audit/reverification-2026-11-03/pre-audit-source-identity.json"
+      ],
+      "reason": "Superseded PR21–25 narrative snapshot. No executable, navigation or current requirement reference; historical snapshot hash index retained unchanged."
+    },
+    {
+      "path": "docs/audit/PR21-REVIEW-9ac4f0f.fa.md",
+      "bytes": 7955,
+      "sha256": "4ddf154d5505ee2f4f2640642fcd476a0157747b0abf53c8652ca85800075f99",
+      "historicalHashIndexReferences": [
+        "docs/audit/reverification-2026-11-03/pre-audit-source-identity.json"
+      ],
+      "reason": "Superseded PR21–25 narrative snapshot. No executable, navigation or current requirement reference; historical snapshot hash index retained unchanged."
+    },
+    {
+      "path": "docs/audit/PR21-REVIEW-c69e819.fa.md",
+      "bytes": 6806,
+      "sha256": "352f85c61d191bab37e1e2dce23fafe4fd4898697c343c451941b221b6116566",
+      "historicalHashIndexReferences": [
+        "docs/audit/reverification-2026-11-03/pre-audit-source-identity.json"
+      ],
+      "reason": "Superseded PR21–25 narrative snapshot. No executable, navigation or current requirement reference; historical snapshot hash index retained unchanged."
+    },
+    {
+      "path": "docs/audit/PR22-REVIEW-dc404932.fa.md",
+      "bytes": 7298,
+      "sha256": "356dc6a08215177334ca900872fabadce15380cb5fa26376a69cdda94f3d7c9e",
+      "historicalHashIndexReferences": [
+        "docs/audit/reverification-2026-11-03/pre-audit-source-identity.json"
+      ],
+      "reason": "Superseded PR21–25 narrative snapshot. No executable, navigation or current requirement reference; historical snapshot hash index retained unchanged."
+    },
+    {
+      "path": "docs/audit/PR23-REVIEW-8014144.fa.md",
+      "bytes": 8038,
+      "sha256": "9299718cf2fe9cb03dbad7ccc2d8d96789803312da6b7ce9972f1e79ff594558",
+      "historicalHashIndexReferences": [
+        "docs/audit/reverification-2026-11-03/pre-audit-source-identity.json"
+      ],
+      "reason": "Superseded PR21–25 narrative snapshot. No executable, navigation or current requirement reference; historical snapshot hash index retained unchanged."
+    },
+    {
+      "path": "docs/audit/PR23-REVIEW-a10c649.fa.md",
+      "bytes": 7706,
+      "sha256": "db5ec4c0b520eabf0d9812062043fe60a933cc123742dd2cc9a68a438681e7ac",
+      "historicalHashIndexReferences": [
+        "docs/audit/reverification-2026-11-03/pre-audit-source-identity.json"
+      ],
+      "reason": "Superseded PR21–25 narrative snapshot. No executable, navigation or current requirement reference; historical snapshot hash index retained unchanged."
+    },
+    {
+      "path": "docs/audit/PR23-REVIEW-a5a5477.fa.md",
+      "bytes": 6660,
+      "sha256": "5c29d40051b4807a8e50b40abce2519012b1e383b8c045e0fa13a9bed418a4db",
+      "historicalHashIndexReferences": [
+        "docs/audit/reverification-2026-11-03/pre-audit-source-identity.json"
+      ],
+      "reason": "Superseded PR21–25 narrative snapshot. No executable, navigation or current requirement reference; historical snapshot hash index retained unchanged."
+    },
+    {
+      "path": "docs/audit/PR23-REVIEW-f64ae52.fa.md",
+      "bytes": 9537,
+      "sha256": "f21e83e8204acfccb7a5b417a306e9506f6f3b78f1f2a4487085f12d9bd92f33",
+      "historicalHashIndexReferences": [
+        "docs/audit/reverification-2026-11-03/pre-audit-source-identity.json"
+      ],
+      "reason": "Superseded PR21–25 narrative snapshot. No executable, navigation or current requirement reference; historical snapshot hash index retained unchanged."
+    },
+    {
+      "path": "docs/audit/PR24-REVIEW-65fc6a3.fa.md",
+      "bytes": 5463,
+      "sha256": "479f2ab30acd41c9c6e34afcc42c2d52b403b54621c06cdd59ea506df61d7f77",
+      "historicalHashIndexReferences": [
+        "docs/audit/reverification-2026-11-03/pre-audit-source-identity.json"
+      ],
+      "reason": "Superseded PR21–25 narrative snapshot. No executable, navigation or current requirement reference; historical snapshot hash index retained unchanged."
+    },
+    {
+      "path": "docs/audit/PR24-REVIEW-8bfebe7.fa.md",
+      "bytes": 5061,
+      "sha256": "7cc788ccc73a04b2fefeb17968038cc98f9d2322bf9fac6389eece29f5a9dcc1",
+      "historicalHashIndexReferences": [
+        "docs/audit/reverification-2026-11-03/pre-audit-source-identity.json"
+      ],
+      "reason": "Superseded PR21–25 narrative snapshot. No executable, navigation or current requirement reference; historical snapshot hash index retained unchanged."
+    },
+    {
+      "path": "docs/audit/PR24-REVIEW-ec56433.fa.md",
+      "bytes": 4679,
+      "sha256": "c3581460cbd8c9c52f6877f88f8094df044c84975cdaef49e761891f77cd8909",
+      "historicalHashIndexReferences": [
+        "docs/audit/reverification-2026-11-03/pre-audit-source-identity.json"
+      ],
+      "reason": "Superseded PR21–25 narrative snapshot. No executable, navigation or current requirement reference; historical snapshot hash index retained unchanged."
+    },
+    {
+      "path": "docs/audit/PR25-REVIEW-c71ad25.fa.md",
+      "bytes": 5621,
+      "sha256": "c50d97f17b8ed4d33b0f75b15fda8e576d9760688480f938a2ce03a4ed7e3d7e",
+      "historicalHashIndexReferences": [
+        "docs/audit/reverification-2026-11-03/pre-audit-source-identity.json"
+      ],
+      "reason": "Superseded PR21–25 narrative snapshot. No executable, navigation or current requirement reference; historical snapshot hash index retained unchanged."
+    }
+  ]
+}

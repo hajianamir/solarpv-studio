@@ -1,3 +1,4 @@
+import { qualifyStructuralSnapshot } from '../engine/core/structuralContract';
 import {SCALAR_TRANSPOSITION_DISCLOSURE} from '../engine/core/scalarTransposition';
 import {ECONOMIC_DISCLOSURE, ECONOMIC_ASSUMPTIONS, BIFACIAL_READINESS} from '../presentation/phase1Evidence';
 import {ReferenceLossStatus} from './ReferenceLossStatus';
@@ -131,7 +132,7 @@ export const OfficialReportModal: React.FC<OfficialReportModalProps> = ({
   financial,
   bayArchitecture,
   siteOverrides,
-  structuralSnapshot,
+  structuralSnapshot: rawStructuralSnapshot,
   foundationType: customFoundationType,
   waterfallReport,
   annualThermalProfile,
@@ -146,6 +147,7 @@ export const OfficialReportModal: React.FC<OfficialReportModalProps> = ({
   onImportProject,
   lang: defaultLang = 'fa',
 }) => {
+  const structuralSnapshot = rawStructuralSnapshot ? qualifyStructuralSnapshot(rawStructuralSnapshot) : null;
   const [reportLang, setReportLang] = useState<'fa' | 'en'>(defaultLang);
   const isEn = reportLang === 'en';
   const effectiveCity = getEffectiveClimateCity(city, siteOverrides);
@@ -337,9 +339,10 @@ export const OfficialReportModal: React.FC<OfficialReportModalProps> = ({
       ['Ground Snow Load (kg/m²)', effectiveCity.groundSnowLoadKgM2],
       ['Annual Precipitation (mm)', effectiveCity.annualRainfallMm],
       ['Soil Geotechnical Type', effectiveCity.soilType],
-      ['Allowable Bearing Capacity (kPa)', effectiveCity.soilBearingCapacityKpa],
-      ['Internal Friction Angle (°)', effectiveCity.soilInternalFrictionAngleDeg],
-      ['Soil Cohesion (kPa)', effectiveCity.soilCohesionKpa],
+      ['Qualified Soil Design Strength', 'UNASSESSED — design values null'],
+      ['Diagnostic Bearing Input — NOT design strength (kPa)', effectiveCity.soilBearingCapacityKpa],
+      ['Diagnostic Internal Friction Angle — unverified (°)', effectiveCity.soilInternalFrictionAngleDeg],
+      ['Diagnostic Soil Cohesion — unverified (kPa)', effectiveCity.soilCohesionKpa],
       ['Frost Depth (cm)', effectiveCity.frostDepthCm],
       ['Seismic Base Acceleration A (g)', effectiveCity.seismicZoneCoefficientA],
       ['Data Provenance', isEn ? effectiveCity.dataSourceEn : effectiveCity.dataSourceFa],
@@ -1146,13 +1149,13 @@ export const OfficialReportModal: React.FC<OfficialReportModalProps> = ({
                   </span>
                 </div>
                 <div className="p-2 bg-slate-800/50 print:bg-slate-50 rounded">
-                  <span className="text-slate-400 block text-[10px]">{isEn ? 'Soil Bearing Capacity (q_a):' : 'ظرفیت باربری مجاز خاک:'}</span>
-                  <span className="font-mono text-industrial-success print:text-emerald-800 font-bold">
+                  <span className="text-slate-400 block text-[10px]">{isEn ? 'Soil Strength UNASSESSED — diagnostic q_a:' : 'مقاومت خاک ارزیابی‌نشده — ورودی تشخیصی:'}</span>
+                  <span className="font-mono text-amber-400 print:text-amber-800 font-bold">
                     {effectiveCity.soilBearingCapacityKpa} kPa
                   </span>
                 </div>
                 <div className="p-2 bg-slate-800/50 print:bg-slate-50 rounded">
-                  <span className="text-slate-400 block text-[10px]">{isEn ? 'Soil Friction Angle & Cohesion:' : 'زاویه اصطکاک و چسبندگی:'}</span>
+                  <span className="text-slate-400 block text-[10px]">{isEn ? 'Diagnostic Friction & Cohesion — unverified:' : 'اصطکاک و چسبندگی تشخیصی — تأییدنشده:'}</span>
                   <span className="font-mono text-theme-strong print:text-black">
                     φ = {effectiveCity.soilInternalFrictionAngleDeg}°, c = {effectiveCity.soilCohesionKpa} kPa
                   </span>
@@ -1741,6 +1744,12 @@ export const OfficialReportModal: React.FC<OfficialReportModalProps> = ({
                     </div>
                   )}
 
+                  <p className="p-3 text-xs text-amber-300 print:text-amber-800" data-testid="foundation-evidence-status">
+                    {isEn
+                      ? `Qualified soil strength: ${structuralSnapshot.foundationEvidence?.frost.status === 'not_applicable' ? 'NOT APPLICABLE to roof screen' : 'UNASSESSED (design values null)'}. Frost/heave design policy: ${structuralSnapshot.foundationEvidence?.frost.status ?? 'unassessed'}. Broms applicability: ${structuralSnapshot.foundationEvidence?.lateralPile.status ?? 'unassessed'}. Dimensions, frost clearance and FoS below are legacy diagnostics, not approved design values.`
+                      : 'مقاومت طراحی خاک، سیاست یخبندان و کاربرد برمز تأیید نشده‌اند؛ ابعاد و ضرایب زیر فقط تشخیصی‌اند و تأیید طراحی نیستند.'}
+                  </p>
+
                   {/* Force Badges */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                     <div className="p-2 bg-slate-800/50 print:bg-slate-50 rounded">
@@ -1766,13 +1775,13 @@ export const OfficialReportModal: React.FC<OfficialReportModalProps> = ({
                       <span className={`font-mono font-bold ${structuralSnapshot.isStale ? 'text-amber-400 print:text-amber-800' : 'text-industrial-warning print:text-amber-800'}`}>
                         {structuralSnapshot.isStale ? (isEn ? 'STALE' : 'منقضی') : `${structuralSnapshot.recommendedDepthM} m`}
                       </span>
-                      <span className={`text-[10px] block mt-0.5 ${structuralSnapshot.isStale ? 'text-amber-400' : structuralSnapshot.recommendedDepthM === 0 || structuralSnapshot.isFrostDepthRespected ? 'text-industrial-success' : 'text-rose-400'}`}>
+                      <span className={`text-[10px] block mt-0.5 ${structuralSnapshot.isStale ? 'text-amber-400' : 'text-amber-400'}`}>
                         {structuralSnapshot.isStale
                           ? (isEn ? 'Inputs Modified — Recalculation Required' : 'پارامترها تغییر کرده‌اند — نیازمند بازمحاسبه')
                           : structuralSnapshot.recommendedDepthM === 0
                           ? (isEn ? 'Rooftop/Shed Mount — Zero Soil Driving ✓' : 'نصب روی سقف — بدون کوبش در خاک ✓')
                           : structuralSnapshot.isFrostDepthRespected
-                          ? (isEn ? `Frost Depth: ${structuralSnapshot.frostDepthCm}cm ✓ (L >= ${structuralSnapshot.minDepthForFrostM}m)` : `کنترل یخبندان: ${structuralSnapshot.frostDepthCm}cm ✓`)
+                          ? (isEn ? `Diagnostic frost clearance only: ${structuralSnapshot.frostDepthCm}cm (L >= ${structuralSnapshot.minDepthForFrostM}m); heave policy UNASSESSED` : `فاصله تشخیصی یخبندان: ${structuralSnapshot.frostDepthCm}cm؛ سیاست طراحی تأیید نشده`)
                           : (isEn ? `Frost Depth Insufficient ✗ (L < ${structuralSnapshot.minDepthForFrostM}m)` : `عمق یخبندان ناکافی ✗`)}
                       </span>
                     </div>

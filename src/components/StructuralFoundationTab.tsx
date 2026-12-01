@@ -1,3 +1,4 @@
+import { resolveSoilStrengthAssessment, foundationRequiresSoilStrength } from '../contracts/soilStrength';
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   Layers,
@@ -433,6 +434,7 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
 
   const structResult: StructuralAnalysisResult = useMemo(() => {
     return calculateStructuralAndFoundations({
+      soilStrengthAssessment: resolveSoilStrengthAssessment(city, siteOverrides),
       totalModulesCount: modulesCount,
       moduleLengthM: selectedModule?.lengthM ?? 2.278,
       moduleWidthM: selectedModule?.widthM ?? 1.134,
@@ -459,6 +461,8 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
       customPostsPerTable: customPostsPerTable !== null ? customPostsPerTable : undefined,
     });
   }, [
+    city,
+    siteOverrides,
     modulesCount,
     selectedModule?.lengthM,
     selectedModule?.widthM,
@@ -477,7 +481,6 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
     annualRainfallMm,
     frostDepthCm,
     seismicZoneA,
-    city.elevationM,
     isManualDepth,
     customEmbedmentDepthM,
     customPostsPerTable,
@@ -491,6 +494,7 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
     if (!hasValidSelectedModuleSpecs) return;
     if (onUpdateStructuralSnapshot) {
       const inputHash = computeStructuralInputHash({
+        soilStrengthAssessment: structResult.soilStrengthAssessment,
         cityId: city.id,
         latitude: city.latitude,
         longitude: city.longitude,
@@ -1318,10 +1322,10 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
           </div>
 
           <div>
-            <span className="text-slate-400 block text-[10px]">{isEn ? 'Required Embedment (L):' : 'عمق کوبش الزامی (L):'}</span>
+            <span className="text-slate-400 block text-[10px]">{isEn ? 'Diagnostic Embedment (L):' : 'عمق کوبش تشخیصی (L):'}</span>
             <span className="font-mono font-bold text-sky-300 text-sm">{recResult.recommendedPileSizing.embedmentDepthM} m</span>
-            <span className="text-[9px] text-industrial-success block mt-0.5">
-              &gt; Frost depth + 1.0m ({recResult.recommendedPileSizing.minDepthForFrostM}m)
+            <span className="text-[9px] text-amber-400 block mt-0.5">
+              Diagnostic frost + 1.0m rule — UNASSESSED ({recResult.recommendedPileSizing.minDepthForFrostM}m)
             </span>
           </div>
 
@@ -2173,8 +2177,8 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
             {structResult.appliedPostBearingPressureKpa} <span className="text-xs font-normal">kPa</span>
           </div>
           <div className="text-[10px] text-slate-400 mt-1">
-            {isEn ? 'Allowable:' : 'مجاز:'} {structResult.allowableSoilBearingKpa} kPa (
-            {bearingAssessmentPass ? (isEn ? '✓ OK' : '✓ ایمن') : (isEn ? '✗ Exceeded' : '✗ اضافه تنش')})
+            {isEn ? 'Diagnostic input (not design strength):' : 'ورودی تشخیصی (نه مقاومت طراحی):'} {structResult.allowableSoilBearingKpa} kPa (
+            {foundationRequiresSoilStrength(foundationType) ? (isEn ? 'UNASSESSED — site strength required' : 'ارزیابی‌نشده — مقاومت خاک لازم است') : (isEn ? 'Soil bearing not applicable to roof screen' : 'باربری خاک در غربالگری سقف کاربرد ندارد')})
           </div>
         </div>
 
@@ -2393,9 +2397,9 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
             </div>
             <div className="flex justify-between items-center py-1.5 border-b border-industrial-border">
               <span className="text-slate-400">{isEn ? 'Frost Penetration Depth Check:' : 'کنترل عمق یخبندان:'}</span>
-              <span className={`font-mono ${structResult.isFrostDepthRespected ? 'text-industrial-success' : 'text-rose-400'}`}>
+              <span className="font-mono text-amber-400">
                 {structResult.recommendedDepthM * 100} cm &gt; {structResult.frostDepthCm} cm (
-                {structResult.isFrostDepthRespected ? (isEn ? '✓ Pass' : '✓ تأیید') : (isEn ? '✗ Too Shallow' : '✗ کم‌عمق')})
+                {isEn ? `Design policy ${structResult.foundationEvidence.frost.status}; diagnostic clearance only` : 'سیاست طراحی تأیید نشده؛ فقط فاصله تشخیصی'})
               </span>
             </div>
             <div className="flex justify-between items-center py-1.5 border-b border-industrial-border">
@@ -2558,6 +2562,7 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
             </h4>
             <p className="text-xs text-slate-300 leading-relaxed mb-2">
               {isEn ? structResult.engineeringRemarksEn : structResult.engineeringRemarksFa}
+              {isEn ? ` Frost/heave design policy: ${structResult.foundationEvidence.frost.status}; qualified minimum embedment: null. Broms applicability: ${structResult.foundationEvidence.lateralPile.status}; qualified design embedment: null.` : ' سیاست طراحی یخبندان و کاربرد برمز تأیید نشده‌اند؛ عمق طراحی معتبر نامشخص است.'}
             </p>
             <div className="flex flex-wrap gap-2 text-[11px] text-slate-400 font-mono">
               <span className="px-2 py-0.5 rounded bg-slate-800 border border-industrial-border">INBC Part 6 (مبحث ۶ مقررات ملی)</span>

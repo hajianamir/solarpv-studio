@@ -12,14 +12,30 @@
  */
 
 import { ClimateDataProvider } from '../src/engine/dataGateway/climateDataProvider';
-import { SoilDataProvider } from '../src/engine/dataGateway/soilDataProvider';
+import { SoilDataProvider, UnsupportedSoilTextureError } from '../src/engine/dataGateway/soilDataProvider';
 import { ExternalDataGateway } from '../src/engine/dataGateway/externalDataGateway';
 import { getClimateData, fetchClimateData, getDefaultClimateCity, applyGeotechnicalOverrides, type ClimateCity, type SiteGeotechnicalOverrides } from '../src/engine/climaticData';
 import { buildProvenanceRows } from '../src/engine/provenance/provenanceBuilder';
 import { createDefaultProjectV3, migrateProjectToV3 } from '../src/engine/core/projectMigration';
 import { generateScenarios } from '../src/engine/scenarioEngine';
 import fs from 'fs';
+import strictAssert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
+
+// This is a hermetic software suite, not a live provider/weather acceptance test.
+// The previous Group 2 made an uncontrolled internet call whose outcome could
+// differ between runners; network denial could even hide unsupported evidence.
+const originalFetch = globalThis.fetch;
+const originalInternet = process.env.REAL_INTERNET;
+const originalViteInternet = process.env.VITE_REAL_INTERNET;
+process.env.REAL_INTERNET = 'false';
+process.env.VITE_REAL_INTERNET = 'false';
+let unexpectedNetworkCalls = 0;
+const denyExternalFetch: typeof fetch = async () => {
+  unexpectedNetworkCalls++;
+  throw new Error('Unexpected external request in hermetic audit suite');
+};
+globalThis.fetch = denyExternalFetch;
 
 let passCount = 0;
 let failCount = 0;
@@ -195,7 +211,43 @@ async function runAuditVerification() {
   // --------------------------------------------------------------------------
   console.log('\n[Group 2] Parameter-Level Provenance, ForceAnalytical & Harmonization');
 
-  const siteData = await ExternalDataGateway.getInstance().getComprehensiveSiteData(35.6892, 51.389);
+  // Retain the originally unsupported missing-profile case as a rejection,
+  // rather than changing its density/classification to get a passing strength.
+  strictAssert.throws(() => soilProvider.parseSoilGridsResponse(35.6892, 51.389, {}), UnsupportedSoilTextureError);
+  const gateway = ExternalDataGateway.getInstance();
+  const originalClimate = gateway.climateProvider.fetchClimateResource;
+  const originalHazard = gateway.structuralProvider.fetchStructuralHazard;
+  const originalName = gateway.climateProvider.reverseGeocodeNominatim;
+  let soilRequests = 0;
+  let siteData: Awaited<ReturnType<typeof gateway.getComprehensiveSiteData>>;
+  try {
+    // Exercise the real soil fetch/parser and comprehensive assembly; unrelated
+    // provider components use explicitly analytical fixtures, not real weather.
+    gateway.climateProvider.fetchClimateResource = async (lat, lng) => gateway.climateProvider.computeAnalyticalClimateResource(lat, lng, true);
+    gateway.structuralProvider.fetchStructuralHazard = async (lat, lng) => gateway.structuralProvider.computeAnalyticalHazard(lat, lng, true);
+    gateway.climateProvider.reverseGeocodeNominatim = async () => 'Synthetic gateway provenance fixture';
+    process.env.REAL_INTERNET = 'true';
+    delete process.env.VITE_REAL_INTERNET;
+    globalThis.fetch = async (input) => {
+      strictAssert.equal(new URL(String(input)).hostname, 'rest.isric.org');
+      soilRequests++;
+      const means = { clay: 100, sand: 700, silt: 200, bdod: 145, phh2o: 70 };
+      return new Response(JSON.stringify({ properties: { layers: Object.entries(means).map(([name, mean]) => ({
+        name, depths: [{ label: '0-30cm', values: { mean } }],
+      })) } }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    };
+    siteData = await gateway.getComprehensiveSiteData(35.6892, 51.389);
+    strictAssert.equal(soilRequests, 1, 'mocked supported provider path must actually execute');
+    strictAssert.equal(siteData.climateCity.soilStrengthAssessment?.designValues, null);
+    strictAssert.equal(siteData.climateCity.soilStrengthAssessment?.designEligible, false);
+  } finally {
+    gateway.climateProvider.fetchClimateResource = originalClimate;
+    gateway.structuralProvider.fetchStructuralHazard = originalHazard;
+    gateway.climateProvider.reverseGeocodeNominatim = originalName;
+    process.env.REAL_INTERNET = 'false';
+    process.env.VITE_REAL_INTERNET = 'false';
+    globalThis.fetch = denyExternalFetch;
+  }
   assert(siteData.climateCity !== null && typeof siteData.climateCity === 'object', 'Gateway returns climateCity');
   assert(siteData.climateResource !== null, 'Gateway returns climateResource');
   assert(siteData.soilProperties !== null, 'Gateway returns soilProperties');
@@ -299,6 +351,16 @@ async function runAuditVerification() {
   // --------------------------------------------------------------------------
   console.log('\n[Group 5] Soil Depth Weighting, Staggered Intervals, Overrides & Triad Guards');
 
+  function assertUnsupported(payload: unknown, label: string) {
+    let rejected = false;
+    try { soilProvider.parseSoilGridsResponse(35.689, 51.389, payload); }
+    catch (error) {
+      if (!(error instanceof UnsupportedSoilTextureError)) throw error;
+      rejected = error.code === 'SOIL_STRENGTH_UNASSESSED';
+    }
+    assert(rejected, `${label} rejects unsupported strength inference`);
+  }
+
   const depthWeightedPayload = {
     properties: {
       layers: [
@@ -326,7 +388,16 @@ async function runAuditVerification() {
     },
   };
 
-  const parsedSoil = soilProvider.parseSoilGridsResponse(35.689, 51.389, depthWeightedPayload);
+  let unsupportedWeighted: UnsupportedSoilTextureError | undefined;
+  try {
+    soilProvider.parseSoilGridsResponse(35.689, 51.389, depthWeightedPayload);
+  } catch (error) {
+    if (!(error instanceof UnsupportedSoilTextureError)) throw error;
+    unsupportedWeighted = error;
+  }
+  assert(unsupportedWeighted?.code === 'SOIL_STRENGTH_UNASSESSED',
+    'Original weighted loam rejects as typed unassessed rather than rock');
+  const parsedSoil = { clayFractionPercent: unsupportedWeighted?.texture.clayPercent };
   assert(
     parsedSoil.clayFractionPercent === 23.3,
     'Calculates depth-weighted layer average (23.3%), not unweighted arithmetic mean (20%)',
@@ -374,7 +445,12 @@ async function runAuditVerification() {
       ],
     },
   };
-  const parsedStaggered = soilProvider.parseSoilGridsResponse(35.689, 51.389, mockStaggeredSoil);
+  // Preserve the original vector as rejection coverage, then exercise depth
+  // provenance on a separate supported-density branch (no fake rock success).
+  assertUnsupported(mockStaggeredSoil, 'Original staggered texture');
+  const supportedStaggered = structuredClone(mockStaggeredSoil);
+  supportedStaggered.properties.layers.push({ name: 'bdod', depths: [{ range: { top_depth: 0, bottom_depth: 30 }, values: { mean: 160 } }] });
+  const parsedStaggered = soilProvider.parseSoilGridsResponse(35.689, 51.389, supportedStaggered);
   assert(
     parsedStaggered.fieldProvenance.clayFractionPercent.sourceParameter === 'clay/mean (0-5cm)',
     'Clay depth interval correctly labeled as (0-5cm)',
@@ -416,7 +492,10 @@ async function runAuditVerification() {
       ],
     },
   };
-  const parsedCorrupt = soilProvider.parseSoilGridsResponse(35.689, 51.389, mockCorruptSoil);
+  assertUnsupported(mockCorruptSoil, 'Original corrupt texture');
+  const supportedCorrupt = structuredClone(mockCorruptSoil);
+  supportedCorrupt.properties.layers.push({ name: 'bdod', depths: [{ range: { top_depth: 0, bottom_depth: 30 }, values: { mean: 160 } }] });
+  const parsedCorrupt = soilProvider.parseSoilGridsResponse(35.689, 51.389, supportedCorrupt);
   assert(
     parsedCorrupt.estimatedFromGlobalModel === true,
     'Severely inconsistent texture (>115%) rejected from provider and marked as estimated for short 30s TTL'
@@ -438,7 +517,12 @@ async function runAuditVerification() {
       ],
     },
   };
-  const parsedMissingPh = soilProvider.parseSoilGridsResponse(35.689, 51.389, mockMissingPhSoil);
+  assertUnsupported(mockMissingPhSoil, 'Original missing-pH loam');
+  const supportedMissingPh = structuredClone(mockMissingPhSoil);
+  supportedMissingPh.properties.layers.find((layer) => layer.name === 'sand')!.depths[0].values.mean = 600;
+  supportedMissingPh.properties.layers.find((layer) => layer.name === 'silt')!.depths[0].values.mean = 200;
+  supportedMissingPh.properties.layers.find((layer) => layer.name === 'bdod')!.depths[0].values.mean = 160;
+  const parsedMissingPh = soilProvider.parseSoilGridsResponse(35.689, 51.389, supportedMissingPh);
   assert(
     parsedMissingPh.estimatedFromGlobalModel === true && parsedMissingPh.metadata.isEstimatedFromGlobalModel === true,
     'Missing pH in SoilGrids payload marks soil data as estimatedFromGlobalModel for short 30s cache TTL'
@@ -760,6 +844,7 @@ async function runAuditVerification() {
   console.log(` AUDIT REMEDIATION VERIFICATION SUMMARY: ${passCount} PASSED, ${failCount} FAILED`);
   console.log('================================================================================\n');
 
+  strictAssert.equal(unexpectedNetworkCalls, 0, 'Hermetic audit must not attempt external network');
   if (failCount > 0) {
     process.exit(1);
   }
@@ -767,5 +852,11 @@ async function runAuditVerification() {
 
 runAuditVerification().catch((err) => {
   console.error('Fatal error during audit verification:', err);
-  process.exit(1);
+  process.exitCode = 1;
+}).finally(() => {
+  globalThis.fetch = originalFetch;
+  if (originalInternet === undefined) delete process.env.REAL_INTERNET;
+  else process.env.REAL_INTERNET = originalInternet;
+  if (originalViteInternet === undefined) delete process.env.VITE_REAL_INTERNET;
+  else process.env.VITE_REAL_INTERNET = originalViteInternet;
 });

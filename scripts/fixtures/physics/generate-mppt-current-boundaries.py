@@ -6,6 +6,7 @@ per-MPPT conversion or this application's synthetic examples as real products.
 Exact binary64 input values are converted with Decimal.from_float, not rounded
 strings. Threshold boolean comparison is exact; no tolerance grants capacity.
 """
+from manifest_contract import canonical_manifest_text
 from decimal import Decimal as D,getcontext
 from pathlib import Path
 import json,math
@@ -26,4 +27,4 @@ for owner,id in [('exceedsMpptOperatingLimit','d35f36b70f11'),('exceedsLegacyMpp
  file='scripts/fixtures/physics/mppt-current-reference-'+id+'.json'
  Path(file).write_text(json.dumps(dict(f,formulaId=fid,productionExport=owner,inputs=witness['inputs'],expected=witness['expected'],cases=[]),indent=2)+'\n')
  m['fixtures']=[r for r in m['fixtures'] if r['formulaId']!=fid]+[dict(formulaId=fid,fixtureFile=file,productionExport=owner,referenceTitle=REF['title'],referenceUrl=REF['url'],referenceVersion=REF['version'],referenceLocator=REF['locator'])]
-p.write_text(json.dumps(m,indent=2)+'\n')
+p.write_text(canonical_manifest_text(m), encoding='utf-8')

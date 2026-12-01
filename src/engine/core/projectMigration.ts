@@ -1,3 +1,4 @@
+import { SoilStrengthAssessmentSchema, unassessedSoilStrength, legacyRockReviewMessage } from '../../contracts/soilStrength';
 import {PumpDutySettingsSchema,createDefaultPumpDutySettings} from '../../contracts/pumpDutySettings';
 import {IranianScreenSettingsSchema,createDefaultIranianScreenSettings} from '../../contracts/iranianEconomicPolicy';
 import {MpptRatingEvidenceSchema} from '../../contracts/electricalReadiness';
@@ -102,6 +103,7 @@ export const ClimateCitySchema = z.object({
   basicWindSpeedKmh: z.number().optional().default(120),
   groundSnowLoadKgM2: z.number().optional().default(50),
   annualRainfallMm: z.number().optional().default(230),
+  soilStrengthAssessment: SoilStrengthAssessmentSchema.default(unassessedSoilStrength('legacy_snapshot')),
   soilType: z.enum(['dense_sand_gravel', 'medium_clay', 'loose_sand', 'rocky_limestone']).default('dense_sand_gravel'),
   soilBearingCapacityKpa: z.number().optional().default(200),
   soilInternalFrictionAngleDeg: z.number().optional().default(32),
@@ -726,6 +728,8 @@ export function migrateProjectToV3(rawInput: unknown): MigrationResult {
       }
     }
   }
+  const legacyRockReview = legacyRockReviewMessage(raw.city, raw.siteOverrides);
+  if (legacyRockReview) warnings.push(legacyRockReview);
   if (!raw.siteOverrides) {
     hadMissingFields = true;
     warnings.push('Geotechnical overrides were absent; an empty override set is proposed and requires confirmation.');
@@ -986,7 +990,7 @@ export function createDefaultProjectV3(traceId?: string): ProjectDataV3 {
     outageHours: 6,
     selectedChemistry: 'lifepo4',
 
-    city: getFallbackCity(),
+    city: ClimateCitySchema.parse(getFallbackCity()),
     siteOverrides: {},
     loads: [],
     cableFeederInputs: {},

@@ -1,3 +1,5 @@
+import './test-foundation-report-eligibility';
+import './test-soil-strength-eligibility';
 import './test-load-phase-topology';
 import './test-cad-audit-remediation';
 import './test-remaining-product-fixes';

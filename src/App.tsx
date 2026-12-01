@@ -1,3 +1,4 @@
+import { resolveSoilStrengthAssessment } from './contracts/soilStrength';
 import {createDefaultPumpDutySettings,type PumpDutySettings} from './contracts/pumpDutySettings';
 import {createDefaultIranianScreenSettings,type IranianScreenSettings} from './contracts/iranianEconomicPolicy';
 import {ECONOMIC_ASSUMPTIONS, BIFACIAL_READINESS} from './presentation/phase1Evidence';
@@ -1829,6 +1830,7 @@ export const App: React.FC = () => {
   );
 
   const currentStructuralInputHash = computeStructuralInputHash({
+    soilStrengthAssessment: resolveSoilStrengthAssessment(city, siteOverrides),
     cityId: city.id,
     latitude: city.latitude,
     longitude: city.longitude,

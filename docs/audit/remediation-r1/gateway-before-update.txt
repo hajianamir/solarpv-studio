@@ -1,0 +1,18 @@
+[PASS] SoilGrids valid zeros are retained as valid provider values
+[FAIL] Data gateway regression tests: UnsupportedSoilTextureError: Soil strength is unassessed for this texture. Supply site-specific geotechnical evidence; texture alone cannot establish rock or allowable bearing capacity.
+    at SoilDataProvider.mapTextureToGeotechnicalParams (/home/user/solarpv-studio/src/engine/dataGateway/soilDataProvider.ts:675:13)
+    at SoilDataProvider.parseSoilGridsResponse (/home/user/solarpv-studio/src/engine/dataGateway/soilDataProvider.ts:321:12)
+    at main (/home/user/solarpv-studio/scripts/test-data-gateway-regressions.ts:52:28)
+    at <anonymous> (/home/user/solarpv-studio/scripts/test-data-gateway-regressions.ts:424:1)
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  code: 'SOIL_STRENGTH_UNASSESSED',
+  assessmentStatus: 'unassessed',
+  texture: {
+    clayPercent: 20,
+    sandPercent: 60,
+    siltPercent: 20,
+    bulkDensityGPerCm3: 1.45
+  }
+}

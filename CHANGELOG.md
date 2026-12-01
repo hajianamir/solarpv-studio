@@ -1,5 +1,26 @@
 # Changelog
 
+## Unreleased — dependency-aware cleanup and canonical reference manifest
+
+- Retire 16 unreferenced superseded PR21–25 narrative reviews from the active tree, with SHA256 inventory and Git recovery instructions; preserve all executable tests, reference fixtures, active findings and gate receipts. Record explicitly delegated owner ratification of the scoped ADR-046/047/048 contract decisions; no release or structural approval.
+- Replace the shared reference manifest's generator-family ordering anchor with identity-based canonical UTF-8 serialization, recursively sorted keys and duplicate/nonfinite rejection. Add `verify:manifest-canonical` with read-only/adversarial tests to the full reference gate and dedicated CI job. Use the common serializer in tracked Python manifest writers, preserving all 354 published records and numerical fixture bytes. See ADR-049, ADR-050 and `docs/maintenance/README.md`.
+
+## Unreleased — CI remediation contracts and validation references
+
+- Repair the maintained remediation suite's soil expectations without deleting original payloads: assert typed rejection and exact 23.3% depth weighting, retain supported dense-soil checks, and add supported provenance variants. The suite now completes 78 assertions; owner ratification remains separate.
+- Register five convergence input-validation predicates with independently generated language-semantics/software-contract witnesses, explicitly not physical validation. Preserve the reference gate unchanged, including exact-node binding, execution and mutation sensitivity; no allowlist or exemption.
+- Return explicit nullable invalid-path diagnostics instead of NaN/Infinity so TypeScript and JSON consumers share the same missing-value contract. Positive-energy calculations and the 1.05 policy remain unchanged. See ADR-048 and `docs/audit/ci-remediation/README.md`; full R1/R2, model evidence, and release approval remain open.
+
+## Unreleased — R3 lifecycle and R4 convergence validity
+
+- Return canceled half-open circuit-breaker probe capacity without counting provider failures or invoking fallback. Track state-cycle ownership so stale request success/failure/cancellation cannot corrupt recovery after reset/reopen; reset success quotas at transitions.
+- Require all five named finite nonnegative paths in the convergence diagnostic; report invalid inputs and zero-energy coverage as explicitly unassessed/non-converged instead of dropping failed paths. Preserve the positive-energy 1.05 ratio policy; this is not a production five-path parity gate.
+- Add maintained concurrent/state-generation and invalid-path regressions to `test:gateway`, and actual application HTTP coverage distinguishing unsupported-soil 502 rejection from retained estimated transport-fallback 200. Publish the soil-query availability limitations in README. Full R1 schema/migration, owner sign-off and R2/model/remote-CI acceptance remain open. See ADR-047 and `docs/audit/remediation-followup/README.md`.
+
+## Unreleased — R1 unsupported soil-strength containment
+
+- Reject unsupported texture-to-strength inference with a typed unassessed error instead of assigning rock/limestone and 350 kPa bearing capacity. Parse provider evidence outside transport failover so repeated unsupported responses cannot silently become analytical strengths or cached successes. Preserve supported screening branches, qualified offline/transport fallback, and existing saved snapshots. Add parser, repeated-request/recovery/cache, actual HTTP rejection/no-persistence, and legacy-vector regressions to `test:gateway`. This is safety containment, not a validated soil model or full R1 closure; unsupported comprehensive site queries can now fail explicitly. See ADR-046 and `docs/audit/remediation-r1/README.md`.
+
 ## Unreleased — equipment-driven AC phase selection
 
 - Use a single AC leg unless valid installed AC three-phase equipment exists; prevent automatic/manual L2/L3 allocation from implying three-phase service. Show single-phase current and inapplicable inter-phase balance correctly in Persian/English, retaining saved assignments for future three-phase topology. Preserve energy and selected inverter/feeder hardware constraints. See ADR-043 and `docs/audit/load-phase-selection.md` for tests and qualifications.
@@ -462,3 +483,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add exact-rank absolute-residual bands, explicit unbounded small-sample encoding and disjoint-site temporal holdout metrics; reject overlapping measurement windows.
 - Add pinned author notebook/license provenance, independent finite-population/rank tests, API/SDK/editor and auth/flag/rollback/browser coverage.
 - Exchangeability and model freeze remain unverified; no field calibration, energy P90, censored RUL interval, automatic finance adoption or full-roadmap completion. See `docs/features/INTERVAL-CALIBRATION.fa.md`.
+
+## Foundation evidence remediation — 2026-11-03
+
+- Keep soil design strength explicitly null/unassessed across ground-foundation calculations, legacy snapshots, hashes, recommendations, provenance and bilingual reports/exports; preserve numeric screening diagnostics and raw legacy geology.
+- Add provenance-aware legacy rock review warnings and explicit frost/Broms applicability with unavailable qualified design embedment; no physical-model validation or formula changes.
+- Bound typed unsupported-soil negative caching to 128 entries and 30 seconds with expiry, abort and recovery regressions. See ADR-052; overall remediation and engineering evidence remain incomplete.
+
+## Explicit POA API v2 — 2026-11-03
+
+- Add opt-in strict versioned POA requests requiring declared surface convention and north-clockwise solar azimuth, with canonical numeric units and rejection of legacy aliases.
+- Preserve v1 behavior, deprecation, stored project angles and the shared numerical implementation. Actual HTTP cardinal/hemisphere/serialized-replay/invalid-input tests are part of `test:remaining`; see ADR-053. Not physical-model or field validation.

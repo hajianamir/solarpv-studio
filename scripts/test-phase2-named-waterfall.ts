@@ -86,6 +86,15 @@ for(const path of sources('src').filter(p=>!p.includes('/benchmarks/')&&!['src/e
 async function baseline(path:string) {
  const source=historicalSource(`${BASE}:${path}`);
  const oldUnits=extractFormulaUnits(path,source).map(f=>f.formulaId),newUnits=extractFormulaUnits(path,readFileSync(path,'utf8')).map(f=>f.formulaId);
+ // ADR-047/048 subsequently repaired this separate software diagnostic. Freeze
+ // its exact published node set as well; do not exempt it from change review.
+ const convergencePrefix=`${path}#reconcile5PathConvergence#`;
+ if(path.endsWith('annualYieldEngine.ts')) {
+  const accepted=extractFormulaUnits(path,historicalSource(`10d4978:${path}`)).map(f=>f.formulaId);
+  assert.deepEqual(newUnits.filter(id=>id.startsWith(convergencePrefix)),accepted.filter(id=>id.startsWith(convergencePrefix)),'Published convergence contract must remain unchanged');
+  for(let i=oldUnits.length-1;i>=0;i--)if(oldUnits[i].startsWith(convergencePrefix))oldUnits.splice(i,1);
+  for(let i=newUnits.length-1;i>=0;i--)if(newUnits[i].startsWith(convergencePrefix))newUnits.splice(i,1);
+ }
  if(path.endsWith('annualYieldEngine.ts')) {
   assert.deepEqual(oldUnits.filter(id=>!newUnits.includes(id)),[`${path}#computeCanonicalAnnualYield#02820d20092d`]);
   assert.deepEqual(newUnits.filter(id=>!oldUnits.includes(id)),[`${path}#computeCanonicalAnnualYield#2c3d77e814c1`]);

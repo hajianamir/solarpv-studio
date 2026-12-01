@@ -4,6 +4,7 @@
  */
 
 import { type CircuitBreakerState } from './types';
+import { ProviderPayloadError } from './providerPayloadError';
 
 export interface CircuitBreakerConfig {
   failureThreshold: number;   // Number of consecutive failures before opening circuit
@@ -13,6 +14,8 @@ export interface CircuitBreakerConfig {
 
 export class CircuitBreaker {
   private state: CircuitBreakerState = 'CLOSED';
+  /** Separates probes belonging to different reset/open/half-open cycles. */
+  private generation = 0;
   private failureCount: number = 0;
   private successCountInHalfOpen: number = 0;
   private halfOpenTrialsAttempted: number = 0;
@@ -47,6 +50,7 @@ export class CircuitBreaker {
   ): Promise<T> {
     this.totalRequests++;
     const currentState = this.getState();
+    const generation = this.generation;
 
     if (currentState === 'OPEN') {
       const openErr = new Error('Circuit breaker is OPEN. Fast failover to fallback.');
@@ -74,21 +78,26 @@ export class CircuitBreaker {
 
     try {
       const result = await action();
-      this.recordSuccess();
+      if (generation === this.generation) this.recordSuccess();
       return result;
     } catch (err: unknown) {
       const errorObj = err instanceof Error ? err : new Error(String(err));
       // Caller cancellation is not a provider failure and must not poison the breaker
       // or be converted into an analytical fallback response.
-      if (errorObj.name === 'AbortError') throw errorObj;
-      this.recordFailure(errorObj);
+      if (errorObj.name === 'AbortError') {
+        if (currentState === 'HALF_OPEN' && generation === this.generation) {
+          this.halfOpenTrialsAttempted = Math.max(0, this.halfOpenTrialsAttempted - 1);
+        }
+        throw errorObj;
+      }
+      if (generation === this.generation) this.recordFailure(errorObj);
       if (fallback) {
         this.fallbackServed++;
         return await fallback(errorObj);
       }
       throw errorObj;
     } finally {
-      if (currentState === 'HALF_OPEN') {
+      if (currentState === 'HALF_OPEN' && generation === this.generation) {
         this.halfOpenTrialsInProgress = Math.max(0, this.halfOpenTrialsInProgress - 1);
       }
     }
@@ -109,13 +118,7 @@ export class CircuitBreaker {
   public recordFailure(err?: Error): void {
     this.totalFailures++;
     this.failureCount++;
-    if (
-      err &&
-      (err.message.includes('missing') ||
-        err.message.includes('invalid') ||
-        err.message.includes('JSON') ||
-        err.message.includes('parse'))
-    ) {
+    if (err instanceof ProviderPayloadError) {
       this.parseFailures++;
     } else {
       this.transportFailures++;
@@ -135,7 +138,9 @@ export class CircuitBreaker {
   }
 
   private transitionTo(newState: CircuitBreakerState): void {
+    this.generation++;
     this.state = newState;
+    this.successCountInHalfOpen = 0;
     this.lastStateChangeTimestamp = Date.now();
     this.halfOpenTrialsAttempted = 0;
     this.halfOpenTrialsInProgress = 0;

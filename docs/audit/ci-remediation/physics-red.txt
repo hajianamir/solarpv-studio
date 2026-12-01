@@ -1,0 +1,7 @@
+Independent physics reference gate FAILED: every changed/new formula expression needs an independently sourced fixture and executable assertion.
+- src/engine/core/annualYieldEngine.ts#reconcile5PathConvergence#45a755d72c8e: expected exactly one independent reference fixture record, found 0
+- src/engine/core/annualYieldEngine.ts#reconcile5PathConvergence#547061fdf01e: expected exactly one independent reference fixture record, found 0
+- src/engine/core/annualYieldEngine.ts#reconcile5PathConvergence#618c9f432b6f: expected exactly one independent reference fixture record, found 0
+- src/engine/core/annualYieldEngine.ts#reconcile5PathConvergence#646f3646f0fe: expected exactly one independent reference fixture record, found 0
+- src/engine/core/annualYieldEngine.ts#reconcile5PathConvergence#bc0d85159a60: expected exactly one independent reference fixture record, found 0
+Do not substitute checked-in targets, labels, copied implementation outputs, or analytic self-comparisons for independent reference data.

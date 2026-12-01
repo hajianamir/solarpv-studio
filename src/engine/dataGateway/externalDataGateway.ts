@@ -1,3 +1,4 @@
+import { unassessedSoilStrength } from '../../contracts/soilStrength';
 /**
  * Unified External Data Gateway Facade
  * SolarPV Studio v3.0 - Global Engineering Architecture
@@ -130,6 +131,7 @@ export class ExternalDataGateway {
       basicWindSpeedKmh: structuralHazard.basicWindSpeedKmh,
       groundSnowLoadKgM2: structuralHazard.groundSnowLoadKgM2,
       annualRainfallMm: climateResource.annualPrecipitationMm,
+      soilStrengthAssessment: unassessedSoilStrength(soilProperties.metadata.sourceProvider === 'REGIONAL_ANALYTICAL_MODEL' ? 'analytical_estimate' : 'texture_only'),
       soilType: soilProperties.soilClassification,
       soilBearingCapacityKpa: soilProperties.soilBearingCapacityKpa,
       soilInternalFrictionAngleDeg: soilProperties.soilInternalFrictionAngleDeg,

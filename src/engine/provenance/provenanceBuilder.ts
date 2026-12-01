@@ -4,6 +4,8 @@ import { recommendSharedFoundation } from '../geotech/foundationRecommendation';
 import { type SoilType } from '../structuralEngine';
 
 export interface ProvenanceRow {
+  designAssessment?: 'unassessed';
+  designValue?: null;
   parameter: string;
   value: string;
   rawValue: number | string;
@@ -160,7 +162,9 @@ export async function buildProvenanceRows(
       timestamp: locationProv?.retrievedAt || now,
       confidence: hasVerifiedLocationName ? 'measured' : 'analytical',
     },
-    ...fields,
+    ...fields.map((row) => row.unit === 'kPa' || row.unit === 'deg'
+      ? { ...row, designAssessment: 'unassessed' as const, designValue: null, qualityNote: 'UNASSESSED soil design strength (null); numeric screening input only.' }
+      : row),
     {
       parameter: isEn ? 'Soil Classification' : 'طبقه‌بندی خاک',
       value: soilClassification.replace(/_/g, ' ').toUpperCase(),
@@ -173,7 +177,9 @@ export async function buildProvenanceRows(
       confidence: 'analytical',
     },
     {
-      parameter: isEn ? 'Foundation Embedment Depth' : 'عمق کوبش فونداسیون',
+      parameter: isEn ? 'Diagnostic Foundation Embedment Depth (UNASSESSED)' : 'عمق تشخیصی فونداسیون (ارزیابی‌نشده)',
+      designAssessment: 'unassessed',
+      designValue: null,
       value: `${rec.pileDepthM.toFixed(2)} m`,
       rawValue: rec.pileDepthM,
       unit: 'm',

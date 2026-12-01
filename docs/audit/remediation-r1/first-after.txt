@@ -1,0 +1,348 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  {
+    bulkDensityGPerCm3: {
+-     derivationMethod: undefined,
+-     endpointOrVersion: undefined,
+      providerName: 'ISRIC_SOILGRIDS',
+-     qualityNote: undefined,
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+      sourceDataset: 'SoilGrids 250m v2.0',
+      sourceKind: 'provider_value',
+      sourceParameter: 'bdod/mean (0-30cm)',
+      unit: 'g/cm³',
+...
+    clayFractionPercent: {
+-     derivationMethod: undefined,
+-     endpointOrVersion: undefined,
+      providerName: 'ISRIC_SOILGRIDS',
+-     qualityNote: undefined,
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+      sourceDataset: 'SoilGrids 250m v2.0',
+      sourceKind: 'provider_value',
+      sourceParameter: 'clay/mean (0-30cm)',
+      unit: '%',
+...
+      derivationMethod: 'Latitude-based seasonal frost penetration screening rule',
+-     endpointOrVersion: undefined,
+      providerName: 'REGIONAL_ANALYTICAL_MODEL',
+      qualityNote: 'برآورد غربالگری — نیازمند انطباق با مبحث ششم مقررات ملی ساختمان یا آیین‌نامه محلی',
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+-     sourceDataset: undefined,
+      sourceKind: 'local_model',
+-     sourceParameter: undefined,
+      unit: 'cm',
+      value: 20
+    },
+    phH2O: {
+-     derivationMethod: undefined,
+-     endpointOrVersion: undefined,
+      providerName: 'ISRIC_SOILGRIDS',
+-     qualityNote: undefined,
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+      sourceDataset: 'SoilGrids 250m v2.0',
+      sourceKind: 'provider_value',
+      sourceParameter: 'phh2o/mean (0-30cm)',
+      unit: 'pH',
+...
+    sandFractionPercent: {
+-     derivationMethod: undefined,
+-     endpointOrVersion: undefined,
+      providerName: 'ISRIC_SOILGRIDS',
+-     qualityNote: undefined,
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+      sourceDataset: 'SoilGrids 250m v2.0',
+      sourceKind: 'provider_value',
+      sourceParameter: 'sand/mean (0-30cm)',
+      unit: '%',
+...
+    siltFractionPercent: {
+-     derivationMethod: undefined,
+-     endpointOrVersion: undefined,
+      providerName: 'ISRIC_SOILGRIDS',
+-     qualityNote: undefined,
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+      sourceDataset: 'SoilGrids 250m v2.0',
+      sourceKind: 'provider_value',
+      sourceParameter: 'silt/mean (0-30cm)',
+      unit: '%',
+...
+      derivationMethod: 'Semi-empirical correlation from texture fractions & dry density (Bowles 1996 / Terzaghi)',
+-     endpointOrVersion: undefined,
+      providerName: 'ISRIC_SOILGRIDS',
+      qualityNote: 'برآورد ژئوتکنیکی غربالگری — جایگزین آزمایش مکانیک خاک و گمانه‌زنی سایت نیست',
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+-     sourceDataset: undefined,
+      sourceKind: 'provider_derived',
+-     sourceParameter: undefined,
+      unit: 'kPa',
+      value: 184
+    },
+    soilCohesionKpa: {
+      derivationMethod: 'Correlation from clay fraction and soil classification plasticity',
+-     endpointOrVersion: undefined,
+      providerName: 'ISRIC_SOILGRIDS',
+      qualityNote: 'برآورد چسبندگی خاک',
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+-     sourceDataset: undefined,
+      sourceKind: 'provider_derived',
+-     sourceParameter: undefined,
+      unit: 'kPa',
+      value: 36
+    },
+    soilDensityKnM3: {
+      derivationMethod: 'Empirical soil unit weight correlation for cohesive clay: 16.5 + (bdod - 1.3) × 3.0 kN/m³',
+-     endpointOrVersion: undefined,
+      providerName: 'ISRIC_SOILGRIDS',
+-     qualityNote: undefined,
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+-     sourceDataset: undefined,
+      sourceKind: 'provider_derived',
+-     sourceParameter: undefined,
+      unit: 'kN/m³',
+      value: 16.9
+    },
+    soilInternalFrictionAngleDeg: {
+      derivationMethod: 'Correlation from sand/gravel fraction and USCS soil classification',
+-     endpointOrVersion: undefined,
+      providerName: 'ISRIC_SOILGRIDS',
+      qualityNote: 'برآورد غربالگری زاویه اصطکاک داخلی',
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+-     sourceDataset: undefined,
+      sourceKind: 'provider_derived',
+-     sourceParameter: undefined,
+      unit: 'deg',
+      value: 27
+    }
+  }
+
+    at <anonymous> (/home/user/solarpv-studio/scripts/test-soil-unassessed.ts:47:12)
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    clayFractionPercent: {
+      sourceKind: 'provider_value',
+      providerName: 'ISRIC_SOILGRIDS',
+      sourceDataset: 'SoilGrids 250m v2.0',
+      sourceParameter: 'clay/mean (0-30cm)',
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+      unit: '%',
+      value: 35
+    },
+    sandFractionPercent: {
+      sourceKind: 'provider_value',
+      providerName: 'ISRIC_SOILGRIDS',
+      sourceDataset: 'SoilGrids 250m v2.0',
+      sourceParameter: 'sand/mean (0-30cm)',
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+      unit: '%',
+      value: 30
+    },
+    siltFractionPercent: {
+      sourceKind: 'provider_value',
+      providerName: 'ISRIC_SOILGRIDS',
+      sourceDataset: 'SoilGrids 250m v2.0',
+      sourceParameter: 'silt/mean (0-30cm)',
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+      unit: '%',
+      value: 35
+    },
+    bulkDensityGPerCm3: {
+      sourceKind: 'provider_value',
+      providerName: 'ISRIC_SOILGRIDS',
+      sourceDataset: 'SoilGrids 250m v2.0',
+      sourceParameter: 'bdod/mean (0-30cm)',
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+      unit: 'g/cm³',
+      value: 1.45
+    },
+    phH2O: {
+      sourceKind: 'provider_value',
+      providerName: 'ISRIC_SOILGRIDS',
+      sourceDataset: 'SoilGrids 250m v2.0',
+      sourceParameter: 'phh2o/mean (0-30cm)',
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+      unit: 'pH',
+      value: 7
+    },
+    soilBearingCapacityKpa: {
+      sourceKind: 'provider_derived',
+      providerName: 'ISRIC_SOILGRIDS',
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+      derivationMethod: 'Semi-empirical correlation from texture fractions & dry density (Bowles 1996 / Terzaghi)',
+      qualityNote: 'برآورد ژئوتکنیکی غربالگری — جایگزین آزمایش مکانیک خاک و گمانه‌زنی سایت نیست',
+      unit: 'kPa',
+      value: 184
+    },
+    soilInternalFrictionAngleDeg: {
+      sourceKind: 'provider_derived',
+      providerName: 'ISRIC_SOILGRIDS',
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+      derivationMethod: 'Correlation from sand/gravel fraction and USCS soil classification',
+      qualityNote: 'برآورد غربالگری زاویه اصطکاک داخلی',
+      unit: 'deg',
+      value: 27
+    },
+    soilCohesionKpa: {
+      sourceKind: 'provider_derived',
+      providerName: 'ISRIC_SOILGRIDS',
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+      derivationMethod: 'Correlation from clay fraction and soil classification plasticity',
+      qualityNote: 'برآورد چسبندگی خاک',
+      unit: 'kPa',
+      value: 36
+    },
+    soilDensityKnM3: {
+      sourceKind: 'provider_derived',
+      providerName: 'ISRIC_SOILGRIDS',
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+      derivationMethod: 'Empirical soil unit weight correlation for cohesive clay: 16.5 + (bdod - 1.3) × 3.0 kN/m³',
+      unit: 'kN/m³',
+      value: 16.9
+    },
+    frostDepthCm: {
+      sourceKind: 'local_model',
+      providerName: 'REGIONAL_ANALYTICAL_MODEL',
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+      derivationMethod: 'Latitude-based seasonal frost penetration screening rule',
+      qualityNote: 'برآورد غربالگری — نیازمند انطباق با مبحث ششم مقررات ملی ساختمان یا آیین‌نامه محلی',
+      unit: 'cm',
+      value: 20
+    }
+  },
+  expected: {
+    clayFractionPercent: {
+      sourceKind: 'provider_value',
+      providerName: 'ISRIC_SOILGRIDS',
+      sourceDataset: 'SoilGrids 250m v2.0',
+      sourceParameter: 'clay/mean (0-30cm)',
+      endpointOrVersion: undefined,
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+      derivationMethod: undefined,
+      qualityNote: undefined,
+      unit: '%',
+      value: 35
+    },
+    sandFractionPercent: {
+      sourceKind: 'provider_value',
+      providerName: 'ISRIC_SOILGRIDS',
+      sourceDataset: 'SoilGrids 250m v2.0',
+      sourceParameter: 'sand/mean (0-30cm)',
+      endpointOrVersion: undefined,
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+      derivationMethod: undefined,
+      qualityNote: undefined,
+      unit: '%',
+      value: 30
+    },
+    siltFractionPercent: {
+      sourceKind: 'provider_value',
+      providerName: 'ISRIC_SOILGRIDS',
+      sourceDataset: 'SoilGrids 250m v2.0',
+      sourceParameter: 'silt/mean (0-30cm)',
+      endpointOrVersion: undefined,
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+      derivationMethod: undefined,
+      qualityNote: undefined,
+      unit: '%',
+      value: 35
+    },
+    bulkDensityGPerCm3: {
+      sourceKind: 'provider_value',
+      providerName: 'ISRIC_SOILGRIDS',
+      sourceDataset: 'SoilGrids 250m v2.0',
+      sourceParameter: 'bdod/mean (0-30cm)',
+      endpointOrVersion: undefined,
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+      derivationMethod: undefined,
+      qualityNote: undefined,
+      unit: 'g/cm³',
+      value: 1.45
+    },
+    phH2O: {
+      sourceKind: 'provider_value',
+      providerName: 'ISRIC_SOILGRIDS',
+      sourceDataset: 'SoilGrids 250m v2.0',
+      sourceParameter: 'phh2o/mean (0-30cm)',
+      endpointOrVersion: undefined,
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+      derivationMethod: undefined,
+      qualityNote: undefined,
+      unit: 'pH',
+      value: 7
+    },
+    soilBearingCapacityKpa: {
+      sourceKind: 'provider_derived',
+      providerName: 'ISRIC_SOILGRIDS',
+      sourceDataset: undefined,
+      sourceParameter: undefined,
+      endpointOrVersion: undefined,
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+      derivationMethod: 'Semi-empirical correlation from texture fractions & dry density (Bowles 1996 / Terzaghi)',
+      qualityNote: 'برآورد ژئوتکنیکی غربالگری — جایگزین آزمایش مکانیک خاک و گمانه‌زنی سایت نیست',
+      unit: 'kPa',
+      value: 184
+    },
+    soilInternalFrictionAngleDeg: {
+      sourceKind: 'provider_derived',
+      providerName: 'ISRIC_SOILGRIDS',
+      sourceDataset: undefined,
+      sourceParameter: undefined,
+      endpointOrVersion: undefined,
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+      derivationMethod: 'Correlation from sand/gravel fraction and USCS soil classification',
+      qualityNote: 'برآورد غربالگری زاویه اصطکاک داخلی',
+      unit: 'deg',
+      value: 27
+    },
+    soilCohesionKpa: {
+      sourceKind: 'provider_derived',
+      providerName: 'ISRIC_SOILGRIDS',
+      sourceDataset: undefined,
+      sourceParameter: undefined,
+      endpointOrVersion: undefined,
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+      derivationMethod: 'Correlation from clay fraction and soil classification plasticity',
+      qualityNote: 'برآورد چسبندگی خاک',
+      unit: 'kPa',
+      value: 36
+    },
+    soilDensityKnM3: {
+      sourceKind: 'provider_derived',
+      providerName: 'ISRIC_SOILGRIDS',
+      sourceDataset: undefined,
+      sourceParameter: undefined,
+      endpointOrVersion: undefined,
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+      derivationMethod: 'Empirical soil unit weight correlation for cohesive clay: 16.5 + (bdod - 1.3) × 3.0 kN/m³',
+      qualityNote: undefined,
+      unit: 'kN/m³',
+      value: 16.9
+    },
+    frostDepthCm: {
+      sourceKind: 'local_model',
+      providerName: 'REGIONAL_ANALYTICAL_MODEL',
+      sourceDataset: undefined,
+      sourceParameter: undefined,
+      endpointOrVersion: undefined,
+      retrievedAt: '2026-11-30T21:06:07.109Z',
+      derivationMethod: 'Latitude-based seasonal frost penetration screening rule',
+      qualityNote: 'برآورد غربالگری — نیازمند انطباق با مبحث ششم مقررات ملی ساختمان یا آیین‌نامه محلی',
+      unit: 'cm',
+      value: 20
+    }
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.22.3

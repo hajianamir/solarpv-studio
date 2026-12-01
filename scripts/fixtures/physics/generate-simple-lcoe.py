@@ -6,6 +6,7 @@ SAM LCOE help documents discounted costs/energy and real vs nominal distinction;
 this is NOT parity with SAM's full tax/debt cashflow. Synthetic costs/rates are
 arithmetic cases, not product or jurisdiction assumptions. No TS imports/output.
 """
+from manifest_contract import canonical_manifest_text
 from decimal import Decimal as D,getcontext
 from pathlib import Path
 import json
@@ -51,4 +52,4 @@ for fid,owner,inputs,expected in records:
  file='scripts/fixtures/physics/simple-lcoe-reference-'+fid.split('#')[-1]+'.json'
  Path(file).write_text(json.dumps(dict(f,formulaId=fid,productionExport=owner,inputs=inputs,expected=expected,cases=[]),indent=2)+'\n')
  m['fixtures']=[r for r in m['fixtures'] if r['formulaId']!=fid]+[dict(formulaId=fid,fixtureFile=file,productionExport=owner,referenceTitle=REF['title'],referenceUrl=REF['url'],referenceVersion=REF['version'],referenceLocator=REF['locator'])]
-p.write_text(json.dumps(m,indent=2)+'\n')
+p.write_text(canonical_manifest_text(m), encoding='utf-8')

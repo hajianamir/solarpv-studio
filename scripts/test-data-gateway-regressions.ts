@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { ClimateDataProvider } from '../src/engine/dataGateway/climateDataProvider';
-import { SoilDataProvider } from '../src/engine/dataGateway/soilDataProvider';
+import { SoilDataProvider, UnsupportedSoilTextureError } from '../src/engine/dataGateway/soilDataProvider';
 import { CircuitBreaker } from '../src/engine/dataGateway/circuitBreaker';
 import { fetchProvider, runProviderRequest, runWithDistributedStartGate } from '../src/engine/dataGateway/providerRequestLimiter';
 import { generateScenarios } from '../src/engine/scenarioEngine';
@@ -19,6 +19,16 @@ function check(name: string, fn: () => void) {
 }
 function mkResponse(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json' } });
+}
+// Keep the original incomplete/overlapping payloads as explicit rejection
+// regressions. Also exercise their provenance on a supported density branch;
+// do not restore their former accidental rock-strength success.
+function withScreeningDensity(payload: { properties: { layers: { name: string; depths: { label: string; values: { mean: number } }[] }[] } }) {
+  const copy = structuredClone(payload);
+  const density = copy.properties.layers.find((layer) => layer.name === 'bdod');
+  if (density) for (const depth of density.depths) depth.values.mean = 160;
+  else copy.properties.layers.push({ name: 'bdod', depths: [{ label: '0-30cm', values: { mean: 160 } }] });
+  return copy;
 }
 const pvgisPayload = {
   outputs: {
@@ -49,21 +59,25 @@ async function main() {
     assert.notEqual(zeroTexture.fieldProvenance.clayFractionPercent.sourceKind, 'local_model');
     assert.notEqual(zeroTexture.fieldProvenance.phH2O.sourceKind, 'local_model');
   });
-  const partialSoil = soil.parseSoilGridsResponse(35, 51, {
+  const partialPayload = {
     properties: { layers: [{ name: 'clay', depths: [{ label: '0-5cm', values: { mean: 280 } }] }] },
-  });
+  };
+  assert.throws(() => soil.parseSoilGridsResponse(35, 51, partialPayload), UnsupportedSoilTextureError);
+  const partialSoil = soil.parseSoilGridsResponse(35, 51, withScreeningDensity(partialPayload));
   check('Incomplete soil texture payload is explicitly analytical, not mislabeled live', () => {
     assert.equal(partialSoil.estimatedFromGlobalModel, true);
     assert.equal(partialSoil.fieldProvenance.clayFractionPercent.sourceKind, 'local_model');
     assert.match(partialSoil.fieldProvenance.clayFractionPercent.qualityNote ?? '', /ناقص|inconsistent|incomplete|missing/i);
   });
-  const partialDepth = soil.parseSoilGridsResponse(35, 51, { properties: { layers: [
+  const partialDepthPayload = { properties: { layers: [
     { name: 'clay', depths: [{ label: '0-5cm', values: { mean: 200 } }] },
     { name: 'sand', depths: [{ label: '0-5cm', values: { mean: 500 } }] },
     { name: 'silt', depths: [{ label: '0-5cm', values: { mean: 300 } }] },
     { name: 'bdod', depths: [{ label: '0-5cm', values: { mean: 140 } }] },
     { name: 'phh2o', depths: [{ label: '0-5cm', values: { mean: 70 } }] },
-  ] } });
+  ] } };
+  assert.throws(() => soil.parseSoilGridsResponse(35, 51, partialDepthPayload), UnsupportedSoilTextureError);
+  const partialDepth = soil.parseSoilGridsResponse(35, 51, withScreeningDensity(partialDepthPayload));
   check('Incomplete depth coverage is disclosed per property, including bulk density and pH', () => {
     assert.equal(partialDepth.estimatedFromGlobalModel, true);
     for (const key of ['clayFractionPercent', 'sandFractionPercent', 'siltFractionPercent', 'bulkDensityGPerCm3', 'phH2O'] as const) {
@@ -71,26 +85,30 @@ async function main() {
       assert.match(partialDepth.fieldProvenance[key].qualityNote ?? '', /Incomplete 0-30cm coverage/);
     }
   });
-  const overlappingSoil = soil.parseSoilGridsResponse(35, 51, { properties: { layers: [
+  const overlappingPayload = { properties: { layers: [
     { name: 'clay', depths: [
       { label: '0-15cm', values: { mean: 200 } },
       { label: '10-30cm', values: { mean: 250 } },
     ] },
     { name: 'sand', depths: [{ label: '0-30cm', values: { mean: 600 } }] },
     { name: 'silt', depths: [{ label: '0-30cm', values: { mean: 200 } }] },
-  ] } });
+  ] } };
+  assert.throws(() => soil.parseSoilGridsResponse(35, 51, overlappingPayload), UnsupportedSoilTextureError);
+  const overlappingSoil = soil.parseSoilGridsResponse(35, 51, withScreeningDensity(overlappingPayload));
   check('Overlapping SoilGrids intervals are rejected rather than averaged as 0-30cm coverage', () => {
     assert.equal(overlappingSoil.estimatedFromGlobalModel, true);
     assert.equal(overlappingSoil.fieldProvenance.clayFractionPercent.sourceKind, 'local_model');
   });
-  const duplicatePropertySoil = soil.parseSoilGridsResponse(35, 51, { properties: { layers: [
+  const duplicatePayload = { properties: { layers: [
     { name: 'clay', depths: [{ label: '0-30cm', values: { mean: 200 } }] },
     { name: 'clay', depths: [{ label: '0-30cm', values: { mean: 220 } }] },
     { name: 'sand', depths: [{ label: '0-30cm', values: { mean: 600 } }] },
     { name: 'silt', depths: [{ label: '0-30cm', values: { mean: 200 } }] },
     { name: 'bdod', depths: [{ label: '0-30cm', values: { mean: 140 } }] },
     { name: 'phh2o', depths: [{ label: '0-30cm', values: { mean: 70 } }] },
-  ] } });
+  ] } };
+  assert.throws(() => soil.parseSoilGridsResponse(35, 51, duplicatePayload), UnsupportedSoilTextureError);
+  const duplicatePropertySoil = soil.parseSoilGridsResponse(35, 51, withScreeningDensity(duplicatePayload));
   check('Duplicate SoilGrids property layers invalidate the profile and prevent a fully-live classification', () => {
     assert.equal(duplicatePropertySoil.estimatedFromGlobalModel, true);
     assert.equal(duplicatePropertySoil.metadata.isEstimatedFromGlobalModel, true);

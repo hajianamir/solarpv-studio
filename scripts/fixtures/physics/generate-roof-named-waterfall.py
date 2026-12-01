@@ -9,6 +9,7 @@ is intentionally inconsistent and must preserve the snapshot blocker. This
 exercises nonzero waterfall transport without claiming a valid physical plant.
 Report strings are API text contracts, not scientific reference evidence.
 """
+from manifest_contract import canonical_manifest_text
 from decimal import Decimal as D, getcontext, ROUND_HALF_UP
 from pathlib import Path
 import json
@@ -40,4 +41,4 @@ def case(cap,psh):
 cases=[case(c,p) for c,p in [(100,5),(1,2),(1000,6),(0,5)]]
 f=dict(schemaVersion=1,formulaId=FID,independentOfImplementation=True,productionExport='annualShadingSteps',inputs=cases[0]['inputs'],expected=cases[0]['expected'],cases=cases,independentCalculation=__doc__,tolerances=dict(absolute=1e-7,relative=1e-12),referenceSource=REF)
 file=OUT/'roof-named-waterfall-decimal.json';file.write_text(json.dumps(f,ensure_ascii=False,indent=2)+'\n')
-p=Path('scripts/physics-reference-evidence.json');m=json.loads(p.read_text());m['fixtures']=[r for r in m['fixtures'] if r['formulaId']!=FID]+[dict(formulaId=FID,fixtureFile=file.resolve().relative_to(Path.cwd()).as_posix(),productionExport=f['productionExport'],referenceTitle=REF['title'],referenceUrl=REF['url'],referenceVersion=REF['version'],referenceLocator=REF['locator'])];p.write_text(json.dumps(m,indent=2)+'\n')
+p=Path('scripts/physics-reference-evidence.json');m=json.loads(p.read_text());m['fixtures']=[r for r in m['fixtures'] if r['formulaId']!=FID]+[dict(formulaId=FID,fixtureFile=file.resolve().relative_to(Path.cwd()).as_posix(),productionExport=f['productionExport'],referenceTitle=REF['title'],referenceUrl=REF['url'],referenceVersion=REF['version'],referenceLocator=REF['locator'])];p.write_text(canonical_manifest_text(m), encoding='utf-8')

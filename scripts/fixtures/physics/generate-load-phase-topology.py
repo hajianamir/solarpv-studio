@@ -3,6 +3,7 @@ No application import/execution. A finite, positive-quantity AC three-phase
 item requires L1/L2/L3 regardless of hours. Inputs and expected topology below
 are explicit requested software policy, not inferred from app outputs.
 """
+from manifest_contract import canonical_manifest_text
 import json,pathlib
 root=pathlib.Path(__file__).resolve().parents[3]
 p=root/'scripts/physics-reference-evidence.json';data=json.loads(p.read_text())
@@ -13,4 +14,4 @@ for suffix in ids:
  ident=prefix+suffix;file='scripts/fixtures/physics/load-phase-'+suffix+'.json'
  fixture=dict(schemaVersion=1,formulaId=ident,productionExport='resolveLoadPhaseTopology',independentOfImplementation=True,inputs=[inputs],expected=dict(hasThreePhaseAcLoad=True,legs=['L1','L2','L3']),tolerances=dict(absolute=0,relative=0),referenceSource=source,independentCalculation=__doc__+' The fixture quantity=1>0,power=3000>0,isDc=false,acPhase=three meets every policy predicate,so expected topology is explicitly three legs. Separate runtime tests cover absence,DC,zero,phase transitions,energy/current and persistence. Generator uses no implementation-derived numeric output.')
  (root/file).write_text(json.dumps(fixture,indent=2)+'\n');data['fixtures'].append(dict(formulaId=ident,fixtureFile=file,productionExport='resolveLoadPhaseTopology',referenceTitle=source['title'],referenceUrl=source['url'],referenceVersion=source['version'],referenceLocator=source['locator']))
-p.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+p.write_text(canonical_manifest_text(data), encoding='utf-8')

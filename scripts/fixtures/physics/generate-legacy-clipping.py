@@ -7,6 +7,7 @@ local policy, not externally validated inverter physics. No production execution
 imports or numeric outputs are used. Never cite this as model-quality evidence.
 """
 from decimal import Decimal as D, getcontext
+from manifest_contract import canonical_manifest_text
 from pathlib import Path
 import json
 getcontext().prec=50
@@ -26,4 +27,4 @@ for fid in fids:
  file='scripts/fixtures/physics/legacy-clipping-'+fid.split('#')[-1]+'.json'
  Path(file).write_text(json.dumps(dict(f,formulaId=fid,cases=[]),indent=2)+'\n')
  m['fixtures'].append(dict(formulaId=fid,fixtureFile=file,productionExport='legacyClippingScreen',referenceTitle=ref['title'],referenceUrl=ref['url'],referenceVersion=ref['version'],referenceLocator=ref['locator']))
-p.write_text(json.dumps(m,indent=2)+'\n')
+p.write_text(canonical_manifest_text(m), encoding='utf-8')
