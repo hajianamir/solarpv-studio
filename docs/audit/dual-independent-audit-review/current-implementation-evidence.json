@@ -7731,6 +7731,17 @@
       "evidence": [],
       "applicability": "No formula-reference record linked in this registry; unknown evidence is not an accuracy or conformity approval.",
       "unresolved": "Whole-model/project applicability, field validation and conformity not established by this inventory. See matrix/ADR-011 for high-risk blocked claims."
+    },
+    {
+      "path": "src/presentation/solarPositionRequestV2.ts",
+      "sourceSha256": "640cfcb13b749dab341b3ffa1f11734ee0c6187e9e0a7f8775fe502aba8c22f3",
+      "inputsAndTypes": [],
+      "wholeModelConformity": null,
+      "implementationClassification": "current_source_not_independently_validated_as_a_whole",
+      "independentlyValidatedWholeModelDomain": null,
+      "evidence": [],
+      "applicability": "No formula-reference record linked in this registry; unknown evidence is not an accuracy or conformity approval.",
+      "unresolved": "Whole-model/project applicability, field validation and conformity not established by this inventory. See matrix/ADR-011 for high-risk blocked claims."
     }
   ],
   "registryDeclarations": [

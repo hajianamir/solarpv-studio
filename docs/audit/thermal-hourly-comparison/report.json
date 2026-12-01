@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "matched-hourly-thermal-report-v1",
+  "physicalValidation": false,
+  "financialAdoptionEligible": false,
+  "qualification": "Matched weather/model sensitivity only. Weather is a typical-year dataset, not a measured module-temperature validation. No calibration, no clipping/inverter/storage/export model, no automatic production adoption. Mounting offsets remain unvalidated.",
+  "cases": [
+    {
+      "weather": "USA_AZ_Phoenix-Sky.Harbor.Intl.AP.722780_TMY3.epw",
+      "source": {
+        "sha256": "aa7edb5eb1adb620c703932f8b9457a092ba232a31ec47e185803b132aff2906",
+        "url": "https://github.com/NREL/EnergyPlus/blob/e7ecb2d53b6b2f4666bf5a56fc9b3ba35cf34190/weather/USA_AZ_Phoenix-Sky.Harbor.Intl.AP.722780_TMY3.epw"
+      },
+      "hours": 8760,
+      "timeBasis": "fixed-offset hourly interval midpoint; year coerced to 2001",
+      "geometry": {
+        "tiltDeg": 33.45,
+        "azimuthNorthDeg": 180
+      },
+      "environment": "ground_mount",
+      "scalarAnnualMeanLossPct": 9.015811643835617,
+      "hourlyNoctLossPct": 7.939957824679221,
+      "scalarMinusHourlyNoctPercentagePoints": 1.0758538191563964,
+      "sapmOpenRackLossPct": 6.6935978978430395,
+      "hourlyNoctMinusSapmOpenRackPercentagePoints": 1.2463599268361811,
+      "sapmComparisonScope": "different thermal models on identical POA/weather; not measured-temperature validation",
+      "componentReplayPassed": true,
+      "physicalAccuracyAccepted": false
+    },
+    {
+      "weather": "USA_AZ_Phoenix-Sky.Harbor.Intl.AP.722780_TMY3.epw",
+      "source": {
+        "sha256": "aa7edb5eb1adb620c703932f8b9457a092ba232a31ec47e185803b132aff2906",
+        "url": "https://github.com/NREL/EnergyPlus/blob/e7ecb2d53b6b2f4666bf5a56fc9b3ba35cf34190/weather/USA_AZ_Phoenix-Sky.Harbor.Intl.AP.722780_TMY3.epw"
+      },
+      "hours": 8760,
+      "timeBasis": "fixed-offset hourly interval midpoint; year coerced to 2001",
+      "geometry": {
+        "tiltDeg": 33.45,
+        "azimuthNorthDeg": 180
+      },
+      "environment": "industrial_shed",
+      "scalarAnnualMeanLossPct": 13.215811643835616,
+      "hourlyNoctLossPct": 12.139957824679257,
+      "scalarMinusHourlyNoctPercentagePoints": 1.0758538191563591,
+      "sapmOpenRackLossPct": 6.6935978978430395,
+      "hourlyNoctMinusSapmOpenRackPercentagePoints": 5.446359926836218,
+      "sapmComparisonScope": "open-rack reference is NOT a mounting-matched shed/roof model; difference is sensitivity only",
+      "componentReplayPassed": true,
+      "physicalAccuracyAccepted": false
+    },
+    {
+      "weather": "USA_AZ_Phoenix-Sky.Harbor.Intl.AP.722780_TMY3.epw",
+      "source": {
+        "sha256": "aa7edb5eb1adb620c703932f8b9457a092ba232a31ec47e185803b132aff2906",
+        "url": "https://github.com/NREL/EnergyPlus/blob/e7ecb2d53b6b2f4666bf5a56fc9b3ba35cf34190/weather/USA_AZ_Phoenix-Sky.Harbor.Intl.AP.722780_TMY3.epw"
+      },
+      "hours": 8760,
+      "timeBasis": "fixed-offset hourly interval midpoint; year coerced to 2001",
+      "geometry": {
+        "tiltDeg": 33.45,
+        "azimuthNorthDeg": 180
+      },
+      "environment": "rooftop_flat_concrete",
+      "scalarAnnualMeanLossPct": 10.965811643835616,
+      "hourlyNoctLossPct": 9.889957824679218,
+      "scalarMinusHourlyNoctPercentagePoints": 1.0758538191563982,
+      "sapmOpenRackLossPct": 6.6935978978430395,
+      "hourlyNoctMinusSapmOpenRackPercentagePoints": 3.1963599268361786,
+      "sapmComparisonScope": "open-rack reference is NOT a mounting-matched shed/roof model; difference is sensitivity only",
+      "componentReplayPassed": true,
+      "physicalAccuracyAccepted": false
+    },
+    {
+      "weather": "USA_NJ_Newark.Intl.AP.725020_TMY3.epw",
+      "source": {
+        "sha256": "1fcab9e91ce15c686f86bb64d753f03c4581a2ef9ec9b623d12f9097c432e8af",
+        "url": "https://github.com/NREL/EnergyPlus/blob/e7ecb2d53b6b2f4666bf5a56fc9b3ba35cf34190/weather/USA_NJ_Newark.Intl.AP.725020_TMY3.epw"
+      },
+      "hours": 8760,
+      "timeBasis": "fixed-offset hourly interval midpoint; year coerced to 2001",
+      "geometry": {
+        "tiltDeg": 40.72,
+        "azimuthNorthDeg": 180
+      },
+      "environment": "ground_mount",
+      "scalarAnnualMeanLossPct": 5.627085616438357,
+      "hourlyNoctLossPct": 2.930355404302914,
+      "scalarMinusHourlyNoctPercentagePoints": 2.6967302121354435,
+      "sapmOpenRackLossPct": 1.4395882845990249,
+      "hourlyNoctMinusSapmOpenRackPercentagePoints": 1.490767119703889,
+      "sapmComparisonScope": "different thermal models on identical POA/weather; not measured-temperature validation",
+      "componentReplayPassed": true,
+      "physicalAccuracyAccepted": false
+    },
+    {
+      "weather": "USA_NJ_Newark.Intl.AP.725020_TMY3.epw",
+      "source": {
+        "sha256": "1fcab9e91ce15c686f86bb64d753f03c4581a2ef9ec9b623d12f9097c432e8af",
+        "url": "https://github.com/NREL/EnergyPlus/blob/e7ecb2d53b6b2f4666bf5a56fc9b3ba35cf34190/weather/USA_NJ_Newark.Intl.AP.725020_TMY3.epw"
+      },
+      "hours": 8760,
+      "timeBasis": "fixed-offset hourly interval midpoint; year coerced to 2001",
+      "geometry": {
+        "tiltDeg": 40.72,
+        "azimuthNorthDeg": 180
+      },
+      "environment": "industrial_shed",
+      "scalarAnnualMeanLossPct": 9.827085616438357,
+      "hourlyNoctLossPct": 7.130355404302907,
+      "scalarMinusHourlyNoctPercentagePoints": 2.6967302121354493,
+      "sapmOpenRackLossPct": 1.4395882845990249,
+      "hourlyNoctMinusSapmOpenRackPercentagePoints": 5.6907671197038825,
+      "sapmComparisonScope": "open-rack reference is NOT a mounting-matched shed/roof model; difference is sensitivity only",
+      "componentReplayPassed": true,
+      "physicalAccuracyAccepted": false
+    },
+    {
+      "weather": "USA_NJ_Newark.Intl.AP.725020_TMY3.epw",
+      "source": {
+        "sha256": "1fcab9e91ce15c686f86bb64d753f03c4581a2ef9ec9b623d12f9097c432e8af",
+        "url": "https://github.com/NREL/EnergyPlus/blob/e7ecb2d53b6b2f4666bf5a56fc9b3ba35cf34190/weather/USA_NJ_Newark.Intl.AP.725020_TMY3.epw"
+      },
+      "hours": 8760,
+      "timeBasis": "fixed-offset hourly interval midpoint; year coerced to 2001",
+      "geometry": {
+        "tiltDeg": 40.72,
+        "azimuthNorthDeg": 180
+      },
+      "environment": "rooftop_flat_concrete",
+      "scalarAnnualMeanLossPct": 7.577085616438357,
+      "hourlyNoctLossPct": 4.880355404302908,
+      "scalarMinusHourlyNoctPercentagePoints": 2.6967302121354484,
+      "sapmOpenRackLossPct": 1.4395882845990249,
+      "hourlyNoctMinusSapmOpenRackPercentagePoints": 3.4407671197038834,
+      "sapmComparisonScope": "open-rack reference is NOT a mounting-matched shed/roof model; difference is sensitivity only",
+      "componentReplayPassed": true,
+      "physicalAccuracyAccepted": false
+    },
+    {
+      "weather": "NLD_Amsterdam062400_IWEC.epw",
+      "source": {
+        "sha256": "3f013af88b8b4ee6ff9d969108385417929eb489ef4421c6b5e6bb21e5de2505",
+        "url": "https://github.com/pvlib/pvlib-python/blob/6b9476b90892bd05726b237d9098f7536568a43a/tests/data/NLD_Amsterdam062400_IWEC.epw"
+      },
+      "hours": 8760,
+      "timeBasis": "fixed-offset hourly interval midpoint; year coerced to 2001",
+      "geometry": {
+        "tiltDeg": 52.3,
+        "azimuthNorthDeg": 180
+      },
+      "environment": "ground_mount",
+      "scalarAnnualMeanLossPct": 4.882804794520546,
+      "hourlyNoctLossPct": 1.2187667415989651,
+      "scalarMinusHourlyNoctPercentagePoints": 3.6640380529215815,
+      "sapmOpenRackLossPct": -0.10252104938488493,
+      "hourlyNoctMinusSapmOpenRackPercentagePoints": 1.32128779098385,
+      "sapmComparisonScope": "different thermal models on identical POA/weather; not measured-temperature validation",
+      "componentReplayPassed": true,
+      "physicalAccuracyAccepted": false
+    },
+    {
+      "weather": "NLD_Amsterdam062400_IWEC.epw",
+      "source": {
+        "sha256": "3f013af88b8b4ee6ff9d969108385417929eb489ef4421c6b5e6bb21e5de2505",
+        "url": "https://github.com/pvlib/pvlib-python/blob/6b9476b90892bd05726b237d9098f7536568a43a/tests/data/NLD_Amsterdam062400_IWEC.epw"
+      },
+      "hours": 8760,
+      "timeBasis": "fixed-offset hourly interval midpoint; year coerced to 2001",
+      "geometry": {
+        "tiltDeg": 52.3,
+        "azimuthNorthDeg": 180
+      },
+      "environment": "industrial_shed",
+      "scalarAnnualMeanLossPct": 9.082804794520547,
+      "hourlyNoctLossPct": 5.418766741598955,
+      "scalarMinusHourlyNoctPercentagePoints": 3.6640380529215912,
+      "sapmOpenRackLossPct": -0.10252104938488493,
+      "hourlyNoctMinusSapmOpenRackPercentagePoints": 5.52128779098384,
+      "sapmComparisonScope": "open-rack reference is NOT a mounting-matched shed/roof model; difference is sensitivity only",
+      "componentReplayPassed": true,
+      "physicalAccuracyAccepted": false
+    },
+    {
+      "weather": "NLD_Amsterdam062400_IWEC.epw",
+      "source": {
+        "sha256": "3f013af88b8b4ee6ff9d969108385417929eb489ef4421c6b5e6bb21e5de2505",
+        "url": "https://github.com/pvlib/pvlib-python/blob/6b9476b90892bd05726b237d9098f7536568a43a/tests/data/NLD_Amsterdam062400_IWEC.epw"
+      },
+      "hours": 8760,
+      "timeBasis": "fixed-offset hourly interval midpoint; year coerced to 2001",
+      "geometry": {
+        "tiltDeg": 52.3,
+        "azimuthNorthDeg": 180
+      },
+      "environment": "rooftop_flat_concrete",
+      "scalarAnnualMeanLossPct": 6.832804794520547,
+      "hourlyNoctLossPct": 3.1687667415989575,
+      "scalarMinusHourlyNoctPercentagePoints": 3.664038052921589,
+      "sapmOpenRackLossPct": -0.10252104938488493,
+      "hourlyNoctMinusSapmOpenRackPercentagePoints": 3.2712877909838425,
+      "sapmComparisonScope": "open-rack reference is NOT a mounting-matched shed/roof model; difference is sensitivity only",
+      "componentReplayPassed": true,
+      "physicalAccuracyAccepted": false
+    }
+  ]
+}
