@@ -1,3 +1,6 @@
+import { unassessedSoilStrength } from '../../contracts/soilStrength';
+import type { SoilStrengthAssessment } from '../types/climateTypes';
+import { assessFoundationEvidence, type FoundationEvidenceAssessment } from '../../contracts/foundationEvidence';
 /**
  * Shared Foundation Recommendation Module (PR-2a-6-REPAIR-FINAL-COMPLETE — P2-2)
  *
@@ -66,6 +69,9 @@ export interface FoundationRecommendationInput {
 }
 
 export interface FoundationRecommendationOutput {
+  assessmentStatus: 'unassessed';
+  soilStrengthAssessment: SoilStrengthAssessment;
+  foundationEvidence: FoundationEvidenceAssessment;
   /** Exact shared screening result; does not establish applicability/conformity. */
   pileSizing: BromsPileSizingResult;
   siteName: string;
@@ -481,6 +487,9 @@ export function recommendSharedFoundation(
       : bromsResult.embedmentDepthM;
 
   return {
+    assessmentStatus: 'unassessed',
+    soilStrengthAssessment: unassessedSoilStrength('supplied_unverified'),
+    foundationEvidence: assessFoundationEvidence(primary),
     pileSizing: bromsResult,
     siteName: siteName ?? `Site (${latitude.toFixed(4)}, ${longitude.toFixed(4)})`,
     latitude,
@@ -492,7 +501,7 @@ export function recommendSharedFoundation(
     factorOfSafetyLateral: bromsResult.fosLateral,
     factorOfSafetyMoment: bromsResult.fosMoment,
     appliedCodes,
-    rationale,
+    rationale: `[UNASSESSED] Ranking and dimensions are legacy diagnostics, not site suitability. Qualified soil strength and frost/heave policy are unavailable. ${rationale}`,
     windPressureQzKnM2: qz,
     snowPressureSkKnM2: sk,
     deadLoadTableKn: deadLoadKn,

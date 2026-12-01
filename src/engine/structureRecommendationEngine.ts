@@ -1,3 +1,6 @@
+import { unassessedSoilStrength } from '../contracts/soilStrength';
+import type { SoilStrengthAssessment } from './types/climateTypes';
+import { assessFoundationEvidence, type FoundationEvidenceAssessment } from '../contracts/foundationEvidence';
 /**
  * Structure & Civil Foundation Recommendation Engine
  * SolarPV Studio v3.0 - PR-2a-6 Geotechnical & Structural Automation
@@ -74,6 +77,9 @@ export interface BromsPileSizingResult {
 }
 
 export interface FoundationRecommendationResult {
+  assessmentStatus: 'unassessed';
+  soilStrengthAssessment: SoilStrengthAssessment;
+  foundationEvidence: FoundationEvidenceAssessment;
   input: StructuralRecommendationInput;
   primaryRecommendation: FoundationType;
   recommendedPileSizing: BromsPileSizingResult;
@@ -248,6 +254,9 @@ export function recommendFoundation(input: StructuralRecommendationInput): Found
     'Disclaimer: Automated structural recommendations and Broms sizing are preliminary screening estimates, not verified ASCE 7-22 / Eurocode 7 conformity results. A licensed Professional Engineer (PE) must perform site-specific geotechnical investigations (SPT/CPT boreholes) and pull-out/lateral load test verification prior to construction. Pile moment/capacity are forwarded from the shared unvalidated screen; wind sensitivity uses the shared reaction path but remains a legacy capacity screen. Neither is a conformity result.';
 
   const result: FoundationRecommendationResult = {
+    assessmentStatus: 'unassessed',
+    soilStrengthAssessment: unassessedSoilStrength('supplied_unverified'),
+    foundationEvidence: assessFoundationEvidence(primary),
     input,
     primaryRecommendation: primary,
     recommendedPileSizing: bromsResult,
@@ -287,8 +296,11 @@ export function generateFoundationEngineeringReport(res: FoundationRecommendatio
 ---
 
 ## 1. Geotechnical & Telemetry Summary
+- **Qualified soil design strength:** UNASSESSED; design values null. Numeric inputs below are diagnostic only.
+- **Frost/heave design policy:** ${res.foundationEvidence.frost.status}; qualified minimum embedment null.
+- **Broms applicability:** ${res.foundationEvidence.lateralPile.status}; qualified design embedment null.
 - **Soil Classification:** ${res.input.soilClassification.toUpperCase()}
-- **Allowable Bearing Capacity ($q_a$):** ${res.input.soilBearingCapacityKpa} kPa
+- **Diagnostic Bearing Input ($q_a$, unverified):** ${res.input.soilBearingCapacityKpa} kPa
 - **Internal Friction Angle ($\phi$):** ${res.input.soilInternalFrictionAngleDeg}°
 - **Cohesion ($c$):** ${res.input.soilCohesionKpa} kPa
 - **Bulk Density ($\gamma$):** ${res.input.soilDensityKnM3} kN/m³
@@ -307,7 +319,7 @@ export function generateFoundationEngineeringReport(res: FoundationRecommendatio
 
 ## 3. Foundation Typologies Multi-Criteria Ranking
 
-| Rank | Typology | Suitability | Estimated CAPEX | Installation Speed | Primary Engineering Feasibility |
+| Rank | Typology | Suitability | Estimated CAPEX | Installation Speed | Diagnostic Heuristic (not site feasibility) |
 | :---: | :--- | :---: | :---: | :---: | :--- |
 ${res.allRankedOptions.map(o => `| **${o.rank}** | **${o.nameEn}** | **${o.suitabilityScore}/100** | $${o.estimatedCapexUsdPerKw.toFixed(2)}/kW | ${o.installSpeedMwPerWeek} MW/wk | ${o.pros[0]} |`).join('\n')}
 

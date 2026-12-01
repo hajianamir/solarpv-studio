@@ -1,3 +1,6 @@
+import { assessFoundationEvidence, type FoundationEvidenceAssessment } from '../../contracts/foundationEvidence';
+import { foundationRequiresSoilStrength, soilStrengthAssessmentToken, unassessedSoilStrength } from '../../contracts/soilStrength';
+import type { SoilStrengthAssessment } from '../types/climateTypes';
 import {validateWindScreenInput, validateWindScreenHeight} from '../../contracts/windScreenInput';
 import {calculateWindElevationFactor} from './windElevationFactor';
 /**
@@ -651,10 +654,36 @@ export function evaluateEffectiveStructuralSnapshot(
 ): StructuralSnapshot | null {
   if (!snapshot) return null;
   const isStale = snapshot.inputHash !== currentInputHash;
-  return isStale ? { ...snapshot, isStale: true } : snapshot;
+  const qualified = qualifyStructuralSnapshot(snapshot);
+  return { ...qualified, isStale: snapshot.isStale || isStale };
+}
+
+/** Read-time qualification does not rewrite the raw historical snapshot. */
+export function qualifyStructuralSnapshot(snapshot: StructuralSnapshot): StructuralSnapshot {
+  // Anchor design has no supported assessment even in a historical snapshot.
+  switch (snapshot.foundationType) {
+    case 'rooftop_anchor_bolted':
+      return { ...snapshot, foundationEvidence: assessFoundationEvidence(snapshot.foundationType), isStructurallySafe: false, assessmentStatus: 'unassessed' };
+    case 'rooftop_ballasted_block':
+    case 'shed_roof_clamp_rail':
+      return { ...snapshot, foundationEvidence: assessFoundationEvidence(snapshot.foundationType) };
+  }
+  return {
+    ...snapshot,
+    foundationEvidence: assessFoundationEvidence(snapshot.foundationType),
+    soilStrengthAssessment: unassessedSoilStrength(snapshot.soilStrengthAssessment?.reason ?? 'legacy_snapshot'),
+    legacyScreenPassed: snapshot.legacyScreenPassed ?? snapshot.isStructurallySafe,
+    legacyBearingScreenPassed: snapshot.legacyBearingScreenPassed ?? snapshot.isBearingCapacitySafe,
+    isStructurallySafe: false,
+    isBearingCapacitySafe: false,
+    assessmentStatus: 'unassessed',
+    safetyReasonEn: '[UNASSESSED] Qualified site soil strength is unavailable. Legacy values are diagnostic only.',
+    safetyReasonFa: '[ارزیابی‌نشده] مقاومت معتبر خاک ساختگاه موجود نیست؛ مقادیر قدیمی فقط تشخیصی‌اند.',
+  };
 }
 
 export interface StructuralInputHashParams {
+  soilStrengthAssessment?: SoilStrengthAssessment;
   cityId: string;
   // Legacy callers may lack coordinates. Those snapshots cannot match a current
   // UI hash that includes them, so they are stale until recalculated.
@@ -691,6 +720,7 @@ export interface StructuralInputHashParams {
  */
 export function computeStructuralInputHash(params: StructuralInputHashParams): string {
   return [
+    soilStrengthAssessmentToken(params.soilStrengthAssessment),
     params.cityId,
     params.latitude ?? 'legacy-no-latitude',
     params.longitude ?? 'legacy-no-longitude',
@@ -726,6 +756,10 @@ export function computeStructuralInputHash(params: StructuralInputHashParams): s
  * When absent or inputs change without recalculating, status is 'unavailable' or 'isStale: true'.
  */
 export interface StructuralSnapshot {
+  foundationEvidence?: FoundationEvidenceAssessment;
+  soilStrengthAssessment?: SoilStrengthAssessment;
+  legacyScreenPassed?: boolean;
+  legacyBearingScreenPassed?: boolean;
   snapshotId: string;
   calculatedAtCommit?: string;
   timestampMs: number;
@@ -787,6 +821,9 @@ export interface StructuralSnapshot {
  */
 export function createStructuralSnapshot(
   result: {
+    soilStrengthAssessment?: SoilStrengthAssessment;
+    legacyScreenPassed?: boolean;
+    legacyBearingScreenPassed?: boolean;
     foundationNameFa: string;
     foundationNameEn: string;
     bromsPileSection: string;
@@ -832,9 +869,14 @@ export function createStructuralSnapshot(
 ): StructuralSnapshot {
   const disclosures = getStructuralHonestyDisclosures();
   const isRooftopAnchor = foundationType === 'rooftop_anchor_bolted';
-  const assessmentStatus: AssessmentStatus = isRooftopAnchor ? 'unassessed' : 'assessed';
+  const soilStrengthRequired = foundationRequiresSoilStrength(foundationType);
+  const assessmentStatus: AssessmentStatus = isRooftopAnchor || soilStrengthRequired ? 'unassessed' : 'assessed';
 
   return {
+    foundationEvidence: assessFoundationEvidence(foundationType),
+    soilStrengthAssessment: unassessedSoilStrength(result.soilStrengthAssessment?.reason ?? 'legacy_snapshot'),
+    legacyScreenPassed: result.legacyScreenPassed ?? result.isStructurallySafe,
+    legacyBearingScreenPassed: result.legacyBearingScreenPassed ?? result.isBearingCapacitySafe,
     snapshotId: `SNAP-STR-${inputHash.toUpperCase().replace(/[^A-Z0-9]/g, '_')}`,
     timestampMs: 0,
     inputHash,
@@ -880,9 +922,9 @@ export function createStructuralSnapshot(
     fosOverturning: result.fosOverturning,
     fosSliding: result.fosSliding,
     fosBearing: result.fosBearing,
-    isBearingCapacitySafe: result.isBearingCapacitySafe,
+    isBearingCapacitySafe: soilStrengthRequired ? false : result.isBearingCapacitySafe,
     isFrostDepthRespected: result.isFrostDepthRespected,
-    isStructurallySafe: isRooftopAnchor ? false : result.isStructurallySafe,
+    isStructurallySafe: isRooftopAnchor || soilStrengthRequired ? false : result.isStructurallySafe,
     isScreeningPreliminary: true,
     assessmentStatus,
     disclosures,
@@ -904,9 +946,10 @@ export function isWeightOnlyOverturningApplicable(foundationType: string): boole
  * Shared between OfficialReportModal and verify-phase07 harness to guarantee zero divergence.
  */
 export function exportStructuralSheetRows(
-  snapshot: StructuralSnapshot | null,
+  rawSnapshot: StructuralSnapshot | null,
   isEn: boolean = false
 ): StructuralSheetRow[] {
+  const snapshot = rawSnapshot ? qualifyStructuralSnapshot(rawSnapshot) : null;
   if (!snapshot || !snapshot.isAvailable) {
     return [
       ['PRELIMINARY STRUCTURAL SCREENING — NOT CODE CERTIFIED', '', '', ''],
@@ -1006,6 +1049,9 @@ export function exportStructuralSheetRows(
     ['Design Certification', 'NOT CERTIFIED', '-', 'Assumed soil/hazards and empirical wind coefficients; site evidence and licensed review required'],
     ['Parameter', 'Calculated Value', 'Design Unit', 'Design Standard / Limit'],
     ['Structural Analysis Status', 'SYNCHRONIZED', '-', 'Live Structural Tab Snapshot'],
+    ['Frost Design Assessment', assessFoundationEvidence(snapshot.foundationType).frost.status.toUpperCase(), '-', 'Qualified minimum embedment: null. Legacy frost allowance is not a validated heave policy'],
+    ['Broms Design Assessment', assessFoundationEvidence(snapshot.foundationType).lateralPile.status.toUpperCase(), '-', 'Qualified embedment: null. Head restraint, failure regime, groundwater and section applicability not established'],
+    ['Qualified Soil Strength', foundationRequiresSoilStrength(snapshot.foundationType) ? 'UNASSESSED' : 'NOT APPLICABLE', '-', 'Design strength values: null; numeric legacy strengths are diagnostic only'],
     ['Selected PV Module Catalog ID', snapshot.moduleId ?? 'LEGACY / NO ID', '-', snapshot.moduleOrigin ?? 'Origin unverified; exact input dimensions/mass retained in snapshot'],
     ['Structural Input Hash', snapshot.inputHash, '-', 'Includes selected module ID/origin, dimensions, and mass'],
     ['Selected PV Module Length', snapshot.moduleLengthM ?? 'UNASSESSED', 'm', 'Selected catalog/user module specification'],
@@ -1018,10 +1064,10 @@ export function exportStructuralSheetRows(
     ['Factored Snow Load per Table', snapshot.snowLoadTableKn, 'kN', 'INBC 6 / ASCE 7-22 §7.4'],
     ['Foundation Technology', isEn ? snapshot.foundationNameEn : snapshot.foundationNameFa, '-', 'Eurocode 7 EN 1997-1'],
     ['Pile Profile Section', snapshot.bromsPileSection, '-', 'Broms (1964) / ASTM A123'],
-    ['Embedment Depth in Ground', snapshot.recommendedDepthM, 'm', `L >= Frost Depth + 1.0m (${snapshot.minDepthForFrostM}m)`],
+    ['Embedment Depth in Ground', snapshot.recommendedDepthM, 'm', `DIAGNOSTIC ONLY: legacy frost + 1.0m rule (${snapshot.minDepthForFrostM}m); qualified minimum embedment is null`],
     ['Total Mounting Tables', snapshot.totalTablesCount, 'tables', `${snapshot.postsPerTable} posts per table`],
     ['Total Piles Count', snapshot.totalPostsCount, 'posts', 'Plant-wide structural posts'],
-    ['Applied Post Bearing Pressure', snapshot.appliedPostBearingPressureKpa, 'kPa', `Allowable qa = ${snapshot.allowableSoilBearingKpa} kPa`],
+    ['Applied Post Bearing Pressure', snapshot.appliedPostBearingPressureKpa, 'kPa', `Diagnostic qa input = ${snapshot.allowableSoilBearingKpa} kPa; design strength UNASSESSED`],
     [upliftParamLabel, upliftVal, 'kN/post', upliftStandard],
     ['Uplift Safety Factor (FoS_uplift)', fosUpliftVal, '-', fosUpliftStandard],
     ['Broms Lateral Safety Factor (FoS_lateral)', snapshot.fosLateral, '-', 'Required >= 1.5 (Broms 1964)'],

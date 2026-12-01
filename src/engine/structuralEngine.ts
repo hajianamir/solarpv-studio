@@ -1,3 +1,6 @@
+import { assessFoundationEvidence, type FoundationEvidenceAssessment } from '../contracts/foundationEvidence';
+import { foundationRequiresSoilStrength, unassessedSoilStrength } from '../contracts/soilStrength';
+import type { SoilStrengthAssessment } from './types/climateTypes';
 // Structural Mounting & Civil Foundation Engineering Engine
 // Preliminary legacy structural screening; no ASCE 7-22 / INBC / ACI compliance certification.
 
@@ -105,6 +108,7 @@ export interface StructuralParametersInput {
   groundSnowLoadKgM2: number;  // e.g. 50 kg/m²
   foundationType: FoundationType;
   soilType: SoilType;
+  soilStrengthAssessment?: SoilStrengthAssessment;
   // Geotechnical and environmental parameters
   soilBearingCapacityKpa?: number;
   soilInternalFrictionAngleDeg?: number;
@@ -282,8 +286,14 @@ export interface StructuralAnalysisResult {
   fosOverturningAnchored: number;
   /** Broms selected structural pile profile (e.g. W6x9, W6x12, C150x50x2.5). */
   bromsPileSection: string;
-  /** Minimum embedment depth required to protect against frost heave (frostDepth + 1.0m). */
+  /** Diagnostic legacy frostDepth + 1.0m rule; NOT a qualified heave policy. */
   minDepthForFrostM: number;
+  foundationEvidence: FoundationEvidenceAssessment;
+  soilStrengthAssessment: SoilStrengthAssessment;
+  soilStrengthRequired: boolean;
+  /** Diagnostic legacy arithmetic, never a design approval. */
+  legacyScreenPassed: boolean;
+  legacyBearingScreenPassed: boolean;
   isStructurallySafe: boolean;
   /** Flags that structural check is a preliminary engineering screening without site-specific structural drawings. */
   isScreeningPreliminary: boolean;
@@ -997,6 +1007,11 @@ export function calculateStructuralAndFoundations(
       safetyReasonFa = 'نوع فونداسیون ناشناخته.';
   }
 
+  // Preserve diagnostic arithmetic before evidence qualification. No supported
+  // input contract currently authenticates soil strength, including numeric overrides.
+  const legacyScreenPassed = isStructurallySafe;
+  const soilStrengthRequired = foundationRequiresSoilStrength(foundationType);
+  const soilStrengthAssessment = unassessedSoilStrength(input.soilStrengthAssessment?.reason ?? 'legacy_snapshot');
   let engineeringRemarksFa =
     'غربالگری اولیه کشش، باربری و پاسخ جانبی برمز با ورودی‌ها و ضرایب تجربی فرضی است. انطباق با ASCE 7-22 یا مقررات ملی اثبات نشده است. خاک و خطرات نیازمند شواهد اختصاصی سایت‌اند؛ اتصالات، گردابه‌ها و تحلیل لرزه‌ای ارزیابی نشده‌اند. تأییدیه طراحی صادر نمی‌شود.';
   let engineeringRemarksEn =
@@ -1022,7 +1037,20 @@ export function calculateStructuralAndFoundations(
     }
   }
 
+  if (soilStrengthRequired) {
+    isStructurallySafe = false;
+    safetyReasonEn = `[UNASSESSED] Qualified site soil strength is unavailable (design values are null). Legacy numerical results are diagnostic, not a foundation approval. ${safetyReasonEn}`;
+    safetyReasonFa = `[ارزیابی‌نشده] مقاومت معتبر خاک ساختگاه موجود نیست؛ مقادیر طراحی نامشخص‌اند. نتایج عددی فقط تشخیصی‌اند. ${safetyReasonFa}`;
+    engineeringRemarksEn = `${safetyReasonEn} ${engineeringRemarksEn}`;
+    engineeringRemarksFa = `${safetyReasonFa} ${engineeringRemarksFa}`;
+  }
+
   return {
+    foundationEvidence: assessFoundationEvidence(foundationType),
+    soilStrengthAssessment,
+    soilStrengthRequired,
+    legacyScreenPassed,
+    legacyBearingScreenPassed: isBearingCapacitySafe,
     tableAreaM2: Number.isFinite(tableAreaM2) ? tableAreaM2 : 0,
     tableSlopedWidthM: Number.isFinite(tableSlopedWidthM) ? Number(tableSlopedWidthM.toFixed(3)) : 0,
     totalArrayAreaM2: Number.isFinite(totalArrayAreaM2) ? Number(totalArrayAreaM2.toFixed(0)) : 0,
@@ -1049,7 +1077,7 @@ export function calculateStructuralAndFoundations(
     foundationDimensionsDescEn,
     allowableSoilBearingKpa: Number.isFinite(allowableSoilBearingKpa) ? allowableSoilBearingKpa : 0,
     appliedPostBearingPressureKpa: Number.isFinite(appliedPostBearingPressureKpa) ? appliedPostBearingPressureKpa : 0,
-    isBearingCapacitySafe,
+    isBearingCapacitySafe: soilStrengthRequired ? false : isBearingCapacitySafe,
     frostDepthCm: Number.isFinite(siteFrostDepthCm) ? siteFrostDepthCm : 0,
     isFrostDepthRespected,
     concreteVolumeTotalM3: Number.isFinite(concreteVolumeTotalM3) ? concreteVolumeTotalM3 : 0,

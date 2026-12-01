@@ -1,3 +1,4 @@
+import { SOIL_NEGATIVE_CACHE_TTL_MS } from '../src/engine/dataGateway/soilDataProvider';
 import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -10,6 +11,9 @@ process.env.NODE_ENV = 'test';
 process.env.REAL_INTERNET = 'true';
 delete process.env.VITE_REAL_INTERNET;
 const originalFetch = globalThis.fetch;
+const originalNow = Date.now;
+let clockOffset = 0;
+Date.now = () => originalNow() + clockOffset;
 const { ExternalDataGateway } = await import('../src/engine/dataGateway/externalDataGateway');
 const gateway = ExternalDataGateway.getInstance();
 // Use analytical fixtures for unrelated services; the soil HTTP acquisition,
@@ -51,7 +55,8 @@ try {
     assert.equal('climateCity' in body, false);
     assert.equal('soilProperties' in body, false);
   }
-  assert.equal(providerCalls, 4);
+  assert.equal(providerCalls, 1, 'typed domain errors are negatively cached, not retried immediately');
+  clockOffset += SOIL_NEGATIVE_CACHE_TTL_MS + 1;
   useSupportedTexture = true;
   const response = await fetch(url);
   assert.equal(response.status, 200);
@@ -59,7 +64,7 @@ try {
   assert.equal(body.ok, true);
   assert.equal(body.climateCity.soilType, 'loose_sand');
   assert.equal(body.soilProperties.soilClassification, 'loose_sand');
-  assert.equal(providerCalls, 5);
+  assert.equal(providerCalls, 2);
   // Criterion R1-C4 concerns unsupported evidence, not transport unavailability.
   // Freeze the different, explicitly estimated transport-fallback contract at
   // the actual HTTP boundary so future reports cannot conflate the two cases.
@@ -75,10 +80,11 @@ try {
   assert.equal(fallback.soilProperties.metadata.sourceProvider, 'REGIONAL_ANALYTICAL_MODEL');
   assert.equal(fallback.soilProperties.fieldProvenance.soilBearingCapacityKpa.sourceKind, 'local_model');
   assert.equal(fallback.climateCity.soilBearingCapacityKpa, fallback.soilProperties.soilBearingCapacityKpa);
-  assert.equal(providerCalls, 6);
+  assert.equal(providerCalls, 3);
   assert.deepEqual(existsSync(database) ? readFileSync(database) : null, initialDatabase, 'Read-only gateway must preserve initialized database bytes');
   console.log('PASS R1 HTTP: repeated unsupported provider texture cannot publish a ClimateCity/soil strength; no-cache 502; supported recovery returns 200; upstream 503 is distinctly estimated/non-live HTTP 200; disposable database untouched.');
 } finally {
+  Date.now = originalNow;
   globalThis.fetch = originalFetch;
   server.closeAllConnections();
   await new Promise<void>((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));

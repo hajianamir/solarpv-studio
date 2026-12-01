@@ -483,3 +483,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add exact-rank absolute-residual bands, explicit unbounded small-sample encoding and disjoint-site temporal holdout metrics; reject overlapping measurement windows.
 - Add pinned author notebook/license provenance, independent finite-population/rank tests, API/SDK/editor and auth/flag/rollback/browser coverage.
 - Exchangeability and model freeze remain unverified; no field calibration, energy P90, censored RUL interval, automatic finance adoption or full-roadmap completion. See `docs/features/INTERVAL-CALIBRATION.fa.md`.
+
+## Foundation evidence remediation — 2026-11-03
+
+- Keep soil design strength explicitly null/unassessed across ground-foundation calculations, legacy snapshots, hashes, recommendations, provenance and bilingual reports/exports; preserve numeric screening diagnostics and raw legacy geology.
+- Add provenance-aware legacy rock review warnings and explicit frost/Broms applicability with unavailable qualified design embedment; no physical-model validation or formula changes.
+- Bound typed unsupported-soil negative caching to 128 entries and 30 seconds with expiry, abort and recovery regressions. See ADR-052; overall remediation and engineering evidence remain incomplete.

@@ -1,4 +1,4 @@
-import { SoilStrengthAssessmentSchema, unassessedSoilStrength } from '../../contracts/soilStrength';
+import { SoilStrengthAssessmentSchema, unassessedSoilStrength, legacyRockReviewMessage } from '../../contracts/soilStrength';
 import {PumpDutySettingsSchema,createDefaultPumpDutySettings} from '../../contracts/pumpDutySettings';
 import {IranianScreenSettingsSchema,createDefaultIranianScreenSettings} from '../../contracts/iranianEconomicPolicy';
 import {MpptRatingEvidenceSchema} from '../../contracts/electricalReadiness';
@@ -728,6 +728,8 @@ export function migrateProjectToV3(rawInput: unknown): MigrationResult {
       }
     }
   }
+  const legacyRockReview = legacyRockReviewMessage(raw.city, raw.siteOverrides);
+  if (legacyRockReview) warnings.push(legacyRockReview);
   if (!raw.siteOverrides) {
     hadMissingFields = true;
     warnings.push('Geotechnical overrides were absent; an empty override set is proposed and requires confirmation.');

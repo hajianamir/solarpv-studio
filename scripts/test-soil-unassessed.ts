@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
-import { SoilDataProvider, UnsupportedSoilTextureError } from '../src/engine/dataGateway/soilDataProvider';
+import { SoilDataProvider, UnsupportedSoilTextureError, SOIL_NEGATIVE_CACHE_TTL_MS, SOIL_NEGATIVE_CACHE_MAX_ENTRIES } from '../src/engine/dataGateway/soilDataProvider';
 
 const originalFetch = globalThis.fetch;
+const originalNow = Date.now;
+let clockOffset = 0;
+Date.now = () => originalNow() + clockOffset;
 const originalNodeFlag = process.env.REAL_INTERNET;
 const originalViteFlag = process.env.VITE_REAL_INTERNET;
 const payload = (clay: number, sand: number, silt: number, density?: number) => ({
@@ -69,15 +72,38 @@ try {
   for (let attempt = 0; attempt < 5; attempt++) {
     await assert.rejects(remote.fetchSoilProperties(35, 51), isUnassessed);
   }
-  assert.equal(requests, 5);
+  assert.equal(requests, 1, 'repeated unsupported responses use typed negative cache');
+  clockOffset += SOIL_NEGATIVE_CACHE_TTL_MS + 1;
   supported = true;
   const recovered = await remote.fetchSoilProperties(35, 51);
-  assert.equal(requests, 6);
+  assert.equal(requests, 2);
   assert.equal(recovered.soilClassification, 'loose_sand');
   const cached = await remote.fetchSoilProperties(35, 51);
-  assert.equal(requests, 6);
+  assert.equal(requests, 2);
   assert.equal(cached.metadata.isCached, true);
   assert.equal(cached.soilClassification, 'loose_sand');
+
+  // Bounded cardinality, eviction, cancellation on a cache hit and TTL retry.
+  supported = false;
+  const bounded = new SoilDataProvider();
+  const beforeBound = requests;
+  for (let i = 0; i <= SOIL_NEGATIVE_CACHE_MAX_ENTRIES; i++) {
+    await assert.rejects(bounded.fetchSoilProperties(30 + i / 1000, 50), isUnassessed);
+  }
+  assert.equal(requests - beforeBound, SOIL_NEGATIVE_CACHE_MAX_ENTRIES + 1);
+  const beforeEviction = requests;
+  await assert.rejects(bounded.fetchSoilProperties(30, 50), isUnassessed);
+  assert.equal(requests, beforeEviction + 1, 'oldest negative key evicted at capacity');
+  const abort = new AbortController();
+  abort.abort();
+  await assert.rejects(bounded.fetchSoilProperties(30, 50, { signal: abort.signal }), { name: 'AbortError' });
+  assert.equal(requests, beforeEviction + 1, 'pre-aborted cache hit never starts upstream');
+  await assert.rejects(bounded.fetchSoilProperties(30, 50), isUnassessed);
+  assert.equal(requests, beforeEviction + 1);
+  clockOffset += SOIL_NEGATIVE_CACHE_TTL_MS;
+  supported = true;
+  assert.equal((await bounded.fetchSoilProperties(30, 50)).soilClassification, 'loose_sand');
+  assert.equal(requests, beforeEviction + 2, 'TTL expiry retries provider and permits supported recovery');
 
   // Actual transport failures retain the documented estimated fallback. This
   // assertion is distinct from unsupported complete provider texture rejection.
@@ -90,6 +116,7 @@ try {
   assert.equal(offline.estimatedFromGlobalModel, true);
   console.log('PASS R1: unsupported texture fails closed; no rock/strength substitution, transport-breaker bypass or cached unsafe result; supported, recovered, cached, transport-fallback and offline paths retained.');
 } finally {
+  Date.now = originalNow;
   globalThis.fetch = originalFetch;
   if (originalNodeFlag === undefined) delete process.env.REAL_INTERNET;
   else process.env.REAL_INTERNET = originalNodeFlag;

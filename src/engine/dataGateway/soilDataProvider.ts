@@ -16,6 +16,9 @@ import { isRealInternetEnabled } from '../env/runtimeEnv';
 import { combineProviderSignals, fetchProvider } from './providerRequestLimiter';
 
 const PROVIDER_TIMEOUT_MS = 12000;
+/** Retry unsupported evidence after 30 seconds; never cache a numeric substitute. */
+export const SOIL_NEGATIVE_CACHE_TTL_MS = 30_000;
+export const SOIL_NEGATIVE_CACHE_MAX_ENTRIES = 128;
 
 /**
  * A complete texture can be outside the legacy screening correlations. That is
@@ -50,7 +53,20 @@ interface SoilCacheEntry {
 
 export class SoilDataProvider {
   private cache: Map<string, SoilCacheEntry> = new Map();
-  private readonly remoteCacheTtlMs: number = 30 * 24 * 60 * 60 * 1000; // 30 days TTL for verified satellite/measured soil data
+  private negativeCache = new Map<string, { texture: UnsupportedSoilTextureError['texture']; expiresAt: number }>();
+
+  private cacheUnsupportedTexture(key: string, error: UnsupportedSoilTextureError): void {
+    const now = Date.now();
+    for (const [entryKey, entry] of this.negativeCache) {
+      if (entry.expiresAt <= now) this.negativeCache.delete(entryKey);
+    }
+    this.negativeCache.delete(key);
+    while (this.negativeCache.size >= SOIL_NEGATIVE_CACHE_MAX_ENTRIES) {
+      this.negativeCache.delete(this.negativeCache.keys().next().value!);
+    }
+    this.negativeCache.set(key, { texture: error.texture, expiresAt: now + SOIL_NEGATIVE_CACHE_TTL_MS });
+  }
+  private readonly remoteCacheTtlMs: number = 30 * 24 * 60 * 60 * 1000; // 30 days TTL for provider texture screening; not verified site strength
   private readonly fallbackCacheTtlMs: number = 30 * 1000; // 30 seconds TTL for analytical fallback
   private circuitBreaker = new CircuitBreaker();
 
@@ -69,6 +85,14 @@ export class SoilDataProvider {
     const cacheKey = `soil_${lat}_${lng}`;
     if (options?.signal?.aborted) {
       throw new DOMException('Soil property query aborted by caller', 'AbortError');
+    }
+    const negative = this.negativeCache.get(cacheKey);
+    if (negative) {
+      if (negative.expiresAt > Date.now()) {
+        const t = negative.texture;
+        throw new UnsupportedSoilTextureError(t.clayPercent, t.sandPercent, t.siltPercent, t.bulkDensityGPerCm3);
+      }
+      this.negativeCache.delete(cacheKey);
     }
     const cached = this.cache.get(cacheKey);
     if (cached && (Date.now() - cached.timestamp) < cached.ttlMs) {
@@ -127,6 +151,7 @@ export class SoilDataProvider {
     ).then((response) => {
       // Interpret provider evidence outside transport failover. An unsupported
       // texture must not become an analytical success or consume breaker trials.
+      if (options?.signal?.aborted) throw new DOMException('Soil property query aborted by caller', 'AbortError');
       const result = response.kind === 'provider_payload'
         ? this.parseSoilGridsResponse(lat, lng, response.payload)
         : response.data;
@@ -136,7 +161,15 @@ export class SoilDataProvider {
         timestamp: Date.now(),
         ttlMs: isFallback ? this.fallbackCacheTtlMs : this.remoteCacheTtlMs,
       });
+      this.negativeCache.delete(cacheKey);
       return result;
+    }).catch((error: unknown) => {
+      // Domain failures are cached separately, after transport accounting. Caller
+      // cancellation must never poison the evidence cache or generate fallback.
+      if (!options?.signal?.aborted && error instanceof UnsupportedSoilTextureError) {
+        this.cacheUnsupportedTexture(cacheKey, error);
+      }
+      throw error;
     });
   }
 
