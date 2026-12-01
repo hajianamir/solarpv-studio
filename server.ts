@@ -1,3 +1,4 @@
+import { resolvePoaRequestV2 } from './src/presentation/poaRequestV2';
 import { assessSimpleLcoe } from './src/engine/core/simpleLcoe';
 import {resolvePoaAzimuthRequest} from './src/presentation/poaAzimuthRequest';
 try {
@@ -406,15 +407,16 @@ app.post('/api/v1/solar/position', (req: Request, res: Response) => {
   }
 });
 
-app.post('/api/v1/solar/poa', (req: Request, res: Response) => {
+app.post(['/api/v1/solar/poa', '/api/v2/solar/poa'], (req: Request, res: Response) => {
   try {
-    const body = req.body || {};
+    const v2 = req.path === '/api/v2/solar/poa' ? resolvePoaRequestV2(req.body) : null;
+    const body = v2?.body ?? req.body ?? {};
     const ghi = Number(body.ghi ?? body.ghiWm2);
     const dni = Number(body.dni ?? body.dniWm2);
     const dhi = Number(body.dhi ?? body.dhiWm2);
     const tiltDeg = Number(body.tiltDeg ?? body.surfaceTiltDeg);
     const sunZenithDeg = Number(body.sunZenithDeg ?? body.zenithDeg);
-    const azimuthRequest = resolvePoaAzimuthRequest(body);
+    const azimuthRequest = v2?.azimuth ?? resolvePoaAzimuthRequest(body);
     const sunAzimuthDeg = azimuthRequest.sunAzimuthNorthDeg;
     const effectiveSurfaceAzimuthNorth = azimuthRequest.surfaceAzimuthNorthDeg;
 

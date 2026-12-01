@@ -489,3 +489,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Keep soil design strength explicitly null/unassessed across ground-foundation calculations, legacy snapshots, hashes, recommendations, provenance and bilingual reports/exports; preserve numeric screening diagnostics and raw legacy geology.
 - Add provenance-aware legacy rock review warnings and explicit frost/Broms applicability with unavailable qualified design embedment; no physical-model validation or formula changes.
 - Bound typed unsupported-soil negative caching to 128 entries and 30 seconds with expiry, abort and recovery regressions. See ADR-052; overall remediation and engineering evidence remain incomplete.
+
+## Explicit POA API v2 — 2026-11-03
+
+- Add opt-in strict versioned POA requests requiring declared surface convention and north-clockwise solar azimuth, with canonical numeric units and rejection of legacy aliases.
+- Preserve v1 behavior, deprecation, stored project angles and the shared numerical implementation. Actual HTTP cardinal/hemisphere/serialized-replay/invalid-input tests are part of `test:remaining`; see ADR-053. Not physical-model or field validation.
