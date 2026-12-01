@@ -1,3 +1,4 @@
+import { resolveSolarPositionRequestV2 } from './src/presentation/solarPositionRequestV2';
 import { resolvePoaRequestV2 } from './src/presentation/poaRequestV2';
 import { assessSimpleLcoe } from './src/engine/core/simpleLcoe';
 import {resolvePoaAzimuthRequest} from './src/presentation/poaAzimuthRequest';
@@ -385,6 +386,19 @@ app.get('/api/v1/gateway/geocode', async (req: Request, res: Response) => {
 });
 
 // 1. Solar calculations
+// Explicit opt-in time units; v1 defaults/coercion remain a legacy contract.
+app.post('/api/v2/solar/position', (req: Request, res: Response) => {
+  try {
+    const { body, utcTimestampSeconds } = resolveSolarPositionRequestV2(req.body);
+    const result = calculateSolarPosition(body.latitudeDeg, body.longitudeDeg, utcTimestampSeconds);
+    return res.json({
+      ...result,
+      time: { contract: 'solar-position-time-v2', utcTimestampSeconds, legacyInferenceUsed: false },
+    });
+  } catch (error: unknown) {
+    return res.status(400).json({ error: error instanceof Error ? error.message : 'Invalid solar position request' });
+  }
+});
 app.post('/api/v1/solar/position', (req: Request, res: Response) => {
   try {
     const { latitudeDeg, longitudeDeg, utcTs } = req.body || {};
