@@ -19,7 +19,23 @@ import { buildProvenanceRows } from '../src/engine/provenance/provenanceBuilder'
 import { createDefaultProjectV3, migrateProjectToV3 } from '../src/engine/core/projectMigration';
 import { generateScenarios } from '../src/engine/scenarioEngine';
 import fs from 'fs';
+import strictAssert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
+
+// This is a hermetic software suite, not a live provider/weather acceptance test.
+// The previous Group 2 made an uncontrolled internet call whose outcome could
+// differ between runners; network denial could even hide unsupported evidence.
+const originalFetch = globalThis.fetch;
+const originalInternet = process.env.REAL_INTERNET;
+const originalViteInternet = process.env.VITE_REAL_INTERNET;
+process.env.REAL_INTERNET = 'false';
+process.env.VITE_REAL_INTERNET = 'false';
+let unexpectedNetworkCalls = 0;
+const denyExternalFetch: typeof fetch = async () => {
+  unexpectedNetworkCalls++;
+  throw new Error('Unexpected external request in hermetic audit suite');
+};
+globalThis.fetch = denyExternalFetch;
 
 let passCount = 0;
 let failCount = 0;
@@ -195,7 +211,43 @@ async function runAuditVerification() {
   // --------------------------------------------------------------------------
   console.log('\n[Group 2] Parameter-Level Provenance, ForceAnalytical & Harmonization');
 
-  const siteData = await ExternalDataGateway.getInstance().getComprehensiveSiteData(35.6892, 51.389);
+  // Retain the originally unsupported missing-profile case as a rejection,
+  // rather than changing its density/classification to get a passing strength.
+  strictAssert.throws(() => soilProvider.parseSoilGridsResponse(35.6892, 51.389, {}), UnsupportedSoilTextureError);
+  const gateway = ExternalDataGateway.getInstance();
+  const originalClimate = gateway.climateProvider.fetchClimateResource;
+  const originalHazard = gateway.structuralProvider.fetchStructuralHazard;
+  const originalName = gateway.climateProvider.reverseGeocodeNominatim;
+  let soilRequests = 0;
+  let siteData: Awaited<ReturnType<typeof gateway.getComprehensiveSiteData>>;
+  try {
+    // Exercise the real soil fetch/parser and comprehensive assembly; unrelated
+    // provider components use explicitly analytical fixtures, not real weather.
+    gateway.climateProvider.fetchClimateResource = async (lat, lng) => gateway.climateProvider.computeAnalyticalClimateResource(lat, lng, true);
+    gateway.structuralProvider.fetchStructuralHazard = async (lat, lng) => gateway.structuralProvider.computeAnalyticalHazard(lat, lng, true);
+    gateway.climateProvider.reverseGeocodeNominatim = async () => 'Synthetic gateway provenance fixture';
+    process.env.REAL_INTERNET = 'true';
+    delete process.env.VITE_REAL_INTERNET;
+    globalThis.fetch = async (input) => {
+      strictAssert.equal(new URL(String(input)).hostname, 'rest.isric.org');
+      soilRequests++;
+      const means = { clay: 100, sand: 700, silt: 200, bdod: 145, phh2o: 70 };
+      return new Response(JSON.stringify({ properties: { layers: Object.entries(means).map(([name, mean]) => ({
+        name, depths: [{ label: '0-30cm', values: { mean } }],
+      })) } }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    };
+    siteData = await gateway.getComprehensiveSiteData(35.6892, 51.389);
+    strictAssert.equal(soilRequests, 1, 'mocked supported provider path must actually execute');
+    strictAssert.equal(siteData.climateCity.soilStrengthAssessment?.designValues, null);
+    strictAssert.equal(siteData.climateCity.soilStrengthAssessment?.designEligible, false);
+  } finally {
+    gateway.climateProvider.fetchClimateResource = originalClimate;
+    gateway.structuralProvider.fetchStructuralHazard = originalHazard;
+    gateway.climateProvider.reverseGeocodeNominatim = originalName;
+    process.env.REAL_INTERNET = 'false';
+    process.env.VITE_REAL_INTERNET = 'false';
+    globalThis.fetch = denyExternalFetch;
+  }
   assert(siteData.climateCity !== null && typeof siteData.climateCity === 'object', 'Gateway returns climateCity');
   assert(siteData.climateResource !== null, 'Gateway returns climateResource');
   assert(siteData.soilProperties !== null, 'Gateway returns soilProperties');
@@ -792,6 +844,7 @@ async function runAuditVerification() {
   console.log(` AUDIT REMEDIATION VERIFICATION SUMMARY: ${passCount} PASSED, ${failCount} FAILED`);
   console.log('================================================================================\n');
 
+  strictAssert.equal(unexpectedNetworkCalls, 0, 'Hermetic audit must not attempt external network');
   if (failCount > 0) {
     process.exit(1);
   }
@@ -799,5 +852,11 @@ async function runAuditVerification() {
 
 runAuditVerification().catch((err) => {
   console.error('Fatal error during audit verification:', err);
-  process.exit(1);
+  process.exitCode = 1;
+}).finally(() => {
+  globalThis.fetch = originalFetch;
+  if (originalInternet === undefined) delete process.env.REAL_INTERNET;
+  else process.env.REAL_INTERNET = originalInternet;
+  if (originalViteInternet === undefined) delete process.env.VITE_REAL_INTERNET;
+  else process.env.VITE_REAL_INTERNET = originalViteInternet;
 });
