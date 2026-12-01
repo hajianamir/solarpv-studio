@@ -2972,11 +2972,11 @@
     },
     {
       "path": "src/engine/dataGateway/circuitBreaker.ts",
-      "sourceSha256": "70f39d5ea3152735ed5da44e2c5774e343653041f49b2d7eb0d4f8b2b2441298",
+      "sourceSha256": "72c33b07db839d850b5c381a4482fa7521493b8322cad042bbad75264a46ebed",
       "inputsAndTypes": [
         {
           "name": "CircuitBreakerConfig",
-          "line": 8
+          "line": 9
         }
       ],
       "wholeModelConformity": null,
@@ -2988,15 +2988,15 @@
     },
     {
       "path": "src/engine/dataGateway/climateDataProvider.ts",
-      "sourceSha256": "e021b56e49d008933dded0e3b2dfc70a4ccd6213b8b8d5abe716a0fe60c93695",
+      "sourceSha256": "d9d67fcb5800eaec739b5cf48749df62385e283ff358f9f72c71fa067f6009c1",
       "inputsAndTypes": [
         {
           "name": "GeocodingErrorCode",
-          "line": 30
+          "line": 31
         },
         {
           "name": "ClimateCacheEntry",
-          "line": 43
+          "line": 44
         }
       ],
       "wholeModelConformity": null,
@@ -3070,6 +3070,17 @@
       "unresolved": "Whole-model/project applicability, field validation and conformity not established by this inventory. See matrix/ADR-011 for high-risk blocked claims."
     },
     {
+      "path": "src/engine/dataGateway/providerPayloadError.ts",
+      "sourceSha256": "3bb538b33c408d01904236362452406a61f99abc1de3136e28cec0d5b0ace431",
+      "inputsAndTypes": [],
+      "wholeModelConformity": null,
+      "implementationClassification": "current_source_not_independently_validated_as_a_whole",
+      "independentlyValidatedWholeModelDomain": null,
+      "evidence": [],
+      "applicability": "No formula-reference record linked in this registry; unknown evidence is not an accuracy or conformity approval.",
+      "unresolved": "Whole-model/project applicability, field validation and conformity not established by this inventory. See matrix/ADR-011 for high-risk blocked claims."
+    },
+    {
       "path": "src/engine/dataGateway/providerRequestLimiter.ts",
       "sourceSha256": "6af347258b393c3dedaad2a863a60b836cdb7412db40aaf6360218fa0e0b47e0",
       "inputsAndTypes": [
@@ -3091,11 +3102,11 @@
     },
     {
       "path": "src/engine/dataGateway/soilDataProvider.ts",
-      "sourceSha256": "3a4f7d7a500b5dd8c2da1d97628a4e3da586dbb10652c1960d0a8b176b48b0b4",
+      "sourceSha256": "e3f786833abd36c771a2c9dfc321536af5c850bb2bca9b9a898413dd0b280e47",
       "inputsAndTypes": [
         {
           "name": "SoilCacheEntry",
-          "line": 48
+          "line": 49
         }
       ],
       "wholeModelConformity": null,
