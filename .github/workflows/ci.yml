@@ -112,7 +112,7 @@ jobs:
         run: npm run build
 
       - name: Run Benchmark Test Suite
-        run: npm test
+        run: node scripts/run-ci-benchmarks.mjs
 
       - name: Portable agent skill format and discovery parity
         run: npm run test:skills
