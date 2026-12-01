@@ -11,6 +11,7 @@ arithmetic or explicit input/clamping policy. Never run TS to generate targets.
 from decimal import Decimal as D, ROUND_HALF_UP
 from pathlib import Path
 import copy,json,sys
+from manifest_contract import canonical_manifest_text
 ROOT=Path(__file__).resolve().parents[3]
 UNDEFINED={'$undefined':True}
 def rounded(x):return int(D(str(x)).quantize(D('1'),rounding=ROUND_HALF_UP))
@@ -58,5 +59,5 @@ def generate(check=False):
         fixture=dict(schemaVersion=1,formulaId=ident,independentOfImplementation=True,productionExport=owner,inputs=inputs,expected=expected,expectedEncoding='js-undefined-v1',independentCalculation=__doc__+' Generator: scripts/fixtures/physics/generate-grid-import-ledger.py. Import100*tariff2=200 first-year; year2=220; discounted at zero: NPV=-420, energy=200, LCOE=2.1, recurring first-year proxy=2. Nonzero-capital case: capital1000, OPEX100/200, fixed30, purchase200/220 => costs330/450, NPV=-1780, LCOE=8.9 and first-year annualized proxy=8.3. Separate default-policy case with missing import validates zero fallback and revenue-only ledger. All nonzero default-policy input prices are explicit documented application policy, not independent field evidence.',tolerances=dict(absolute=1e-7,relative=1e-10),referenceSource=SOURCE)
         store(ROOT/name,json.dumps(fixture,ensure_ascii=False,indent=2)+'\n')
         records.append(dict(formulaId=ident,fixtureFile=name,productionExport=owner,referenceTitle=SOURCE['title'],referenceUrl=SOURCE['url'],referenceVersion=SOURCE['version'],referenceLocator=SOURCE['locator']))
-    manifest=ROOT/'scripts/physics-reference-evidence.json';data=json.loads(manifest.read_text(encoding='utf-8'));ids={r['formulaId'] for r in records};data['fixtures']=[r for r in data['fixtures'] if r['formulaId'] not in ids]+records;store(manifest,json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+    manifest=ROOT/'scripts/physics-reference-evidence.json';data=json.loads(manifest.read_text(encoding='utf-8'));ids={r['formulaId'] for r in records};data['fixtures']=[r for r in data['fixtures'] if r['formulaId'] not in ids]+records;store(manifest,canonical_manifest_text(data))
 if __name__=='__main__':generate('--check' in sys.argv)

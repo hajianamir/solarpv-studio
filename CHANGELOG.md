@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — dependency-aware cleanup and canonical reference manifest
+
+- Retire 16 unreferenced superseded PR21–25 narrative reviews from the active tree, with SHA256 inventory and Git recovery instructions; preserve all executable tests, reference fixtures, active findings and gate receipts. Record explicitly delegated owner ratification of the scoped ADR-046/047/048 contract decisions; no release or structural approval.
+- Replace the shared reference manifest's generator-family ordering anchor with identity-based canonical UTF-8 serialization, recursively sorted keys and duplicate/nonfinite rejection. Add `verify:manifest-canonical` with read-only/adversarial tests to the full reference gate and dedicated CI job. Use the common serializer in tracked Python manifest writers, preserving all 354 published records and numerical fixture bytes. See ADR-049, ADR-050 and `docs/maintenance/README.md`.
+
 ## Unreleased — CI remediation contracts and validation references
 
 - Repair the maintained remediation suite's soil expectations without deleting original payloads: assert typed rejection and exact 23.3% depth weighting, retain supported dense-soil checks, and add supported provenance variants. The suite now completes 78 assertions; owner ratification remains separate.

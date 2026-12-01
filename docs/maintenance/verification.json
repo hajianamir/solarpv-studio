@@ -1,0 +1,70 @@
+{
+  "scope": "Dependency-aware historical cleanup, delegated owner ratification, canonical reference tooling; not full engineering remediation",
+  "verification": "VERIFIED_WITHIN_SCOPE_LOCAL",
+  "release": "NOT_ASSESSED",
+  "parent": "a67055a4d516e355c3e7d78144974e65045ad42a",
+  "environment": {
+    "node": "v22.22.3",
+    "python": "Python 3.11.2"
+  },
+  "checks": [
+    {
+      "commandLabel": "canonical-1",
+      "exitCode": 0
+    },
+    {
+      "commandLabel": "audit-1",
+      "exitCode": 0
+    },
+    {
+      "commandLabel": "canonical-2",
+      "exitCode": 0
+    },
+    {
+      "commandLabel": "audit-2",
+      "exitCode": 0
+    },
+    {
+      "commandLabel": "canonical-3",
+      "exitCode": 0
+    },
+    {
+      "commandLabel": "audit-3",
+      "exitCode": 0
+    },
+    {
+      "commandLabel": "lint",
+      "exitCode": 0
+    },
+    {
+      "commandLabel": "build",
+      "exitCode": 0
+    },
+    {
+      "commandLabel": "test",
+      "exitCode": 0
+    },
+    {
+      "commandLabel": "test:smoke",
+      "exitCode": 0
+    },
+    {
+      "commandLabel": "test:coverage",
+      "exitCode": 0
+    }
+  ],
+  "generatorOrder": {
+    "bothWriterOrdersIdentical": true,
+    "referenceFixtureFilesByteIdentical": 354,
+    "recordsPreserved": 354
+  },
+  "limitations": [
+    "Isolated candidate archive with selected overlays and separate npm ci; not independent auditor execution.",
+    "Git object database expanded to full history for maintained historical comparisons.",
+    "Logs kept in ignored .cache/maintenance rather than adding more historical terminal dumps to source control.",
+    "Existing 93 lint warnings and stored bifacial WARN retained.",
+    "R1 full unknown-strength schema/migration, R2, negative caching and production parity remain open.",
+    "Legacy TypeScript registrars require explicit canonical write/review after regeneration; they were not executed or rewritten.",
+    "External scientific Python generators not all regenerated; numeric fixture bytes verified for active standard-library generators; Python source syntax checked."
+  ]
+}

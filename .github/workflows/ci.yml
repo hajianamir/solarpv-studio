@@ -56,6 +56,8 @@ jobs:
           cache: 'npm'
       - name: Install dependencies
         run: npm ci
+      - name: Verify canonical reference manifest and serialization contracts
+        run: npm run verify:manifest-canonical
       - name: Verify model registry contract and implementation metadata
         run: npm run verify:physics-registry
       - name: Execute direct Kimber exact-expression reference witnesses

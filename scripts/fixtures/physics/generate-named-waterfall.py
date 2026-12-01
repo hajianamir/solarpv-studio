@@ -6,6 +6,7 @@ validated physical loss model. Human-readable report text uses the pre-existing
 text-contract template, which is not scientific evidence. Fixture verifies the
 canonical-to-configured routing call, not weather/financial applicability.
 """
+from manifest_contract import canonical_manifest_text
 from decimal import Decimal as D, getcontext, ROUND_HALF_UP
 from pathlib import Path
 import json
@@ -37,4 +38,4 @@ for cap,psh,loss in [(100,5,-10),(1,2,0),(1000,6,10),(0,5,0),(100,0,0)]:
     cases.append(dict(inputs=[i],expected=result(cap,psh,loss)))
 f=dict(schemaVersion=1,formulaId=FID,independentOfImplementation=True,productionExport='computeCanonicalAnnualYield',inputs=cases[0]['inputs'],expected=cases[0]['expected'],cases=cases,independentCalculation=__doc__,tolerances=dict(absolute=1e-7,relative=1e-12),referenceSource=REF)
 file=OUT/'named-waterfall-decimal.json';file.write_text(json.dumps(f,ensure_ascii=False,indent=2)+'\n')
-p=Path('scripts/physics-reference-evidence.json');m=json.loads(p.read_text());m['fixtures']=[r for r in m['fixtures'] if r['formulaId']!=FID]+[dict(formulaId=FID,fixtureFile=file.resolve().relative_to(Path.cwd()).as_posix(),productionExport=f['productionExport'],referenceTitle=REF['title'],referenceUrl=REF['url'],referenceVersion=REF['version'],referenceLocator=REF['locator'])];p.write_text(json.dumps(m,indent=2)+'\n')
+p=Path('scripts/physics-reference-evidence.json');m=json.loads(p.read_text());m['fixtures']=[r for r in m['fixtures'] if r['formulaId']!=FID]+[dict(formulaId=FID,fixtureFile=file.resolve().relative_to(Path.cwd()).as_posix(),productionExport=f['productionExport'],referenceTitle=REF['title'],referenceUrl=REF['url'],referenceVersion=REF['version'],referenceLocator=REF['locator'])];p.write_text(canonical_manifest_text(m), encoding='utf-8')

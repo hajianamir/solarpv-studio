@@ -5,6 +5,7 @@ repository's inherited latitude/tilt heuristic at base 0d41fd38. Trigonometry
 is independently evaluated by Decimal Taylor series, not JavaScript Math/libm.
 One decimal place is inherited policy quantization, not claimed accuracy.
 """
+from manifest_contract import canonical_manifest_text
 from decimal import Decimal as D, getcontext, ROUND_HALF_UP
 from pathlib import Path
 import json
@@ -55,5 +56,5 @@ for suffix in IDS:
     f.pop('cases')
     file.write_text(json.dumps(f,indent=2)+'\n')
     records.append(dict(formulaId=PREFIX+suffix,fixtureFile=file.resolve().relative_to(Path.cwd()).as_posix(),productionExport=base['productionExport'],referenceTitle=REF['title'],referenceUrl=REF['url'],referenceVersion=REF['version'],referenceLocator=REF['locator']))
-p=Path('scripts/physics-reference-evidence.json');m=json.loads(p.read_text());m['fixtures']=[r for r in m['fixtures'] if not r['formulaId'].startswith(PREFIX)]+records;p.write_text(json.dumps(m,indent=2)+'\n')
+p=Path('scripts/physics-reference-evidence.json');m=json.loads(p.read_text());m['fixtures']=[r for r in m['fixtures'] if not r['formulaId'].startswith(PREFIX)]+records;p.write_text(canonical_manifest_text(m), encoding='utf-8')
 print(f'Generated {len(cases)} independent Decimal cases and {len(records)} exact-node witnesses')

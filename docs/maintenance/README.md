@@ -18,4 +18,8 @@ The cleanup is performed on the assigned session branch; `main` is not directly 
 
 ## Delegated owner decisions
 
-The user's explicit delegation permits project-policy ratification. The representative decisions are recorded in ADR-049; they do not create missing site evidence, regulatory conformity, independent specialist approval or release authorization.
+The user's explicit delegation permits project-policy ratification. The representative decisions are recorded in ADR-049; they do not create missing site evidence, regulatory conformity, independent specialist approval or release authorization. Earlier receipts that say these specific owner decisions were pending describe their original revisions; ADR-049 supersedes that pending-policy status, not the remaining implementation/evidence obligations.
+
+## Reference-manifest maintenance
+
+Run `npm run verify:manifest-canonical` for read-only serialization and adversarial checks. Explicit formatting repair is `python scripts/fixtures/physics/manifest_contract.py --write`; inspect the record diff before committing. The serializer orders by unique formula identity, not a generator-family filename anchor. All physical references and exact-node mutation obligations remain separate and unchanged. ADR-050 defines the contract and migration scope.

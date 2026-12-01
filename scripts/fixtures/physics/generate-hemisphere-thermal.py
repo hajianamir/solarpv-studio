@@ -7,6 +7,7 @@ mount offsets. Those remain explicitly local screening assumptions.
 NOCT Eq1: DOI10.3390/app10030914. PVWatts DC: pvlib0.13.1.
 No TypeScript imports, production outputs or network access.
 """
+from manifest_contract import canonical_manifest_text
 from pathlib import Path
 import json
 import numpy as np
@@ -62,4 +63,4 @@ for fid,owner,inputs,expected in records:
  Path(file).write_text(json.dumps(fixture,indent=2)+'\n')
  record=dict(formulaId=fid,fixtureFile=file,productionExport=owner,referenceTitle=REF['title'],referenceUrl=REF['url'],referenceVersion=REF['version'],referenceLocator=REF['locator'])
  m['fixtures']=[r for r in m['fixtures'] if r['formulaId']!=fid]+[record]
-manifest_path.write_text(json.dumps(m,indent=2)+'\n')
+manifest_path.write_text(canonical_manifest_text(m), encoding='utf-8')

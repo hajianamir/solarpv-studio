@@ -8,6 +8,7 @@ visitation and output sensitivity for every registered predicate.
 import json
 from pathlib import Path
 from fractions import Fraction
+from manifest_contract import canonical_manifest_text
 
 root = Path(__file__).resolve().parents[3]
 folder = root / 'scripts/fixtures/physics'
@@ -37,10 +38,5 @@ for ident in ids:
         independentCalculation='Python fractions.Fraction; five independently declared 100 kWh inputs: finite=true, negative=false, strictly zero=false; invalid list empty; mean=500/5=100, min=max=100, spread=0, ratio=1, relative spread=0, ratio<=1.05. No production import/output used. For the invalid-length witness, substitute mainWaterfallKwh=-1: exactly that path fails nonnegativity; all diagnostics are null, status invalid_paths and convergence false by ADR-047 input-validity contract. Full invalid/signed-zero truth table is exercised by test-remediation-state-contracts.ts. This fixture is a reachable positive-row exact-node mutation witness, NOT physics/model/field evidence.')
     (folder/name).write_text(json.dumps(fixture, indent=2)+'\n')
     record = dict(formulaId=source+ident,fixtureFile='scripts/fixtures/physics/'+name,productionExport='reconcile5PathConvergence',referenceTitle=reference['title'],referenceUrl=reference['url'],referenceVersion=reference['version'],referenceLocator=reference['locator'])
-    # The existing Decimal ledger generator owns a trailing group of records
-    # and byte-checks the shared UTF-8 manifest. Preserve that established order.
-    position = next((i for i, item in enumerate(manifest['fixtures']) if '/grid-import-' in item['fixtureFile']), len(manifest['fixtures']))
-    manifest['fixtures'].insert(position, record)
-ledger = [r for r in manifest['fixtures'] if '/grid-import-' in r['fixtureFile']]
-manifest['fixtures'] = [r for r in manifest['fixtures'] if '/grid-import-' not in r['fixtureFile']] + ledger
-manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+'\n')
+    manifest['fixtures'].append(record)
+manifest_path.write_text(canonical_manifest_text(manifest), encoding='utf-8')

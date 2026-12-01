@@ -9,6 +9,7 @@ solved by Decimal bisection; rounded scalar display metrics reproduce legacy API
 format, but ledger and NPV remain unrounded. No replacement/salvage model claimed.
 """
 from decimal import Decimal as D,getcontext,ROUND_FLOOR
+from manifest_contract import canonical_manifest_text
 from pathlib import Path
 import json
 getcontext().prec=50
@@ -87,4 +88,4 @@ for identity in ids:
  file='scripts/fixtures/physics/iranian-policy-'+identity+'.json'
  Path(file).write_text(json.dumps(dict(chosen,formulaId=fid,cases=[]),ensure_ascii=False,indent=2)+'\n')
  ref=chosen['referenceSource'];m['fixtures']=[r for r in m['fixtures'] if r['formulaId']!=fid]+[dict(formulaId=fid,fixtureFile=file,productionExport='runIranianRegulationFinancialModel',referenceTitle=ref['title'],referenceUrl=ref['url'],referenceVersion=ref['version'],referenceLocator=ref['locator'])]
-Path('scripts/physics-reference-evidence.json').write_text(json.dumps(m,indent=2)+'\n')
+Path('scripts/physics-reference-evidence.json').write_text(canonical_manifest_text(m), encoding='utf-8')
