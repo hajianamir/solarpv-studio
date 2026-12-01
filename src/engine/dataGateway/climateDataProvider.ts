@@ -1,3 +1,4 @@
+import { interpretProviderPayload } from './providerPayloadError';
 /**
  * Multi-Provider Global Climate & Solar Resource Provider
  * SolarPV Studio v3.0 - Data Gateway
@@ -299,8 +300,7 @@ export class ClimateDataProvider {
       if (!resp.ok) {
         throw new Error(`NASA POWER HTTP ${resp.status}`);
       }
-      const data = await resp.json();
-      return this.parseNasaPowerResponse(lat, lng, data);
+      return await interpretProviderPayload('NASA_POWER', async () => this.parseNasaPowerResponse(lat, lng, await resp.json()));
     } catch (err) {
       if (options?.signal?.aborted) {
         const abortError = new Error('NASA POWER request aborted by caller');
@@ -559,8 +559,7 @@ export class ClimateDataProvider {
       if (!resp.ok) {
         throw new Error(`PVGIS HTTP ${resp.status}`);
       }
-      const data = await resp.json();
-      const pvgis = this.parsePvgisResponse(lat, lng, data);
+      const pvgis = await interpretProviderPayload('PVGIS', async () => this.parsePvgisResponse(lat, lng, await resp.json()));
       // PVGIS MRcalc does not provide annual Tmin/Tmax design extremes. Retrieve those
       // separately from NASA POWER for the exact same coordinates; never infer them
       // from PVGIS monthly mean temperature.

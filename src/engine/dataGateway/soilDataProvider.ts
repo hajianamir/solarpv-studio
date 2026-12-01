@@ -1,3 +1,4 @@
+import { interpretProviderPayload } from './providerPayloadError';
 /**
  * ISRIC SoilGrids 2.0 Global Geotechnical Provider
  * SolarPV Studio v3.0 - Data Gateway
@@ -128,7 +129,7 @@ export class SoilDataProvider {
           if (!resp.ok) {
             throw new Error(`ISRIC SoilGrids returned HTTP ${resp.status}`);
           }
-          const json = await resp.json();
+          const json = await interpretProviderPayload('ISRIC_SOILGRIDS', () => resp.json());
           return { kind: 'provider_payload' as const, payload: json };
         } catch (fetchErr) {
           if (options?.signal?.aborted) {

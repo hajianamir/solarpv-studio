@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { CircuitBreaker } from '../src/engine/dataGateway/circuitBreaker';
+import { ProviderPayloadError, interpretProviderPayload } from '../src/engine/dataGateway/providerPayloadError';
+import { ClimateDataProvider } from '../src/engine/dataGateway/climateDataProvider';
 import { reconcile5PathConvergence } from '../src/engine/core/annualYieldEngine';
 
 const abort = () => Object.assign(new Error('Caller canceled'), { name: 'AbortError' });
@@ -104,3 +106,36 @@ assert.equal(reconcile5PathConvergence(zero).isConverged, false);
 assert.equal(reconcile5PathConvergence(zero).evaluationStatus, 'zero_energy_unassessed');
 assert.equal(reconcile5PathConvergence({ ...equal, quickSizingKwh: 0 }).isConverged, false);
 console.log('PASS R3/R4: cancellation recovery, concurrent quotas, stale generations; all five paths required, invalid/zero-energy explicit, existing 1.05 threshold retained.');
+
+// Wording is not a failure category. Keep transport errors with misleading
+// substrings in transport; parser errors with no keywords remain payload errors.
+for (const message of ['invalid socket', 'missing route', 'JSON transport', 'parse DNS']) {
+  const breaker = new CircuitBreaker();
+  await assert.rejects(breaker.execute(async () => { throw new Error(message); }));
+  assert.equal(breaker.getStats().transportFailures, 1);
+  assert.equal(breaker.getStats().parseFailures, 0);
+}
+const payloadBreaker = new CircuitBreaker();
+const cause = new Error('Unexpected token');
+await assert.rejects(payloadBreaker.execute(() => interpretProviderPayload('synthetic', () => { throw cause; })), (error: unknown) => {
+  assert.ok(error instanceof ProviderPayloadError);
+  assert.equal(error.cause, cause);
+  return true;
+});
+assert.equal(payloadBreaker.getStats().parseFailures, 1);
+assert.equal(payloadBreaker.getStats().transportFailures, 0);
+const canceled = abort();
+await assert.rejects(interpretProviderPayload('synthetic', () => { throw canceled; }), (error) => error === canceled);
+const previousFetch = globalThis.fetch;
+try {
+  for (const body of ['{', '{}']) {
+    globalThis.fetch = async () => new Response(body, { status: 200 });
+    await assert.rejects(new ClimateDataProvider().fetchNasaPowerResource(1, 2), ProviderPayloadError);
+    await assert.rejects(new ClimateDataProvider().fetchPvgisResource(1, 2), ProviderPayloadError);
+  }
+  globalThis.fetch = async () => new Response('invalid JSON upstream gateway', { status: 503 });
+  await assert.rejects(new ClimateDataProvider().fetchNasaPowerResource(1, 2), (error: unknown) => error instanceof Error && !(error instanceof ProviderPayloadError) && error.message.includes('503'));
+} finally {
+  globalThis.fetch = previousFetch;
+}
+console.log('PASS typed provider payload telemetry: adversarial wording, cause, malformed JSON, schema interpretation, HTTP status and abort separation.');

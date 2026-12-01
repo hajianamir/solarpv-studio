@@ -4,6 +4,7 @@
  */
 
 import { type CircuitBreakerState } from './types';
+import { ProviderPayloadError } from './providerPayloadError';
 
 export interface CircuitBreakerConfig {
   failureThreshold: number;   // Number of consecutive failures before opening circuit
@@ -117,13 +118,7 @@ export class CircuitBreaker {
   public recordFailure(err?: Error): void {
     this.totalFailures++;
     this.failureCount++;
-    if (
-      err &&
-      (err.message.includes('missing') ||
-        err.message.includes('invalid') ||
-        err.message.includes('JSON') ||
-        err.message.includes('parse'))
-    ) {
+    if (err instanceof ProviderPayloadError) {
       this.parseFailures++;
     } else {
       this.transportFailures++;
