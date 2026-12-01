@@ -1,0 +1,62 @@
+
+> solarpv-studio@1.0.3 test:remediation
+> tsx scripts/verify-audit-remediation.ts
+
+================================================================================
+ SolarPV Studio - Comprehensive Audit Remediation Verification Suite
+================================================================================
+
+[Group 1] PVGIS Multi-Year Parser, Calendar Year Completeness & Zero Handling
+  ✓ [PASS] Standard 12-month PVGIS preserves the unrounded weighted PSH (PSH = 4.9281314168377826)
+  ✓ [PASS] Metadata specifies PVGIS v5.2
+  ✓ [PASS] Multi-year (24 months) preserves unrounded PSH with leap year (731 days) (PSH = 3.9398084815321477)
+  ✓ [PASS] Provenance documents exact 24 months and 731 days
+  ✓ [PASS] Rejects split-year series (2023 m1..6 + 2024 m7..12) without complete 12-month calendar year
+  ✓ [PASS] Partial temperature marked as provider_derived (not provider_value)
+  ✓ [PASS] Partial temperature quality note clearly documents incomplete coverage
+  ✓ [PASS] Single-month temperature (1/12) marked as provider_derived
+  ✓ [PASS] Single-month temperature does not claim full annual climatology
+  ✓ [PASS] Full temperature series marked as provider_derived weighted average
+  ✓ [PASS] Rejects duplicate month in full 12-month array (tested specifically against duplicate month, not length)
+  ✓ [PASS] Rejects negative irradiance in full 12-month array (tested specifically against negative value, not length)
+  ✓ [PASS] Polar series with physical 0 kWh months accepted without rejection (PSH = 1.9712525667351128)
+  ✓ [PASS] PVGIS preserves a complete zero-irradiance year as provider data; sizing logic handles zero as unsizable (PSH=0, source=provider_derived)
+
+[Group 2] Parameter-Level Provenance, ForceAnalytical & Harmonization
+  ✓ [PASS] Gateway returns climateCity
+  ✓ [PASS] Gateway returns climateResource
+  ✓ [PASS] Gateway returns soilProperties
+  ✓ [PASS] climateCity contains fieldProvenance.peakSunHours
+  ✓ [PASS] Harmonized analytical model: PSH matches exactly (Resource=5.172432, City=5.172432)
+  ✓ [PASS] Harmonized analytical model: Min/Max temps match exactly (Tmin=-15/-15, Tmax=39/39)
+  ✓ [PASS] forceAnalytical returns REGIONAL_ANALYTICAL_MODEL (provider = REGIONAL_ANALYTICAL_MODEL)
+  ✓ [PASS] forceAnalytical marks data as estimated
+
+[Group 3] Offline Isolation & Network Policy Enforcement (Hermetically Isolated)
+  ✓ [PASS] prefer_remote policy falls back to analytical model immediately when offline (provider = REGIONAL_ANALYTICAL_MODEL)
+  ✓ [PASS] remote_required policy throws error in offline mode
+  ✓ [PASS] reverseGeocodeNominatim returns coordinate name in offline mode
+  ✓ [PASS] forward geocoding distinguishes disabled service from a valid empty search result
+  ✓ [PASS] detectBuildingFootprints returns safe empty array in offline mode
+  ✓ [PASS] SoilDataProvider returns valid geotechnical parameters in offline mode
+  ✓ [PASS] SoilDataProvider marks offline data as estimated from global model
+
+[Group 4] Input Validation & Sub-Arcsecond Precision
+  ✓ [PASS] fetchClimateData rejects out-of-range coordinates (>90, >180)
+  ✓ [PASS] Sub-arcsecond coordinates resolve distinct positions without coarse rounding collision
+
+[Group 5] Soil Depth Weighting, Staggered Intervals, Overrides & Triad Guards
+Fatal error during audit verification: UnsupportedSoilTextureError: Soil strength is unassessed for this texture. Supply site-specific geotechnical evidence; texture alone cannot establish rock or allowable bearing capacity.
+    at SoilDataProvider.mapTextureToGeotechnicalParams (/home/user/solarpv-studio/src/engine/dataGateway/soilDataProvider.ts:675:13)
+    at SoilDataProvider.parseSoilGridsResponse (/home/user/solarpv-studio/src/engine/dataGateway/soilDataProvider.ts:321:12)
+    at runAuditVerification (/home/user/solarpv-studio/scripts/verify-audit-remediation.ts:329:35)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  code: 'SOIL_STRENGTH_UNASSESSED',
+  assessmentStatus: 'unassessed',
+  texture: {
+    clayPercent: 23.3,
+    sandPercent: 40,
+    siltPercent: 36.7,
+    bulkDensityGPerCm3: 1.6
+  }
+}

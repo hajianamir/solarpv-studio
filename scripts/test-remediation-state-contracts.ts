@@ -77,7 +77,27 @@ for (const key of Object.keys(equal)) {
     assert.equal(report.isConverged, false, `${key}=${String(invalid)}`);
     assert.equal(report.evaluationStatus, 'invalid_paths');
     assert.deepEqual(report.invalidPathNames, [key]);
+    for (const metric of ['meanKwh', 'minKwh', 'maxKwh', 'spreadKwh', 'dispersionRatio', 'relativeSpreadPct'] as const) {
+      assert.equal(report[metric], null);
+      assert.equal(JSON.parse(JSON.stringify(report))[metric], null);
+    }
   }
+}
+// Explicit ECMA-262 Number truth table, not a physical reference: Number.isFinite
+// performs no coercion, and strict equality treats both signed zeros as zero.
+for (const [value, finite, strictlyZero, negative] of [
+  [0, true, true, false], [-0, true, true, false], [1, true, false, false],
+  [-1, true, false, true], [NaN, false, false, false],
+  [Infinity, false, false, false], [-Infinity, false, false, true],
+] as const) {
+  assert.equal(Number.isFinite(value), finite);
+  assert.equal(value === 0, strictlyZero);
+  assert.equal(value < 0, negative);
+}
+for (const value of [0, -0]) {
+  const report = reconcile5PathConvergence({ ...equal, quickSizingKwh: value });
+  assert.equal(report.evaluationStatus, 'zero_energy_unassessed');
+  assert.equal(report.isConverged, false);
 }
 const zero = Object.fromEntries(Object.keys(equal).map((key) => [key, 0])) as typeof equal;
 assert.equal(reconcile5PathConvergence(zero).isConverged, false);

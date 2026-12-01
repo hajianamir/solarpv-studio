@@ -809,7 +809,7 @@
       "referenceTitle": "Schneider Electrical Installation Guide",
       "referenceUrl": "https://www.electrical-installation.org/enw/images/0/0a/G-Sizing-and-protection-of-conductors.pdf",
       "referenceVersion": "2010",
-      "referenceLocator": "Chapter G §3.2 fig G27; parallel resistance footnote. Supplied equivalent X, not universal X/N. Decimal synthetic conditions; not insulation/ampacity/impedance validation."
+      "referenceLocator": "Chapter G \u00a73.2 fig G27; parallel resistance footnote. Supplied equivalent X, not universal X/N. Decimal synthetic conditions; not insulation/ampacity/impedance validation."
     },
     {
       "formulaId": "src/engine/core/cableVoltageDrop.ts#candidateVoltageDropVolts#1d7521ca31e8",
@@ -818,7 +818,7 @@
       "referenceTitle": "Schneider Electrical Installation Guide",
       "referenceUrl": "https://www.electrical-installation.org/enw/images/0/0a/G-Sizing-and-protection-of-conductors.pdf",
       "referenceVersion": "2010",
-      "referenceLocator": "Chapter G §3.2 fig G27; parallel resistance footnote. Supplied equivalent X, not universal X/N. Decimal synthetic conditions; not insulation/ampacity/impedance validation."
+      "referenceLocator": "Chapter G \u00a73.2 fig G27; parallel resistance footnote. Supplied equivalent X, not universal X/N. Decimal synthetic conditions; not insulation/ampacity/impedance validation."
     },
     {
       "formulaId": "src/engine/core/cableVoltageDrop.ts#candidateVoltageDropVolts#415cf24efccc",
@@ -827,7 +827,7 @@
       "referenceTitle": "Schneider Electrical Installation Guide",
       "referenceUrl": "https://www.electrical-installation.org/enw/images/0/0a/G-Sizing-and-protection-of-conductors.pdf",
       "referenceVersion": "2010",
-      "referenceLocator": "Chapter G §3.2 fig G27; parallel resistance footnote. Supplied equivalent X, not universal X/N. Decimal synthetic conditions; not insulation/ampacity/impedance validation."
+      "referenceLocator": "Chapter G \u00a73.2 fig G27; parallel resistance footnote. Supplied equivalent X, not universal X/N. Decimal synthetic conditions; not insulation/ampacity/impedance validation."
     },
     {
       "formulaId": "src/engine/core/cableVoltageDrop.ts#candidateVoltageDropVolts#81afbda05730",
@@ -836,7 +836,7 @@
       "referenceTitle": "Schneider Electrical Installation Guide",
       "referenceUrl": "https://www.electrical-installation.org/enw/images/0/0a/G-Sizing-and-protection-of-conductors.pdf",
       "referenceVersion": "2010",
-      "referenceLocator": "Chapter G §3.2 fig G27; parallel resistance footnote. Supplied equivalent X, not universal X/N. Decimal synthetic conditions; not insulation/ampacity/impedance validation."
+      "referenceLocator": "Chapter G \u00a73.2 fig G27; parallel resistance footnote. Supplied equivalent X, not universal X/N. Decimal synthetic conditions; not insulation/ampacity/impedance validation."
     },
     {
       "formulaId": "src/engine/core/cableVoltageDrop.ts#candidateVoltageDropVolts#a8c5cc43e447",
@@ -845,7 +845,7 @@
       "referenceTitle": "Schneider Electrical Installation Guide",
       "referenceUrl": "https://www.electrical-installation.org/enw/images/0/0a/G-Sizing-and-protection-of-conductors.pdf",
       "referenceVersion": "2010",
-      "referenceLocator": "Chapter G §3.2 fig G27; parallel resistance footnote. Supplied equivalent X, not universal X/N. Decimal synthetic conditions; not insulation/ampacity/impedance validation."
+      "referenceLocator": "Chapter G \u00a73.2 fig G27; parallel resistance footnote. Supplied equivalent X, not universal X/N. Decimal synthetic conditions; not insulation/ampacity/impedance validation."
     },
     {
       "formulaId": "src/engine/core/cableVoltageDrop.ts#candidateVoltageDropVolts#d4888039b524",
@@ -854,7 +854,7 @@
       "referenceTitle": "Schneider Electrical Installation Guide",
       "referenceUrl": "https://www.electrical-installation.org/enw/images/0/0a/G-Sizing-and-protection-of-conductors.pdf",
       "referenceVersion": "2010",
-      "referenceLocator": "Chapter G §3.2 fig G27; parallel resistance footnote. Supplied equivalent X, not universal X/N. Decimal synthetic conditions; not insulation/ampacity/impedance validation."
+      "referenceLocator": "Chapter G \u00a73.2 fig G27; parallel resistance footnote. Supplied equivalent X, not universal X/N. Decimal synthetic conditions; not insulation/ampacity/impedance validation."
     },
     {
       "formulaId": "src/engine/core/cableVoltageDrop.ts#candidateVoltageDropVolts#d5350617b721",
@@ -863,7 +863,7 @@
       "referenceTitle": "Schneider Electrical Installation Guide",
       "referenceUrl": "https://www.electrical-installation.org/enw/images/0/0a/G-Sizing-and-protection-of-conductors.pdf",
       "referenceVersion": "2010",
-      "referenceLocator": "Chapter G §3.2 fig G27; parallel resistance footnote. Supplied equivalent X, not universal X/N. Decimal synthetic conditions; not insulation/ampacity/impedance validation."
+      "referenceLocator": "Chapter G \u00a73.2 fig G27; parallel resistance footnote. Supplied equivalent X, not universal X/N. Decimal synthetic conditions; not insulation/ampacity/impedance validation."
     },
     {
       "formulaId": "src/engine/iranianRegulationsFinancial.ts#runIranianRegulationFinancialModel#041b52bf8c76",
@@ -2915,7 +2915,7 @@
       "referenceTitle": "Python Fraction exact binary64 rain units",
       "referenceUrl": "https://docs.python.org/3/library/fractions.html",
       "referenceVersion": "Python3.11 Fraction.from_float",
-      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n²) right-closed rain windows and strict thresholds; no bit-decoding"
+      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n\u00b2) right-closed rain windows and strict thresholds; no bit-decoding"
     },
     {
       "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#29339f25c9b0",
@@ -2924,7 +2924,7 @@
       "referenceTitle": "Python Fraction exact binary64 rain units",
       "referenceUrl": "https://docs.python.org/3/library/fractions.html",
       "referenceVersion": "Python3.11 Fraction.from_float",
-      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n²) right-closed rain windows and strict thresholds; no bit-decoding"
+      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n\u00b2) right-closed rain windows and strict thresholds; no bit-decoding"
     },
     {
       "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#2bb6388fbbdc",
@@ -2933,7 +2933,7 @@
       "referenceTitle": "Python Fraction exact binary64 rain units",
       "referenceUrl": "https://docs.python.org/3/library/fractions.html",
       "referenceVersion": "Python3.11 Fraction.from_float",
-      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n²) right-closed rain windows and strict thresholds; no bit-decoding"
+      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n\u00b2) right-closed rain windows and strict thresholds; no bit-decoding"
     },
     {
       "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#2c3baf1e82ef",
@@ -2942,7 +2942,7 @@
       "referenceTitle": "Python Fraction exact binary64 rain units",
       "referenceUrl": "https://docs.python.org/3/library/fractions.html",
       "referenceVersion": "Python3.11 Fraction.from_float",
-      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n²) right-closed rain windows and strict thresholds; no bit-decoding"
+      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n\u00b2) right-closed rain windows and strict thresholds; no bit-decoding"
     },
     {
       "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#2f1cfe4d8e5f",
@@ -2951,7 +2951,7 @@
       "referenceTitle": "Python Fraction exact binary64 rain units",
       "referenceUrl": "https://docs.python.org/3/library/fractions.html",
       "referenceVersion": "Python3.11 Fraction.from_float",
-      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n²) right-closed rain windows and strict thresholds; no bit-decoding"
+      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n\u00b2) right-closed rain windows and strict thresholds; no bit-decoding"
     },
     {
       "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#44800a78eeb3",
@@ -2960,7 +2960,7 @@
       "referenceTitle": "Python Fraction exact binary64 rain units",
       "referenceUrl": "https://docs.python.org/3/library/fractions.html",
       "referenceVersion": "Python3.11 Fraction.from_float",
-      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n²) right-closed rain windows and strict thresholds; no bit-decoding"
+      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n\u00b2) right-closed rain windows and strict thresholds; no bit-decoding"
     },
     {
       "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#488c84e9bb8c",
@@ -2969,7 +2969,7 @@
       "referenceTitle": "Python Fraction exact binary64 rain units",
       "referenceUrl": "https://docs.python.org/3/library/fractions.html",
       "referenceVersion": "Python3.11 Fraction.from_float",
-      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n²) right-closed rain windows and strict thresholds; no bit-decoding"
+      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n\u00b2) right-closed rain windows and strict thresholds; no bit-decoding"
     },
     {
       "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#52b352abe6ef",
@@ -2978,7 +2978,7 @@
       "referenceTitle": "Python Fraction exact binary64 rain units",
       "referenceUrl": "https://docs.python.org/3/library/fractions.html",
       "referenceVersion": "Python3.11 Fraction.from_float",
-      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n²) right-closed rain windows and strict thresholds; no bit-decoding"
+      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n\u00b2) right-closed rain windows and strict thresholds; no bit-decoding"
     },
     {
       "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#e35d751c1b84",
@@ -2987,7 +2987,7 @@
       "referenceTitle": "Python Fraction exact binary64 rain units",
       "referenceUrl": "https://docs.python.org/3/library/fractions.html",
       "referenceVersion": "Python3.11 Fraction.from_float",
-      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n²) right-closed rain windows and strict thresholds; no bit-decoding"
+      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n\u00b2) right-closed rain windows and strict thresholds; no bit-decoding"
     },
     {
       "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberRainUnits#ee1bf18ca8ba",
@@ -2996,7 +2996,7 @@
       "referenceTitle": "Python Fraction exact binary64 rain units",
       "referenceUrl": "https://docs.python.org/3/library/fractions.html",
       "referenceVersion": "Python3.11 Fraction.from_float",
-      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n²) right-closed rain windows and strict thresholds; no bit-decoding"
+      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n\u00b2) right-closed rain windows and strict thresholds; no bit-decoding"
     },
     {
       "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#f7ed2f843a72",
@@ -3005,7 +3005,7 @@
       "referenceTitle": "Python Fraction exact binary64 rain units",
       "referenceUrl": "https://docs.python.org/3/library/fractions.html",
       "referenceVersion": "Python3.11 Fraction.from_float",
-      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n²) right-closed rain windows and strict thresholds; no bit-decoding"
+      "referenceLocator": "Exact represented value scaled by2**1074; independent O(n\u00b2) right-closed rain windows and strict thresholds; no bit-decoding"
     },
     {
       "formulaId": "src/engine/reference/kimberSeries.ts#calculateKimberSeries#44ed4a00b6dc",
@@ -3141,6 +3141,51 @@
       "referenceUrl": "https://github.com/NatLabRockies/ssc/blob/6ce13d26f44b3a21f7bf0fbb5b1e3f3f80cf3860/ssc/cmod_singleowner.cpp",
       "referenceVersion": "SSC 6ce13d26f44b3a21f7bf0fbb5b1e3f3f80cf3860; flat-rate test specialization v1",
       "referenceLocator": "utility_bill_w_sys / cf_utility_bill; separate purchases and sales. Local explicit test policies: finite clamp [0,1e12], zero capital, two years, stated tariff escalation; not claimed SSC defaults."
+    },
+    {
+      "formulaId": "src/engine/core/annualYieldEngine.ts#reconcile5PathConvergence#45a755d72c8e",
+      "fixtureFile": "scripts/fixtures/physics/convergence-contract-45a755d72c8e.json",
+      "productionExport": "reconcile5PathConvergence",
+      "referenceTitle": "ECMA-262 language semantics and ADR-047 software acceptance contract (NOT physical validation)",
+      "referenceUrl": "https://tc39.es/ecma262/2025/multipage/abstract-operations.html#sec-isstrictlyequal",
+      "referenceVersion": "ECMA-262 2025 edition; contract ADR-047",
+      "referenceLocator": "IsStrictlyEqual; IsLessThan; Number.isFinite; ADR-047 decisions 3-4"
+    },
+    {
+      "formulaId": "src/engine/core/annualYieldEngine.ts#reconcile5PathConvergence#547061fdf01e",
+      "fixtureFile": "scripts/fixtures/physics/convergence-contract-547061fdf01e.json",
+      "productionExport": "reconcile5PathConvergence",
+      "referenceTitle": "ECMA-262 language semantics and ADR-047 software acceptance contract (NOT physical validation)",
+      "referenceUrl": "https://tc39.es/ecma262/2025/multipage/abstract-operations.html#sec-isstrictlyequal",
+      "referenceVersion": "ECMA-262 2025 edition; contract ADR-047",
+      "referenceLocator": "IsStrictlyEqual; IsLessThan; Number.isFinite; ADR-047 decisions 3-4"
+    },
+    {
+      "formulaId": "src/engine/core/annualYieldEngine.ts#reconcile5PathConvergence#618c9f432b6f",
+      "fixtureFile": "scripts/fixtures/physics/convergence-contract-618c9f432b6f.json",
+      "productionExport": "reconcile5PathConvergence",
+      "referenceTitle": "ECMA-262 language semantics and ADR-047 software acceptance contract (NOT physical validation)",
+      "referenceUrl": "https://tc39.es/ecma262/2025/multipage/abstract-operations.html#sec-isstrictlyequal",
+      "referenceVersion": "ECMA-262 2025 edition; contract ADR-047",
+      "referenceLocator": "IsStrictlyEqual; IsLessThan; Number.isFinite; ADR-047 decisions 3-4"
+    },
+    {
+      "formulaId": "src/engine/core/annualYieldEngine.ts#reconcile5PathConvergence#646f3646f0fe",
+      "fixtureFile": "scripts/fixtures/physics/convergence-contract-646f3646f0fe.json",
+      "productionExport": "reconcile5PathConvergence",
+      "referenceTitle": "ECMA-262 language semantics and ADR-047 software acceptance contract (NOT physical validation)",
+      "referenceUrl": "https://tc39.es/ecma262/2025/multipage/abstract-operations.html#sec-isstrictlyequal",
+      "referenceVersion": "ECMA-262 2025 edition; contract ADR-047",
+      "referenceLocator": "IsStrictlyEqual; IsLessThan; Number.isFinite; ADR-047 decisions 3-4"
+    },
+    {
+      "formulaId": "src/engine/core/annualYieldEngine.ts#reconcile5PathConvergence#bc0d85159a60",
+      "fixtureFile": "scripts/fixtures/physics/convergence-contract-bc0d85159a60.json",
+      "productionExport": "reconcile5PathConvergence",
+      "referenceTitle": "ECMA-262 language semantics and ADR-047 software acceptance contract (NOT physical validation)",
+      "referenceUrl": "https://tc39.es/ecma262/2025/multipage/abstract-operations.html#sec-isstrictlyequal",
+      "referenceVersion": "ECMA-262 2025 edition; contract ADR-047",
+      "referenceLocator": "IsStrictlyEqual; IsLessThan; Number.isFinite; ADR-047 decisions 3-4"
     }
   ]
 }

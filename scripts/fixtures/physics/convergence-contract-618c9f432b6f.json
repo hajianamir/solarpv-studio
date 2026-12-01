@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "formulaId": "src/engine/core/annualYieldEngine.ts#reconcile5PathConvergence#618c9f432b6f",
+  "productionExport": "reconcile5PathConvergence",
+  "independentOfImplementation": true,
+  "evidenceClass": "language-semantics-and-software-contract",
+  "physicalValidation": false,
+  "inputs": [
+    {
+      "mainWaterfallKwh": 100,
+      "pvEngineAdvancedKwh": 100,
+      "simulation24hKwh": 100,
+      "quickSizingKwh": 100,
+      "serverIndependentKwh": 100
+    }
+  ],
+  "expected": {
+    "paths": {
+      "mainWaterfallKwh": 100,
+      "pvEngineAdvancedKwh": 100,
+      "simulation24hKwh": 100,
+      "quickSizingKwh": 100,
+      "serverIndependentKwh": 100
+    },
+    "evaluationStatus": "evaluated",
+    "invalidPathNames": [],
+    "meanKwh": 100.0,
+    "minKwh": 100,
+    "maxKwh": 100,
+    "spreadKwh": 0.0,
+    "dispersionRatio": 1.0,
+    "relativeSpreadPct": 0.0,
+    "isConverged": true
+  },
+  "tolerances": {
+    "absolute": 0,
+    "relative": 0
+  },
+  "referenceSource": {
+    "title": "ECMA-262 language semantics and ADR-047 software acceptance contract (NOT physical validation)",
+    "url": "https://tc39.es/ecma262/2025/multipage/abstract-operations.html#sec-isstrictlyequal",
+    "version": "ECMA-262 2025 edition; contract ADR-047",
+    "locator": "IsStrictlyEqual; IsLessThan; Number.isFinite; ADR-047 decisions 3-4"
+  },
+  "independentCalculation": "Python fractions.Fraction; five independently declared 100 kWh inputs: finite=true, negative=false, strictly zero=false; invalid list empty; mean=500/5=100, min=max=100, spread=0, ratio=1, relative spread=0, ratio<=1.05. No production import/output used. For the invalid-length witness, substitute mainWaterfallKwh=-1: exactly that path fails nonnegativity; all diagnostics are null, status invalid_paths and convergence false by ADR-047 input-validity contract. Full invalid/signed-zero truth table is exercised by test-remediation-state-contracts.ts. This fixture is a reachable positive-row exact-node mutation witness, NOT physics/model/field evidence."
+}

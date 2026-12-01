@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — CI remediation contracts and validation references
+
+- Repair the maintained remediation suite's soil expectations without deleting original payloads: assert typed rejection and exact 23.3% depth weighting, retain supported dense-soil checks, and add supported provenance variants. The suite now completes 78 assertions; owner ratification remains separate.
+- Register five convergence input-validation predicates with independently generated language-semantics/software-contract witnesses, explicitly not physical validation. Preserve the reference gate unchanged, including exact-node binding, execution and mutation sensitivity; no allowlist or exemption.
+- Return explicit nullable invalid-path diagnostics instead of NaN/Infinity so TypeScript and JSON consumers share the same missing-value contract. Positive-energy calculations and the 1.05 policy remain unchanged. See ADR-048 and `docs/audit/ci-remediation/README.md`; full R1/R2, model evidence, and release approval remain open.
+
 ## Unreleased — R3 lifecycle and R4 convergence validity
 
 - Return canceled half-open circuit-breaker probe capacity without counting provider failures or invoking fallback. Track state-cycle ownership so stale request success/failure/cancellation cannot corrupt recovery after reset/reopen; reset success quotas at transitions.

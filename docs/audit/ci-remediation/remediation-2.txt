@@ -1,0 +1,105 @@
+
+> solarpv-studio@1.0.3 test:remediation
+> tsx scripts/verify-audit-remediation.ts
+
+================================================================================
+ SolarPV Studio - Comprehensive Audit Remediation Verification Suite
+================================================================================
+
+[Group 1] PVGIS Multi-Year Parser, Calendar Year Completeness & Zero Handling
+  ✓ [PASS] Standard 12-month PVGIS preserves the unrounded weighted PSH (PSH = 4.9281314168377826)
+  ✓ [PASS] Metadata specifies PVGIS v5.2
+  ✓ [PASS] Multi-year (24 months) preserves unrounded PSH with leap year (731 days) (PSH = 3.9398084815321477)
+  ✓ [PASS] Provenance documents exact 24 months and 731 days
+  ✓ [PASS] Rejects split-year series (2023 m1..6 + 2024 m7..12) without complete 12-month calendar year
+  ✓ [PASS] Partial temperature marked as provider_derived (not provider_value)
+  ✓ [PASS] Partial temperature quality note clearly documents incomplete coverage
+  ✓ [PASS] Single-month temperature (1/12) marked as provider_derived
+  ✓ [PASS] Single-month temperature does not claim full annual climatology
+  ✓ [PASS] Full temperature series marked as provider_derived weighted average
+  ✓ [PASS] Rejects duplicate month in full 12-month array (tested specifically against duplicate month, not length)
+  ✓ [PASS] Rejects negative irradiance in full 12-month array (tested specifically against negative value, not length)
+  ✓ [PASS] Polar series with physical 0 kWh months accepted without rejection (PSH = 1.9712525667351128)
+  ✓ [PASS] PVGIS preserves a complete zero-irradiance year as provider data; sizing logic handles zero as unsizable (PSH=0, source=provider_derived)
+
+[Group 2] Parameter-Level Provenance, ForceAnalytical & Harmonization
+  ✓ [PASS] Gateway returns climateCity
+  ✓ [PASS] Gateway returns climateResource
+  ✓ [PASS] Gateway returns soilProperties
+  ✓ [PASS] climateCity contains fieldProvenance.peakSunHours
+  ✓ [PASS] Harmonized analytical model: PSH matches exactly (Resource=5.172432, City=5.172432)
+  ✓ [PASS] Harmonized analytical model: Min/Max temps match exactly (Tmin=-15/-15, Tmax=39/39)
+  ✓ [PASS] forceAnalytical returns REGIONAL_ANALYTICAL_MODEL (provider = REGIONAL_ANALYTICAL_MODEL)
+  ✓ [PASS] forceAnalytical marks data as estimated
+
+[Group 3] Offline Isolation & Network Policy Enforcement (Hermetically Isolated)
+  ✓ [PASS] prefer_remote policy falls back to analytical model immediately when offline (provider = REGIONAL_ANALYTICAL_MODEL)
+  ✓ [PASS] remote_required policy throws error in offline mode
+  ✓ [PASS] reverseGeocodeNominatim returns coordinate name in offline mode
+  ✓ [PASS] forward geocoding distinguishes disabled service from a valid empty search result
+  ✓ [PASS] detectBuildingFootprints returns safe empty array in offline mode
+  ✓ [PASS] SoilDataProvider returns valid geotechnical parameters in offline mode
+  ✓ [PASS] SoilDataProvider marks offline data as estimated from global model
+
+[Group 4] Input Validation & Sub-Arcsecond Precision
+  ✓ [PASS] fetchClimateData rejects out-of-range coordinates (>90, >180)
+  ✓ [PASS] Sub-arcsecond coordinates resolve distinct positions without coarse rounding collision
+
+[Group 5] Soil Depth Weighting, Staggered Intervals, Overrides & Triad Guards
+  ✓ [PASS] Original weighted loam rejects as typed unassessed rather than rock
+  ✓ [PASS] Calculates depth-weighted layer average (23.3%), not unweighted arithmetic mean (20%) (clayPct = 23.3%)
+  ✓ [PASS] Soil density matches exact active branch calculation (18.0 kN/m³) (density = 18 kN/m³)
+  ✓ [PASS] Soil density derivation provenance accurately documents dense sand/gravel empirical formula
+  ✓ [PASS] Original staggered texture rejects unsupported strength inference
+  ✓ [PASS] Clay depth interval correctly labeled as (0-5cm) (sourceParameter = clay/mean (0-5cm))
+  ✓ [PASS] Staggered intervals are identified as incomplete 0-30cm provider coverage, not treated as a uniform profile
+  ✓ [PASS] Staggered depth intervals trigger estimated/mixed status for short 30s cache TTL
+  ✓ [PASS] Geotechnical override sets soilBearingCapacityKpa to 500 kPa
+  ✓ [PASS] Geotechnical override 500 kPa updates fieldProvenance to user_input / USER_OVERRIDE (old 240 is discarded)
+  ✓ [PASS] Original corrupt texture rejects unsupported strength inference
+  ✓ [PASS] Severely inconsistent texture (>115%) rejected from provider and marked as estimated for short 30s TTL
+  ✓ [PASS] Inconsistent texture fractions fall back honestly to local_model (not fake provider_value)
+  ✓ [PASS] Original missing-pH loam rejects unsupported strength inference
+  ✓ [PASS] Missing pH in SoilGrids payload marks soil data as estimatedFromGlobalModel for short 30s cache TTL
+
+[Group 6] Windows start.bat CRLF & Syntax Verification
+  ✓ [PASS] start.bat uses strictly CRLF line endings without stray LFs
+  ✓ [PASS] start.bat delegates Node validation and stops on failure
+  ✓ [PASS] start.bat delegates dependency validation and repairs on failure
+  ✓ [PASS] Real launcher preflights reject unsupported Node and missing/broken startup dependencies including dotenv and uuid
+  ✓ [PASS] PC launcher resolves APP_PORT/PORT from environment files
+  ✓ [PASS] server loads .env configuration before resolving runtime settings
+
+[Group 7] UI Race Conditions, Delayed Responses, Draft Conflict & Validation
+  ✓ [PASS] Popup HTML escaping neutralizes scripts and onerror tags against Leaflet XSS
+  ✓ [PASS] Delayed same-site response: new PSH (2.96) is preserved upon Apply (not overwritten with old 5.04) (applied PSH = 2.96)
+  ✓ [PASS] Delayed same-site response: manual Tmin (-22°C) is preserved upon Apply (applied Tmin = -22°C)
+  ✓ [PASS] Selective carry-over adopts unedited fields (PSH=6.15, soil=300) fresh from Site B
+  ✓ [PASS] Selective carry-over preserves only user-edited field (Tmin=-22°C)
+  ✓ [PASS] Empty string parses to NaN (distinct from 0)
+  ✓ [PASS] Empty latitude string is rejected as invalid/empty (does NOT mutate to 0 / Equator)
+  ✓ [PASS] Explicit 0 latitude is accepted as valid (Equator)
+  ✓ [PASS] Import preserves valid PSH=0, albedo=1.0 and site coordinates without substitution
+  ✓ [PASS] Invalid site values block the entire import rather than silently replacing the site
+  ✓ [PASS] Invalid selected-module mass blocks the whole import before site/bay/load recovery can substitute defaults (status=BLOCKED_INCONSISTENT; reasons=Invalid canonical field [loads.0.surgeMultiplier]: Invalid input: expected number, received undefined | Invalid canonical field [loads.0.dayHours]: Invalid input: expected number, received undefined | Invalid canonical field [loads.0.isDc]: Invalid input: expected boolean, received undefined | Invalid canonical field [loads.1.surgeMultiplier]: Invalid input: expected number, received undefined | Invalid canonical field [loads.1.dayHours]: Invalid input: expected number, received undefined | Invalid canonical field [loads.1.isDc]: Invalid input: expected boolean, received undefined | Invalid canonical field [loads.2.surgeMultiplier]: Invalid input: expected number, received undefined | Invalid canonical field [loads.2.dayHours]: Invalid input: expected number, received undefined | Invalid canonical field [loads.2.isDc]: Invalid input: expected boolean, received undefined | Invalid canonical field [loads.3.surgeMultiplier]: Invalid input: expected number, received undefined | Invalid canonical field [loads.3.dayHours]: Invalid input: expected number, received undefined | Invalid canonical field [loads.3.isDc]: Invalid input: expected boolean, received undefined | Invalid canonical field [loads.4.surgeMultiplier]: Invalid input: expected number, received undefined | Invalid canonical field [loads.4.dayHours]: Invalid input: expected number, received undefined | Invalid canonical field [loads.4.isDc]: Invalid input: expected boolean, received undefined | Invalid canonical field [loads.5.surgeMultiplier]: Invalid input: expected number, received undefined | Invalid canonical field [loads.5.dayHours]: Invalid input: expected number, received undefined | Invalid canonical field [loads.5.isDc]: Invalid input: expected boolean, received undefined | Invalid canonical field [selectedModule.weightKg]: Too small: expected number to be >0 | Invalid selected module field [weightKg]: Too small: expected number to be >0 | Invalid selected module weightKg: expected a positive finite value, got -1.)
+  ✓ [PASS] generateScenarios handles PSH = 0 without NaN crash
+  ✓ [PASS] Zero capacity / zero PSH yields 0 kWp and unavailable LCOE, not free energy
+  ✓ [PASS] generateScenarios with initial 100 kWp but PSH = 0 yields unsizable (0 kWp and unavailable LCOE without || 5.17 fallback)
+  ✓ [PASS] Atomic candidate validation blocks Apply when delayed telemetry (Tmin=2) conflicts with user edit (Tmax=1) (prevents invalid Tmin >= Tmax site)
+  ✓ [PASS] Site change isolation: Site A 500 kPa geotechnical override is NOT leaked to Site B
+  ✓ [PASS] Site change isolation: Truly site-independent engineering selections (installationEnvironment, foundationType) are preserved
+  ✓ [PASS] Confirmed broken merge ({ ...prev, ...{} }) fails to clear overrides
+  ✓ [PASS] True reset ({}) cleanly clears all previous geotechnical overrides
+
+[Group 8] Official Report & RFC Provenance Defaults
+  ✓ [PASS] RFC Section A identifies default PSH as a regional analytical estimate, not live-provider data (provider = REGIONAL_ANALYTICAL_MODEL, source = local_model)
+  ✓ [PASS] RFC Section A reports analytical confidence for default unverified site (confidence = analytical)
+  ✓ [PASS] Provider/reanalysis data is not misrepresented as field-measured or regulatory evidence (provider = BHRC official certified climate bulletin, confidence = analytical)
+  ✓ [PASS] Self-asserted provider data is not promoted to measured/regulatory confidence without an independent trust anchor (provider = BHRC official certified climate bulletin, confidence = analytical)
+  ✓ [PASS] Malformed imported regulatory evidence is handled defensively and remains non-regulatory (confidence = analytical)
+  ✓ [PASS] RFC Section A marks default wind speed as unverified rather than implying model/regulatory evidence (provider = UNVERIFIED_DEFAULT, source = default_unverified)
+  ✓ [PASS] RFC Section A reports 500 kPa and USER_OVERRIDE when geotechnical override is active (val = 500 kPa, provider = USER_OVERRIDE)
+
+================================================================================
+ AUDIT REMEDIATION VERIFICATION SUMMARY: 78 PASSED, 0 FAILED
+================================================================================

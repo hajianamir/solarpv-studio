@@ -12,7 +12,7 @@
  */
 
 import { ClimateDataProvider } from '../src/engine/dataGateway/climateDataProvider';
-import { SoilDataProvider } from '../src/engine/dataGateway/soilDataProvider';
+import { SoilDataProvider, UnsupportedSoilTextureError } from '../src/engine/dataGateway/soilDataProvider';
 import { ExternalDataGateway } from '../src/engine/dataGateway/externalDataGateway';
 import { getClimateData, fetchClimateData, getDefaultClimateCity, applyGeotechnicalOverrides, type ClimateCity, type SiteGeotechnicalOverrides } from '../src/engine/climaticData';
 import { buildProvenanceRows } from '../src/engine/provenance/provenanceBuilder';
@@ -299,6 +299,16 @@ async function runAuditVerification() {
   // --------------------------------------------------------------------------
   console.log('\n[Group 5] Soil Depth Weighting, Staggered Intervals, Overrides & Triad Guards');
 
+  function assertUnsupported(payload: unknown, label: string) {
+    let rejected = false;
+    try { soilProvider.parseSoilGridsResponse(35.689, 51.389, payload); }
+    catch (error) {
+      if (!(error instanceof UnsupportedSoilTextureError)) throw error;
+      rejected = error.code === 'SOIL_STRENGTH_UNASSESSED';
+    }
+    assert(rejected, `${label} rejects unsupported strength inference`);
+  }
+
   const depthWeightedPayload = {
     properties: {
       layers: [
@@ -326,7 +336,16 @@ async function runAuditVerification() {
     },
   };
 
-  const parsedSoil = soilProvider.parseSoilGridsResponse(35.689, 51.389, depthWeightedPayload);
+  let unsupportedWeighted: UnsupportedSoilTextureError | undefined;
+  try {
+    soilProvider.parseSoilGridsResponse(35.689, 51.389, depthWeightedPayload);
+  } catch (error) {
+    if (!(error instanceof UnsupportedSoilTextureError)) throw error;
+    unsupportedWeighted = error;
+  }
+  assert(unsupportedWeighted?.code === 'SOIL_STRENGTH_UNASSESSED',
+    'Original weighted loam rejects as typed unassessed rather than rock');
+  const parsedSoil = { clayFractionPercent: unsupportedWeighted?.texture.clayPercent };
   assert(
     parsedSoil.clayFractionPercent === 23.3,
     'Calculates depth-weighted layer average (23.3%), not unweighted arithmetic mean (20%)',
@@ -374,7 +393,12 @@ async function runAuditVerification() {
       ],
     },
   };
-  const parsedStaggered = soilProvider.parseSoilGridsResponse(35.689, 51.389, mockStaggeredSoil);
+  // Preserve the original vector as rejection coverage, then exercise depth
+  // provenance on a separate supported-density branch (no fake rock success).
+  assertUnsupported(mockStaggeredSoil, 'Original staggered texture');
+  const supportedStaggered = structuredClone(mockStaggeredSoil);
+  supportedStaggered.properties.layers.push({ name: 'bdod', depths: [{ range: { top_depth: 0, bottom_depth: 30 }, values: { mean: 160 } }] });
+  const parsedStaggered = soilProvider.parseSoilGridsResponse(35.689, 51.389, supportedStaggered);
   assert(
     parsedStaggered.fieldProvenance.clayFractionPercent.sourceParameter === 'clay/mean (0-5cm)',
     'Clay depth interval correctly labeled as (0-5cm)',
@@ -416,7 +440,10 @@ async function runAuditVerification() {
       ],
     },
   };
-  const parsedCorrupt = soilProvider.parseSoilGridsResponse(35.689, 51.389, mockCorruptSoil);
+  assertUnsupported(mockCorruptSoil, 'Original corrupt texture');
+  const supportedCorrupt = structuredClone(mockCorruptSoil);
+  supportedCorrupt.properties.layers.push({ name: 'bdod', depths: [{ range: { top_depth: 0, bottom_depth: 30 }, values: { mean: 160 } }] });
+  const parsedCorrupt = soilProvider.parseSoilGridsResponse(35.689, 51.389, supportedCorrupt);
   assert(
     parsedCorrupt.estimatedFromGlobalModel === true,
     'Severely inconsistent texture (>115%) rejected from provider and marked as estimated for short 30s TTL'
@@ -438,7 +465,12 @@ async function runAuditVerification() {
       ],
     },
   };
-  const parsedMissingPh = soilProvider.parseSoilGridsResponse(35.689, 51.389, mockMissingPhSoil);
+  assertUnsupported(mockMissingPhSoil, 'Original missing-pH loam');
+  const supportedMissingPh = structuredClone(mockMissingPhSoil);
+  supportedMissingPh.properties.layers.find((layer) => layer.name === 'sand')!.depths[0].values.mean = 600;
+  supportedMissingPh.properties.layers.find((layer) => layer.name === 'silt')!.depths[0].values.mean = 200;
+  supportedMissingPh.properties.layers.find((layer) => layer.name === 'bdod')!.depths[0].values.mean = 160;
+  const parsedMissingPh = soilProvider.parseSoilGridsResponse(35.689, 51.389, supportedMissingPh);
   assert(
     parsedMissingPh.estimatedFromGlobalModel === true && parsedMissingPh.metadata.isEstimatedFromGlobalModel === true,
     'Missing pH in SoilGrids payload marks soil data as estimatedFromGlobalModel for short 30s cache TTL'

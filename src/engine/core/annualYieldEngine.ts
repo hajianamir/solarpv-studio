@@ -463,12 +463,13 @@ export interface FivePathConvergenceReport {
     quickSizingKwh: number;
     serverIndependentKwh: number;
   };
-  meanKwh: number;
-  minKwh: number;
-  maxKwh: number;
-  spreadKwh: number;
-  dispersionRatio: number;
-  relativeSpreadPct: number;
+  /** Null means the diagnostic cannot be evaluated; never a numeric zero. */
+  meanKwh: number | null;
+  minKwh: number | null;
+  maxKwh: number | null;
+  spreadKwh: number | null;
+  dispersionRatio: number | null;
+  relativeSpreadPct: number | null;
   isConverged: boolean;
   evaluationStatus: 'evaluated' | 'invalid_paths' | 'zero_energy_unassessed';
   invalidPathNames: string[];
@@ -489,8 +490,8 @@ export function reconcile5PathConvergence(paths: {
   const vals = names.map((name) => paths[name]);
   if (invalidPathNames.length > 0) {
     return {
-      paths: { ...paths }, meanKwh: NaN, minKwh: NaN, maxKwh: NaN,
-      spreadKwh: NaN, dispersionRatio: Infinity, relativeSpreadPct: NaN,
+      paths: { ...paths }, meanKwh: null, minKwh: null, maxKwh: null,
+      spreadKwh: null, dispersionRatio: null, relativeSpreadPct: null,
       isConverged: false, evaluationStatus: 'invalid_paths', invalidPathNames,
     };
   }
