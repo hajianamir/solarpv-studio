@@ -64,6 +64,17 @@ npm run test:coverage
 
 Regeneration is `python3 scripts/fixtures/physics/generate-convergence-contract-reference.py`; inspect the diff rather than treating regeneration as automatic approval.
 
+## Full-chain follow-up after the first push
+
+The first pushed repair (`fab5132`) passed remote Physics Registry, Windows operational validation, standalone container and independent CAD checks. Its Linux benchmark jobs failed; a diagnostic-only successor (`7d2f0f0`) reran the same benchmark entry point with bounded Checks annotations and preserved exit status. All three benchmark steps then passed, so no deterministic benchmark cause has been established or claimed. Full CI still failed at the later aggregate audit step.
+
+Running the complete `test:audit` chain, not only its component gates, exposed two integration obligations introduced by adding records:
+
+1. `generate-grid-import-ledger.py --check` byte-checks the UTF-8 manifest and places its owned ledger records last. The new generator had changed Unicode serialization and appended after that owned group. The convergence generator now preserves UTF-8 serialization and the established trailing ledger group; the ledger generator/check itself is unchanged.
+2. `test-m02-rebuild.ts` intentionally pins the exact registered-record count. It must increase from 349 to **354** for the five additional contract witnesses; no historical fixture is removed, no coverage threshold is reduced, and all registered exact-node witnesses still execute. The unrelated worktree microinverter increment remains excluded from the published repair (its local total is separately 399).
+
+The local archive initially lacked required historical Git objects because this restored checkout was shallow. Those failures are retained in `full-audit-{1,2,3}.txt`; `git fetch --unshallow origin` repaired the prerequisite, matching the existing CI checkout policy. `full-history-audit-*` then reproduced the exact count mismatch. This is not treated as grounds to remove the historical checks. `full-audit-red.txt` retains the initial full-chain manifest failure. Final full-chain results are recorded separately without overwriting those failures.
+
 ## Acceptance boundary
 
 - Local implementation: IMPLEMENTED for the two CI causes and nullable diagnostic representation.
@@ -74,3 +85,5 @@ Regeneration is `python3 scripts/fixtures/physics/generate-convergence-contract-
 Prior CI Pipeline runs `46623407439` and `46635553929` were confirmed completed failures; their separate foundation workflows succeeded. Their detailed external log service was not accessible in this environment. Local reproduction establishes the software causes without inventing downloaded logs. New remote outcomes must be recorded separately, not inferred from local tests.
 
 The broader remediation stays PARTIAL. R1 cross-consumer unknown-strength enforcement and provenance-aware migration are next in engineering-risk order; R2 needs an approved frost/Broms basis. Owner sign-off and independent physical/model/field/platform evidence cannot be self-awarded by this implementation.
+
+Final isolated `npm run test:audit`: **three separate executions PASS** after the canonical-manifest and 354-record inventory repairs. All failed prerequisite/integration attempts remain preserved. No physical gate or historical expression check was waived. New remote results must still be inspected before any CI-green claim.

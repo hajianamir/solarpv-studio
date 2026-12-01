@@ -6,7 +6,7 @@ import {evaluateMpptCompatibility,type MpptCheckInput} from '../src/engine/core/
 import {calculateSingleDiodeCurve} from '../src/engine/singleDiodeModel';
 import {reportM02,inReferenceGateScope} from './report-m02-expression-inventory';
 import {assertReferenceValue,executeReferenceFixture,validateEvidenceRecords,type PhysicsReferenceRecord,extractFormulaUnits} from './verify-physics-reference-gate';
-const report=reportM02();assert.deepEqual(report.bases.map(b=>b.missingCount),[0,0]);assert.equal(report.stale.length,0);assert.equal(report.registered,349);assert.equal(report.manifestValidationErrors.length,0);
+const report=reportM02();assert.deepEqual(report.bases.map(b=>b.missingCount),[0,0]);assert.equal(report.stale.length,0);assert.equal(report.registered,354);assert.equal(report.manifestValidationErrors.length,0);
 for(const b of report.bases){assert.equal(b.ambiguousCount,0);assert.ok(b.missing.every(u=>u.sourceFile==='src/engine/reference/kimberSeries.ts'));assert.equal(b.missing.filter(u=>u.blocker==='NESTED_OWNER_BINDING').length,0);}
 const repeats=extractFormulaUnits('src/engine/reference/kimberSeries.ts',fs.readFileSync('src/engine/reference/kimberSeries.ts','utf8')).filter(u=>u.ownerPath==='calculateKimberRainUnits'&&u.expression==='1n<<52n');assert.equal(repeats.length,2);assert.notEqual(repeats[0].formulaId,repeats[1].formulaId);assert.notEqual(repeats[0].nodeStart,repeats[1].nodeStart);
 assert.ok(inReferenceGateScope('src/engine/solarPvEngine.ts'));
@@ -35,4 +35,4 @@ r=p['iph']-p['i0']*math.expm1(v/a)-v/p['rsh']
 print(json.dumps({'residual':r,'difference':r-x['solverDiagnostics']['openCircuitResidualA']}))`],{input:JSON.stringify(actual),encoding:'utf8'})) as {residual:number;difference:number};
  assert.ok(Math.abs(independent.residual)<2e-9);assert.ok(Math.abs(independent.difference)<1e-10);console.log(`Independent Python Voc residual Iph${c.inputs[1]}A: ${JSON.stringify(independent)}`);
 }
-console.log(`PASS all349registered exact-node baseline/mutation checks,13MPPT cases,24SPA cases(max coordinate difference${maxSolar}deg),two81point diode traces, independent Voc residual reevaluation and inventory fail-closed controls.0/0historical expression gaps; no field/whole-engine validation.`);
+console.log(`PASS all354registered exact-node baseline/mutation checks,13MPPT cases,24SPA cases(max coordinate difference${maxSolar}deg),two81point diode traces, independent Voc residual reevaluation and inventory fail-closed controls.0/0historical expression gaps; no field/whole-engine validation.`);

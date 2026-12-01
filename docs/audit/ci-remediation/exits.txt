@@ -22,3 +22,12 @@ isolated-build 0
 isolated-test 0
 isolated-test:smoke 0
 isolated-test:coverage 0
+full-audit-1 1
+full-audit-2 1
+full-audit-3 1
+full-history-audit-1 1
+full-history-audit-2 1
+full-history-audit-3 1
+full-audit-final-1 0
+full-audit-final-2 0
+full-audit-final-3 0
