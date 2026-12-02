@@ -1,3 +1,6 @@
+import { assessReactiveRatingRequestV2 } from './src/presentation/reactiveRatingRequestV2';
+import { describePoaHorizonPolicy } from './src/presentation/poaHorizonPolicy';
+import { assessIrrRequestV2 } from './src/presentation/irrRequestV2';
 import { resolveSolarPositionRequestV2 } from './src/presentation/solarPositionRequestV2';
 import { resolvePoaRequestV2 } from './src/presentation/poaRequestV2';
 import { assessSimpleLcoe } from './src/engine/core/simpleLcoe';
@@ -463,6 +466,7 @@ const handlePoaRequest = (req: Request, res: Response) => {
     }
 
     res.json({ poaIrradiance: result, azimuth: azimuthRequest,
+      horizon: describePoaHorizonPolicy({ sunZenithDeg, ghi, dni, dhi }),
       deprecation: azimuthRequest.legacyDefaultUsed ? 'Implicit south_zero is retained in v1. Send surfaceAzimuthNorthDeg or surfaceAzimuthConvention explicitly.' : null });
   } catch (err: any) {
     res.status(400).json({ error: err.message });
@@ -641,6 +645,15 @@ app.post('/api/v1/finance/npv', (req: Request, res: Response) => {
   }
 });
 
+// Explicit alternative to legacy single-root selection; no project finance adoption.
+app.post('/api/v2/finance/irr', (req: Request, res: Response) => {
+  try {
+    return res.json(assessIrrRequestV2(req.body));
+  } catch (error: unknown) {
+    return res.status(400).json({ error: error instanceof Error ? error.message : 'Invalid IRR request' });
+  }
+});
+
 app.post('/api/v1/finance/irr', (req: Request, res: Response) => {
   try {
     const { cashflows } = req.body;
@@ -650,11 +663,32 @@ app.post('/api/v1/finance/irr', (req: Request, res: Response) => {
 
     const detailed = calculateIrrDetailed(cashflows);
     res.json({
+      // Preserve the legacy root and status. Convergence describes the numerical
+      // helper only; it does not establish uniqueness or project-model validity.
       irrValue: detailed.irr,
       status: detailed.status,
+      assessment: {
+        contract: 'legacy-irr-response-v1',
+        rootPolicy: 'legacy_single_root_selection',
+        statusMeaning: 'numerical_solver_status_only',
+        rootUniqueness: 'not_assessed',
+        enumeratesAllRoots: false,
+        rateUnit: 'fraction_per_period',
+        financialAdoptionEligible: false,
+        explicitPolicyEndpoint: '/api/v2/finance/irr',
+      },
     });
   } catch (err: any) {
     res.status(400).json({ error: err.message });
+  }
+});
+
+// Declared P/S/PF screen only; never substitutes for equipment capability evidence.
+app.post('/api/v2/grid/reactive-rating', (req: Request, res: Response) => {
+  try {
+    return res.json(assessReactiveRatingRequestV2(req.body));
+  } catch (error: unknown) {
+    return res.status(400).json({ error: error instanceof Error ? error.message : 'Invalid reactive-rating request' });
   }
 });
 
