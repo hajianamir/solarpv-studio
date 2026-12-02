@@ -1,3 +1,6 @@
+import { validateSimulation24hInput } from '../contracts/simulation24hInput';
+export { Simulation24hInputError } from '../contracts/simulation24hInput';
+
 // 24-Hour Energy Balance Simulation & Hybrid Diesel Generator Sizing
 
 export interface HourlyEnergyStep {
@@ -72,6 +75,9 @@ export function simulate24hEnergyBalance(
   effectiveSystemDeratingFactor?: number,
   batteryConstraints?: SimulationBatteryConstraints
 ): Simulation24hResult {
+  validateSimulation24hInput({ totalPvCapacityKwp, peakSunHours, daytimeKwh, nighttimeKwh,
+    batteryUsableKwh, batteryCapacityTotalKwh, initialBatterySocPct, daylightHoursDesign,
+    effectiveSystemDeratingFactor, batteryConstraints });
   const steps: HourlyEnergyStep[] = [];
   const maxBatteryWh = batteryCapacityTotalKwh * 1000.0;
   const hasBattery = maxBatteryWh > 1e-6; // guard zero-capacity BESS

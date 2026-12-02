@@ -120,6 +120,10 @@ export default defineConfig(({ mode }) => {
             // Shared pure reference kernels; preserve the existing per-file bundle
             // budget without claiming fewer total startup bytes or lazy execution.
             'engineering-reference': ['./src/engine/reference/annualReferenceLosses.ts'],
+            // Share the pure simulation boundary as its own deterministic chunk.
+            // This preserves the existing per-file budget; it does not claim a
+            // reduction in total download size or defer synchronous validation.
+            'simulation-input-contract': ['./src/contracts/simulation24hInput.ts'],
             'vendor-three': ['three'],
             'vendor-leaflet': ['leaflet'],
             'vendor-react': ['react', 'react-dom'],

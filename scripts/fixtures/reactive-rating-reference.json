@@ -1,0 +1,1017 @@
+{
+  "schemaVersion": "reactive-circle-reference-v1",
+  "calculation": "Independent Decimal ideal apparent-power-circle/PF reference.\nSynthetic nameplates, not manufacturer data or standards/capability evidence.\nP^2+Q^2=S^2, Q_requested=P*sqrt(1-PF^2)/PF; necessary P<=S*PF.\nNo production imports, executions or output copying.\n",
+  "equipmentEvidence": false,
+  "absoluteTolerance": 1e-12,
+  "relativeTolerance": 1e-12,
+  "cases": [
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 0.0,
+        "apparentNameplateMva": 5.0,
+        "requestedPowerFactorMagnitude": 1.0,
+        "reactiveDirection": "injecting_capacitive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 5.0,
+        "requestedMagnitudeMvar": 0.0,
+        "requestedSignedMvar": 0.0,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 0.0,
+        "apparentNameplateMva": 5.0,
+        "requestedPowerFactorMagnitude": 1.0,
+        "reactiveDirection": "absorbing_inductive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 5.0,
+        "requestedMagnitudeMvar": 0.0,
+        "requestedSignedMvar": 0.0,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 0.0,
+        "apparentNameplateMva": 5.0,
+        "requestedPowerFactorMagnitude": 0.9,
+        "reactiveDirection": "injecting_capacitive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 5.0,
+        "requestedMagnitudeMvar": 0.0,
+        "requestedSignedMvar": 0.0,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 0.0,
+        "apparentNameplateMva": 5.0,
+        "requestedPowerFactorMagnitude": 0.9,
+        "reactiveDirection": "absorbing_inductive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 5.0,
+        "requestedMagnitudeMvar": 0.0,
+        "requestedSignedMvar": 0.0,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 0.0,
+        "apparentNameplateMva": 5.0,
+        "requestedPowerFactorMagnitude": 0.8,
+        "reactiveDirection": "injecting_capacitive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 5.0,
+        "requestedMagnitudeMvar": 0.0,
+        "requestedSignedMvar": 0.0,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 0.0,
+        "apparentNameplateMva": 5.0,
+        "requestedPowerFactorMagnitude": 0.8,
+        "reactiveDirection": "absorbing_inductive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 5.0,
+        "requestedMagnitudeMvar": 0.0,
+        "requestedSignedMvar": 0.0,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 0.0,
+        "apparentNameplateMva": 5.0,
+        "requestedPowerFactorMagnitude": 0.6,
+        "reactiveDirection": "injecting_capacitive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 5.0,
+        "requestedMagnitudeMvar": 0.0,
+        "requestedSignedMvar": 0.0,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 0.0,
+        "apparentNameplateMva": 5.0,
+        "requestedPowerFactorMagnitude": 0.6,
+        "reactiveDirection": "absorbing_inductive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 5.0,
+        "requestedMagnitudeMvar": 0.0,
+        "requestedSignedMvar": 0.0,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 3.0,
+        "apparentNameplateMva": 5.0,
+        "requestedPowerFactorMagnitude": 1.0,
+        "reactiveDirection": "injecting_capacitive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 4.0,
+        "requestedMagnitudeMvar": 0.0,
+        "requestedSignedMvar": 0.0,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 3.0,
+        "apparentNameplateMva": 5.0,
+        "requestedPowerFactorMagnitude": 1.0,
+        "reactiveDirection": "absorbing_inductive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 4.0,
+        "requestedMagnitudeMvar": 0.0,
+        "requestedSignedMvar": 0.0,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 3.0,
+        "apparentNameplateMva": 5.0,
+        "requestedPowerFactorMagnitude": 0.9,
+        "reactiveDirection": "injecting_capacitive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 4.0,
+        "requestedMagnitudeMvar": 1.4529663145135578,
+        "requestedSignedMvar": 1.4529663145135578,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 3.0,
+        "apparentNameplateMva": 5.0,
+        "requestedPowerFactorMagnitude": 0.9,
+        "reactiveDirection": "absorbing_inductive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 4.0,
+        "requestedMagnitudeMvar": 1.4529663145135578,
+        "requestedSignedMvar": -1.4529663145135578,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 3.0,
+        "apparentNameplateMva": 5.0,
+        "requestedPowerFactorMagnitude": 0.8,
+        "reactiveDirection": "injecting_capacitive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 4.0,
+        "requestedMagnitudeMvar": 2.25,
+        "requestedSignedMvar": 2.25,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 3.0,
+        "apparentNameplateMva": 5.0,
+        "requestedPowerFactorMagnitude": 0.8,
+        "reactiveDirection": "absorbing_inductive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 4.0,
+        "requestedMagnitudeMvar": 2.25,
+        "requestedSignedMvar": -2.25,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 3.0,
+        "apparentNameplateMva": 5.0,
+        "requestedPowerFactorMagnitude": 0.6,
+        "reactiveDirection": "injecting_capacitive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 4.0,
+        "requestedMagnitudeMvar": 4.0,
+        "requestedSignedMvar": 4.0,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 3.0,
+        "apparentNameplateMva": 5.0,
+        "requestedPowerFactorMagnitude": 0.6,
+        "reactiveDirection": "absorbing_inductive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 4.0,
+        "requestedMagnitudeMvar": 4.0,
+        "requestedSignedMvar": -4.0,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 4.0,
+        "apparentNameplateMva": 5.0,
+        "requestedPowerFactorMagnitude": 1.0,
+        "reactiveDirection": "injecting_capacitive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 3.0,
+        "requestedMagnitudeMvar": 0.0,
+        "requestedSignedMvar": 0.0,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 4.0,
+        "apparentNameplateMva": 5.0,
+        "requestedPowerFactorMagnitude": 1.0,
+        "reactiveDirection": "absorbing_inductive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 3.0,
+        "requestedMagnitudeMvar": 0.0,
+        "requestedSignedMvar": 0.0,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 4.0,
+        "apparentNameplateMva": 5.0,
+        "requestedPowerFactorMagnitude": 0.9,
+        "reactiveDirection": "injecting_capacitive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 3.0,
+        "requestedMagnitudeMvar": 1.9372884193514104,
+        "requestedSignedMvar": 1.9372884193514104,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 4.0,
+        "apparentNameplateMva": 5.0,
+        "requestedPowerFactorMagnitude": 0.9,
+        "reactiveDirection": "absorbing_inductive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 3.0,
+        "requestedMagnitudeMvar": 1.9372884193514104,
+        "requestedSignedMvar": -1.9372884193514104,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 4.0,
+        "apparentNameplateMva": 5.0,
+        "requestedPowerFactorMagnitude": 0.8,
+        "reactiveDirection": "injecting_capacitive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 3.0,
+        "requestedMagnitudeMvar": 3.0,
+        "requestedSignedMvar": 3.0,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 4.0,
+        "apparentNameplateMva": 5.0,
+        "requestedPowerFactorMagnitude": 0.8,
+        "reactiveDirection": "absorbing_inductive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 3.0,
+        "requestedMagnitudeMvar": 3.0,
+        "requestedSignedMvar": -3.0,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 4.0,
+        "apparentNameplateMva": 5.0,
+        "requestedPowerFactorMagnitude": 0.6,
+        "reactiveDirection": "injecting_capacitive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 3.0,
+        "requestedMagnitudeMvar": 5.333333333333333,
+        "requestedSignedMvar": 5.333333333333333,
+        "idealCircleNecessaryConditionMet": false
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 4.0,
+        "apparentNameplateMva": 5.0,
+        "requestedPowerFactorMagnitude": 0.6,
+        "reactiveDirection": "absorbing_inductive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 3.0,
+        "requestedMagnitudeMvar": 5.333333333333333,
+        "requestedSignedMvar": -5.333333333333333,
+        "idealCircleNecessaryConditionMet": false
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 100.0,
+        "apparentNameplateMva": 100.0,
+        "requestedPowerFactorMagnitude": 1.0,
+        "reactiveDirection": "injecting_capacitive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 0.0,
+        "requestedMagnitudeMvar": 0.0,
+        "requestedSignedMvar": 0.0,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 100.0,
+        "apparentNameplateMva": 100.0,
+        "requestedPowerFactorMagnitude": 1.0,
+        "reactiveDirection": "absorbing_inductive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 0.0,
+        "requestedMagnitudeMvar": 0.0,
+        "requestedSignedMvar": 0.0,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 100.0,
+        "apparentNameplateMva": 100.0,
+        "requestedPowerFactorMagnitude": 0.9,
+        "reactiveDirection": "injecting_capacitive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 0.0,
+        "requestedMagnitudeMvar": 48.43221048378526,
+        "requestedSignedMvar": 48.43221048378526,
+        "idealCircleNecessaryConditionMet": false
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 100.0,
+        "apparentNameplateMva": 100.0,
+        "requestedPowerFactorMagnitude": 0.9,
+        "reactiveDirection": "absorbing_inductive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 0.0,
+        "requestedMagnitudeMvar": 48.43221048378526,
+        "requestedSignedMvar": -48.43221048378526,
+        "idealCircleNecessaryConditionMet": false
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 100.0,
+        "apparentNameplateMva": 100.0,
+        "requestedPowerFactorMagnitude": 0.8,
+        "reactiveDirection": "injecting_capacitive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 0.0,
+        "requestedMagnitudeMvar": 75.0,
+        "requestedSignedMvar": 75.0,
+        "idealCircleNecessaryConditionMet": false
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 100.0,
+        "apparentNameplateMva": 100.0,
+        "requestedPowerFactorMagnitude": 0.8,
+        "reactiveDirection": "absorbing_inductive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 0.0,
+        "requestedMagnitudeMvar": 75.0,
+        "requestedSignedMvar": -75.0,
+        "idealCircleNecessaryConditionMet": false
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 100.0,
+        "apparentNameplateMva": 100.0,
+        "requestedPowerFactorMagnitude": 0.6,
+        "reactiveDirection": "injecting_capacitive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 0.0,
+        "requestedMagnitudeMvar": 133.33333333333334,
+        "requestedSignedMvar": 133.33333333333334,
+        "idealCircleNecessaryConditionMet": false
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 100.0,
+        "apparentNameplateMva": 100.0,
+        "requestedPowerFactorMagnitude": 0.6,
+        "reactiveDirection": "absorbing_inductive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 0.0,
+        "requestedMagnitudeMvar": 133.33333333333334,
+        "requestedSignedMvar": -133.33333333333334,
+        "idealCircleNecessaryConditionMet": false
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 100.0,
+        "apparentNameplateMva": 125.0,
+        "requestedPowerFactorMagnitude": 1.0,
+        "reactiveDirection": "injecting_capacitive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 75.0,
+        "requestedMagnitudeMvar": 0.0,
+        "requestedSignedMvar": 0.0,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 100.0,
+        "apparentNameplateMva": 125.0,
+        "requestedPowerFactorMagnitude": 1.0,
+        "reactiveDirection": "absorbing_inductive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 75.0,
+        "requestedMagnitudeMvar": 0.0,
+        "requestedSignedMvar": 0.0,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 100.0,
+        "apparentNameplateMva": 125.0,
+        "requestedPowerFactorMagnitude": 0.9,
+        "reactiveDirection": "injecting_capacitive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 75.0,
+        "requestedMagnitudeMvar": 48.43221048378526,
+        "requestedSignedMvar": 48.43221048378526,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 100.0,
+        "apparentNameplateMva": 125.0,
+        "requestedPowerFactorMagnitude": 0.9,
+        "reactiveDirection": "absorbing_inductive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 75.0,
+        "requestedMagnitudeMvar": 48.43221048378526,
+        "requestedSignedMvar": -48.43221048378526,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 100.0,
+        "apparentNameplateMva": 125.0,
+        "requestedPowerFactorMagnitude": 0.8,
+        "reactiveDirection": "injecting_capacitive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 75.0,
+        "requestedMagnitudeMvar": 75.0,
+        "requestedSignedMvar": 75.0,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 100.0,
+        "apparentNameplateMva": 125.0,
+        "requestedPowerFactorMagnitude": 0.8,
+        "reactiveDirection": "absorbing_inductive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 75.0,
+        "requestedMagnitudeMvar": 75.0,
+        "requestedSignedMvar": -75.0,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 100.0,
+        "apparentNameplateMva": 125.0,
+        "requestedPowerFactorMagnitude": 0.6,
+        "reactiveDirection": "injecting_capacitive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 75.0,
+        "requestedMagnitudeMvar": 133.33333333333334,
+        "requestedSignedMvar": 133.33333333333334,
+        "idealCircleNecessaryConditionMet": false
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 100.0,
+        "apparentNameplateMva": 125.0,
+        "requestedPowerFactorMagnitude": 0.6,
+        "reactiveDirection": "absorbing_inductive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 75.0,
+        "requestedMagnitudeMvar": 133.33333333333334,
+        "requestedSignedMvar": -133.33333333333334,
+        "idealCircleNecessaryConditionMet": false
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 1e+150,
+        "apparentNameplateMva": 1.25e+150,
+        "requestedPowerFactorMagnitude": 1.0,
+        "reactiveDirection": "injecting_capacitive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 7.5e+149,
+        "requestedMagnitudeMvar": 0.0,
+        "requestedSignedMvar": 0.0,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 1e+150,
+        "apparentNameplateMva": 1.25e+150,
+        "requestedPowerFactorMagnitude": 1.0,
+        "reactiveDirection": "absorbing_inductive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 7.5e+149,
+        "requestedMagnitudeMvar": 0.0,
+        "requestedSignedMvar": 0.0,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 1e+150,
+        "apparentNameplateMva": 1.25e+150,
+        "requestedPowerFactorMagnitude": 0.9,
+        "reactiveDirection": "injecting_capacitive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 7.5e+149,
+        "requestedMagnitudeMvar": 4.843221048378526e+149,
+        "requestedSignedMvar": 4.843221048378526e+149,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 1e+150,
+        "apparentNameplateMva": 1.25e+150,
+        "requestedPowerFactorMagnitude": 0.9,
+        "reactiveDirection": "absorbing_inductive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 7.5e+149,
+        "requestedMagnitudeMvar": 4.843221048378526e+149,
+        "requestedSignedMvar": -4.843221048378526e+149,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 1e+150,
+        "apparentNameplateMva": 1.25e+150,
+        "requestedPowerFactorMagnitude": 0.8,
+        "reactiveDirection": "injecting_capacitive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 7.5e+149,
+        "requestedMagnitudeMvar": 7.5e+149,
+        "requestedSignedMvar": 7.5e+149,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 1e+150,
+        "apparentNameplateMva": 1.25e+150,
+        "requestedPowerFactorMagnitude": 0.8,
+        "reactiveDirection": "absorbing_inductive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 7.5e+149,
+        "requestedMagnitudeMvar": 7.5e+149,
+        "requestedSignedMvar": -7.5e+149,
+        "idealCircleNecessaryConditionMet": true
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 1e+150,
+        "apparentNameplateMva": 1.25e+150,
+        "requestedPowerFactorMagnitude": 0.6,
+        "reactiveDirection": "injecting_capacitive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 7.5e+149,
+        "requestedMagnitudeMvar": 1.3333333333333332e+150,
+        "requestedSignedMvar": 1.3333333333333332e+150,
+        "idealCircleNecessaryConditionMet": false
+      }
+    },
+    {
+      "input": {
+        "schemaVersion": "reactive-rating-request-v2",
+        "powerBoundary": "same_ac_connection_point",
+        "operatingActivePowerMw": 1e+150,
+        "apparentNameplateMva": 1.25e+150,
+        "requestedPowerFactorMagnitude": 0.6,
+        "reactiveDirection": "absorbing_inductive",
+        "ratingDeclaration": {
+          "source": "Synthetic algebraic test fixture; not manufacturer evidence",
+          "recordId": "circle-reference-v1",
+          "conditions": "Ideal lossless S circle only"
+        }
+      },
+      "expected": {
+        "idealCircleBoundMvar": 7.5e+149,
+        "requestedMagnitudeMvar": 1.3333333333333332e+150,
+        "requestedSignedMvar": -1.3333333333333332e+150,
+        "idealCircleNecessaryConditionMet": false
+      }
+    }
+  ]
+}

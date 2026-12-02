@@ -1162,7 +1162,11 @@ export const App: React.FC = () => {
       batterySizing.grossCapacityKwh,
       50.0,
       city.daylightHoursDesign,
-      arrayDesign.effectiveDeratingFactor
+      // Zero irradiance is an unsizable resource, not a derived generation
+      // efficiency. Keep that unavailable instead of supplying a zero/NaN factor.
+      // With PSH=0 the diagnostic default cannot generate energy; no assessment
+      // or supply-adequacy claim is created by omitting this unavailable factor.
+      city.peakSunHours === 0 ? undefined : arrayDesign.effectiveDeratingFactor
         * Math.max(0.01, 1 - annualThermalProfile.annualThermalDeratePct / 100)
         / Math.max(0.01, 1 - arrayDesign.powerTempDeratePct / 100),
       {

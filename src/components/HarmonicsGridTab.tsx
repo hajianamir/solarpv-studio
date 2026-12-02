@@ -263,11 +263,16 @@ export const HarmonicsGridTab: React.FC<HarmonicsGridTabProps> = ({
               </span>
             </div>
             <div className="flex justify-between items-center py-1.5 border-b border-industrial-border">
-              <span className="text-slate-400">بازه تزریق/جذب توان راکتیو Q (Mvar):</span>
-              <span className="font-mono text-industrial-success">
-                ±{gridResult.reactivePowerRangeMvar.maxInjectingCapacitiveMvar} Mvar (بازه ۴۴٪ توان نامی)
+              <span className="text-slate-400">{lang === 'fa' ? 'شاخص قدیمی Q — ظرفیت تجهیز نیست:' : 'Legacy Q diagnostic — not equipment capability:'}</span>
+              <span className="font-mono text-industrial-warning" data-reactive-rating={gridResult.reactiveRatingAssessment.assessmentStatus}>
+                ±{gridResult.reactivePowerRangeMvar.maxInjectingCapacitiveMvar} Mvar (0.44 × MW)
               </span>
             </div>
+            <p role="status" className="text-industrial-warning" data-reactive-capability="unassessed">
+              {lang === 'fa'
+                ? 'ظرفیت راکتیو ارزیابی‌نشده است: ورودی MW توان اکتیو است، نه MVA نامی. منحنی معتبر P-Q و مشخصات تجهیز ارائه نشده؛ این عدد تأیید اتصال به شبکه نیست.'
+                : 'Reactive capability is unassessed: input MW is active power, not apparent nameplate MVA. An evidenced P-Q curve and equipment ratings are missing; this number is not interconnection approval.'}
+            </p>
             <div className="flex justify-between items-center py-1.5 border-b border-industrial-border">
               <span className="text-slate-400">شاخص‌های فلیکر ولتاژ (Pst / Plt):</span>
               <span className="font-mono text-industrial-warning">

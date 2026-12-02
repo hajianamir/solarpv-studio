@@ -3445,31 +3445,31 @@
     },
     {
       "path": "src/engine/harmonicsEngine.ts",
-      "sourceSha256": "48c9e38018d55ddea57a191939f25afc6e1f4f32be0c744a878dd663ac0c5976",
+      "sourceSha256": "01ecf148908c5c53c5d38a645d7d70b9c17e87ed2050fdc4708d174450c8e681",
       "inputsAndTypes": [
         {
           "name": "HarmonicOrder",
-          "line": 4
+          "line": 6
         },
         {
           "name": "HarmonicsAnalysisResult",
-          "line": 14
+          "line": 16
         },
         {
           "name": "UpstreamGridConditionsInput",
-          "line": 35
+          "line": 37
         },
         {
           "name": "LvrtEvaluationStatus",
-          "line": 44
-        },
-        {
-          "name": "LvrtComplianceInfo",
           "line": 46
         },
         {
+          "name": "LvrtComplianceInfo",
+          "line": 48
+        },
+        {
           "name": "UpstreamGridAnalysisResult",
-          "line": 55
+          "line": 57
         }
       ],
       "wholeModelConformity": null,
@@ -5220,23 +5220,23 @@
     },
     {
       "path": "src/engine/simulation24hEngine.ts",
-      "sourceSha256": "bb1aed23c933050f01996591a23c96de4979e3bff849f18024886d1e29231775",
+      "sourceSha256": "6f732008103b5082679e5f03e20d245a35d2efe653ff391ea162acfdbece87af",
       "inputsAndTypes": [
         {
           "name": "HourlyEnergyStep",
-          "line": 3
+          "line": 6
         },
         {
           "name": "SimulationBatteryConstraints",
-          "line": 15
+          "line": 18
         },
         {
           "name": "Simulation24hResult",
-          "line": 27
+          "line": 30
         },
         {
           "name": "GeneratorSizingResult",
-          "line": 50
+          "line": 53
         }
       ],
       "wholeModelConformity": null,
@@ -7574,6 +7574,17 @@
       "unresolved": "Whole-model/project applicability, field validation and conformity not established by this inventory. See matrix/ADR-011 for high-risk blocked claims."
     },
     {
+      "path": "src/contracts/reactiveRating.ts",
+      "sourceSha256": "39cddd53a98bd2bba5a60ef8269c27b3f0e62501eae4f82898a1f10a95890ef6",
+      "inputsAndTypes": [],
+      "wholeModelConformity": null,
+      "implementationClassification": "current_source_not_independently_validated_as_a_whole",
+      "independentlyValidatedWholeModelDomain": null,
+      "evidence": [],
+      "applicability": "No formula-reference record linked in this registry; unknown evidence is not an accuracy or conformity approval.",
+      "unresolved": "Whole-model/project applicability, field validation and conformity not established by this inventory. See matrix/ADR-011 for high-risk blocked claims."
+    },
+    {
       "path": "src/contracts/referenceDiode.ts",
       "sourceSha256": "8734e0b4f402df8cd52157af5f1919845455879ed5d65c09b81ebc24bd22fad5",
       "inputsAndTypes": [
@@ -7627,6 +7638,22 @@
         {
           "name": "SimpleLcoeAssessment",
           "line": 19
+        }
+      ],
+      "wholeModelConformity": null,
+      "implementationClassification": "current_source_not_independently_validated_as_a_whole",
+      "independentlyValidatedWholeModelDomain": null,
+      "evidence": [],
+      "applicability": "No formula-reference record linked in this registry; unknown evidence is not an accuracy or conformity approval.",
+      "unresolved": "Whole-model/project applicability, field validation and conformity not established by this inventory. See matrix/ADR-011 for high-risk blocked claims."
+    },
+    {
+      "path": "src/contracts/simulation24hInput.ts",
+      "sourceSha256": "a5f673c8e5a466d30ea972af96d9d5b298932b6414a4e8af7d5a492788614b18",
+      "inputsAndTypes": [
+        {
+          "name": "Simulation24hInput",
+          "line": 18
         }
       ],
       "wholeModelConformity": null,
@@ -7695,6 +7722,17 @@
       "unresolved": "Whole-model/project applicability, field validation and conformity not established by this inventory. See matrix/ADR-011 for high-risk blocked claims."
     },
     {
+      "path": "src/presentation/irrRequestV2.ts",
+      "sourceSha256": "2ba0e5b04868625e0297e573b7f4abb6898966b1d2edbe0a1b960fd80ae642a1",
+      "inputsAndTypes": [],
+      "wholeModelConformity": null,
+      "implementationClassification": "current_source_not_independently_validated_as_a_whole",
+      "independentlyValidatedWholeModelDomain": null,
+      "evidence": [],
+      "applicability": "No formula-reference record linked in this registry; unknown evidence is not an accuracy or conformity approval.",
+      "unresolved": "Whole-model/project applicability, field validation and conformity not established by this inventory. See matrix/ADR-011 for high-risk blocked claims."
+    },
+    {
       "path": "src/presentation/phase1Evidence.ts",
       "sourceSha256": "8eb32c86a6c2df3975f40e3cbb2368d88f702520f33dc346b69c0819bdf9b185",
       "inputsAndTypes": [
@@ -7722,8 +7760,30 @@
       "unresolved": "Whole-model/project applicability, field validation and conformity not established by this inventory. See matrix/ADR-011 for high-risk blocked claims."
     },
     {
+      "path": "src/presentation/poaHorizonPolicy.ts",
+      "sourceSha256": "2b7a41e36544a8a8b6429b165bb37e8e3a1aa2d2fa9cd983c5fbcb145173783a",
+      "inputsAndTypes": [],
+      "wholeModelConformity": null,
+      "implementationClassification": "current_source_not_independently_validated_as_a_whole",
+      "independentlyValidatedWholeModelDomain": null,
+      "evidence": [],
+      "applicability": "No formula-reference record linked in this registry; unknown evidence is not an accuracy or conformity approval.",
+      "unresolved": "Whole-model/project applicability, field validation and conformity not established by this inventory. See matrix/ADR-011 for high-risk blocked claims."
+    },
+    {
       "path": "src/presentation/poaRequestV2.ts",
       "sourceSha256": "c115ade0fb63f3295bd9173e75b525452aed782894d144bb5d75f2fe9ecdee8b",
+      "inputsAndTypes": [],
+      "wholeModelConformity": null,
+      "implementationClassification": "current_source_not_independently_validated_as_a_whole",
+      "independentlyValidatedWholeModelDomain": null,
+      "evidence": [],
+      "applicability": "No formula-reference record linked in this registry; unknown evidence is not an accuracy or conformity approval.",
+      "unresolved": "Whole-model/project applicability, field validation and conformity not established by this inventory. See matrix/ADR-011 for high-risk blocked claims."
+    },
+    {
+      "path": "src/presentation/reactiveRatingRequestV2.ts",
+      "sourceSha256": "2b7bad97558811b34c9991e58365f71629ab4a96a7dd02bc029a2d24642968ba",
       "inputsAndTypes": [],
       "wholeModelConformity": null,
       "implementationClassification": "current_source_not_independently_validated_as_a_whole",

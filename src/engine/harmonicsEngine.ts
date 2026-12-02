@@ -1,3 +1,5 @@
+import { qualifyReactiveRating } from '../contracts/reactiveRating';
+
 // Utility Powerplant Harmonics & Upstream Grid Screening Engine
 // Simplified screening relations only; not a standards-conformity or interconnection study.
 
@@ -33,7 +35,7 @@ export interface HarmonicsAnalysisResult {
 }
 
 export interface UpstreamGridConditionsInput {
-  plantCapacityMw: number;
+  plantCapacityMw: number; // Active P in MW, NOT apparent nameplate S in MVA.
   gridVoltageKv: number;          // e.g. 20, 33, 63 kV
   gridShortCircuitMva: number;    // e.g. 300 MVA
   gridXrRatio: number;            // e.g. 8.0
@@ -65,6 +67,8 @@ export interface UpstreamGridAnalysisResult {
   pccVoltageRiseCompliant: null;
   pccVoltageRiseScreenPassed: boolean;
   maxAllowablePlantCapacityMw: number;
+  /** Qualified capability is unavailable; the legacy range below is diagnostic. */
+  reactiveRatingAssessment: ReturnType<typeof qualifyReactiveRating>;
   reactivePowerRangeMvar: {
     maxAbsorbingInductiveMvar: number;
     maxInjectingCapacitiveMvar: number;
@@ -285,7 +289,8 @@ export function analyzeUpstreamGridConditions(
   // Floor to 1 decimal place so rounding up never breaches 3.0%
   const maxAllowablePlantCapacityMw = Math.floor(((0.03 * Math.pow(gridVoltageKv, 2)) / absEffectiveGridImpedance) * 10) / 10;
 
-  // Reactive power capability per IEEE 1547 (0.90 lead to 0.90 lag = 44% of P_n in Mvar)
+  // Legacy diagnostic only: 0.44 times active MW is not an equipment capability
+  // curve or a PF=0.90 active-power requirement. Apparent MVA is not supplied.
   const maxReactiveMvar = Number((plantCapacityMw * 0.44).toFixed(2));
 
   // Flicker estimation per IEC 61000-3-7
@@ -306,6 +311,7 @@ export function analyzeUpstreamGridConditions(
     pccVoltageRiseCompliant: null,
     pccVoltageRiseScreenPassed,
     maxAllowablePlantCapacityMw,
+    reactiveRatingAssessment: qualifyReactiveRating(plantCapacityMw),
     reactivePowerRangeMvar: {
       maxAbsorbingInductiveMvar: maxReactiveMvar,
       maxInjectingCapacitiveMvar: maxReactiveMvar,

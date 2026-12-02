@@ -107,7 +107,7 @@
     "test:ui": "tsx scripts/test-ui-refresh-browser.ts",
     "test:recovery": "tsx scripts/test-snapshot-recovery.ts",
     "test:container": "node scripts/test-container-runtime.mjs",
-    "test:remaining": "tsx scripts/test-remaining-product-fixes.ts && tsx scripts/test-remaining-shading-lifecycle.ts && tsx scripts/test-remaining-poa-http.ts && tsx scripts/test-poa-v2-http.ts && tsx scripts/test-solar-position-v2-http.ts && tsx scripts/test-remaining-worker-browser.ts",
+    "test:remaining": "tsx scripts/test-simulation24h-input-contract.ts && tsx scripts/test-irr-v2-http.ts && tsx scripts/test-project-cashflow-ledger.ts && tsx scripts/test-grid-rating-and-poa-policy.ts && tsx scripts/test-reactive-rating-v2-http.ts && tsx scripts/test-remaining-product-fixes.ts && tsx scripts/test-remaining-shading-lifecycle.ts && tsx scripts/test-remaining-poa-http.ts && tsx scripts/test-poa-v2-http.ts && tsx scripts/test-solar-position-v2-http.ts && tsx scripts/test-remaining-worker-browser.ts",
     "test:pump:duty": "tsx scripts/test-pump-duty-energy.ts && tsx scripts/test-pump-duty-settings.ts",
     "test:periodic-irr": "tsx scripts/test-periodic-irr.ts",
     "test:iranian:benefits": "tsx scripts/test-iranian-benefit-indicators.ts",
