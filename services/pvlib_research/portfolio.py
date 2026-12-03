@@ -66,9 +66,11 @@ def quantiles(x, tolerance, family_size=8):
 
 
 def project_uq(p):
-    bounded(p, ('schemaVersion','source','baselineKwh','referenceCapacityKwp','epistemicCv','aleatoryCv','outer','inner','seed','relativeCiTolerance','referenceId','inputBasis','gsaSamples','correlatedGaussianLinear'))
+    bounded(p, ('schemaVersion','source','baselineKwh','referenceCapacityKwp','epistemicCv','aleatoryCv','outer','inner','seed','relativeCiTolerance','referenceId','inputBasis','gsaSamples','correlatedGaussianLinear', *([('sampler')] if 'sampler' in p else [])))
     numeric_fields(p,dict(baselineKwh=(1e-12,1e12),referenceCapacityKwp=(1e-12,1e9),epistemicCv=(0,.5),aleatoryCv=(0,.5),relativeCiTolerance=(.001,.2)))
     integer(p['outer'],100,1000); integer(p['inner'],100,1000); integer(p['seed'],0,2**32-1);integer(p['gsaSamples'],1024,32768)
+    sampler=p.get('sampler','iid')
+    if sampler not in ('iid','sobol_qmc'):raise ValueError('Sampler must be iid or sobol_qmc')
     if p['schemaVersion']!='project-uq-v1' or not 0 < p['baselineKwh'] <= 1e12 or not 0 <= p['epistemicCv'] <= .5 or not 0 <= p['aleatoryCv'] <= .5 or not .001 <= p['relativeCiTolerance'] <= .2: raise ValueError('UQ domain')
     if p['referenceId'] not in ('bolzano-iea2020','alice-springs-iea2020','golden-nrel2023') or p['inputBasis'] not in ('literature_benchmark','caller_assumed'): raise ValueError('Unsupported evidence')
     from pathlib import Path
