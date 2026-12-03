@@ -6,6 +6,7 @@ import inspect
 from importlib.metadata import version
 import numpy as np
 from .portfolio import bounded, numeric_fields, integer, result
+from .convergence import flat_refinement_delta, refinement_gate, GATE_FAILED_CONVERGENCE
 
 
 def battery_pybamm(p):
@@ -36,10 +37,12 @@ def battery_pybamm(p):
         arrays={key:np.asarray(solution[name](times),dtype=float).reshape(-1) for key,name in variables.items()}
         if any(len(a)!=len(times) or not np.isfinite(a).all() for a in arrays.values()):raise ValueError('Battery nonfinite/output shape')
         runs.append(dict(meshPoints=mesh,relativeTolerance=tolerance,trace=[dict(timeS=float(t),**{key:float(a[i]) for key,a in arrays.items()}) for i,t in enumerate(times)]))
-    def delta(a,b,key):return max(abs(x[key]-y[key]) for x,y in zip(runs[a]['trace'],runs[b]['trace']))
-    mesh_delta={key:delta(0,1,key) for key in ('voltageV','temperatureK','capacityAh')};solver_delta={key:delta(1,2,key) for key in mesh_delta}
+    # Coarse->fine mesh sensitivity (runs 0 vs 1) and solver-tolerance sensitivity (runs 1 vs 2).
+    # Each run has a flat `trace` list so the flat variant applies here.
+    mesh_delta=flat_refinement_delta(runs[0]['trace'],runs[1]['trace'],('voltageV','temperatureK','capacityAh'))
+    solver_delta=flat_refinement_delta(runs[1]['trace'],runs[2]['trace'],('voltageV','temperatureK','capacityAh'))
     limits=dict(voltageV=p['voltageToleranceV'],temperatureK=p['temperatureToleranceK'],capacityAh=p['capacityToleranceAh'])
-    passed=all(d[k]<=limits[k] for d in (mesh_delta,solver_delta) for k in limits)
+    passed=refinement_gate({**mesh_delta,**solver_delta},limits,failed=GATE_FAILED_CONVERGENCE)=='passed'
     capacity_error=max(abs(row['capacityAh']-p['currentA']*row['timeS']/3600) for row in runs[-1]['trace'])
     if capacity_error>1e-6:raise ValueError('Battery coulomb ledger')
     return result(p,'battery_pybamm',dict(runtime=dict(pybamm=version('pybamm'),casadi=version('casadi'),parameterSourceSha256=hashlib.sha256(source.encode()).hexdigest()),runs=runs,meshDelta=mesh_delta,solverDelta=solver_delta,capacityLedgerErrorAh=capacity_error,numericalGate='passed' if passed else 'failed_convergence',scope='Single published-parameter cell; lumped thermal SPM/SPMe/DFN, optional SEI only with OKane2022. Chen2020 reversible entropic heating may be zero by source assumptions. No plating/mechanics/runaway, pack HVAC or field/lifetime qualification.'),'insufficient_evidence')

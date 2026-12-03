@@ -8,6 +8,7 @@ import os
 import numpy as np
 from .science_d import header
 from .portfolio import numeric_fields,integer,result
+from .convergence import refinement_delta,refinement_gate,GATE_FAILED_CONVERGENCE
 from .electrical import keys
 from .reference_models import evidence
 
@@ -50,6 +51,12 @@ def battery_protocol(p):
             segments.append(dict(stepIndex=index,trace=rows));elapsed+=step['durationS'];net+=step['currentA']*step['durationS']/3600
         runs.append(dict(meshPoints=mesh,relativeTolerance=tolerance,maxTimeStepS=maxstep,segments=segments))
     if capacity_error>1e-6 or heat_error>1e-5:raise ValueError('Protocol coulomb/heating ledger')
-    def delta(a,b):return {k:max(abs(x[k]-y[k]) for s,t in zip(runs[a]['segments'],runs[b]['segments']) for x,y in zip(s['trace'],t['trace'])) for k in ('voltageV','temperatureK','capacityAh')}
-    mesh_delta=delta(0,1);solver_delta=delta(1,2);time_delta=delta(2,3);limits=dict(voltageV=p['voltageToleranceV'],temperatureK=p['temperatureToleranceK'],capacityAh=p['capacityToleranceAh']);passed=all(d[k]<=limits[k] for d in (mesh_delta,solver_delta,time_delta) for k in limits)
+    # Mesh (0 vs 1), solver-tolerance (1 vs 2) and IDAS internal-step-bound (2 vs 3) sensitivity.
+    # Protocol runs are segmented (runs[].segments[].trace[]), so the segmented variant applies.
+    KEYS=('voltageV','temperatureK','capacityAh')
+    mesh_delta=refinement_delta(runs[0],runs[1],KEYS,traces=('segments',))
+    solver_delta=refinement_delta(runs[1],runs[2],KEYS,traces=('segments',))
+    time_delta=refinement_delta(runs[2],runs[3],KEYS,traces=('segments',))
+    limits=dict(voltageV=p['voltageToleranceV'],temperatureK=p['temperatureToleranceK'],capacityAh=p['capacityToleranceAh'])
+    passed=refinement_gate({**mesh_delta,**solver_delta,**time_delta},limits,failed=GATE_FAILED_CONVERGENCE)=='passed'
     return result(p,'battery_protocol',dict(runtime=dict(pybamm=version('pybamm'),casadi=version('casadi'),parameterSourceSha256=hashlib.sha256(source.encode()).hexdigest()),referenceHashes=hashes,runs=runs,meshDelta=mesh_delta,solverDelta=solver_delta,timeDelta=time_delta,capacityLedgerErrorAh=capacity_error,heatingLedgerErrorWm3=heat_error,netDischargeAh=net,numericalGate='passed' if passed else 'failed_convergence',scope='Single published-parameter cell, piecewise-constant signed current with preserved electrochemical/thermal state. Mesh, tolerance and configured IDAS internal-step-bound sensitivity are distinct; small deltas do not prove general convergence order. No CV/event cycling, plating, mechanics, runaway, pack control, measured project-cell calibration, lifetime or safety qualification.'),'insufficient_evidence')

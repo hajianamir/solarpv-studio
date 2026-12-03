@@ -8,6 +8,7 @@ import hashlib
 from importlib.metadata import version
 from services.pvlib_research.electrical import keys
 from services.pvlib_research.advanced_thermal import simulate
+from services.pvlib_research.envlock import environment_lock
 from services.pvlib_research.diode_network import solve
 from services.pvlib_research.integrated import run_integrated
 from services.pvlib_research.interval_calibration import interval_calibration
@@ -44,7 +45,7 @@ def main():
     if request['operation'] not in functions:raise ValueError('Unknown operation')
     canonical=json.dumps(request,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False)
     result=functions[request['operation']](request['plan'])
-    manifest=dict(python=sys.version.split()[0],pvlib=version('pvlib'),numpy=version('numpy'),scipy=version('scipy'),codeSha256=hashlib.sha256(b''.join(path.read_bytes() for path in sorted(set(Path(__file__).parent.glob('*.py')) | set((Path(__file__).parents[1]/'power_dynamics').glob('*.py')) | set((Path(__file__).parents[1]/'pvlib_study').glob('*.py'))))).hexdigest())
+    manifest=dict(python=sys.version.split()[0],pvlib=version('pvlib'),numpy=version('numpy'),scipy=version('scipy'),codeSha256=hashlib.sha256(b''.join(path.read_bytes() for path in sorted(set(Path(__file__).parent.glob('*.py')) | set((Path(__file__).parents[1]/'power_dynamics').glob('*.py')) | set((Path(__file__).parents[1]/'pvlib_study').glob('*.py'))))).hexdigest(),envLockSha256=environment_lock()['envLockSha256'],envLockPackageCount=environment_lock()['count'])
     output=json.dumps(dict(schemaVersion='research-api-result-v1',operation=request['operation'],requestCanonicalJson=canonical,requestSha256=hashlib.sha256(canonical.encode()).hexdigest(),result=result,runtime=manifest),allow_nan=False,separators=(',',':'))
     if len(output.encode())>32*1024*1024:raise RuntimeError('Output budget')
     print(output)

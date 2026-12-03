@@ -24,14 +24,16 @@ const text=z.string().min(1).max(500).refine(s=>!!s.trim());
 const thermalRow=z.object({start:studyTimestamp,durationS:f(.001,600),absorbedCellWm2:f(0,2000),electricalExtractedWm2:f(0,2000),airC:f(-80,80),skyC:f(-100,100),groundC:f(-80,150),windMps:f(0,75),observedEndCellC:f(-100,180).optional(),observedEndBackC:f(-100,180).optional()}).strict();
 export const TwoNodePlanSchema=z.object({schemaVersion:z.literal('two-node-thermal-plan-v1'),source:text,
  parameters:z.object({cellCapacityJm2K:f(100,1e6),backCapacityJm2K:f(100,1e6),couplingWm2K:f(0,1000),frontH0:f(.01,300),frontHWind:f(0,50),backH0:f(.01,300),backHWind:f(0,50),frontEmissivity:f(0,1),backEmissivity:f(0,1),windHeightM:f(.1,200),coefficientWindHeightM:f(.1,200)}).strict(),
- domain:z.object({nodeMinC:f(-100,180),nodeMaxC:f(-100,180),airMinC:f(-80,80),airMaxC:f(-80,80),windMaxMps:f(0,75)}).strict(),initial:z.object({cellC:f(-100,180),backC:f(-100,180)}).strict(),intervals:z.array(thermalRow).min(1).max(1000),stepS:f(.001,10),maxSteps:z.number().int().min(1).max(200000),
+ domain:z.object({nodeMinC:f(-100,180),nodeMaxC:f(-100,180),airMinC:f(-80,80),airMaxC:f(-80,80),windMaxMps:f(0,75)}).strict(),initial:z.object({cellC:f(-100,180),backC:f(-100,180)}).strict(),intervals:z.array(thermalRow).min(1).max(1000),stepS:f(.001,10),maxSteps:z.number().int().min(1).max(200000),integrator:z.enum(['explicit_rk4','adaptive_bdf']).default('explicit_rk4'),
 }).strict().superRefine((p,ctx)=>{
  const fail=(message:string)=>ctx.addIssue({code:'custom',message});const d=p.domain,a=p.parameters;
  if(d.nodeMinC>=d.nodeMaxC||d.airMinC>=d.airMaxC)fail('Invalid thermal domain');
  if(a.windHeightM!==a.coefficientWindHeightM)fail('Wind heights must match');
  const rad=4*5.670374419e-8*(d.nodeMaxC+273.15)**3;
  const limit=Math.min(a.cellCapacityJm2K/(a.couplingWm2K+a.frontH0+a.frontHWind*d.windMaxMps+a.frontEmissivity*rad),a.backCapacityJm2K/(a.couplingWm2K+a.backH0+a.backHWind*d.windMaxMps+a.backEmissivity*rad))/10;
- if(p.stepS>limit)fail('Thermal step stability bound');
+ // The tau/10 ceiling is an EXPLICIT-RK4 stability bound. Implicit BDF is A-stable, so
+ // adaptive_bdf only requires a positive step; the step budget still caps total work.
+ if(p.integrator==='explicit_rk4'&&p.stepS>limit)fail('Thermal step stability bound');
  if(Object.values(p.initial).some(t=>t<d.nodeMinC||t>d.nodeMaxC))fail('Initial node outside domain');
  let end:number|undefined,total=0;
  for(const r of p.intervals){const start=Date.parse(r.start);if(end!==undefined&&Math.abs(start-end)>.001)fail('Gap/overlap');end=start+r.durationS*1000;total+=Math.ceil(r.durationS/p.stepS);
@@ -56,7 +58,7 @@ export type ResearchRequest=z.infer<typeof ResearchRequestSchema>;
 const numeric=z.number().finite();const hash=z.string().regex(/^[a-f0-9]{64}$/);
 const generic=z.object({schemaVersion:z.string(),algorithmVersion:z.literal('1.0.0'),plan:z.unknown(),planSha256:hash,validationStatus:z.literal('not_field_validated'),projectApproval:z.literal('blocked')}).passthrough();
 export function validateResearchResponse(value:unknown,request:ResearchRequest){
- const envelope=z.object({schemaVersion:z.literal('research-api-result-v1'),operation:z.enum(['integrated','thermal_two_node','diode_network',...physicalOperations,...portfolioOperations,...advancedOperations,...survivalOperations,...scienceBOperations,...scienceDOperations,...scienceCOperations,...referenceOperations,...appliedOperations,...spatialOperations,...incoherentOperations,...materialInventoryOperations,...couplingOperations,...intervalCalibrationOperations,...batteryProtocolOperations]),requestCanonicalJson:z.string(),requestSha256:hash,result:z.unknown(),runtime:z.object({python:z.string(),pvlib:z.literal('0.13.1'),numpy:z.string(),scipy:z.string(),codeSha256:hash}).strict()}).strict().parse(value);
+ const envelope=z.object({schemaVersion:z.literal('research-api-result-v1'),operation:z.enum(['integrated','thermal_two_node','diode_network',...physicalOperations,...portfolioOperations,...advancedOperations,...survivalOperations,...scienceBOperations,...scienceDOperations,...scienceCOperations,...referenceOperations,...appliedOperations,...spatialOperations,...incoherentOperations,...materialInventoryOperations,...couplingOperations,...intervalCalibrationOperations,...batteryProtocolOperations]),requestCanonicalJson:z.string(),requestSha256:hash,result:z.unknown(),runtime:z.object({python:z.string(),pvlib:z.literal('0.13.1'),numpy:z.string(),scipy:z.string(),codeSha256:hash,envLockSha256:hash.optional(),envLockPackageCount:z.number().int().nonnegative().optional()}).strict()}).strict().parse(value);
  if(envelope.operation!==request.operation||weatherSha256(envelope.requestCanonicalJson)!==envelope.requestSha256||stable(parseStudyJson(envelope.requestCanonicalJson,8*1024*1024))!==stable(request))throw new Error('Research response input binding mismatch');
  if(request.operation==='battery_protocol'){validateBatteryProtocolResult(envelope.result,request);}
  else if(request.operation==='interval_calibration'){validateIntervalCalibrationResult(envelope.result,request);}

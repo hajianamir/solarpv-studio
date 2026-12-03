@@ -80,15 +80,45 @@ def project_uq(p):
     reference_evidence=dict(record=reference,sha256=hashlib.sha256(raw).hexdigest(),role='Aggregate comparison only, not calibration',baselineSpecificKwhPerKwp=p['baselineKwh']/p['referenceCapacityKwp'])
     b=p['baselineKwh']; ve=p['epistemicCv']**2; va=p['aleatoryCv']**2
     se=math.sqrt(math.log1p(ve)); sa=math.sqrt(math.log1p(va)); rng=np.random.default_rng(p['seed'])
-    outer=np.exp(rng.normal(-se*se/2,se,(p['outer'],1)))
-    inner=np.exp(rng.normal(-sa*sa/2,sa,(p['outer'],p['inner'])))
+    # Sampling design is caller-selected. 'iid' is the original default and is unchanged.
+    # 'sobol_qmc' draws a scrambled base-2 Sobol sequence mapped through the lognormal marginals:
+    # lower discrepancy (roughly O(N^-1) vs O(N^-1/2) for iid) gives a tighter quantile estimate
+    # for the SAME sample budget. It is a numerical sampling improvement only - NOT a new model,
+    # NOT field evidence, and the binomial rank CI below is an IID-order-statistic estimator that
+    # is conservative (over-covers) under QMC because QMC draws are dependent, not exchangeable.
+    qmc = sampler == 'sobol_qmc'
+    if qmc:
+        from scipy.stats import qmc, norm as _norm
+        def _lognormal_from_unit(u, sigma_log):
+            # Stratified unit-cube columns -> standard normals -> lognormal with median 1.
+            return np.exp(sigma_log * _norm.ppf(np.clip(u, 1e-12, 1 - 1e-12)) - sigma_log * sigma_log / 2)
+        # ONE 2-D Sobol point set: column 0 = epistemic, column 1 = aleatory. A single joint
+        # low-discrepancy set is what gives QMC its advantage; two independent 1-D engines would
+        # forfeit the joint stratification. We draw an (outer*inner) point set so every panel
+        # cell gets a DISTINCT aleatory factor (repeating one value would zero the inner
+        # variance and break the nested reconciliation), then reshape to the nested shape.
+        joint = qmc.Sobol(d=2, scramble=True, seed=int(p['seed']))
+        flat = joint.random(p['outer'] * p['inner'])
+        outer = _lognormal_from_unit(flat[:, :1].reshape(p['outer'], 1), se)
+        inner = _lognormal_from_unit(flat[:, 1:].reshape(p['outer'], p['inner']), sa)
+    else:
+        outer=np.exp(rng.normal(-se*se/2,se,(p['outer'],1)))
+        inner=np.exp(rng.normal(-sa*sa/2,sa,(p['outer'],p['inner'])))
     y=b*outer*inner
     within=float(np.var(y,axis=1).mean());between=float(np.var(y.mean(axis=1)));total=float(np.var(y))
     runs=[]
     for seed in (p['seed'], (p['seed']+1)%(2**32)):
-        gen=np.random.default_rng(seed); n=p['outer']*p['inner']
-        # IID draws for rank CI; DO NOT apply binomial CI to dependent nested pooled rows.
-        x=b*np.exp(gen.normal(-(se*se+sa*sa)/2,math.hypot(se,sa),n))
+        n=p['outer']*p['inner']
+        if qmc:
+            # The rank CI is an IID-order-statistic estimator. Reusing it on a QMC point set is
+            # deliberately CONSERVATIVE: it does not exploit QMC's lower discrepancy and must not
+            # be presented as a tighter QMC confidence interval.
+            sob = qmc.Sobol(d=1, scramble=True, seed=int(seed))
+            x=b*np.exp(math.hypot(se,sa)*_norm.ppf(np.clip(sob.random(n).reshape(-1),1e-12,1-1e-12))-(se*se+sa*sa)/2)
+        else:
+            gen=np.random.default_rng(seed); n=p['outer']*p['inner']
+            # IID draws for rank CI; DO NOT apply binomial CI to dependent nested pooled rows.
+            x=b*np.exp(gen.normal(-(se*se+sa*sa)/2,math.hypot(se,sa),n))
         runs.append(quantiles(x,p['relativeCiTolerance']))
     convergence=[]
     for a,c in zip(*runs):
@@ -122,7 +152,8 @@ def project_uq(p):
         ac=a.copy();ac[:,i]=c[:,i];z=f(ac);first=(yc-yc.mean())*(z-ya);last=(ya-z)**2/2
         s1.append(float(first.mean()/v));st.append(float(last.mean()/v))
         indices=gen.integers(0,n,(64,n));s1ci.append(np.quantile(first[indices].mean(axis=1)/v,[.025,.975]).tolist());stci.append(np.quantile(last[indices].mean(axis=1)/v,[.025,.975]).tolist())
-    return result(p,'project_uq',dict(literatureComparison=reference_evidence,quantileRuns=runs,convergence=convergence,ciMethod='IID binomial order statistics; Bonferroni 8 comparisons, at least 95% joint coverage under continuous IID assumptions',nested=dict(withinKwh2=within,betweenKwh2=between,totalKwh2=total,reconciliationKwh2=total-within-between,interpretation='Exact empirical finite-panel law; population estimator has finite-inner bias',analyticWithinKwh2=b*b*va*(1+ve),analyticBetweenKwh2=b*b*ve),gsa=gsa,correlatedGaussianLinear=correlated,ishigami=dict(S1=s1,ST=st,S1Approximate95Ci=s1ci,STApproximate95Ci=stci,ciMethod='64-row bootstrap with fixed variance estimate; approximate benchmark diagnostic only',samples=n,scope='Numerical benchmark only, not a sensitivity result for a PV plant'),analyticQuantilesKwh={label:b*math.exp(-(se*se+sa*sa)/2+norm.ppf(prob)*math.hypot(se,sa)) for prob,label in ((.5,'P50'),(.25,'P75'),(.1,'P90'),(.01,'P99'))},calibrationGate='blocked_literature_or_assumed_not_project_calibration',referenceId=p['referenceId']), 'insufficient_evidence')
+    sampler_note=('Scrambled base-2 Sobol QMC mapped through lognormal marginals; lower discrepancy than iid at equal sample budget. Sampling improvement only, not a new model and not field evidence. Binomial rank CI is an IID-order-statistic estimator reused conservatively; it is NOT a QMC confidence interval.' if qmc else 'IID Gaussian draws; binomial order statistics.')
+    return result(p,'project_uq',dict(sampler=sampler,samplerNote=sampler_note,literatureComparison=reference_evidence,quantileRuns=runs,convergence=convergence,ciMethod='IID binomial order statistics; Bonferroni 8 comparisons, at least 95% joint coverage under continuous IID assumptions',nested=dict(withinKwh2=within,betweenKwh2=between,totalKwh2=total,reconciliationKwh2=total-within-between,interpretation='Exact empirical finite-panel law; population estimator has finite-inner bias',analyticWithinKwh2=b*b*va*(1+ve),analyticBetweenKwh2=b*b*ve),gsa=gsa,correlatedGaussianLinear=correlated,ishigami=dict(S1=s1,ST=st,S1Approximate95Ci=s1ci,STApproximate95Ci=stci,ciMethod='64-row bootstrap with fixed variance estimate; approximate benchmark diagnostic only',samples=n,scope='Numerical benchmark only, not a sensitivity result for a PV plant'),analyticQuantilesKwh={label:b*math.exp(-(se*se+sa*sa)/2+norm.ppf(prob)*math.hypot(se,sa)) for prob,label in ((.5,'P50'),(.25,'P75'),(.1,'P90'),(.01,'P99'))},calibrationGate='blocked_literature_or_assumed_not_project_calibration',referenceId=p['referenceId']), 'insufficient_evidence')
 
 
 def hybrid_sizing(p):

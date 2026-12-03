@@ -4,6 +4,7 @@ import re
 from scipy.optimize import brentq
 from .portfolio import bounded,numeric_fields,integer,stamps,result
 from .electrical import keys
+from .convergence import flat_refinement_delta,refinement_gate
 
 F=96485.33212
 H2_MOLAR_KG=.00201588
@@ -186,6 +187,8 @@ def pvt_pcm(p):
             storage=energy-start
             trace.append(dict(timestamp=r['timestamp'],temperatureC=temperature(energy),meltFraction=max(0,min(1,energy/latent)),enthalpyJm2=energy,electricalJm2=electric,fluidJm2=fluid,ambientJm2=ambient,absorbedJm2=absorbed*p['intervalS'],storageJm2=storage,residualJm2=storage-absorbed*p['intervalS']+electric+fluid+ambient))
         return dict(trace=trace)
-    coarse=solve(p['stepS']);fine=solve(p['stepS']/2);delta=max(abs(a['temperatureC']-b['temperatureC']) for a,b in zip(coarse['trace'],fine['trace']))
-    enthalpy_delta=max(abs(a['enthalpyJm2']-b['enthalpyJm2']) for a,b in zip(coarse['trace'],fine['trace']))
-    return output(p,'pvt_pcm',dict(coarse=coarse,fine=fine,temperatureDeltaC=delta,enthalpyDeltaJm2=enthalpy_delta,enthalpyEquivalentDeltaC=enthalpy_delta/capacity,numericalGate='passed' if max(delta,enthalpy_delta/capacity)<=p['temperatureToleranceC'] else 'failed_refinement'), 'Areal lumped isothermal-phase PCM enthalpy plus temperature-dependent ideal PV and effective fluid heat exchange, implicit Euler. Not spatial Stefan PDE, validated collector/crop equipment or coupled PEM safety model.')
+    coarse=solve(p['stepS']);fine=solve(p['stepS']/2)
+    deltas=flat_refinement_delta(coarse['trace'],fine['trace'],('temperatureC','enthalpyJm2'))
+    delta=deltas['temperatureC'];enthalpy_delta=deltas['enthalpyJm2'];equivalent=enthalpy_delta/capacity
+    gate=refinement_gate({'temperatureC':delta,'enthalpyEquivalentC':equivalent},{'temperatureC':p['temperatureToleranceC'],'enthalpyEquivalentC':p['temperatureToleranceC']})
+    return output(p,'pvt_pcm',dict(coarse=coarse,fine=fine,temperatureDeltaC=delta,enthalpyDeltaJm2=enthalpy_delta,enthalpyEquivalentDeltaC=equivalent,numericalGate=gate), 'Areal lumped isothermal-phase PCM enthalpy plus temperature-dependent ideal PV and effective fluid heat exchange, implicit Euler. Not spatial Stefan PDE, validated collector/crop equipment or coupled PEM safety model.')

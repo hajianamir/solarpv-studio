@@ -6,6 +6,7 @@ from scipy.integrate import trapezoid
 from .portfolio import bounded, numeric_fields, integer, result
 from .electrical import keys
 from .shading import visible, vector
+from .convergence import flat_refinement_delta, refinement_gate
 
 Q=1.602176634e-19
 H=6.62607015e-34
@@ -90,8 +91,11 @@ def oet_patch(p):
         trace=[dict(id=ident,areaM2=float(areas[i]),visibleFraction=visibility[i],irradianceWm2=float(irradiance[i]),temperatureC=float(solution.x[i]),voltageV=float(voltage[i]),electricalW=float(electric[i]),absorbedW=float(absorbed[i]),convectionW=float(convection[i]),radiationW=float(radiation[i]),conductionOutW=float(conduction[i]),residualW=float(residual[i])) for i,ident in enumerate(ids)]
         incident=float(sum(irradiance*areas));unblocked=float(sum(areas)*p['dniWm2'])
         return dict(grid=grid,patches=trace,currentA=float(current),voltageV=float(sum(voltage)),powerW=float(sum(electric)),incidentW=incident,blockedW=unblocked-incident,reflectedW=float(sum(irradiance*areas*(1-absorptance))))
-    coarse=solve(p['surfaceGrid']);fine=solve(2*p['surfaceGrid']);temperature=max(abs(x['temperatureC']-y['temperatureC']) for x,y in zip(coarse['patches'],fine['patches']));power=abs(coarse['powerW']-fine['powerW'])/max(1e-9,fine['powerW'])
-    return result(p,'oet_patch',dict(coarse=coarse,fine=fine,temperatureDeltaC=temperature,powerRelativeDelta=power,numericalGate='passed' if temperature<=p['temperatureToleranceC'] and power<=p['powerRelativeTolerance'] else 'failed_refinement',scope='Horizontal shared patches; vertical direct beam only, opaque triangles, ideal series diodes without bypass/reverse. Steady thermal feedback with lateral conduction; no arbitrary scene/ray-MC/annual yield.'),'insufficient_evidence')
+    coarse=solve(p['surfaceGrid']);fine=solve(2*p['surfaceGrid'])
+    deltas=flat_refinement_delta(coarse['patches'],fine['patches'],('temperatureC',))
+    temperature=deltas['temperatureC'];power=abs(coarse['powerW']-fine['powerW'])/max(1e-9,fine['powerW'])
+    gate=refinement_gate({'temperatureC':temperature,'power':power},{'temperatureC':p['temperatureToleranceC'],'power':p['powerRelativeTolerance']})
+    return result(p,'oet_patch',dict(coarse=coarse,fine=fine,temperatureDeltaC=temperature,powerRelativeDelta=power,numericalGate=gate,scope='Horizontal shared patches; vertical direct beam only, opaque triangles, ideal series diodes without bypass/reverse. Steady thermal feedback with lateral conduction; no arbitrary scene/ray-MC/annual yield.'),'insufficient_evidence')
 
 
 def tandem_spectrum(p):
