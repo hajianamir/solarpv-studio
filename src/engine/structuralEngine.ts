@@ -294,6 +294,17 @@ export interface StructuralAnalysisResult {
   /** Diagnostic legacy arithmetic, never a design approval. */
   legacyScreenPassed: boolean;
   legacyBearingScreenPassed: boolean;
+  /**
+   * True when the Broms lateral-capacity iterative search hit its 4.0 m ceiling
+   * without reaching the target factor of safety. In that case the reported
+   * embedment is a SEARCH FLOOR, not a solved depth: the applied lateral shear
+   * exceeds soil capacity at the maximum embedment. Downstream consumers
+   * (UI, reports) must treat this as a blocking "no solution found — pile
+   * redesign required" state and must NOT present the numeric depth as a design
+   * recommendation. Modernized Phase-1: promoted from a buried internal flag to
+   * a first-class result field so this state is impossible to miss.
+   */
+  isSearchLimitExhausted: boolean;
   isStructurallySafe: boolean;
   /** Flags that structural check is a preliminary engineering screening without site-specific structural drawings. */
   isScreeningPreliminary: boolean;
@@ -1106,6 +1117,9 @@ export function calculateStructuralAndFoundations(
     fosOverturningAnchored: Number.isFinite(fosOverturningAnchored) ? fosOverturningAnchored : 0,
     bromsPileSection: bromsResult.pileSection,
     minDepthForFrostM: Number.isFinite(bromsResult.minDepthForFrostM) ? bromsResult.minDepthForFrostM : 0,
+    // First-class blocking signal (Phase-1 modernization). A capped Broms search
+    // must be impossible to mistake for a solved embedment recommendation.
+    isSearchLimitExhausted: bromsResult.isSearchLimitExhausted === true,
     remedialGuidance,
   };
 }

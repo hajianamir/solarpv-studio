@@ -2016,6 +2016,32 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
           </div>
         </div>
 
+        {/* Phase-1 safety hardening: a capped Broms lateral search is a BLOCKING
+            "no solution found" state, never a design recommendation. The numeric
+            embedment below is a search floor, so it must be flagged here and in
+            the report. See structuralEngine.isSearchLimitExhausted. */}
+        {structResult.isSearchLimitExhausted && (
+          <div
+            data-testid="struct-broms-search-exhausted"
+            role="alert"
+            className="p-3 bg-red-950/60 border border-red-500/60 rounded text-xs"
+          >
+            <div className="flex items-start gap-2">
+              <ShieldAlert className="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5" />
+              <div>
+                <div className="font-bold text-red-300 mb-1">
+                  {isEn ? 'BLOCKING: Broms lateral capacity search limit (4.0 m) exhausted — NO SOLUTION FOUND' : 'مسدودکننده: حد عمق جستجوی برمز (۴.۰ متر) به پایان رسید — راه‌حلی یافت نشد'}
+                </div>
+                <p className="text-red-200/90 leading-relaxed">
+                  {isEn
+                    ? `Applied lateral shear (${structResult.lateralShearPerPostKn} kN/post) exceeds soil lateral resistance at the maximum embedment (FoS_lateral = ${structResult.fosLateral} < 1.5). The ${structResult.recommendedDepthM} m value shown is a SEARCH FLOOR, not a solved pile depth. Do not construct from this number: increase the pile section, add ground anchors/tiebacks, reduce wind demand, or engage a geotechnical engineer for a site-specific pile design.`
+                    : `برش جانبی اعمال‌شده (${structResult.lateralShearPerPostKn} kN بر پایه) از مقاومت جانبی خاک در حداکثر عمق کوبش فراتر است (FoS جانبی = ${structResult.fosLateral} < ۱.۵). عدد ${structResult.recommendedDepthM} متر فقط کف جستجو است، نه عمق حل‌شده شمع. بر این اساس سازه‌سازی نکنید: مقطع شمع را بزرگ‌تر کنید، مهار/کیبل افقی بیفزایید، بار باد را کاهش دهید یا برای طراحی سایت‌محور به مهندس ژئوتکنیک ارجاع دهید.`}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Advanced Interactive Tuning (Depth, Posts per Table, Ground Clearance) */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-industrial-border/60 text-xs">
           <div>

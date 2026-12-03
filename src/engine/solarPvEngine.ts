@@ -205,13 +205,24 @@ export const DEFAULT_MODULES: PvModule[] = ADAPTED_MODULES;
 export const DEFAULT_INVERTERS: Inverter[] = ADAPTED_INVERTERS;
 export const DEFAULT_BATTERIES: Battery[] = ADAPTED_BATTERIES;
 
+/** Enqueued persistence outbox record (Phase-4 D-1): replaces `any` with an
+ *  explicit open record. `[key: string]: unknown` admits future fields without
+ *  asserting a schema this write-only buffer does not own or validate. */
+export interface OutboxRecord {
+  [key: string]: unknown;
+}
+
 // In-Memory Database store with optional JSON snapshot persistence
 export class InMemorySolarDatabase {
   public projects: Map<string, Project> = new Map();
   public pvModules: Map<string, PvModule> = new Map();
   public inverters: Map<string, Inverter> = new Map();
   public batteries: Map<string, Battery> = new Map();
-  public outbox: Array<any> = [];
+  /** Enqueued persistence outbox records. Typed (Phase-4 D-1 modernization):
+   *  the outbox is write-only within this module and has no read consumer, so an
+   *  explicit record shape is safer than `any` — it documents the boundary and
+   *  keeps unknown extras without asserting a schema this module does not own. */
+  public outbox: Array<OutboxRecord> = [];
 
   constructor() {
     // Seed from the canonical equipment catalog via adapters (BUG-9).
@@ -230,7 +241,7 @@ export class InMemorySolarDatabase {
     pvModules: [string, PvModule][];
     inverters: [string, Inverter][];
     batteries: [string, Battery][];
-    outbox: any[];
+    outbox: OutboxRecord[];
   } {
     return {
       version: 1,
@@ -243,23 +254,37 @@ export class InMemorySolarDatabase {
     };
   }
 
-  public importSnapshot(snapshot: any): boolean {
+  /** Import a persisted snapshot. Phase-4 D-1 modernization: replaces the
+   *  untyped `snapshot: any` parameter with an explicit, optional-field shape.
+   *  BEHAVIOR-PRESERVING by design: each collection is still imported
+   *  independently when present and well-formed (partial import), exactly as
+   *  before, so the snapshot-recovery path keeps its existing semantics. Only
+   *  the static typing and the runtime element-type guards are tightened; no
+   *  collection becomes all-or-nothing and no legacy snapshot is newly rejected. */
+  public importSnapshot(snapshot: unknown): boolean {
     if (!snapshot || typeof snapshot !== 'object') return false;
+    const snap = snapshot as Partial<{
+      projects: Array<[string, Project]>;
+      pvModules: Array<[string, PvModule]>;
+      inverters: Array<[string, Inverter]>;
+      batteries: Array<[string, Battery]>;
+      outbox: OutboxRecord[];
+    }>;
     try {
-      if (Array.isArray(snapshot.projects)) {
-        this.projects = new Map(snapshot.projects);
+      if (Array.isArray(snap.projects)) {
+        this.projects = new Map(snap.projects);
       }
-      if (Array.isArray(snapshot.pvModules)) {
-        snapshot.pvModules.forEach(([k, v]: [string, PvModule]) => this.pvModules.set(k, v));
+      if (Array.isArray(snap.pvModules)) {
+        snap.pvModules.forEach(([k, v]) => this.pvModules.set(k, v));
       }
-      if (Array.isArray(snapshot.inverters)) {
-        snapshot.inverters.forEach(([k, v]: [string, Inverter]) => this.inverters.set(k, v));
+      if (Array.isArray(snap.inverters)) {
+        snap.inverters.forEach(([k, v]) => this.inverters.set(k, v));
       }
-      if (Array.isArray(snapshot.batteries)) {
-        snapshot.batteries.forEach(([k, v]: [string, Battery]) => this.batteries.set(k, v));
+      if (Array.isArray(snap.batteries)) {
+        snap.batteries.forEach(([k, v]) => this.batteries.set(k, v));
       }
-      if (Array.isArray(snapshot.outbox)) {
-        this.outbox = [...snapshot.outbox];
+      if (Array.isArray(snap.outbox)) {
+        this.outbox = [...snap.outbox];
       }
       return true;
     } catch {

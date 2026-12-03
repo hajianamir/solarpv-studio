@@ -8,6 +8,18 @@ import { allocateStringsToMpptChannels } from './core/mpptAllocation';
 import { calculateWinterSolsticeNoonAltitudeDeg } from './core/solarGeometryContract';
 import type { InstallationEnvironment } from './types/climateTypes';
 
+/**
+ * Single-sourced DC/AC (ILR) policy tiers for string-sizing advisories.
+ * TARGET is the canonical over-paneling design point used across sizing/waterfall.
+ * ADVISORY is where clipping-loss risk is first flagged (warning).
+ * BLOCKING is where a fleet design is refused as inoperable.
+ * Modernized Phase-2: promoted from scattered magic numbers (1.25/1.35/1.4/1.5)
+ * to named constants so message, warning trigger and blocking error cannot drift.
+ */
+export const DCAC_RATIO_TARGET = 1.25;
+export const DCAC_RATIO_ADVISORY = 1.35;
+export const DCAC_RATIO_BLOCKING = 1.5;
+
 export interface ModuleSpecs {
   /** Stable catalog identity; absent only for legacy/manual snapshots. */
   id?: string;
@@ -247,7 +259,7 @@ export function designPvArray(
   if (typeof options?.inverterCount === 'number' && Number.isInteger(options.inverterCount) && options.inverterCount >= 1) {
     requiredInverterCount = options.inverterCount;
   } else if (options !== undefined && options.inverterCount === undefined) {
-    const targetRatio = options.targetDcAcRatio ?? 1.25;
+    const targetRatio = options.targetDcAcRatio ?? DCAC_RATIO_TARGET;
     requiredInverterCount = Math.max(1, Math.round(requiredDailyKwh / (peakSunHours * inverter.pnomAcKw * targetRatio)));
   }
 
@@ -377,10 +389,13 @@ export function designPvArray(
   const singleInverterDcAcRatio = Number((totalPvCapacityKwp / inverter.pnomAcKw).toFixed(6));
   const dcAcRatio = Number((totalPvCapacityKwp / totalInverterAcCapacityKw).toFixed(6));
 
-  if (dcAcRatio > 1.4) {
-    warnings.push(`نسبت DC به AC برابر ${dcAcRatio.toFixed(2)} است که بالاتر از سقف بهینه (۱.۳۵) بوده و ممکن است باعث تلفات برش توان (Clipping Loss) شود.`);
-    if (options !== undefined && dcAcRatio > 1.5) {
-      blockingErrors.push(`نسبت DC به AC ناوگان (${dcAcRatio.toFixed(2)}) فراتر از سقف مجاز بهره‌برداری (۱.۵۰) است.`);
+  // Tiered DC/AC advisory, single-sourced from the named constants above so the
+  // message text, the warning trigger and the blocking error can never disagree
+  // (Phase-2 modernization of the former 1.4-trigger/1.35-message/1.5-block split).
+  if (dcAcRatio > DCAC_RATIO_ADVISORY) {
+    warnings.push(`نسبت DC به AC برابر ${dcAcRatio.toFixed(2)} است که بالاتر از حد هشدار برش توان (${DCAC_RATIO_ADVISORY.toFixed(2)}) بوده و ممکن است باعث تلفات برش توان (Clipping Loss) شود.`);
+    if (options !== undefined && dcAcRatio > DCAC_RATIO_BLOCKING) {
+      blockingErrors.push(`نسبت DC به AC ناوگان (${dcAcRatio.toFixed(2)}) فراتر از سقف مجاز بهره‌برداری (${DCAC_RATIO_BLOCKING.toFixed(2)}) است.`);
     }
   }
 
@@ -435,7 +450,7 @@ export function designPvArray(
     isMpptCurrentAssessed,
     isMpptCurrentCompliant,
     isVoltageFeasible,
-    isDesignFeasible: isVoltageFeasible && isMpptCurrentCompliant && (options === undefined || dcAcRatio <= 1.5),
+    isDesignFeasible: isVoltageFeasible && isMpptCurrentCompliant && (options === undefined || dcAcRatio <= DCAC_RATIO_BLOCKING),
     dcAcRatio,
     effectiveDeratingFactor,
     cellTempHotC,

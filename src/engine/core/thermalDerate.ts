@@ -43,6 +43,18 @@ export function calculateThermalDerate(input: ThermalDerateInput): ThermalDerate
 
   // Crucial safety guarantee: cellTempHotC is ALWAYS computed at ambientTempMaxC
   // to ensure string voltage safety (Vmp_min_hot per IEC 62548) is never compromised.
+  //
+  // Hot-design screen semantics (Phase-1 note, no formula change): this hot-design
+  // path defaults G to 1000 W/m2, so the NOCT rise term evaluates to
+  // (NOCT - 20) * (1000/800) = 1.25x the reference 800 W/m2 rise. This is a
+  // DELIBERATELY CONSERVATIVE hot-design screen (it raises cellTempHotC, hence
+  // Vmp_min_hot, hence N_min), NOT the NOCT reference-condition energy evaluation
+  // at G=800 that IEC 61853 / the cited NOCT linear model defines. The reference
+  // G=800 case is covered independently by
+  // scripts/fixtures/physics/noct-linear-module-temperature-2020.json (asserted in
+  // test-phase2-thermal-owner.ts). Do not treat the G=1000 hot-design temperature
+  // as the NOCT reference temperature, and do not lower G here without re-running
+  // the MPPT hot-window fixtures. Mounting deltas above remain unvalidated.
   const cellTempHotC = input.ambientTempMaxC + mountingDeltaTC + (noct - 20) * (G / 800);
   const deltaTHot = Math.max(0, cellTempHotC - 25);
   const hotDesignDeratePct = Math.abs(input.module.tempCoeffPmpPct) * deltaTHot;

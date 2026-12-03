@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased — Phase-4 hygiene: typed engine snapshot boundary (scoped)
+
+- Replace the `InMemorySolarDatabase` write-only `Array<any>` outbox and `exportSnapshot()`/`importSnapshot()` untyped boundary with an exported `OutboxRecord` interface and an explicit optional-field shape (`any` → 0 in that file; repo `no-explicit-any` warnings 93 → 90). Behavior-preserving: per-collection partial import is unchanged so the snapshot-recovery path keeps its semantics; a zod whole-object gate was deliberately rejected as it would change partial-import behavior on an unrunnable path. Residual `any` in external-provider (NASA POWER/PVGIS/Nominatim/Overpass) and user-metadata/envelope seams is explicitly deferred because those parser edits cascade into `test:gateway`/`verify:exports`, which cannot be executed in this sandbox — provider file confirmed reverted byte-identical. No physics/formula change. See ADR-060.
+
+## Unreleased — Phase-3 evidence-class: Perez POA source-comparison and mounting-disclosure pinning
+
+- Verify Perez POA as a faithful port of pvlib 0.13.1 irradiance.py (source comparison: kappa, delta, eps, 8 clearness bins at 1.065/1.23/1.5/1.95/2.8/4.5/6.2, F1 clamp, B clamp, term1/term2/term3, sky_diffuse clamp; repository-only additions: ground-reflected term with albedo=0.2 and total clamp at 0). Evidence class rises to "source-comparison verified," not independently component-compared. Add scripts/test-phase3-mounting-pinning.ts (registered in test:phase3) pinning the unvalidated mounting offsets (0/+6.5/+14 C) and the unvalidated-source disclosure, plus conservative ordering, NOCT G=1000 arithmetic witness, and hot vs annual overestimation. No physics/formula change. Mounting offsets remain UNVALIDATED screening assumptions, NOT validated against Faiman/King/IEC 61853. See ADR-059.
+
+## Unreleased — Phase-2 correctness: single-sourced DC/AC tiers and transposition adoption gate
+
+- Consolidate the DC/AC (ILR) advisory tiers into exported named constants (`DCAC_RATIO_TARGET=1.25` / `DCAC_RATIO_ADVISORY=1.35` / `DCAC_RATIO_BLOCKING=1.5`) so the warning trigger, its Persian message text and the blocking feasibility gate cannot disagree (fixes the former >1.4-trigger vs 1.35-message mismatch). Add a static adoption gate proving the deprecated constant-transposition annual-yield helper (`1.168/1.25`) has zero production consumers and cannot silently re-enter energy/finance paths. Extend `test-phase2-mppt-current.ts` with a DC/AC tier regression and register two new Phase-2 tests. No physics/formula change; blocking tier (1.5) unchanged. See ADR-058.
+
+## Unreleased — Phase-1 structural safety: Broms exhausted-search blocking state
+
+- Promote the Broms lateral-capacity exhausted-search flag to a first-class `isSearchLimitExhausted` field on `StructuralAnalysisResult`, and add a blocking bilingual UI banner (`data-testid="struct-broms-search-exhausted"`) stating that a capped 4.0 m embedment is a search floor, not a solved pile depth. Extend `scripts/test-phase2-broms.ts` with a deterministic exhausted-search regression. No physics/formula change; the Broms screen remains `unassessed` and never approves a pile. See ADR-057. Type-checked and ESLint-clean; `tsx` test execution blocked by the host sandbox (recorded, not waived).
+
 ## Unreleased — dependency-aware cleanup and canonical reference manifest
 
 - Retire 16 unreferenced superseded PR21–25 narrative reviews from the active tree, with SHA256 inventory and Git recovery instructions; preserve all executable tests, reference fixtures, active findings and gate receipts. Record explicitly delegated owner ratification of the scoped ADR-046/047/048 contract decisions; no release or structural approval.

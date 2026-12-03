@@ -220,6 +220,15 @@ export function getClimateData(lat: number, lng: number): ClimateCity {
   }
 
   // Structural Environmental Wind & Snow Loads (ASCE 7-22 / Eurocode 1 / INBC Part 6)
+  // PROVENANCE (Phase-4 D-2): every value in the latitude bands below is an
+  // INTERNAL REGIONAL ANALYTICAL MODEL estimate — the circuit-breaker fallback
+  // used only when the global gateway (NASA POWER / PVGIS / NSRDB / ISRIC /
+  // ASCE 7 / Eurocode hazards) is unreachable. None of these numbers is a
+  // measured observation or a site-specific code value: wind is a coarse
+  // latitude-band default, snow a latitude-linear surrogate, and frost depth a
+  // latitude-linear surrogate. They carry confidence 'analytical_estimate' and
+  // must not be presented as bankable design inputs. See fieldProvenance and
+  // climaticData.confidence at the return site.
   let windKmh = 130;
   let snowKgM2 = 0;
   let frostDepthCm = 0;
@@ -239,6 +248,14 @@ export function getClimateData(lat: number, lng: number): ClimateCity {
   }
 
   // Geotechnical Soil Properties Model (Peck-Hanson-Thornburn 1974 & Bowles 1996)
+  // PROVENANCE (Phase-4 D-2): the latitude-banded soil type and the numeric
+  // bearing/friction/cohesion/density defaults below are INTERNAL ANALYTICAL
+  // estimates, not site investigations. Bearing capacity, friction angle,
+  // cohesion and unit weight are textbook-typical values selected by latitude
+  // band only — they are NOT borehole/SPT/CPT evidence and are disclosed as
+  // unassessed soil strength. A bankable foundation design requires site-
+  // specific geotechnical data (see ADR-046 rejecting unassessed soil texture
+  // strengths). Structural assessment consumes these only as screening inputs.
   let soilType: SoilClassification = 'dense_sand_gravel';
   let qaKpa = 220;
   let phiDeg = 32;
