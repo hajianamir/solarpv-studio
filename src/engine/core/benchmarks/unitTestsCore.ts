@@ -914,17 +914,31 @@ export async function runCoreUnitTests(): Promise<{ passed: number; failed: numb
     'cables_bom', 'structural', 'sim24h', 'waterfall_loss', 'financial', 'sld', 'cad_layout',
     '3d_viewer', 'scenarios', 'catalog', 'iran_regulations', 'solar_pumping', 'iv_curve', 'rfc3_reports',
   ];
-  const contextualHelpContractOk = contextualHelpPages.every((page) => {
-    const en = getContextualHelp(page, 'powerplant', 'en');
-    const fa = getContextualHelp(page, 'powerplant', 'fa');
-    return en.inputs.length > 80 && en.method.length > 80 && en.limitations.length > 40 && Boolean(en.sources) &&
-      fa.inputs.length > 40 && fa.method.length > 40 && fa.limitations.length > 20 && Boolean(fa.sources);
-  });
+  const guidebookSchemaOk = (copy: ReturnType<typeof getContextualHelp>, minInputs: number, minMethod: number, minLimits: number): boolean => {
+    const steps = copy.steps ?? [];
+    const formulas = copy.formula ?? [];
+    const standards = copy.standards ?? [];
+    const outputs = copy.outputs ?? [];
+    const warnings = copy.warnings ?? [];
+    const relatedTabs = copy.relatedTabs ?? [];
+    return copy.title.length > 0 &&
+      copy.inputs.length > minInputs && copy.method.length > minMethod && copy.limitations.length > minLimits &&
+      Boolean(copy.sources) &&
+      steps.length >= 4 &&
+      formulas.length >= 2 && formulas.every((f) => f.label.length > 0 && f.expression.length > 0 && f.meaning.length > 0) &&
+      standards.length >= 1 && standards.every((s) => s.name.length > 0 && s.applicability.length > 0) &&
+      outputs.length >= 3 &&
+      warnings.length >= 3 &&
+      Boolean(copy.howToOpen) && relatedTabs.length >= 2;
+  };
+  const contextualHelpContractOk = contextualHelpPages.every((page) =>
+    guidebookSchemaOk(getContextualHelp(page, 'powerplant', 'en'), 80, 80, 40) &&
+    guidebookSchemaOk(getContextualHelp(page, 'powerplant', 'fa'), 40, 40, 20));
   assert(
     'Help',
-    'Every main workflow page has bilingual input/method/limitation guidance with a code-source reference',
+    'Every main workflow page has a bilingual guidebook (steps, formulas, standards, outputs, warnings) with a code-source reference',
     contextualHelpContractOk,
-    `Checked ${contextualHelpPages.length} workflow pages for bilingual substantive help and registered source references.`
+    `Checked ${contextualHelpPages.length} workflow pages for bilingual guidebook content and registered source references.`
   );
 
   // 13.2 Negative Regression Test: Invalid Out-of-Bounds Coordinates

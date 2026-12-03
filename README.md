@@ -1,113 +1,145 @@
-[![v1.0.3](https://img.shields.io/badge/version-1.0.3-blue)](https://github.com/hajianamir/solarpv-studio/releases/tag/v1.0.3)
-
 # SolarPV Studio
 
-Cross-platform web Solar PV design, simulation, and financial engineering
-platform.
+Cross-platform web application for Solar PV power-plant engineering: system sizing, PV array design, structural and foundation checks, grid and protection analysis, yield and loss modelling, and financial feasibility (LCOE / NPV / IRR).
 
-> **Current release:** v1.0.3 · **Test suites:** run separately with the documented npm scripts (no aggregate 297/297 baseline is claimed) · **TypeScript:** `strict: true` · **Post-strict audit:** [READY](docs/evidence/post-strict-audit.md)
+Bilingual (Persian / English) engineering workspace served by a Node/Express backend with a React front end, an optional Python research laboratory, and a set of HTTP APIs.
 
-## Soil-data availability and structural-use limitations
+> [!IMPORTANT]
+> **Design references, not certification.** Every calculation in this repository is a
+> screening and design aid. Standards and references are cited for traceability of the
+> equations (IEC, ASCE, IEEE, ISO, pvlib, NREL SAM, SATBA, ...); a cited source or a passing
+> internal test is **not** independent engineering validation, field validation, or a
+> conformity assessment. Results must be reviewed by a qualified engineer before use.
 
-A complete provider soil texture outside the supported screening branches causes a comprehensive site query to fail explicitly (`502`, `ok:false`, no city/soil-strength payload). The application does **not** identify that texture as rock or assign a replacement bearing capacity. Because the site response is atomic, this can also prevent climate data from being returned for that query. Unsupported-texture failures are negatively cached for **30 seconds**, with a **128-entry** limit; expiry permits another provider request. Caller cancellation does not create a cached failure.
+## What it does
 
-A provider network/HTTP failure is a **different** condition: the service can return `200` with explicitly estimated analytical soil values (`estimatedFromGlobalModel:true`, `isSoilLive:false`). These are screening inputs, not site geotechnical evidence. Qualified soil design strength remains **null and design-ineligible** through the implemented foundation, persistence, snapshot, UI and report boundaries. Legacy numbers and rock labels are preserved for review, not promoted to qualified evidence. Roof-only screening distinguishes soil strength that is not applicable from ground strength that is unassessed. None of these safeguards establishes structural suitability or construction approval.
+SolarPV Studio covers a utility/power-plant (IPP, grid-tied), on-grid-with-backup, and off-grid standalone workflow, organised as a phased EPC sidebar:
 
-## Remediation status and verification scope
+1. **Siting & geotechnics** - interactive Leaflet map, geocoding, provider climate data (NASA POWER / PVGIS / OpenStreetMap) with a calibrated regional analytical fallback, and soil-texture / geotechnical screening.
+2. **Loads, system mode & equipment** - electrical load profiling, catalogue of modules / inverters / batteries, MV-substation and inverter-block sizing.
+3. **PV array & grid integration** - advanced array design (string sizing, MPPT windows, NOCT/thermal derate, bifacial and BIPV), I-V curve / single-diode model, upstream grid and harmonics (THD) screening.
+4. **Balance of plant & civil** - cable sizing, earthing and lightning protection BOM, MV-substation bays, ASCE 7-22 / EC7 wind and snow, foundation sizing, single-line diagram and CAD plant layout.
+5. **Yield & losses** - 14-stage waterfall loss model, 24-hour energy balance, 3D shading (Three.js ray-traced shading + sun-path), tracker backtracking, solar pumping.
+6. **Finance & reporting** - mode-aware LCOE / NPV / IRR, Iranian guaranteed-purchase regulations and benefit indicators, scenario comparison, and formal EPC report export (PDF, Word .docx, Excel .xlsx).
 
-Implemented safeguards include bounded negative caching, explicit unknown-strength contracts, opt-in strict `/api/v2/solar/poa` requests, hermetic gateway audit fixtures and typed provider-payload telemetry. The v1 POA route remains available; v2 is an explicit request contract, not independent physical validation.
+An optional, opt-in **research laboratory** (`services/pvlib_research`) exposes extra Python model groups (portfolio analytics, single-diode reference, electrochemistry/PyBaMM, thermal, PV/T-PEM coupling, incoherent optics, material inventory, battery protocol) behind explicit feature flags. These are research tools, not production product features.
 
-The opt-in `/api/v2/solar/position` endpoint also requires explicit Unix seconds or milliseconds, preserves fractional seconds, and does not guess missing units; [request contract and migration](docs/adr/ADR-056-explicit-solar-position-time-request.md). A [reproducible matched hourly thermal experiment](docs/audit/thermal-hourly-comparison/README.md) now compares three pinned 8760-hour weather datasets with the actual NOCT component and an explicitly qualified SAPM reference. It records discrepancies without fitting or automatic adoption.
-
-**The remediation program remains open.** Remaining obligations include a comparable-boundary production five-path gate, full provenance/timestamp lifecycle work, production annual/chronological thermal policy, and authenticated engineering/reference evidence. See the [execution plan](docs/maintenance/remaining-remediation-plan.md), [foundation evidence decision](docs/adr/ADR-052-foundation-evidence-consumers-and-negative-cache.md), and [typed telemetry decision](docs/adr/ADR-055-typed-provider-payload-telemetry.md). Historical audit receipts apply only to their recorded revisions; passing software suites is not whole-model validation, independent engineering acceptance, or release approval.
-
-## Actual Stack (this repository)
-
-| Layer       | Technology                                    |
-|-------------|-----------------------------------------------|
-| Frontend    | React 18 + Vite 6 + TypeScript 5              |
-| Styling     | Tailwind CSS 3 (industrial palette, ADR-008)  |
-| 3D / Maps   | Three.js 0.174 + Leaflet 1.9                  |
-| Server      | Express 4 via `tsx`                           |
-| Tests       | Custom TS benchmark runner (`npm test`)       |
-| State       | In-memory (`InMemorySolarDatabase`) + localStorage |
-| Persistence | Browser localStorage (`solarpv_project_save`) |
-
-> **Note:** `docs/architecture/TECHNICAL_SPECIFICATION.md` and its appendices
-> describe a **future, out-of-tree** .NET 8 MAUI + Blazor Hybrid + Rust +
-> PostgreSQL + gRPC roadmap. That roadmap is **not** implemented in this
-> repository. See the archive banner in each appendix for details.
-
-## Quickstart & PC Execution (راهنمای اجرای کامل روی رایانه شخصی)
-
-### روش ۱: اجرای تک‌کلیک روی ویندوز (Windows PC)
-کافیست بر روی فایل **`start.bat`** دوبار کلیک کنید. اسکریپت به صورت خودکار:
-۱. پیش‌نیاز Node.js را بررسی می‌کند.
-۲. وابستگی‌ها و تنظیمات `.env` را در صورت نبود پیکربندی می‌کند.
-۳. سرور را اجرا کرده و مرورگر پیش‌فرض سیستم را در آدرس `http://localhost:3000` باز می‌کند.
-
-### روش ۲: اجرای تک‌کلیک روی لینوکس و مک (Linux / macOS PC)
-در ترمینال دایرکتوری پروژه دستور زیر را وارد نمایید:
-```bash
-./start.sh
-```
-
-### روش ۳: اجرا از طریق ترمینال و npm (Cross-Platform)
-```bash
-# نصب وابستگی‌ها
-npm install
-
-# اجرای رانر دسکتاپ به همراه باز شدن خودکار مرورگر
-npm run pc
-
-# یا اجرای حالت بهینه‌شده تولید (Production Mode)
-npm run pc:prod
-```
-
-### روش ۴: اجرا با Docker Desktop (کانتینر ایزوله)
-```bash
-docker compose up --build
-```
-سپس در مرورگر به آدرس [http://localhost:3000](http://localhost:3000) مراجعه فرمایید.
-
----
-
-## Verification gates
-
-```bash
-npm run lint         # tsc --noEmit (zero errors required)
-  # Type-imports are enforced via verbatimModuleSyntax: true in tsconfig.json
-npm run build        # vite build (production bundle)
-npm test             # core subsystem + benchmark tests
-npm run test:coverage
-npm run test:smoke   # 5 end-to-end user flows
-```
-
-## Subsystem map
+## Repository layout
 
 | Path | Purpose |
 |------|---------|
-| `src/App.tsx` | Root shell, sidebar, tab routing |
-| `src/engine/solarPvEngine.ts` | Core PV physics (POA, LCOE, IRR, NPV) |
-| `src/engine/financialEngine.ts` | 25-year cash-flow, mode-aware LCOE |
-| `src/engine/pvEngineAdvanced.ts` | String sizing, NOCT, MPPT windows |
-| `src/engine/structuralEngine.ts` | ASCE 7-22 wind/snow, foundation sizing |
-| `src/engine/tracker/` | Single-axis backtracking (pvlib-aligned) |
-| `src/engine/dataGateway/` | NASA POWER / PVGIS / ISRIC via circuit breaker |
-| `src/engine/core/benchmarks/` | Golden dataset validation, LHS, migration |
-| `server.ts` | Express API (quick-size, catalog, sync) |
+| `src/App.tsx` | Root shell: phased sidebar navigation, tab routing, HUD, i18n |
+| `src/components/` | Feature tabs (PV array, BESS, structural, MV, protection, finance, reports, studies, ...) |
+| `src/engine/` | Engineering engines: PV physics, electrical sizing, structural, protection, tracker, bifacial, corrosion, snow, soiling, geotech, financial, reporting |
+| `src/engine/core/` | Shared contracts and numerical leaves (thermal derate, solar geometry, MPPT, uncertainty, diode solver, model registry) |
+| `src/engine/dataGateway/` | External data providers with circuit breaker, rate limiting, geocode cache |
+| `src/engine/workers/` | Web workers for off-main-thread numerical work |
+| `src/contracts/`, `src/studies/`, `src/referenceModels/` | Typed boundary contracts, operational studies, reference-model adapters |
+| `server.ts` | Express API + static serving + persistence (`data/solar-db-snapshot.json`) |
+| `scripts/` | Test, benchmark, verification and fixture-generation scripts |
+| `services/pvlib_study`, `services/pvlib_research`, `services/power_dynamics` | Pinned Python (pvlib 0.13.1) study/research workers |
+| `sdk/solarpv_sdk` | Minimal Python client for opt-in data review |
+| `docs/` | Architecture, ADRs, feature specs, audit evidence, operations and maintenance notes |
+| `skills/` | Agent skills for navigation, engineering lifecycle, formula audit, string sizing |
 
-## Architecture Decision Records
+## Tech stack
 
-See `docs/adr/` — 10 ADRs covering computational strategy, bifacial view
-factors, backtracking, Google Maps rejection, climate-hub removal, salt
-corrosion, foundation module sharing, UI design system, mobile responsiveness,
-and pvlib tracker fixtures.
+| Layer | Technology |
+|-------|------------|
+| Frontend | React 18 + Vite 6 + TypeScript 5 (strict, `verbatimModuleSyntax`) |
+| Styling | Tailwind CSS 3 (industrial palette, ADR-008) |
+| 3D / Maps | Three.js + Leaflet |
+| Backend | Express 4 run via `tsx` |
+| Validation | Zod |
+| Reporting | pdf-lib, docx, exceljs |
+| Tests | Custom TS benchmark/verification runner (`tsx`) + `c8` coverage |
+| State / persistence | In-memory `InMemorySolarDatabase` + browser `localStorage` (`solarpv_project_save`); server snapshot file |
+| Optional Python | pvlib 0.13.1 (pinned), NumPy, SciPy, pandas, optional PyBaMM |
+| PWA | Service worker with precached assets (production builds only) |
 
-Auto-generated summary: `docs/STATUS-RFC-3.0.md` (`npm run sync-docs`).
+Runtime: **Node.js 20.19+, 22.13+, or 24+**. Optional Python research features need a pinned virtual environment (see `.env.example`).
 
-## Standards & benchmarks
+## Quickstart
 
-- Physics: IEC 62548, IEC 60364, IEEE 1547, ASCE 7-22, ISO 9223, IEC 62305
-- Financial: NREL SAM 2023.12.17 comparison, SATBA PPA regulations
-- Tracker: pvlib 0.16.1 cross-validation (see `docs/adr/ADR-010-*.md`)
+### One-click (desktop)
+- **Windows:** double-click `start.bat` - checks Node.js, prepares `.env`, installs dependencies if needed, starts the server, and opens `http://localhost:3000`.
+- **Linux / macOS:** `./start.sh`
+- Both launchers call `npm run pc` (`scripts/run-pc.ts`), which polls `/api/health` and opens the default browser automatically.
+
+### Terminal / npm
+```bash
+npm install          # install dependencies
+
+npm run pc           # PC launcher (dev server + auto-open browser)
+npm run pc:prod      # PC launcher against a production build
+
+# or run the server directly
+npm run dev          # tsx server.ts (dev middleware)
+npm start            # tsx server.ts
+npm run start:prod   # vite build + NODE_ENV=production server
+```
+
+### Docker
+```bash
+docker compose up --build
+```
+Then open [http://localhost:3000](http://localhost:3000). The compose file sets `VITE_REAL_INTERNET=false` (offline/air-gapped) and persists `data/` in a named volume. A separate `Dockerfile.study` / `docker-compose.study.yml` builds the research variant.
+
+### Configuration
+Copy `.env.example` to `.env`. Key settings:
+
+- `PORT` (default `3000`), `NODE_ENV`.
+- `VITE_REAL_INTERNET` / `REAL_INTERNET` - external provider access on/off; when off, the calibrated regional analytical model is used with explicit provenance (`confidence: "analytical_estimate"`).
+- Production auth: `JWT_SECRET` / `JWT_ISSUER` / `JWT_AUDIENCE` / `JWT_MAX_TTL_SECONDS`, or gateway-only `INTERNAL_GATEWAY_SECRET`; plus `TRUST_PROXY`, `JSON_BODY_LIMIT`.
+- Optional research groups: `PVLIB_PYTHON`, `PVLIB_RESEARCH_ENABLED`, `PORTFOLIO_ANALYTICS_ENABLED`, `SCIENCE_B/C/D_ENABLED`, and related flags.
+
+Never commit real secrets. `SOLARPV_DB_FILE` overrides the persistence snapshot path.
+
+## Verification
+
+```bash
+npm run lint          # tsc --noEmit (client + node) AND eslint src/
+npm run build         # vite production build
+npm test              # core subsystem + benchmark tests
+npm run test:smoke    # in-memory integration smoke test (not browser E2E)
+npm run test:coverage # c8 coverage over src/engine/core
+```
+
+Focused suites live in `package.json`, for example `test:study`, `test:study:python`, `test:physics-reference-gate`, `verify:physics-reference-gate`, `test:foundation`, `test:portfolio`, `test:cad:independent`, `test:uq:*`, `test:browser`, `test:ui`, `test:recovery`, `verify:exports`, `test:remaining`, `test:gateway` and more. Run them as applicable to a change. Smoke tests are in-memory integration, not end-to-end browser coverage.
+
+CI (`.github/workflows/ci.yml`) additionally runs: a standalone production-container smoke test, independent DXF/GEOS CAD verification, the physics model registry and independent reference gate, and the build/test matrix on Node 20 / 22 / 24. Additional acceptance workflows cover foundation, UQ, operating platforms and phase-6 security. Never merge with a red gate; a green component gate does not by itself constitute whole-model validation.
+
+## Documentation
+
+- **ADRs:** `docs/adr/` - 59 Architecture Decision Records covering computational strategy, bifacial view factor, backtracking, map-provider rejection, climate-hub removal, salt corrosion, foundation module sharing, UI design system, mobile responsiveness, tracker fixtures, thermal/uncertainty boundaries, soil-strength contracts, POA v2 and solar-position request contracts, typed telemetry, and more.
+- **Architecture:** `docs/architecture/TECHNICAL_SPECIFICATION.md` and appendices. These describe a **future, out-of-tree** .NET 8 MAUI + Blazor Hybrid + Rust + PostgreSQL + gRPC roadmap that is **not** implemented here.
+- **Feature specs:** `docs/features/` (many bilingual, Persian-first).
+- **Engineering guides:** `docs/guides/` - annual thermal screening, bounded reference diode, financial UQ policy, Iranian economic policy, scalar transposition, simple-LCOE assessment, single-diode validation.
+- **Operations & maintenance:** `docs/operations/` (catalog persistence, offline/updates, provider rate limiting) and `docs/maintenance/` (verification inventory, remaining remediation plan).
+- **Audit evidence:** `docs/audit/` and `docs/evidence/`.
+- **Status:** `docs/STATUS-RFC-3.0.md` (auto-generated summary; refresh with `npm run sync-docs`).
+- **Release history:** `RELEASE_NOTES.md` and `CHANGELOG.md`.
+
+## Engineering scope and limitations
+
+- **Thermal derate** mounting-offset assumptions are unvalidated screening inputs.
+- **Soil strength:** unsupported provider soil textures fail explicitly and are negatively cached (30 s, 128 entries). Provider network failures may return estimated analytical soil values (`estimatedFromGlobalModel`, `isSoilLive:false`) that remain design-ineligible. Nothing in the app establishes structural suitability or construction approval.
+- **POA v2** (`/api/v2/solar/poa`) and **solar position v2** (`/api/v2/solar/position`) are explicit request contracts (explicit Unix seconds or milliseconds, no unit guessing) - not independent physical validation. The v1 routes remain available.
+- **Tracker provenance** is split: legacy tracker headers/fixtures cite pvlib 0.16.1, while newer pinned component-geometry fixtures use pvlib 0.13.1. Do not conflate them; neither is whole-model certification.
+- **Bifacial** stored targets are retired/unverified and surface as warnings; output is never tuned to turn them green.
+- **Financial/annual-energy research adoption** is gated: temporal coverage and project-context matching are required before research results enter product inputs.
+- The remediation program is ongoing; see `docs/maintenance/remaining-remediation-plan.md`.
+
+## Operating rules for contributors
+
+See [AGENTS.md](AGENTS.md) and the skills under `skills/` before changing numerical engines, `src/App.tsx` or `server.ts`:
+
+- Preserve shared contracts in `src/engine/core/` (thermal, solar geometry, electrical / structural / financial / physical-loss contracts) over parallel implementations.
+- Record the governing equation/source and edition for formula changes; ship fixtures with units, tolerances and provenance. Distinguish physical law, empirical model, and internal heuristic.
+- Do not invent manufacturer coefficients, licensed clause numbers, or adopt research into financial/annual-energy inputs without the registered gates.
+- Keep side effects (network, storage, clock, randomness) out of pure numerical leaves.
+- Update `CHANGELOG.md` and, where relevant, add a decision record under `docs/adr/`.
+
+## License
+
+No top-level `LICENSE` file is present in this repository. Refer to the repository owner (`hajianamir/solarpv-studio`) for licensing terms.

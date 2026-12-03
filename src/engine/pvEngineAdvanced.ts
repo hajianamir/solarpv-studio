@@ -77,6 +77,16 @@ export interface SiteDeratings {
   groundAlbedo: number;         // e.g. 0.20
   arrayTiltDeg: number;         // e.g. 30°
   installationEnvironment?: InstallationEnvironment;
+  /**
+   * Optional record-low CELL (back-of-module) temperature for the cold Voc /
+   * MPPT upper window (°C). IEC 62548 / NEC 690.7 correct Voc to the
+   * COLDEST CELL temperature, not the coldest ambient air temperature.
+   * When supplied this is used directly; when absent the legacy AMBIENT-min
+   * proxy is retained (disclosed as a design-input simplification, not a
+   * conformity determination). Supplying this lowers Voc_max, which can
+   * reduce maxModulesAllowed for cold-climate sites.
+   */
+  recordLowCellTempC?: number;
 }
 
 export interface PvArrayDesignOptions {
@@ -220,9 +230,21 @@ export function designPvArray(
   const requiredArrayKwp = requiredDailyKwh / (psh * effectiveDeratingFactor);
 
   // 5. String Sizing per IEC 62548 / NEC 690.7
-  // Cold condition Voc_max:
+  // Cold condition Voc_max. IEC 62548 / NEC 690.7 correct Voc to the coldest
+  // CELL (back-of-module) temperature. The authoritative input is the optional
+  // recordLowCellTempC; when absent we fall back to the legacy AMBIENT-min
+  // proxy and disclose that substitution (it is a design-input simplification,
+  // not a conformity determination).
+  const hasRecordLowCellTemp = deratings.recordLowCellTempC !== undefined
+    && Number.isFinite(deratings.recordLowCellTempC);
+  const coldVocReferenceTempC = hasRecordLowCellTemp ? deratings.recordLowCellTempC! : deratings.ambientTempMinC;
+  if (hasRecordLowCellTemp && deratings.recordLowCellTempC! < deratings.ambientTempMinC) {
+    warnings.push(
+      `Cold Voc window uses the supplied record-low CELL temperature (${deratings.recordLowCellTempC!.toFixed(1)}°C) instead of the design ambient minimum (${deratings.ambientTempMinC.toFixed(1)}°C), per IEC 62548 / NEC 690.7 cell-temperature correction.`
+    );
+  }
   const vocTempCoeffDec = module.tempCoeffVocPct / 100.0; // negative number
-  const singleModuleVocMaxCold = module.vocVolts * (1.0 + vocTempCoeffDec * (deratings.ambientTempMinC - 25.0));
+  const singleModuleVocMaxCold = module.vocVolts * (1.0 + vocTempCoeffDec * (coldVocReferenceTempC - 25.0));
 
   // Measured beta_Vmp is preferred; Pmp/Isc substitutes remain disclosed proxies.
   const vmpCoefficient = resolveVmpTemperatureCoefficient(module.tempCoeffVmpPct, module.tempCoeffPmpPct, module.tempCoeffIscPct);

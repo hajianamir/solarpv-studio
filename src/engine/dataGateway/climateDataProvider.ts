@@ -549,7 +549,14 @@ export class ClimateDataProvider {
    * Real HTTP Query to PVGIS 5.2 EU Science Hub API (Free, no API key required)
    */
   public async fetchPvgisResource(lat: number, lng: number, options?: { signal?: AbortSignal }): Promise<ClimateResourceData> {
-    const url = `https://re.jrc.ec.europa.eu/api/v5_2/MRcalc?lat=${lat.toFixed(4)}&lon=${lng.toFixed(4)}&horirrad=1&avtemp=1&outputformat=json`;
+    // PVGIS MRcalc is pinned to API version v5_2 but does NOT pin `raddatabase`,
+    // so PVGIS auto-selects the satellite/reanalysis dataset by region (SARAH-2
+    // over Europe/Africa/ME, ERA5 elsewhere). These labels describe that
+    // selection; they are NOT read back from the response payload, which does
+    // not reliably expose the resolved dataset name. Keep label + version in one
+    // place so a future request that pins `raddatabase` can assert them.
+    const PVGIS_API_VERSION = 'v5_2';
+    const url = `https://re.jrc.ec.europa.eu/api/${PVGIS_API_VERSION}/MRcalc?lat=${lat.toFixed(4)}&lon=${lng.toFixed(4)}&horirrad=1&avtemp=1&outputformat=json`;
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(new Error('provider timeout')), PROVIDER_TIMEOUT_MS);
     const signal = combineProviderSignals(options?.signal, controller.signal);

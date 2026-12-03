@@ -1,5 +1,34 @@
+import { GUIDE_C } from './helpGuidebookC';
+import { GUIDE_D } from './helpGuidebookD';
+
 export type HelpLanguage = 'en' | 'fa';
 export type HelpSystemMode = 'powerplant' | 'ongrid' | 'offgrid';
+
+/**
+ * Full in-app guidebook entries (steps, formulas, standards, outputs, warnings)
+ * keyed by workflow tab, authored against the implementing engine sources.
+ * Looked up first; the shorter COPY summaries remain as a fallback.
+ */
+const GUIDEBOOK: Record<string, Record<HelpLanguage, HelpCopy>> = { ...GUIDE_C, ...GUIDE_D };
+
+/**
+ * A single implemented equation or named constant for a workflow page.
+ * Expressions are plain text/Unicode (no LaTeX) and must carry units.
+ */
+export interface HelpFormula {
+  label: string;
+  expression: string;
+  meaning: string;
+}
+
+/**
+ * A standard or source the page's engine actually cites. applicability must
+ * state the scope AND whether it is a conformity assessment (it usually is not).
+ */
+export interface HelpStandard {
+  name: string;
+  applicability: string;
+}
 
 export interface HelpCopy {
   title: string;
@@ -7,6 +36,20 @@ export interface HelpCopy {
   method: string;
   limitations: string;
   sources?: string;
+  /** Concrete numbered steps to complete or use the tab. */
+  steps?: string[];
+  /** Implemented equations/named constants documented from the engine source. */
+  formula?: HelpFormula[];
+  /** Standards/sources the engine cites, with scope and screening-vs-conformity status. */
+  standards?: HelpStandard[];
+  /** Concrete outputs the tab produces. */
+  outputs?: string[];
+  /** Non-misleading caveats: screening-only, unvalidated assumptions, no certification. */
+  warnings?: string[];
+  /** How to reach this help (F1 / ? button). */
+  howToOpen?: string;
+  /** Other tab keys related to this page. */
+  relatedTabs?: string[];
 }
 
 const COPY: Record<string, Record<HelpLanguage, HelpCopy>> = {
@@ -351,9 +394,10 @@ export const HELP_SOURCE_REFERENCES: Record<string, string> = {
 };
 
 export function getContextualHelp(tab: string, mode: HelpSystemMode, language: HelpLanguage): HelpCopy {
+  const guideEntry = GUIDEBOOK[tab];
   const copy = tab === 'harmonics_grid' && mode === 'offgrid'
     ? GENERIC[language]
-    : (COPY[tab] ?? GENERIC)[language];
+    : (guideEntry ?? COPY[tab] ?? GENERIC)[language];
   return {
     ...copy,
     sources: HELP_SOURCE_REFERENCES[tab] ?? (language === 'fa'

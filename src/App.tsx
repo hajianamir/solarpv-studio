@@ -1919,13 +1919,27 @@ export const App: React.FC = () => {
               aria-labelledby="context-help-title"
               aria-describedby="context-help-inputs context-help-method context-help-limitations context-help-sources"
               data-testid="context-help-dialog"
+              dir={lang === 'fa' ? 'rtl' : 'ltr'}
               onKeyDown={(event) => {
+                // Keep focus inside the guidebook: cycle through its focusable controls.
                 if (event.key === 'Tab') {
-                  event.preventDefault();
-                  event.currentTarget.querySelector<HTMLElement>('button')?.focus();
+                  const focusable = Array.from(
+                    event.currentTarget.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')
+                  ).filter((element) => !element.hasAttribute('disabled'));
+                  if (focusable.length === 0) return;
+                  const first = focusable[0];
+                  const last = focusable[focusable.length - 1];
+                  const active = document.activeElement as HTMLElement | null;
+                  if (event.shiftKey && (active === first || !event.currentTarget.contains(active))) {
+                    event.preventDefault();
+                    last.focus();
+                  } else if (!event.shiftKey && active === last) {
+                    event.preventDefault();
+                    first.focus();
+                  }
                 }
               }}
-              className="w-full max-w-xl rounded-xl border border-sky-500/40 bg-industrial-surface p-5 shadow-2xl"
+              className="w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-xl border border-sky-500/40 bg-industrial-surface p-5 shadow-2xl"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
@@ -1943,6 +1957,11 @@ export const App: React.FC = () => {
                 </button>
               </div>
               <div className="mt-4 space-y-3 text-sm leading-6 text-slate-300">
+                {help.howToOpen && (
+                  <p className="rounded-md border border-sky-500/30 bg-sky-500/10 px-3 py-2 text-[11px] text-sky-200">
+                    {help.howToOpen}
+                  </p>
+                )}
                 <section>
                   <h3 className="mb-1 text-xs font-bold uppercase tracking-wide text-sky-300">{lang === 'fa' ? 'ورودی‌های مهم' : 'Important inputs'}</h3>
                   <p id="context-help-inputs">{help.inputs}</p>
@@ -1955,6 +1974,63 @@ export const App: React.FC = () => {
                   <h3 className="mb-1 text-xs font-bold uppercase tracking-wide text-amber-300">{lang === 'fa' ? 'محدودیت‌ها' : 'Limitations'}</h3>
                   <p id="context-help-limitations">{help.limitations}</p>
                 </section>
+                {help.steps && help.steps.length > 0 && (
+                  <section>
+                    <h3 className="mb-1 text-xs font-bold uppercase tracking-wide text-emerald-300">{lang === 'fa' ? 'گام‌های استفاده از این تب' : 'Steps to use this tab'}</h3>
+                    <ol className="list-decimal space-y-1 ps-5">
+                      {help.steps.map((step, index) => (
+                        <li key={index}>{step}</li>
+                      ))}
+                    </ol>
+                  </section>
+                )}
+                {help.formula && help.formula.length > 0 && (
+                  <section>
+                    <h3 className="mb-1 text-xs font-bold uppercase tracking-wide text-sky-300">{lang === 'fa' ? 'فرمول‌های پیاده‌سازی‌شده' : 'Implemented formulas'}</h3>
+                    <div className="space-y-2">
+                      {help.formula.map((item, index) => (
+                        <div key={index} className="rounded-md border border-[#283548] bg-[#0e1829] p-2">
+                          <div className="text-[11px] font-bold text-theme-strong">{item.label}</div>
+                          <code className="mt-1 block break-words font-mono text-[11px] text-amber-200" dir="ltr">{item.expression}</code>
+                          <div className="mt-1 text-[11px] text-slate-400">{item.meaning}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                )}
+                {help.standards && help.standards.length > 0 && (
+                  <section>
+                    <h3 className="mb-1 text-xs font-bold uppercase tracking-wide text-sky-300">{lang === 'fa' ? 'استانداردها و منابع' : 'Standards & sources'}</h3>
+                    <ul className="space-y-1.5">
+                      {help.standards.map((item, index) => (
+                        <li key={index}>
+                          <span className="font-bold text-theme-strong">{item.name}</span>
+                          <span className="text-slate-400"> — {item.applicability}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+                {help.outputs && help.outputs.length > 0 && (
+                  <section>
+                    <h3 className="mb-1 text-xs font-bold uppercase tracking-wide text-indigo-300">{lang === 'fa' ? 'خروجی‌های این تب' : 'Outputs this tab produces'}</h3>
+                    <ul className="list-disc space-y-1 ps-5">
+                      {help.outputs.map((item, index) => (
+                        <li key={index}>{item}</li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+                {help.warnings && help.warnings.length > 0 && (
+                  <section>
+                    <h3 className="mb-1 text-xs font-bold uppercase tracking-wide text-amber-300">{lang === 'fa' ? 'هشدارها و محدودیت‌های مهم' : 'Important warnings & limits'}</h3>
+                    <ul className="list-disc space-y-1 ps-5">
+                      {help.warnings.map((item, index) => (
+                        <li key={index}>{item}</li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
                 <section className="border-t border-industrial-border pt-2">
                   <h3 className="mb-1 text-xs font-bold uppercase tracking-wide text-slate-400">{lang === 'fa' ? 'ارجاع کد' : 'Code reference'}</h3>
                   <p id="context-help-sources" className="break-words font-mono text-[11px] text-slate-400">{help.sources}</p>
@@ -1965,6 +2041,24 @@ export const App: React.FC = () => {
                   ? 'مقادیر ورودی و هشدارهای همین صفحه را پیش از تصمیم مهندسی بررسی کنید.'
                   : 'Review this page’s inputs and warnings before making engineering decisions.'}
               </p>
+              {help.relatedTabs && help.relatedTabs.length > 0 && (
+                <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
+                  <span>{lang === 'fa' ? 'تب‌های مرتبط:' : 'Related tabs:'}</span>
+                  {help.relatedTabs.map((tab, index) => (
+                    <button
+                      key={index}
+                      type="button"
+                      onClick={() => {
+                        setActiveTab(tab as ActiveModuleTab);
+                        setIsHelpModalOpen(false);
+                      }}
+                      className="rounded border border-[#283548] bg-[#121A2B] px-2 py-0.5 text-[11px] text-sky-300 hover:bg-[#1A253D] hover:text-white"
+                    >
+                      {tab}
+                    </button>
+                  ))}
+                </div>
+              )}
             </section>
           </div>
         );

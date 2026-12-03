@@ -12,6 +12,32 @@
 
 import { type SoilType } from '../structuralEngine';
 
+/**
+ * Steel pile section property table used by the Broms lateral screen.
+ *
+ * Widths are the nominal pile width D entering the Broms short-pile equations
+ * (for a W-shape, the flange width; for a cold-formed C, the section depth).
+ * Allowable moment is Zx * Fy with Fy = 345 MPa (50 ksi), the legacy screen
+ * assumption carried over from the previous inline constants.
+ *
+ * These are nominal catalog-style dimensions, NOT mill-certified section
+ * properties; the returned assessmentStatus remains 'unassessed' regardless.
+ * Widths are expressed in metres.
+ */
+export interface PileSectionProperty {
+  id: string;
+  /** Nominal width D used by the Broms equations (m). */
+  widthM: number;
+  /** Allowable bending moment Zx * Fy (kN·m). */
+  allowableMomentKnM: number;
+}
+
+export const PILE_SECTION_TABLE: Record<string, PileSectionProperty> = Object.freeze({
+  'C150x50x2.5': { id: 'C150x50x2.5', widthM: 0.150, allowableMomentKnM: 12.1 },
+  'W6x9':        { id: 'W6x9',        widthM: 0.102, allowableMomentKnM: 31.4 },
+  'W6x12':       { id: 'W6x12',       widthM: 0.152, allowableMomentKnM: 41.4 },
+} as const);
+
 export interface BromsPileSizingResult {
   pileSection: string;
   embedmentDepthM: number;
@@ -58,79 +84,118 @@ export function calculateBromsPileSizing(
   targetFos: number = 1.75
 ): BromsPileSizingResult {
   const minDepthForFrost = Number((frostDepthM + 1.0).toFixed(2));
-  const pileWidthD = 0.15; // W6 section flange width ~ 150mm (0.15 m)
-
-  let requiredDepthM = minDepthForFrost;
-  let ultimateLateralCapacityKn = 0;
   const leverArmM = Math.max(0.1, clearanceHeightM);
 
-  let searchExhausted = false;
+  const cohesionless = soilClass !== 'medium_clay';
+  const phiRad = (phiDeg * Math.PI) / 180.0;
+  const kp = Math.pow(Math.tan(Math.PI / 4 + phiRad / 2), 2);
+  const gamma = densityKnM3 > 0 ? densityKnM3 : 18.0;
+  const cu = Math.max(25, cohesionKpa);
 
-  if (soilClass === 'medium_clay') {
-    // FHWA-NHI-16-009 §10.4.4 (free-headed short pile, cohesive soil):
-    //   Solve iteratively for f:  e + 1.5*D + f/2 = L
-    //   Then Hu = 9 * su * D * f
-    // where e = leverArmM (moment arm to ground), D = pileWidthD, L = testL.
-    const cu = Math.max(25, cohesionKpa);
-    // Iteratively find depth L providing FoS >= targetFos for pure lateral equilibrium
+  // Cohesionless minimum lateral FoS is floored at 1.8 (legacy screen floor).
+  const lateralTargetFos = cohesionless ? Math.max(targetFos, 1.8) : targetFos;
+
+  /**
+   * Core Broms short-pile lateral search at a FIXED pile width D.
+   * Returns the required embedment, the ultimate lateral capacity at that
+   * embedment, and whether the 4.0 m search limit was exhausted.
+   *
+   * Cohesive (FHWA-NHI-16-009 §10.4.4 free-headed short pile):
+   *   solve e + 1.5*D + f/2 = L, then Hu = 9 * su * D * f.
+   * Cohesionless (Broms short pile):
+   *   Hu = 0.5 * gamma * D * L^3 * Kp / (e + L).
+   */
+  const searchLateral = (pileWidthD: number): {
+    requiredDepthM: number;
+    ultimateLateralCapacityKn: number;
+    searchExhausted: boolean;
+  } => {
+    let requiredDepthM = minDepthForFrost;
+    let ultimateLateralCapacityKn = 0;
+    let searchExhausted = false;
+
     let testL = 0.8;
     while (testL <= 4.0) {
-      const f = 2.0 * (testL - 1.5 * pileWidthD - leverArmM);
-      const cap = f > 0 ? 9.0 * cu * pileWidthD * f : 0;
-      if (cap >= lateralShearKn * targetFos) {
+      let cap: number;
+      if (cohesionless) {
+        cap = (0.5 * gamma * pileWidthD * Math.pow(testL, 3) * kp) / (leverArmM + testL);
+      } else {
+        const f = 2.0 * (testL - 1.5 * pileWidthD - leverArmM);
+        cap = f > 0 ? 9.0 * cu * pileWidthD * f : 0;
+      }
+      if (cap >= lateralShearKn * lateralTargetFos) {
         requiredDepthM = Number(testL.toFixed(2));
         ultimateLateralCapacityKn = Number(cap.toFixed(1));
-        break;
+        return { requiredDepthM, ultimateLateralCapacityKn, searchExhausted };
       }
       testL = Number((testL + 0.1).toFixed(2));
     }
-    if (ultimateLateralCapacityKn === 0) {
-      searchExhausted = true;
-      requiredDepthM = 4.0;
+
+    // Search limit exhausted: report capacity at the 4.0 m maximum embedment.
+    searchExhausted = true;
+    requiredDepthM = 4.0;
+    let capAtLimit: number;
+    if (cohesionless) {
+      capAtLimit = (0.5 * gamma * pileWidthD * Math.pow(4.0, 3) * kp) / (leverArmM + 4.0);
+    } else {
       const f4 = Math.max(0, 2.0 * (4.0 - 1.5 * pileWidthD - leverArmM));
-      ultimateLateralCapacityKn = Number((9.0 * cu * pileWidthD * f4).toFixed(1));
+      capAtLimit = 9.0 * cu * pileWidthD * f4;
     }
-  } else {
-    // Cohesionless Soil (Sand/Gravel): Broms short pile: Hu_ult = 0.5 * gamma * D * L^3 * Kp / (e + L)
-    const phiRad = (phiDeg * Math.PI) / 180.0;
-    const kp = Math.pow(Math.tan(Math.PI / 4 + phiRad / 2), 2);
-    const gamma = densityKnM3 > 0 ? densityKnM3 : 18.0;
+    ultimateLateralCapacityKn = Number(capAtLimit.toFixed(1));
+    return { requiredDepthM, ultimateLateralCapacityKn, searchExhausted };
+  };
 
-    let testL = 0.8;
-    while (testL <= 4.0) {
-      const cap = (0.5 * gamma * pileWidthD * Math.pow(testL, 3) * kp) / (leverArmM + testL);
-      if (cap >= lateralShearKn * (targetFos >= 1.8 ? targetFos : 1.8)) {
-        requiredDepthM = Number(testL.toFixed(2));
-        ultimateLateralCapacityKn = Number(cap.toFixed(1));
-        break;
-      }
-      testL = Number((testL + 0.1).toFixed(2));
-    }
-    if (ultimateLateralCapacityKn === 0) {
-      searchExhausted = true;
-      requiredDepthM = 4.0;
-      ultimateLateralCapacityKn = Number(((0.5 * gamma * pileWidthD * Math.pow(4.0, 3) * kp) / (leverArmM + 4.0)).toFixed(1));
-    }
+  /** Select the lightest section whose allowable moment covers the demand. */
+  const selectSection = (momentKnM: number, shearKn: number): PileSectionProperty => {
+    if (momentKnM < 8.0 && shearKn < 6.0) return PILE_SECTION_TABLE['C150x50x2.5'];
+    if (momentKnM > 25.0 || shearKn > 15.0) return PILE_SECTION_TABLE['W6x12'];
+    return PILE_SECTION_TABLE['W6x9'];
+  };
+
+  //
+  // Two-pass section/depth resolution.
+  //
+  // The Broms capacity depends on the pile width D, but the governing section
+  // depends on the bending moment, which in turn depends on the required depth.
+  // The previous implementation broke this dependency by assuming a single
+  // fixed D = 0.15 m for every section. That OVERESTIMATED capacity for the
+  // lightest section (W6x9 flange width is ~102 mm, not 150 mm) — an
+  // unconservative bias — and underestimated it for W6x12.
+  //
+  // Pass 1 sizes with the W6x9 reference width to obtain an initial depth and
+  // moment, selects a section, then Pass 2 re-sizes with that section's actual
+  // width and re-selects. Iterating to a fixed point keeps the section, depth
+  // and width mutually consistent.
+  //
+  let section = PILE_SECTION_TABLE['W6x9'];
+  let pileWidthD = section.widthM;
+  let pass1 = searchLateral(pileWidthD);
+  let requiredDepthM = pass1.requiredDepthM;
+  let ultimateLateralCapacityKn = pass1.ultimateLateralCapacityKn;
+  let searchExhausted = pass1.searchExhausted;
+
+  let bendingMomentKnM = Number((lateralShearKn * (leverArmM + 0.3 * requiredDepthM)).toFixed(2));
+  section = selectSection(bendingMomentKnM, lateralShearKn);
+
+  // Iterate to a fixed point: re-size with the selected section's real width,
+  // re-select the section from the updated moment, and stop when neither the
+  // width nor the section id changes. Bounded to 5 iterations so it always
+  // terminates even if a two-section oscillation were ever encountered.
+  for (let i = 0; i < 5; i++) {
+    const prevWidth = pileWidthD;
+    const prevSectionId = section.id;
+    pileWidthD = section.widthM;
+    pass1 = searchLateral(pileWidthD);
+    requiredDepthM = pass1.requiredDepthM;
+    ultimateLateralCapacityKn = pass1.ultimateLateralCapacityKn;
+    searchExhausted = pass1.searchExhausted;
+    bendingMomentKnM = Number((lateralShearKn * (leverArmM + 0.3 * requiredDepthM)).toFixed(2));
+    section = selectSection(bendingMomentKnM, lateralShearKn);
+    if (pileWidthD === prevWidth && section.id === prevSectionId) break;
   }
 
-  // Bending moment check
-  const bendingMomentKnM = Number((lateralShearKn * (leverArmM + 0.3 * requiredDepthM)).toFixed(2));
-
-  // Profile selection:
-  // C150x50x2.5: Zx = 35 cm³, Fy = 345 MPa -> M_allow = 12.1 kNm
-  // W6x9:        Zx = 5.56 in³ = 91.1 cm³, Fy = 345 MPa -> M_allow = 31.4 kNm
-  // W6x12:       Zx = 7.30 in³ = 120 cm³, Fy = 345 MPa -> M_allow = 41.4 kNm
-  let pileSection = 'W6x9';
-  let allowableMomentKnM = 31.4;
-
-  if (bendingMomentKnM < 8.0 && lateralShearKn < 6.0) {
-    pileSection = 'C150x50x2.5';
-    allowableMomentKnM = 12.1;
-  } else if (bendingMomentKnM > 25.0 || lateralShearKn > 15.0) {
-    pileSection = 'W6x12';
-    allowableMomentKnM = 41.4;
-  }
-
+  const allowableMomentKnM = section.allowableMomentKnM;
+  const pileSection = section.id;
   const lateralDepthM = requiredDepthM;
   const effectiveEmbedmentDepthM = Math.max(requiredDepthM, minDepthForFrost);
 

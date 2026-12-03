@@ -95,6 +95,28 @@ export interface FoundationRecommendationOutput {
 }
 
 /**
+ * Declarative base-score / clamp configuration for the multi-criteria
+ * foundation recommendation screen.
+ *
+ * Extracted from inline literals so the preference weights are auditable and
+ * versioned in one place. These are SCREENING PREFERENCES (0-100 suitability),
+ * NOT safety numbers: they express expert-system installation preference and
+ * never certify a foundation. `baseScore` is the starting score before the
+ * per-site soil/slope/wind/snow-frost modifiers; `minScore`/`maxScore` clamp
+ * the final displayed score.
+ *
+ * Values are preserved exactly from the previous inline literals.
+ */
+export const FOUNDATION_BASE_SCORES: Record<string, { baseScore: number; minScore: number; maxScore: number }> = Object.freeze({
+  rammed_steel_pile:        { baseScore: 85, minScore: 10, maxScore: 98 },
+  concrete_pier:            { baseScore: 70, minScore: 10, maxScore: 95 },
+  ground_screw:             { baseScore: 75, minScore: 10, maxScore: 94 },
+  rooftop_ballasted_block:  { baseScore: 40, minScore: 5,  maxScore: 80 },
+  pre_drilled_grouted_pile: { baseScore: 68, minScore: 10, maxScore: 94 },
+  surface_ballasted_block:  { baseScore: 42, minScore: 5,  maxScore: 78 },
+} as const);
+
+/**
  * Multi-criteria foundation scoring — shared scorer used by both the test suite
  * (coreSuiteVerification via structureRecommendationEngine) and the UI
  * (StructuralFoundationTab). Returns one entry per typology with suitability
@@ -120,7 +142,7 @@ export function scoreFoundationOptions(
   } = input;
 
   // 1. Rammed Steel Pile
-  let rammedScore = 85;
+  let rammedScore = FOUNDATION_BASE_SCORES.rammed_steel_pile.baseScore;
   const rammedPros: string[] = [
     'Very fast installation (1.5-2.5 MW/week)',
     'Lowest CAPEX for cohesive/granular soils',
@@ -148,13 +170,13 @@ export function scoreFoundationOptions(
     type: 'rammed_steel_pile' as FoundationType,
     nameEn: 'Rammed Steel Pile (Driven W-Beam / C-Channel)',
     nameFa: 'پایه کوبشی فولادی (شمع پروفیل گرم‌نورد/C)',
-    score: Math.max(10, Math.min(98, rammedScore)),
+    score: Math.max(FOUNDATION_BASE_SCORES.rammed_steel_pile.minScore, Math.min(FOUNDATION_BASE_SCORES.rammed_steel_pile.maxScore, rammedScore)),
     pros: rammedPros,
     cons: rammedCons.length > 0 ? rammedCons : ['Requires soil push/pull load testing on site'],
   };
 
   // 2. Concrete Pier
-  let pierScore = 70;
+  let pierScore = FOUNDATION_BASE_SCORES.concrete_pier.baseScore;
   const pierPros: string[] = [
     'Highest lateral and uplift resistance',
     'Ideal for rocky/limestone or karst terrain',
@@ -179,13 +201,13 @@ export function scoreFoundationOptions(
     type: 'concrete_pier' as FoundationType,
     nameEn: 'Drilled Concrete Pier (Cast-in-Place Shaft)',
     nameFa: 'شمع بتنی درجا (حفاری و بتن‌ریزی)',
-    score: Math.max(10, Math.min(95, pierScore)),
+    score: Math.max(FOUNDATION_BASE_SCORES.concrete_pier.minScore, Math.min(FOUNDATION_BASE_SCORES.concrete_pier.maxScore, pierScore)),
     pros: pierPros,
     cons: pierCons,
   };
 
   // 3. Ground Screw
-  let screwScore = 75;
+  let screwScore = FOUNDATION_BASE_SCORES.ground_screw.baseScore;
   const screwPros: string[] = [
     'Excellent tensile uplift resistance',
     'Suitable for undulating terrain and slopes up to 25°',
@@ -215,13 +237,13 @@ export function scoreFoundationOptions(
     type: 'ground_screw' as FoundationType,
     nameEn: 'Helical Ground Screw Anchor',
     nameFa: 'شمع پیچشی فولادی (Ground Screw)',
-    score: Math.max(10, Math.min(94, screwScore)),
+    score: Math.max(FOUNDATION_BASE_SCORES.ground_screw.minScore, Math.min(FOUNDATION_BASE_SCORES.ground_screw.maxScore, screwScore)),
     pros: screwPros,
     cons: screwCons,
   };
 
   // 4. Ballasted Concrete Block
-  let blockScore = 40;
+  let blockScore = FOUNDATION_BASE_SCORES.rooftop_ballasted_block.baseScore;
   const blockPros: string[] = [
     'Zero soil penetration / zero ground disturbance',
     'Suitable for brownfields, capped landfills, and rooftops',
@@ -243,13 +265,13 @@ export function scoreFoundationOptions(
     type: 'rooftop_ballasted_block' as FoundationType,
     nameEn: 'Surface Ballasted Concrete Block',
     nameFa: 'بلوک وزنی بتنی سطحی',
-    score: Math.max(5, Math.min(80, blockScore)),
+    score: Math.max(FOUNDATION_BASE_SCORES.rooftop_ballasted_block.minScore, Math.min(FOUNDATION_BASE_SCORES.rooftop_ballasted_block.maxScore, blockScore)),
     pros: blockPros,
     cons: blockCons,
   };
 
   // 5. Pre-Drilled Rock-Socket Grouted Micro-Pile (Refusal Mitigation)
-  let groutedScore = 68;
+  let groutedScore = FOUNDATION_BASE_SCORES.pre_drilled_grouted_pile.baseScore;
   const groutedPros: string[] = [
     'Overcomes pile refusal in shallow rock, caliche, and boulder-strewn ground',
     'Cuts required embedment depth by 50–60% (0.7m–1.0m vs 1.8–2.2m driven pile)',
@@ -269,13 +291,13 @@ export function scoreFoundationOptions(
     type: 'pre_drilled_grouted_pile' as FoundationType,
     nameEn: 'Pre-Drilled Rock-Socket Grouted Micro-Pile',
     nameFa: 'شمع در گمانه پیش‌حفاری با تزریق گروت پرمقاومت (راهکار حذف پس‌زدگی سنگ بستر)',
-    score: Math.max(10, Math.min(94, groutedScore)),
+    score: Math.max(FOUNDATION_BASE_SCORES.pre_drilled_grouted_pile.minScore, Math.min(FOUNDATION_BASE_SCORES.pre_drilled_grouted_pile.maxScore, groutedScore)),
     pros: groutedPros,
     cons: groutedCons.length > 0 ? groutedCons : ['Requires DTH rock-drill rig and grout pump'],
   };
 
   // 6. Surface Ballasted Block (Ground Mount - Zero Penetration)
-  let surfaceBlockScore = 42;
+  let surfaceBlockScore = FOUNDATION_BASE_SCORES.surface_ballasted_block.baseScore;
   const surfaceBlockPros: string[] = [
     'Zero ground penetration (0.0m driving or drilling depth)',
     '100% immune to pile refusal, boulder obstruction, or buried utilities',
@@ -297,7 +319,7 @@ export function scoreFoundationOptions(
     type: 'surface_ballasted_block' as FoundationType,
     nameEn: 'Ground-Mounted Surface Precast Ballast Block',
     nameFa: 'بلوک بتنی مسلح پیش‌ساخته سطحی زمینی (بدون نفوذ در خاک)',
-    score: Math.max(5, Math.min(78, surfaceBlockScore)),
+    score: Math.max(FOUNDATION_BASE_SCORES.surface_ballasted_block.minScore, Math.min(FOUNDATION_BASE_SCORES.surface_ballasted_block.maxScore, surfaceBlockScore)),
     pros: surfaceBlockPros,
     cons: surfaceBlockCons,
   };

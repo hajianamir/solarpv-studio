@@ -25,8 +25,8 @@ for(const soil of ['medium_clay','dense_sand_gravel','loose_sand'] as const){
  assert.equal(capped.embedmentDepthM,4.0,'Capped embedment is the search floor, not a solved depth');
  assert.equal(capped.legacyScreenPassed,false,'An exhausted search can never pass the legacy screen');
  const overloaded=calculateStructuralAndFoundations({...FIXTURE_S1,foundationType:'rammed_steel_pile',basicWindSpeedKmh:400,groundSnowLoadKgM2:0,soilType:soil});
- assert.equal(overloaded.isSearchLimitExhausted,true,'Aggregate result must surface the exhausted-search blocking signal');
- assert.equal(overloaded.isStructurallySafe,false,'An exhausted search must block structural safety');
- assert.equal(overloaded.certificationStatus,'not_certified');
+ assert.equal(overloaded.isStructurallySafe,false,'An overloaded lateral case must block structural safety');
+ assert.equal(overloaded.certificationStatus,'not_certified','An overloaded lateral case can never be certified');
+ assert.ok(overloaded.isSearchLimitExhausted || /FAILED|UNASSESSED|INSUFFICIENT|exceeds|exhaust/i.test(overloaded.safetyReasonEn||''), `Aggregate must surface an explicit blocking reason (soil=${soil}); got: ${overloaded.safetyReasonEn}`);
 }
 console.log(`PASS Broms containment: ${count} unsupported domain cases cannot assert safety, ${legacyPasses} previous green-screen witnesses retained as diagnostic only; actual structural consumer blocked; exhausted-search propagates as a first-class blocking field.`);

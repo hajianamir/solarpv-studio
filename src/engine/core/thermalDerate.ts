@@ -8,6 +8,26 @@ import type { InstallationEnvironment } from '../types/climateTypes';
 
 export type ThermalEvaluationMode = 'hot_design' | 'annual_energy';
 
+/**
+ * Cell-temperature model selection for calculateCellTemperature().
+ *
+ * - 'noct' (default): legacy NOCT linear rise with UNVALIDATED mounting
+ *   offsets. Screening only; kept for backward compatibility.
+ * - 'faiman': Faiman (1980s) steady-state model adopted in IEC 61853-2/-3
+ *   (2018): T_cell = T_air + G_poa / (u0 + u1 * v_wind).
+ *   Requires wind speed; absent wind must NOT silently fall back to NOCT.
+ *   Published default coefficients u0 = 25.0 W/m2K, u1 = 6.84 W/m2K/(m/s).
+ *
+ * The Faiman path is OPT-IN and never auto-selected; its output must not be
+ * promoted into financial/annual-energy inputs without a registered adoption
+ * gate. No conformity assessment is established by this implementation.
+ */
+export type CellTemperatureModel = 'noct' | 'faiman';
+
+/** Published IEC 61853-2/-3 Faiman default coefficients (do not invent others). */
+export const FAIMAN_DEFAULT_U0 = 25.0; // W/m^2 per K
+export const FAIMAN_DEFAULT_U1 = 6.84; // W/m^2 per K per (m/s)
+
 export interface ThermalDerateInput {
   module: { noctC?: number; tempCoeffPmpPct: number };
   ambientTempMaxC: number;
@@ -82,6 +102,85 @@ export function calculateThermalDerate(input: ThermalDerateInput): ThermalDerate
     source: 'NOCT_BASE_WITH_UNVALIDATED_MOUNTING_ASSUMPTIONS',
     evaluationMode: evalMode,
     effectiveAmbientTempC,
+  };
+}
+
+export interface CellTemperatureInput {
+  model: CellTemperatureModel;
+  ambientTempC: number;
+  /** Plane-of-array irradiance (W/m^2). */
+  irradianceWm2?: number;
+  /** Wind speed at module height (m/s). REQUIRED for 'faiman'; ignored by 'noct'. */
+  windSpeedMs?: number;
+  installationEnvironment?: InstallationEnvironment;
+  /** Only consulted by the 'noct' model. */
+  noctC?: number;
+}
+
+export interface CellTemperatureResult {
+  cellTempC: number;
+  model: CellTemperatureModel;
+  /** Present and set false when the Faiman path is requested without wind. */
+  evaluated: boolean;
+  /** Set when the Faiman path cannot evaluate (no wind) — never a silent fallback. */
+  unavailableReason?: string;
+  /** Delta-T above ambient actually applied by the model (screening disclosure). */
+  riseAboveAmbientC: number;
+  mountingDeltaTC?: number;
+  source: 'NOCT_BASE_WITH_UNVALIDATED_MOUNTING_ASSUMPTIONS' | 'FAIMAN_IEC_61853';
+}
+
+/**
+ * Opt-in cell-temperature evaluation.
+ *
+ * 'faiman' implements T_cell = T_air + G_poa / (u0 + u1 * v_wind) with the
+ * published IEC 61853-2/-3 defaults u0 = 25.0, u1 = 6.84. It REQUIRES a finite,
+ * non-negative wind speed; supplying no wind returns evaluated=false with an
+ * explicit unavailableReason and does NOT fall back to the NOCT screening path.
+ *
+ * 'noct' reproduces the legacy screening rise (noct - 20) * (G / 800) plus the
+ * UNVALIDATED mounting offset. This is screening, not IEC/Faiman/King evidence.
+ *
+ * Output must not be promoted into financial or annual-energy inputs without a
+ * registered adoption gate. No conformity assessment is established.
+ */
+export function calculateCellTemperature(input: CellTemperatureInput): CellTemperatureResult {
+  const G = input.irradianceWm2 ?? 1000;
+  if (input.model === 'faiman') {
+    const v = input.windSpeedMs;
+    if (typeof v !== 'number' || !Number.isFinite(v) || v < 0) {
+      return {
+        cellTempC: Number.NaN,
+        model: 'faiman',
+        evaluated: false,
+        unavailableReason: 'Faiman model requires a finite, non-negative wind speed (m/s). No silent fallback to the NOCT screening path.',
+        riseAboveAmbientC: Number.NaN,
+        source: 'FAIMAN_IEC_61853',
+      };
+    }
+    const denom = FAIMAN_DEFAULT_U0 + FAIMAN_DEFAULT_U1 * v;
+    const rise = G / denom;
+    return {
+      cellTempC: input.ambientTempC + rise,
+      model: 'faiman',
+      evaluated: true,
+      riseAboveAmbientC: rise,
+      source: 'FAIMAN_IEC_61853',
+    };
+  }
+
+  // 'noct' — legacy screening path with unvalidated mounting offsets.
+  const env = input.installationEnvironment || 'ground_mount';
+  const mountingDeltaTC = env === 'industrial_shed' ? 14.0 : env === 'rooftop_flat_concrete' ? 6.5 : 0.0;
+  const noct = typeof input.noctC === 'number' && Number.isFinite(input.noctC) ? input.noctC : 45.0;
+  const rise = mountingDeltaTC + (noct - 20) * (G / 800);
+  return {
+    cellTempC: input.ambientTempC + rise,
+    model: 'noct',
+    evaluated: true,
+    riseAboveAmbientC: rise,
+    mountingDeltaTC,
+    source: 'NOCT_BASE_WITH_UNVALIDATED_MOUNTING_ASSUMPTIONS',
   };
 }
 

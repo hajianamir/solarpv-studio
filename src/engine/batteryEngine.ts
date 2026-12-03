@@ -21,6 +21,21 @@ export interface BatteryChemistryProfile {
   typicalLifespanYears: number;
 }
 
+/**
+ * Provenance disclosure for BATTERY_CHEMISTRIES.
+ *
+ * The DoD, round-trip efficiency, cycle life, C-rate, temperature-derating and
+ * cost figures below are GENERIC SCREENING PLACEHOLDERS for a typical cell of
+ * each chemistry family — NOT manufacturer datasheet values and NOT a
+ * conformity or bankability assessment. Per AGENTS.md, manufacturer
+ * coefficients must never be invented; for bankable BESS sizing, supply a
+ * catalog/vendor datasheet and treat these values as illustrative defaults.
+ * The sizing equations themselves (autonomy energy, DoD/efficiency/temperature
+ * derating, C-rate) operate on whatever profile is provided and are unaffected
+ * by this disclosure.
+ */
+export const BATTERY_CHEMISTRY_DATA_PROVENANCE = 'generic_screening_placeholder_not_manufacturer_data' as const;
+
 export const BATTERY_CHEMISTRIES: Record<string, BatteryChemistryProfile> = {
   lifepo4: {
     id: 'lifepo4',
