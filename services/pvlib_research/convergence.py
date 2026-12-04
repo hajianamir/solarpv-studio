@@ -55,12 +55,19 @@ def flat_refinement_delta(coarse_trace, fine_trace, keys):
 def refinement_gate(deltas, limits, failed=GATE_FAILED_REFINEMENT):
     """'passed' when every delta is within its limit, else the caller's failed string.
 
-    `deltas` and `limits` are {label: value}. Every label in `limits` must appear in
-    `deltas`; the gate is a pure comparison, so callers can pass extra diagnostics in
-    `deltas` without widening the decision.
+    `deltas` maps {label: value} OR {label: [v1, v2, ...]} where each value in the list is
+    one refinement axis (e.g. mesh AND solver tolerance). Every label in `limits` must
+    appear in `deltas`. CRITICAL: passing a LIST keeps both axes; merging two dicts with
+    {**a, **b} would silently DROP one axis (the solver dict overwrites the mesh dict for
+    the same key), which made the battery gate wrongly report 'passed' past tolerance.
     """
     missing = [k for k in limits if k not in deltas]
     if missing:
         raise ValueError("Refinement gate missing deltas: " + ",".join(missing))
-    ok = all(deltas[k] <= limits[k] for k in limits)
+    ok = True
+    for k in limits:
+        v = deltas[k]
+        values = v if isinstance(v, (list, tuple)) else [v]
+        if not all(x <= limits[k] for x in values):
+            ok = False
     return GATE_PASSED if ok else failed

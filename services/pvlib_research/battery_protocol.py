@@ -58,5 +58,6 @@ def battery_protocol(p):
     solver_delta=refinement_delta(runs[1],runs[2],KEYS,traces=('segments',))
     time_delta=refinement_delta(runs[2],runs[3],KEYS,traces=('segments',))
     limits=dict(voltageV=p['voltageToleranceV'],temperatureK=p['temperatureToleranceK'],capacityAh=p['capacityToleranceAh'])
-    passed=refinement_gate({**mesh_delta,**solver_delta,**time_delta},limits,failed=GATE_FAILED_CONVERGENCE)=='passed'
+    # Pass [mesh, solver, time] per key so ALL THREE refinement axes gate.
+    passed=refinement_gate({k:[mesh_delta[k],solver_delta[k],time_delta[k]] for k in limits},limits,failed=GATE_FAILED_CONVERGENCE)=='passed'
     return result(p,'battery_protocol',dict(runtime=dict(pybamm=version('pybamm'),casadi=version('casadi'),parameterSourceSha256=hashlib.sha256(source.encode()).hexdigest()),referenceHashes=hashes,runs=runs,meshDelta=mesh_delta,solverDelta=solver_delta,timeDelta=time_delta,capacityLedgerErrorAh=capacity_error,heatingLedgerErrorWm3=heat_error,netDischargeAh=net,numericalGate='passed' if passed else 'failed_convergence',scope='Single published-parameter cell, piecewise-constant signed current with preserved electrochemical/thermal state. Mesh, tolerance and configured IDAS internal-step-bound sensitivity are distinct; small deltas do not prove general convergence order. No CV/event cycling, plating, mechanics, runaway, pack control, measured project-cell calibration, lifetime or safety qualification.'),'insufficient_evidence')

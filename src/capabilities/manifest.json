@@ -641,7 +641,8 @@
       "tests": [
         "scripts/test-energy-uncertainty-review.ts",
         "scripts/test-portfolio.ts",
-        "scripts/test_portfolio.py"
+        "scripts/test_portfolio.py",
+        "scripts/test_gsa_wiring.py"
       ],
       "evidenceLevel": "not_field_validated",
       "evidenceScope": "Related substrate and bounded A1–A3 analytics; not full capability acceptance, field calibration or bankability."
@@ -691,6 +692,26 @@
       ],
       "evidenceLevel": "not_field_validated",
       "evidenceScope": "Related substrate only; not acceptance of the full proposed capability."
+    },
+    {
+      "id": "R16",
+      "title": "Sobol GSA برای خروجی‌های اسکالر پژوهشی",
+      "classification": "research",
+      "maturity": "partial",
+      "limitations": "طراحی سالتلی با نمونه‌گیری مستقل (نه QMC)؛ دقت O(N^-1/2)؛ ورودی‌ها باید مستقل اعلان شوند؛ شاخص‌ها انتساب علّی فیزیکی یا کالیبراسیون سایت نیستند؛ CI بوت‌استرپ تقریبی است نه CI پروژه",
+      "executors": [
+        "services/pvlib_research/gsa.py",
+        "services/pvlib_research/portfolio.py"
+      ],
+      "ui": [
+        "src/components/ResearchEditor.tsx"
+      ],
+      "tests": [
+        "scripts/test_numerical_primitives.py",
+        "scripts/test_gsa_wiring.py"
+      ],
+      "evidenceLevel": "not_field_validated",
+      "evidenceScope": "Numerical diagnostic only: variance attribution on independent bounded inputs, verified against an additive model and Ishigami via a 2M-sample MC oracle; not causal/physical attribution, not site calibration, not bankability, no finance/energy adoption."
     }
   ],
   "externalBlockers": [

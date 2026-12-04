@@ -17,6 +17,17 @@ export interface EnvironmentalAgingInput {
   ambientTempMaxC: number;
   ambientTempMinC?: number;
   elevationM: number;
+  /**
+   * Area 2 (IEC 62109-1 / IEC 61853): explicit user selection of WHERE the
+   * inverter is installed, which overrides the mount-based default
+   * (ground_mount => outdoor, shed/rooftop => indoors). 'outdoor' uses the
+   * outdoor ambient temperature; 'enclosed' uses the user-entered
+   * enclosedAmbientTempC (a conditioned switchroom is typically cooler).
+   * Undefined preserves the legacy mount-derived behavior.
+   */
+  inverterInstallLocation?: 'outdoor' | 'enclosed';
+  /** User-entered ambient temperature around an ENCLOSED inverter (°C). Required when inverterInstallLocation === 'enclosed'. */
+  enclosedAmbientTempC?: number;
   moduleNoctC?: number;             // Default 45°C
   moduleTempCoeffPmpPct?: number;   // Default -0.30%/°C
   inverterPnomAcKw?: number;
@@ -166,9 +177,24 @@ export function calculateEnvironmentalAging(input: EnvironmentalAgingInput): Env
 
   // -------------------------------------------------------------
   // 2. INVERTER CALCULATIONS (Ground Mount = Outdoors vs Shed/Rooftop = Indoors)
+  //
+  // Area 2 (IEC 62109-1 / IEC 61853): the user selects WHERE the inverter is
+  // installed. Default still derives from the mounting environment, but an
+  // explicit override wins:
+  //   'outdoor'  -> use the OUTDOOR ambient temperature (with solar + dust).
+  //   'enclosed' -> use the USER-ENTERED enclosedAmbientTempC (conditioned
+  //                 switchroom), with no solar-heating or dust-fouling adders.
   // -------------------------------------------------------------
-  const isInstalledIndoors = env !== 'ground_mount';
-  let effInverterAmbTemp = tAmbMax;
+  const locationOverride = input.inverterInstallLocation;
+  const isInstalledIndoors = locationOverride
+    ? locationOverride === 'enclosed'
+    : env !== 'ground_mount';
+  // Enclosed + no user temperature: fall back to the outdoor ambient rather
+  // than inventing an indoor setpoint (absent vs zero vs unknown distinction).
+  const enclosedUserTempC = typeof input.enclosedAmbientTempC === 'number' && Number.isFinite(input.enclosedAmbientTempC)
+    ? input.enclosedAmbientTempC
+    : tAmbMax;
+  let effInverterAmbTemp = locationOverride === 'enclosed' ? enclosedUserTempC : tAmbMax;
   let solarRadiationHeatingDelta = 0.0;
   let heatsinkFoulingPct = 0.0;
   let inverterThermalDerate = 0.0;
@@ -180,10 +206,20 @@ export function calculateEnvironmentalAging(input: EnvironmentalAgingInput): Env
   if (isInstalledIndoors) {
     // Rooftop or Industrial Shed: Inverters are installed inside the electrical room / factory
     // Protected from harsh outdoor weather, rooftop radiant heat, and outdoor dust storms
-    effInverterAmbTemp = Math.min(30.0, Math.max(22.0, tAmbMax - 12.0)); // Indoor conditioned or sheltered ambient ~25-30°C
+    // Area 2: when the user explicitly selects 'enclosed', honor their entered
+    // ambient temperature verbatim (a conditioned switchroom may be cooler or
+    // warmer than the legacy 22-30°C clamp); otherwise keep the legacy estimate.
+    effInverterAmbTemp = locationOverride === 'enclosed'
+      ? enclosedUserTempC
+      : Math.min(30.0, Math.max(22.0, tAmbMax - 12.0)); // Indoor conditioned or sheltered ambient ~25-30°C
     solarRadiationHeatingDelta = 0.0; // Shaded indoors
     heatsinkFoulingPct = 0.0; // Clean indoor filtered air
-    inverterThermalDerate = 0.0; // No thermal derating (T_amb <= 40°C)
+    // IEC 62109-1 derate above 45°C applies indoors too: a poorly conditioned
+    // (or user-entered hot) enclosure above 45°C must still derate. The legacy
+    // 22-30°C estimate stays at zero derate.
+    inverterThermalDerate = locationOverride === 'enclosed'
+      ? Math.max(0, (enclosedUserTempC - 45.0) * 1.5)
+      : 0.0;
     inverterLifespan = 18; // Full 15-20 year design life preserved indoors
     recommendedReplacementYear = null; // No premature replacement required
 

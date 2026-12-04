@@ -5,6 +5,12 @@ benchmarks/reference_files/*.sam -text
 # Keep the actual bytes identical on Windows and Unix; do not weaken hash checks.
 services/pvlib_study/tests/*reference-parameters.json text eol=lf
 
+# Frozen reference-data fixtures are authenticated by byte-level SHA256 against
+# docs/reference-data/manifest.json. Without eol=lf a Windows autocrlf checkout converts
+# LF->CRLF, changing the bytes and tripping "Frozen reference identity" in
+# reference_models.evidence(). Pin them byte-identical like the parameter fixtures above.
+docs/reference-data/** text eol=lf
+
 # The Windows launcher intentionally retains CRLF line endings.
 start.bat whitespace=cr-at-eol
 install.bat whitespace=cr-at-eol

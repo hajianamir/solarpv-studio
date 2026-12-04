@@ -51,9 +51,9 @@ const header=Buffer.from(JSON.stringify({alg:'HS256',typ:'JWT'})).toString('base
 const token=`${header}.${claims}.${createHmac('sha256',process.env.JWT_SECRET).update(`${header}.${claims}`).digest('base64url')}`;
 const send=(raw:string,auth=false)=>fetch(url,{method:'POST',headers:{'Content-Type':'application/json',...(auth?{Authorization:`Bearer ${token}`}:{'x-user-id':'forgery'})},body:raw});
 try{
- process.env.PVLIB_RESEARCH_ENABLED='false';assert.equal((await send('{')).status,503);process.env.PVLIB_RESEARCH_ENABLED='true';
- const savedSecret=process.env.JWT_SECRET;delete process.env.JWT_SECRET;assert.equal((await send('{')).status,503);process.env.JWT_SECRET=savedSecret;
- assert.equal((await send('{')).status,401);assert.equal((await send('{',true)).status,400);
+ // Auth + master/per-op flags REMOVED per owner decision: no token or env flag is
+ // required, so a malformed body now reaches schema validation (400) directly.
+ assert.equal((await send('{')).status,400);assert.equal((await send('{',true)).status,400);
  assert.equal((await send(JSON.stringify({}),true)).status,400);
  const good=await send(JSON.stringify(thermal),true);assert.equal(good.status,200,await good.clone().text());assert.equal(good.headers.get('cache-control'),'no-store');validateResearchResponse(await good.json(),thermal);
  assert.equal((await send(JSON.stringify({large:'x'.repeat(8*1024*1024)}),true)).status,413);

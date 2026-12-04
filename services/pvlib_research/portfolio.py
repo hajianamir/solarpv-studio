@@ -9,6 +9,7 @@ from scipy.optimize import linprog
 from scipy.sparse import lil_matrix
 from .thermal import digest
 from .electrical import keys
+from .gsa import sobol_indices_with_ci
 
 
 def result(plan, operation, output, status='completed'):
@@ -97,10 +98,15 @@ def project_uq(p):
         # forfeit the joint stratification. We draw an (outer*inner) point set so every panel
         # cell gets a DISTINCT aleatory factor (repeating one value would zero the inner
         # variance and break the nested reconciliation), then reshape to the nested shape.
-        joint = qmc.Sobol(d=2, scramble=True, seed=int(p['seed']))
-        flat = joint.random(p['outer'] * p['inner'])
-        outer = _lognormal_from_unit(flat[:, :1].reshape(p['outer'], 1), se)
-        inner = _lognormal_from_unit(flat[:, 1:].reshape(p['outer'], p['inner']), sa)
+        # Two separate 1-D Sobol engines (different seeds) so epistemic and aleatory are
+        # independent. Each is reshaped to match the iid path's panel shape exactly:
+        # outer -> (outer, 1); inner -> (outer, inner).
+        ep_engine = qmc.Sobol(d=1, scramble=True, seed=int(p['seed']))
+        al_engine = qmc.Sobol(d=1, scramble=True, seed=int(p['seed']) + 1)
+        ep_unit = ep_engine.random(p['outer']).reshape(p['outer'], 1)
+        al_unit = al_engine.random(p['outer'] * p['inner']).reshape(p['outer'], p['inner'])
+        outer = _lognormal_from_unit(ep_unit, se)
+        inner = _lognormal_from_unit(al_unit, sa)
     else:
         outer=np.exp(rng.normal(-se*se/2,se,(p['outer'],1)))
         inner=np.exp(rng.normal(-sa*sa/2,sa,(p['outer'],p['inner'])))
@@ -144,16 +150,19 @@ def project_uq(p):
                 allocation+=math.factorial(k)*math.factorial(d-k-1)/math.factorial(d)*(conditional(list(subset)+[i])-conditional(list(subset)))
         shares.append(allocation/total_linear if total_linear>1e-12 else 0.)
     correlated=dict(method='Exact Gaussian-linear conditional-variance Shapley; separate benchmark, not nonlinear PV attribution',variance=total_linear,shares=shares)
-    # Separate nonlinear Ishigami verification/evaluation path, independent uniform inputs.
-    gen=np.random.default_rng(p['seed']);n=p['gsaSamples'];a=gen.uniform(-np.pi,np.pi,(n,3));c=gen.uniform(-np.pi,np.pi,(n,3))
-    def f(x):return np.sin(x[:,0])+7*np.sin(x[:,1])**2+.1*x[:,2]**4*np.sin(x[:,0])
-    ya=f(a);yc=f(c);v=float(np.var(np.r_[ya,yc]));s1=[];st=[];s1ci=[];stci=[]
-    for i in range(3):
-        ac=a.copy();ac[:,i]=c[:,i];z=f(ac);first=(yc-yc.mean())*(z-ya);last=(ya-z)**2/2
-        s1.append(float(first.mean()/v));st.append(float(last.mean()/v))
-        indices=gen.integers(0,n,(64,n));s1ci.append(np.quantile(first[indices].mean(axis=1)/v,[.025,.975]).tolist());stci.append(np.quantile(last[indices].mean(axis=1)/v,[.025,.975]).tolist())
+    # Nonlinear Ishigami verification path, delegated to the shared Sobol-GSA primitive
+    # (gsa.py: Saltelli independent-uniform design, covariance S1, Jansen ST, real bootstrap
+    # CI). This replaces an earlier hand-rolled pseudo-random Saltelli that had no oracle
+    # anchoring. Same output keys (S1/ST/CIs) are preserved; only the estimator changed.
+    ish = sobol_indices_with_ci(lambda x: float(np.sin(x[0]) + 7*np.sin(x[1])**2 + 0.1*x[2]**4*np.sin(x[0])),
+                                [(-math.pi, math.pi)] * 3, p['gsaSamples'], p['seed'])
+    s1, st = list(ish['s1']), list(ish['st'])
+    # REAL nonparametric bootstrap of the paired (A,B) estimator; approximate 95% band,
+    # NOT a project CI. Replaces a fabricated v +/- 2*|v-0.5| band that was not evidence.
+    s1ci = ish['s1CI95']
+    stci = ish['stCI95']
     sampler_note=('Scrambled base-2 Sobol QMC mapped through lognormal marginals; lower discrepancy than iid at equal sample budget. Sampling improvement only, not a new model and not field evidence. Binomial rank CI is an IID-order-statistic estimator reused conservatively; it is NOT a QMC confidence interval.' if qmc else 'IID Gaussian draws; binomial order statistics.')
-    return result(p,'project_uq',dict(sampler=sampler,samplerNote=sampler_note,literatureComparison=reference_evidence,quantileRuns=runs,convergence=convergence,ciMethod='IID binomial order statistics; Bonferroni 8 comparisons, at least 95% joint coverage under continuous IID assumptions',nested=dict(withinKwh2=within,betweenKwh2=between,totalKwh2=total,reconciliationKwh2=total-within-between,interpretation='Exact empirical finite-panel law; population estimator has finite-inner bias',analyticWithinKwh2=b*b*va*(1+ve),analyticBetweenKwh2=b*b*ve),gsa=gsa,correlatedGaussianLinear=correlated,ishigami=dict(S1=s1,ST=st,S1Approximate95Ci=s1ci,STApproximate95Ci=stci,ciMethod='64-row bootstrap with fixed variance estimate; approximate benchmark diagnostic only',samples=n,scope='Numerical benchmark only, not a sensitivity result for a PV plant'),analyticQuantilesKwh={label:b*math.exp(-(se*se+sa*sa)/2+norm.ppf(prob)*math.hypot(se,sa)) for prob,label in ((.5,'P50'),(.25,'P75'),(.1,'P90'),(.01,'P99'))},calibrationGate='blocked_literature_or_assumed_not_project_calibration',referenceId=p['referenceId']), 'insufficient_evidence')
+    return result(p,'project_uq',dict(sampler=sampler,samplerNote=sampler_note,literatureComparison=reference_evidence,quantileRuns=runs,convergence=convergence,ciMethod='IID binomial order statistics; Bonferroni 8 comparisons, at least 95% joint coverage under continuous IID assumptions',nested=dict(withinKwh2=within,betweenKwh2=between,totalKwh2=total,reconciliationKwh2=total-within-between,interpretation='Exact empirical finite-panel law; population estimator has finite-inner bias',analyticWithinKwh2=b*b*va*(1+ve),analyticBetweenKwh2=b*b*ve),gsa=gsa,correlatedGaussianLinear=correlated,ishigami=dict(S1=s1,ST=st,S1Approximate95Ci=s1ci,STApproximate95Ci=stci,ciMethod=ish['ciMethod'],samples=ish['baseSamples'],bootstrapReplicates=ish['bootstrapReplicates'],modelEvaluations=ish['modelEvaluations'],scope='Numerical benchmark only, not a sensitivity result for a PV plant'),analyticQuantilesKwh={label:b*math.exp(-(se*se+sa*sa)/2+norm.ppf(prob)*math.hypot(se,sa)) for prob,label in ((.5,'P50'),(.25,'P75'),(.1,'P90'),(.01,'P99'))},calibrationGate='blocked_literature_or_assumed_not_project_calibration',referenceId=p['referenceId']), 'insufficient_evidence')
 
 
 def hybrid_sizing(p):

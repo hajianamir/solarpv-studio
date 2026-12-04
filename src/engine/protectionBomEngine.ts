@@ -104,6 +104,12 @@ export interface CableRunResult {
   isShortCircuitCompliant: boolean;
   isProtectionCoordinationAssessed?: boolean;
   isProtectionCoordinationCompliant?: boolean;
+  /** NEC 690.8 continuous-current OCPD sizing floor (device >= 1.25x design current). Screening indicator, not a conformity gate. */
+  isOcpdSizedForContinuousCurrent?: boolean;
+  /** NEC 690.8 minimum OCPD rating in amps (1.25 x design current); null when unassessed. */
+  ocpdMinimumAmps?: number | null;
+  /** Screening note when the device is below the 1.25x continuous-current floor. Not an assessment gap. */
+  ocpdScreeningNote?: string;
   isMotorStartingAssessed?: boolean;
   motorStartingAssessmentNote?: string;
   /** User multiplier-based current estimate only; dynamic starting voltage drop is not assessed. */
@@ -135,6 +141,7 @@ export function createUnassessedCableRun(config: Pick<CableRunConfig, 'id' | 'se
     shortCircuitWithstandMinMm2: 0, powerLossWatts: 0, powerLossPct: 0,
     isAmpacityCompliant: false, isShortCircuitCompliant: false,
     isProtectionCoordinationAssessed: false, isProtectionCoordinationCompliant: false,
+    isOcpdSizedForContinuousCurrent: false, ocpdMinimumAmps: null,
     isMotorStartingAssessed: false, motorStartingAssessmentNote: assessmentNote,
     motorStartingCurrentAmps: null, motorStartingVoltageDropPct: null,
     lineCapacitanceUfPerKm: 0, totalCapacitanceUf: 0, chargingCurrentAmps: 0,
@@ -458,6 +465,17 @@ export function calculateAdvancedCableRun(config: CableRunConfig): CableRunResul
     config.protectiveDeviceRatingAmps && config.protectiveDeviceBreakingCapacityKa
     && config.protectiveDeviceReference?.trim() && config.expectedIscKa && config.faultClearingTimeSec
   );
+  // NEC 690.8 continuous-current OCPD sizing floor (screening indicator only):
+  // the device must be rated at not less than 1.25 x the maximum PV circuit
+  // current. This is reported as a SEPARATE flag (not folded into
+  // isProtectionCoordinationCompliant) because enforcing it as a hard gate would
+  // also require enlarging the cable ampacity constraint, which is tracked by
+  // isAmpacityCompliant above. A device rated exactly at designCurrentAmps is
+  // protection-coordination compliant but OCPD-undersized for continuous output.
+  // This screening indicator does not establish NEC conformity.
+  const ocpdMinimumAmps = config.designCurrentAmps * 1.25;
+  const isOcpdSizedForContinuousCurrent =
+    isProtectionCoordinationAssessed && (config.protectiveDeviceRatingAmps as number) >= ocpdMinimumAmps;
   const isProtectionCoordinationCompliant = isProtectionCoordinationAssessed
     && (config.protectiveDeviceRatingAmps as number) >= config.designCurrentAmps
     && (config.protectiveDeviceRatingAmps as number) <= totalDeratedAmp
@@ -544,6 +562,12 @@ export function calculateAdvancedCableRun(config: CableRunConfig): CableRunResul
     motorStartingAssessmentNote ?? '',
   ].filter(Boolean);
   const isAssessed = assessmentNotes.length === 0;
+  // The NEC 690.8 continuous-current OCPD floor is a SCREENING INDICATOR, not an
+  // assessment gap: it must not enter assessmentNotes above (that would flip
+  // isAssessed/isCompliant false and block an otherwise-accepted feeder).
+  const ocpdScreeningNote = isProtectionCoordinationAssessed && !isOcpdSizedForContinuousCurrent
+    ? `OCPD undersized for continuous current: rated ${config.protectiveDeviceRatingAmps} A < NEC 690.8 1.25x floor ${Number(ocpdMinimumAmps.toFixed(1))} A (screening indicator; nuisance-trip risk).`
+    : undefined;
 
   const matFa = config.conductorMaterial === 'copper' ? 'مسی (Cu)' : 'آلومینیومی (Al)';
   const matEn = config.conductorMaterial === 'copper' ? 'Cu' : 'Al';
@@ -614,6 +638,9 @@ export function calculateAdvancedCableRun(config: CableRunConfig): CableRunResul
     assessmentNote: assessmentNotes.length ? assessmentNotes.join(' ') : undefined,
     isProtectionCoordinationAssessed,
     isProtectionCoordinationCompliant,
+    isOcpdSizedForContinuousCurrent,
+    ocpdMinimumAmps: isProtectionCoordinationAssessed ? Number(ocpdMinimumAmps.toFixed(1)) : null,
+    ocpdScreeningNote,
     isMotorStartingAssessed,
     motorStartingAssessmentNote,
     motorStartingCurrentAmps,

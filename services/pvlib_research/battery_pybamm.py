@@ -42,7 +42,8 @@ def battery_pybamm(p):
     mesh_delta=flat_refinement_delta(runs[0]['trace'],runs[1]['trace'],('voltageV','temperatureK','capacityAh'))
     solver_delta=flat_refinement_delta(runs[1]['trace'],runs[2]['trace'],('voltageV','temperatureK','capacityAh'))
     limits=dict(voltageV=p['voltageToleranceV'],temperatureK=p['temperatureToleranceK'],capacityAh=p['capacityToleranceAh'])
-    passed=refinement_gate({**mesh_delta,**solver_delta},limits,failed=GATE_FAILED_CONVERGENCE)=='passed'
+    # Pass [mesh, solver] per key so BOTH refinement axes gate; merging would drop one.
+    passed=refinement_gate({k:[mesh_delta[k],solver_delta[k]] for k in limits},limits,failed=GATE_FAILED_CONVERGENCE)=='passed'
     capacity_error=max(abs(row['capacityAh']-p['currentA']*row['timeS']/3600) for row in runs[-1]['trace'])
     if capacity_error>1e-6:raise ValueError('Battery coulomb ledger')
     return result(p,'battery_pybamm',dict(runtime=dict(pybamm=version('pybamm'),casadi=version('casadi'),parameterSourceSha256=hashlib.sha256(source.encode()).hexdigest()),runs=runs,meshDelta=mesh_delta,solverDelta=solver_delta,capacityLedgerErrorAh=capacity_error,numericalGate='passed' if passed else 'failed_convergence',scope='Single published-parameter cell; lumped thermal SPM/SPMe/DFN, optional SEI only with OKane2022. Chen2020 reversible entropic heating may be zero by source assumptions. No plating/mechanics/runaway, pack HVAC or field/lifetime qualification.'),'insufficient_evidence')

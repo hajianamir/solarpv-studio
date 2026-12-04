@@ -146,9 +146,17 @@ export function analyzePowerplantHarmonics(
     const currentAmps = (h.pct / 100.0) * fundamentalOperatingCurrentAmps;
     sumCurrentSq += Math.pow(currentAmps, 2);
 
-    // Approximate harmonic voltage distortion at PCC = (h * I_h / I_sc) * 100
-    const voltPct = fundamentalOperatingCurrentAmps > 0
-      ? (h.pct * h.order) / Math.max(10, shortCircuitRatio * 1.8)
+    // Approximate harmonic voltage distortion at PCC.
+    // IEEE 519: Vh% = h * (Ih/I1) / SCR * 100, where Ih/I1 = h.pct/100 and
+    // SCR = S_sc / P (short-circuit ratio). Since h.pct already carries the
+    // percent scale, Vh% = h.order * h.pct / SCR.
+    //
+    // FIX H-1 (non-conservative): the previous divisor Math.max(10, SCR * 1.8)
+    // inflated the denominator by 1.8x and clamped any SCR below 5.56 to 10, so
+    // the V-THD screen passed too easily on weak grids. Divide by the SCR
+    // directly (guarded against a zero/negative SCR).
+    const voltPct = fundamentalOperatingCurrentAmps > 0 && shortCircuitRatio > 0
+      ? (h.pct * h.order) / shortCircuitRatio
       : 0;
     sumVoltageSq += Math.pow(voltPct, 2);
 

@@ -51,7 +51,8 @@ orig_md = {k: max(abs(x[k] - y[k]) for x, y in zip(runs[0]["trace"], runs[1]["tr
 if md != orig_md:
     fails.append("pybamm delta mismatch %r vs %r" % (md, orig_md))
 lim = {"voltageV": 1e-6, "temperatureK": 1.0, "capacityAh": 0.001}
-shared = refinement_gate({**md, **md}, lim, failed=GATE_FAILED_CONVERGENCE)
+# Multi-axis form: pass [mesh, solver] per key so both axes gate (the regression bug).
+shared = refinement_gate({k: [md[k], md[k]] for k in lim}, lim, failed=GATE_FAILED_CONVERGENCE)
 orig = "passed" if all(md[k] <= lim[k] for k in lim) else GATE_FAILED_CONVERGENCE
 if shared != orig:
     fails.append("pybamm gate shared=%s orig=%s" % (shared, orig))
@@ -68,7 +69,7 @@ orig_sd = {k: max(abs(x[k] - y[k]) for s, t in zip(runs_seg[0]["segments"], runs
 if sd != orig_sd:
     fails.append("protocol delta mismatch %r vs %r" % (sd, orig_sd))
 lim2 = {"voltageV": 1e-6, "temperatureK": 1.0, "capacityAh": 0.001}
-shared = refinement_gate({**sd, **sd, **sd}, lim2, failed=GATE_FAILED_CONVERGENCE)
+shared = refinement_gate({k: [sd[k], sd[k], sd[k]] for k in lim2}, lim2, failed=GATE_FAILED_CONVERGENCE)
 orig = "passed" if all(sd[k] <= lim2[k] for k in lim2) else GATE_FAILED_CONVERGENCE
 if shared != orig:
     fails.append("protocol gate shared=%s orig=%s" % (shared, orig))

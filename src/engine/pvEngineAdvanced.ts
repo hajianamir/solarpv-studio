@@ -416,9 +416,14 @@ export function designPvArray(
   // (Phase-2 modernization of the former 1.4-trigger/1.35-message/1.5-block split).
   if (dcAcRatio > DCAC_RATIO_ADVISORY) {
     warnings.push(`نسبت DC به AC برابر ${dcAcRatio.toFixed(2)} است که بالاتر از حد هشدار برش توان (${DCAC_RATIO_ADVISORY.toFixed(2)}) بوده و ممکن است باعث تلفات برش توان (Clipping Loss) شود.`);
-    if (options !== undefined && dcAcRatio > DCAC_RATIO_BLOCKING) {
-      blockingErrors.push(`نسبت DC به AC ناوگان (${dcAcRatio.toFixed(2)}) فراتر از سقف مجاز بهره‌برداری (${DCAC_RATIO_BLOCKING.toFixed(2)}) است.`);
-    }
+  }
+  // FIX M-3: the DC/AC blocking tier previously required `options !== undefined`,
+  // so any caller that omitted the options object bypassed the 1.5 operating
+  // ceiling entirely. Over-paneling beyond the ceiling is a hardware-clipping
+  // condition independent of the sizing options; the blocking error now applies
+  // unconditionally.
+  if (dcAcRatio > DCAC_RATIO_BLOCKING) {
+    blockingErrors.push(`نسبت DC به AC ناوگان (${dcAcRatio.toFixed(2)}) فراتر از سقف مجاز بهره‌برداری (${DCAC_RATIO_BLOCKING.toFixed(2)}) است.`);
   }
 
   // 7. Area & Inter-row shading distance. Compatibility geometry keeps the
@@ -472,7 +477,7 @@ export function designPvArray(
     isMpptCurrentAssessed,
     isMpptCurrentCompliant,
     isVoltageFeasible,
-    isDesignFeasible: isVoltageFeasible && isMpptCurrentCompliant && (options === undefined || dcAcRatio <= DCAC_RATIO_BLOCKING),
+    isDesignFeasible: isVoltageFeasible && isMpptCurrentCompliant && dcAcRatio <= DCAC_RATIO_BLOCKING,
     dcAcRatio,
     effectiveDeratingFactor,
     cellTempHotC,

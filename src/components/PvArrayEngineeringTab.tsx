@@ -90,7 +90,12 @@ export const PvArrayEngineeringTab: React.FC<PvArrayEngineeringTabProps> = ({
   // Search & Filter state
   const [moduleSearch, setModuleSearch] = useState('');
   const [inverterSearch, setInverterSearch] = useState('');
-  const [inverterCategory, setInverterCategory] = useState<'all' | 'string' | 'turnkey' | 'hybrid'>('all');
+  const [inverterCategory, setInverterCategory] = useState<'all' | 'string' | 'turnkey' | 'hybrid' | 'microinverter'>('all');
+  // Area 2 (IEC 62109-1 / IEC 61853): user selects WHERE the inverter is installed.
+  // 'auto' = derive from mounting environment (legacy); 'outdoor' = open air (outdoor
+  // ambient); 'enclosed' = user-entered ambient (conditioned switchroom).
+  const [inverterInstallLocation, setInverterInstallLocation] = useState<'auto' | 'outdoor' | 'enclosed'>('auto');
+  const [enclosedAmbientTempInput, setEnclosedAmbientTempInput] = useState('');
   const [corrosion, setCorrosion] = useState<SaltCorrosionOutput | null>(null);
 
   // Salt corrosion / ISO 9223 inverter derating (resolved via OSM Nominatim shoreline distance)
@@ -150,7 +155,8 @@ export const PvArrayEngineeringTab: React.FC<PvArrayEngineeringTabProps> = ({
       }
 
       // Filter by category pill if chosen
-      if (inverterCategory === 'string' && inv.technology !== 'string_inverter') return false;
+      if (inverterCategory === 'string' && (inv.technology !== 'string_inverter' || inv.type === 'microinverter')) return false;
+      if (inverterCategory === 'microinverter' && inv.type !== 'microinverter') return false;
       if (inverterCategory === 'turnkey' && inv.technology !== 'mv_turnkey') return false;
       if (inverterCategory === 'hybrid' && inv.technology !== 'hybrid_offgrid') return false;
 
@@ -447,6 +453,15 @@ export const PvArrayEngineeringTab: React.FC<PvArrayEngineeringTabProps> = ({
                 >
                   {isEn ? 'String Inverters' : 'اینورترهای رشته‌ای (String)'}
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setInverterCategory('microinverter')}
+                  className={`px-2 py-0.5 rounded text-[10px] font-semibold transition ${
+                    inverterCategory === 'microinverter' ? 'bg-amber-600 text-theme-strong' : 'bg-slate-800 text-amber-300 hover:text-amber-200'
+                  }`}
+                >
+                  {isEn ? 'Microinverters' : 'میکرواینورترها'}
+                </button>
                 {systemMode === 'powerplant' && (
                   <button
                     type="button"
@@ -710,6 +725,10 @@ export const PvArrayEngineeringTab: React.FC<PvArrayEngineeringTabProps> = ({
                 ambientTempMaxC: city.tempMaxC,
                 ambientTempMinC: city.tempMinC,
                 elevationM: city.elevationM,
+                inverterInstallLocation: inverterInstallLocation === 'auto' ? undefined : inverterInstallLocation,
+                enclosedAmbientTempC: inverterInstallLocation === 'enclosed' && enclosedAmbientTempInput.trim() !== ''
+                  ? Number(enclosedAmbientTempInput)
+                  : undefined,
                 moduleNoctC: selectedModule.noctC,
                 moduleTempCoeffPmpPct: selectedModule.tempCoeffPmpPct,
                 inverterPnomAcKw: selectedInverter.pnomAcKw,
@@ -766,6 +785,49 @@ export const PvArrayEngineeringTab: React.FC<PvArrayEngineeringTabProps> = ({
                             {isEn
                               ? 'Rule applied: In open-field ground mount, both PV modules and outdoor inverters are exposed to ambient summer heat, solar enclosure radiation (+5°C), and sand/dust fouling.'
                               : 'در نیروگاه زمینی باز: کلیه تجهیزات شامل ماژول‌های PV و اینورترهای محوطه باز مستقر در مزرعه، مستقیماً تحت تأثیر دمای محیط، تابش خورشید بر بدنه و غبار قرار دارند.'}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Area 2 (IEC 62109-1/61853): Inverter Install Location Override */}
+                    <div className="p-2.5 rounded bg-industrial-surface/70 border border-industrial-border/60 space-y-2">
+                      <div className="text-[10px] font-semibold text-slate-300">
+                        {isEn ? 'Inverter Installation Location (IEC 62109-1 thermal derate basis)' : 'محل نصب اینورتر (مبنای افت حرارتی IEC 62109-1)'}
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {([
+                          { v: 'auto', en: 'Auto (from mounting)', fa: 'خودکار (بر اساس نوع نصب)' },
+                          { v: 'outdoor', en: 'Open air / outdoor', fa: 'فضای باز' },
+                          { v: 'enclosed', en: 'Enclosed room (enter temp)', fa: 'فضای بسته (ورود دما)' },
+                        ] as const).map((opt) => (
+                          <button
+                            key={opt.v}
+                            onClick={() => setInverterInstallLocation(opt.v)}
+                            className={`px-2 py-1 rounded text-[10px] font-mono border ${
+                              inverterInstallLocation === opt.v
+                                ? 'bg-sky-950/70 text-sky-300 border-sky-600/60'
+                                : 'bg-industrial-bg/60 text-slate-400 border-industrial-border/50 hover:border-sky-600/40'
+                            }`}
+                          >
+                            {isEn ? opt.en : opt.fa}
+                          </button>
+                        ))}
+                      </div>
+                      {inverterInstallLocation === 'enclosed' && (
+                        <div className="flex items-center gap-2">
+                          <label className="text-[10px] text-slate-400 whitespace-nowrap">
+                            {isEn ? 'Enclosed room ambient (°C):' : 'دمای محیط فضای بسته (°C):'}
+                          </label>
+                          <input
+                            type="number"
+                            value={enclosedAmbientTempInput}
+                            onChange={(e) => setEnclosedAmbientTempInput(e.target.value)}
+                            placeholder={String(city.tempMaxC)}
+                            className="w-24 px-2 py-0.5 rounded bg-industrial-bg border border-industrial-border text-[11px] text-slate-200 font-mono"
+                          />
+                          <span className="text-[10px] text-slate-500">
+                            {isEn ? 'IEC 62109-1 derate applies above 45 °C.' : 'افت IEC 62109-1 بالای ۴۵°C اعمال می‌شود.'}
                           </span>
                         </div>
                       )}

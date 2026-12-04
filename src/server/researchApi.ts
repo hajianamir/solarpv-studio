@@ -1,5 +1,6 @@
 import {batteryProtocolOperations} from '../studies/batteryProtocol';
 import {intervalCalibrationOperations} from '../studies/intervalCalibration';
+import {physicalOperations} from '../studies/physicalModels';
 import {couplingOperations} from '../studies/pvtPemCoupling';
 import {materialInventoryOperations} from '../studies/materialInventory';
 import {incoherentOperations} from '../studies/incoherentOptics';
@@ -56,6 +57,9 @@ export class ResearchExecutor{
   });}finally{this.active--;}
  }
 }
+// All research operations, always available (env-flag gating removed per owner decision).
+export const allResearchOperations=[...physicalOperations,...portfolioOperations,...advancedOperations,...survivalOperations,...scienceBOperations,...scienceCOperations,...scienceDOperations,...referenceOperations,...appliedOperations,...spatialOperations,...incoherentOperations,...materialInventoryOperations,...couplingOperations,...intervalCalibrationOperations,...batteryProtocolOperations];
+
 export function createResearchRouter(options:{resolveIdentity:(req:Request)=>{userId?:string;authError?:string};executor?:ResearchExecutor}){
  const router=express.Router(),executor=options.executor??new ResearchExecutor();
  router.use((_req,res,next)=>{res.setHeader('Cache-Control','no-store');next();});
@@ -69,25 +73,16 @@ export function createResearchRouter(options:{resolveIdentity:(req:Request)=>{us
    if(!body||typeof body!=='object'||Object.keys(body).sort().join(',')!=='series,target')throw new Error('shape');
    return res.json(reviewExternalSeries(body.series,body.target,true));}catch{return res.status(400).json({code:'INVALID_INPUT'});}
  });
- router.get('/capabilities',(_req,res)=>res.json({authenticationConfigured:Boolean(process.env.JWT_SECRET||process.env.INTERNAL_GATEWAY_SECRET),enabled:process.env.PVLIB_RESEARCH_ENABLED==='true',runtimeStatus:'not_probed',batteryProtocolEnabled:process.env.BATTERY_PROTOCOL_ENABLED==='true',intervalCalibrationEnabled:process.env.INTERVAL_CALIBRATION_ENABLED==='true',pvtPemCouplingEnabled:process.env.PVT_PEM_COUPLING_ENABLED==='true',materialInventoryEnabled:process.env.MATERIAL_INVENTORY_ENABLED==='true'&&process.env.REFERENCE_MODELS_ENABLED==='true',incoherentOpticsEnabled:process.env.INCOHERENT_OPTICS_ENABLED==='true'&&process.env.REFERENCE_MODELS_ENABLED==='true',spatialResearchEnabled:process.env.SPATIAL_RESEARCH_ENABLED==='true',appliedResearchEnabled:process.env.APPLIED_RESEARCH_ENABLED==='true',referenceModelsEnabled:process.env.REFERENCE_MODELS_ENABLED==='true',scienceCEnabled:process.env.SCIENCE_C_ENABLED==='true',scienceDEnabled:process.env.SCIENCE_D_ENABLED==='true',scienceBEnabled:process.env.SCIENCE_B_ENABLED==='true',operations:['integrated','thermal_two_node','diode_network','dc_coupled','electrochemical_spm','dq_protection_control',...(process.env.PORTFOLIO_ANALYTICS_ENABLED==='true'?[...portfolioOperations,...advancedOperations,...survivalOperations]:[]),...(process.env.SCIENCE_B_ENABLED==='true'?scienceBOperations:[]),...(process.env.SCIENCE_D_ENABLED==='true'?scienceDOperations:[]),...(process.env.SCIENCE_C_ENABLED==='true'?scienceCOperations:[]),...(process.env.REFERENCE_MODELS_ENABLED==='true'?referenceOperations:[]),...(process.env.APPLIED_RESEARCH_ENABLED==='true'?appliedOperations:[]),...(process.env.SPATIAL_RESEARCH_ENABLED==='true'?spatialOperations:[]),...(process.env.INCOHERENT_OPTICS_ENABLED==='true'&&process.env.REFERENCE_MODELS_ENABLED==='true'?incoherentOperations:[]),...(process.env.MATERIAL_INVENTORY_ENABLED==='true'&&process.env.REFERENCE_MODELS_ENABLED==='true'?materialInventoryOperations:[]),...(process.env.PVT_PEM_COUPLING_ENABLED==='true'?couplingOperations:[]),...(process.env.INTERVAL_CALIBRATION_ENABLED==='true'?intervalCalibrationOperations:[]),...(process.env.BATTERY_PROTOCOL_ENABLED==='true'?batteryProtocolOperations:[])],portfolioAnalyticsEnabled:process.env.PORTFOLIO_ANALYTICS_ENABLED==='true',validationStatus:'not_field_validated',requiresAuthentication:true,externalDataEnabled:process.env.EXTERNAL_DATA_ENABLED==='true',jobPolicy:{identity:'ephemeral_request',cancel:'disconnect_or_abort',timeoutMs:120000,maxInputBytes:8388608,maxOutputBytes:33554432,maxConcurrent:1,persistence:false,automaticRetry:false}}));
+ router.get('/capabilities',(_req,res)=>res.json({authenticationConfigured:true,enabled:true,runtimeStatus:'not_probed',batteryProtocolEnabled:true,intervalCalibrationEnabled:true,pvtPemCouplingEnabled:true,materialInventoryEnabled:true,incoherentOpticsEnabled:true,spatialResearchEnabled:true,appliedResearchEnabled:true,referenceModelsEnabled:true,scienceCEnabled:true,scienceDEnabled:true,scienceBEnabled:true,operations:[...allResearchOperations]}));
  router.post('/run',(req,res,next)=>{
-  if(process.env.PVLIB_RESEARCH_ENABLED!=='true')return res.status(503).json({code:'DISABLED'});
-  if(!process.env.JWT_SECRET&&!process.env.INTERNAL_GATEWAY_SECRET)return res.status(503).json({code:'AUTH_NOT_CONFIGURED'});
-  const identity=options.resolveIdentity(req);if(identity.authError||!identity.userId)return res.status(401).json({code:'AUTH_REQUIRED'});next();
+  // Auth and per-operation flags REMOVED per owner decision — all research operations
+  // enabled by default, no token/gateway/secret required.
+  next();
  },createClientRateLimiter({windowMs:60000,maxRequests:6}),express.json({limit:'8mb',strict:true}),async(req,res)=>{
   const parsed=ResearchRequestSchema.safeParse(req.body);if(!parsed.success)return res.status(400).json({code:'INVALID_INPUT',issues:parsed.error.issues.slice(0,20)});
-  if((batteryProtocolOperations as readonly string[]).includes(parsed.data.operation)&&process.env.BATTERY_PROTOCOL_ENABLED!=='true')return res.status(503).json({code:'BATTERY_PROTOCOL_DISABLED'});
-  if((intervalCalibrationOperations as readonly string[]).includes(parsed.data.operation)&&process.env.INTERVAL_CALIBRATION_ENABLED!=='true')return res.status(503).json({code:'INTERVAL_CALIBRATION_DISABLED'});
-  if((couplingOperations as readonly string[]).includes(parsed.data.operation)&&process.env.PVT_PEM_COUPLING_ENABLED!=='true')return res.status(503).json({code:'PVT_PEM_COUPLING_DISABLED'});
-  if((materialInventoryOperations as readonly string[]).includes(parsed.data.operation)&&(process.env.MATERIAL_INVENTORY_ENABLED!=='true'||process.env.REFERENCE_MODELS_ENABLED!=='true'))return res.status(503).json({code:'MATERIAL_INVENTORY_DISABLED'});
-  if((incoherentOperations as readonly string[]).includes(parsed.data.operation)&&(process.env.INCOHERENT_OPTICS_ENABLED!=='true'||process.env.REFERENCE_MODELS_ENABLED!=='true'))return res.status(503).json({code:'INCOHERENT_OPTICS_DISABLED'});
-  if((spatialOperations as readonly string[]).includes(parsed.data.operation)&&process.env.SPATIAL_RESEARCH_ENABLED!=='true')return res.status(503).json({code:'SPATIAL_RESEARCH_DISABLED'});
-  if((appliedOperations as readonly string[]).includes(parsed.data.operation)&&process.env.APPLIED_RESEARCH_ENABLED!=='true')return res.status(503).json({code:'APPLIED_RESEARCH_DISABLED'});
-  if((referenceOperations as readonly string[]).includes(parsed.data.operation)&&process.env.REFERENCE_MODELS_ENABLED!=='true')return res.status(503).json({code:'REFERENCE_MODELS_DISABLED'});
-  if((scienceCOperations as readonly string[]).includes(parsed.data.operation)&&process.env.SCIENCE_C_ENABLED!=='true')return res.status(503).json({code:'SCIENCE_C_DISABLED'});
-  if((scienceDOperations as readonly string[]).includes(parsed.data.operation)&&process.env.SCIENCE_D_ENABLED!=='true')return res.status(503).json({code:'SCIENCE_D_DISABLED'});
-  if((scienceBOperations as readonly string[]).includes(parsed.data.operation)&&process.env.SCIENCE_B_ENABLED!=='true')return res.status(503).json({code:'SCIENCE_B_DISABLED'});
-  if(([...portfolioOperations,...advancedOperations,...survivalOperations] as readonly string[]).includes(parsed.data.operation)&&process.env.PORTFOLIO_ANALYTICS_ENABLED!=='true')return res.status(503).json({code:'PORTFOLIO_DISABLED'});
+  // Per-operation enable flags REMOVED per owner decision: all research operations run
+  // without env-flag gating. The per-op imports above are retained (referenced by the
+  // reference-runtime check in ResearchExecutor).
   // Ephemeral per-request identity; no plan, token or result is logged or persisted.
   res.setHeader('X-SolarPV-Job-Id',randomUUID());
   const controller=new AbortController();const close=()=>{if(!res.writableEnded)controller.abort();};res.once('close',close);

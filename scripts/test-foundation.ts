@@ -52,7 +52,7 @@ try{
  const response=await post(JSON.stringify({series,target}));assert.equal(response.status,200);assert.deepEqual(await response.json(),r);
  assert.equal((await post('{"series":null,"series":null,"target":null}')).status,400);
  assert.equal((await post(' '.repeat(4*1024*1024+1))).status,413);
- const caps=await(await fetch(origin+'/api/v1/research/capability-audit')).json();assert.equal(caps.capabilities.length,33);
+ const caps=await(await fetch(origin+'/api/v1/research/capability-audit')).json();assert.equal(caps.capabilities.length,34);
  process.env.EXTERNAL_DATA_ENABLED='false';assert.equal((await post('{')).status,503);process.env.EXTERNAL_DATA_ENABLED='true';
  // Real Python SDK -> actual HTTP server, no proxy or saved credentials.
  const py=await promisify(execFile)(process.env.PVLIB_PYTHON??'python3',['-c',`import sys,json\nsys.path.insert(0,'sdk')\nfrom solarpv_sdk import Client,SolarPVError\np=json.loads(sys.argv[2])\nc=Client(sys.argv[1],'synthetic-test',enabled=True)\nr=c.review_data(p['series'],p['target'])\nassert r['comparisonEnergyWh']==5000 and r['researchGate']['status']=='blocked'\ntry: Client(sys.argv[1],'synthetic-test').review_data(p['series'],p['target']);raise AssertionError('disabled')\nexcept SolarPVError as e: assert str(e)=='SDK_DISABLED'\nprint('PASS SDK HTTP review and disabled guard')`,origin,JSON.stringify({series,target})],{timeout:30000});console.log(py.stdout.trim());

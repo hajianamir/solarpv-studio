@@ -1695,7 +1695,7 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
             </div>
           </div>
           <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30 self-start sm:self-center">
-            ASCE 7-22 / DIN EN 1991 / مبحث ۶
+            {isEn ? 'ASCE 7-22 / DIN EN 1991 / INBC Part 6' : 'ASCE 7-22 / DIN EN 1991 / مبحث ۶'}
           </span>
         </div>
 
@@ -2194,16 +2194,18 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
         </div>
 
         <div className="p-3 bg-industrial-surface border border-industrial-border/80 rounded-lg">
-          <div className="text-xs text-slate-400">{isEn ? 'Post Bearing Pressure' : 'تنش باربری اعمالی به خاک'}</div>
+          <div className="text-xs text-slate-400">{installationEnvironment === 'ground_mount' ? (isEn ? 'Post Bearing Pressure' : 'تنش باربری اعمالی به خاک') : (isEn ? 'Overturning Safety Factor (FoS)' : 'ضریب اطمینان واژگونی (FoS)')}</div>
           <div
             className={`text-xl font-bold font-mono mt-1 ${
               bearingAssessmentPass ? 'text-industrial-success' : 'text-rose-400'
             }`}
           >
-            {structResult.appliedPostBearingPressureKpa} <span className="text-xs font-normal">kPa</span>
+            {installationEnvironment === 'ground_mount'
+              ? (<>{structResult.appliedPostBearingPressureKpa} <span className="text-xs font-normal">kPa</span></>)
+              : (<>{structResult.fosOverturning} <span className="text-xs font-normal">FoS</span></>)}
           </div>
           <div className="text-[10px] text-slate-400 mt-1">
-            {isEn ? 'Diagnostic input (not design strength):' : 'ورودی تشخیصی (نه مقاومت طراحی):'} {structResult.allowableSoilBearingKpa} kPa (
+            {installationEnvironment === 'ground_mount' ? (isEn ? 'Diagnostic input (not design strength):' : 'ورودی تشخیصی (نه مقاومت طراحی):') : (isEn ? 'Screening overturning FoS from ballast + dead load vs wind uplift:' : 'ضریب غربالگری واژگونی از وزن بلاک + بار مرده در مقابل باد:')}{installationEnvironment === 'ground_mount' ? ` ${structResult.allowableSoilBearingKpa} kPa (` : ' ('}
             {foundationRequiresSoilStrength(foundationType) ? (isEn ? 'UNASSESSED — site strength required' : 'ارزیابی‌نشده — مقاومت خاک لازم است') : (isEn ? 'Soil bearing not applicable to roof screen' : 'باربری خاک در غربالگری سقف کاربرد ندارد')})
           </div>
         </div>
@@ -2591,7 +2593,7 @@ export const StructuralFoundationTab: React.FC<StructuralFoundationTabProps> = (
               {isEn ? ` Frost/heave design policy: ${structResult.foundationEvidence.frost.status}; qualified minimum embedment: null. Broms applicability: ${structResult.foundationEvidence.lateralPile.status}; qualified design embedment: null.` : ' سیاست طراحی یخبندان و کاربرد برمز تأیید نشده‌اند؛ عمق طراحی معتبر نامشخص است.'}
             </p>
             <div className="flex flex-wrap gap-2 text-[11px] text-slate-400 font-mono">
-              <span className="px-2 py-0.5 rounded bg-slate-800 border border-industrial-border">INBC Part 6 (مبحث ۶ مقررات ملی)</span>
+              <span className="px-2 py-0.5 rounded bg-slate-800 border border-industrial-border">{isEn ? 'INBC Part 6' : 'INBC Part 6 (مبحث ۶ مقررات ملی)'}</span>
               <span className="px-2 py-0.5 rounded bg-slate-800 border border-industrial-border">ASCE 7-22 Wind Criteria</span>
               <span className="px-2 py-0.5 rounded bg-slate-800 border border-industrial-border">ACI 318 Concrete Piers</span>
               <span className="px-2 py-0.5 rounded bg-slate-800 border border-industrial-border">ASTM A123 Hot-Dip Galvanizing</span>
