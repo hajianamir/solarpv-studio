@@ -1,16 +1,15 @@
 # SolarPV Studio — Independent Verification Audit (2026-12-04)
 
 **Type:** Read-only engineering audit. No source code, config, or test file was modified by this audit.
-**Baseline HEAD at audit end:** 30d578c (branch main).
-**Working tree during audit:** contained the user's concurrent in-progress research work (.research-venv, services/pvlib_research/*, portfolio*, .research-check/). Those files were NOT audited and NOT modified.
-**Scope:** PV physics, thermal derating, solar geometry, tracking/backtracking, soiling, snow, salt corrosion (ISO 9223), BIPV/T & PVT, financial (LCOE/NPV/IRR/MIRR/salvage), uncertainty, BESS, inverter/MPPT, DC-AC cable & protection, MV substation (IEC 60909/60076), IEEE 80 earthing, structures & foundations (Broms), project transfer/sync, reporting/export, catalogue.
+**Baseline HEAD:** 30d578c (branch main).
+**Working tree:** contained the user's concurrent in-progress research work — NOT audited, NOT modified.
+**Scope:** PV physics, thermal derating, solar geometry, tracking/backtracking, soiling, snow, salt corrosion (ISO 9223), BIPV/T & PVT, financial (LCOE/NPV/IRR/MIRR/salvage), uncertainty, BESS, inverter/MPPT, DC-AC cable & protection, MV substation (IEC 60909/60076), IEEE 80 earthing, structures & foundations (Broms), 3D roof shading, project transfer/sync, reporting/export, catalogue.
 **Method:** independent executable fixtures (TypeScript via esbuild + Python/pvlib 0.13.1) plus the project's own test gates. Each numeric claim cites an executed fixture (class b) or an independent reference (class c).
 **Specialists:** six delegated engineering specialists plus lead-executed verification of every High-severity claim.
 
 ---
 
 
-**Date:** 2026-12-03/04 (Asia/Tehran) · **Mode:** READ-ONLY · **HEAD at end:** 30d578c (moved from fa24c2c during audit via user's external commits)
 **No source code was changed by this audit.** Two agent artifacts I removed: `audit-out/fixture-w6x9.mjs`. A research agent also wrote `docs/research/ADVANCED-FEATURES-RESEARCH.fa.md` (left in place, flagged below).
 
 ## 1. Executed verification gates
@@ -593,4 +592,31 @@ Severity: Medium. It does not affect production energy (the golden check is a be
 financial/energy input), but it means one of the project's own regression gates is currently failing
 and may be masking a real regression in electrical efficiency. This should be resolved by the owner
 before relying on the BIPV/T electrical benchmark.
+
+
+## 23. ROUND-8 (continued) - 3D roof shading geometric primitives - VERIFIED
+
+roof3dShadingEngine.ts (2180 lines) is the largest physics module. Its foundational primitives were executed and verified:
+
+### 23.1 WGS84 <-> local ENU round-trip - VERIFIED exact
+| Case | ENU (xEast, yNorth) | Round-trip dLat/dLon |
+|---|---|---|
+| anchor itself | (0, 0) | 0.00e+0 / 0.00e+0 |
+| +0.0003 lat / +0.0002 lon | (18.107, 33.292) | 0.00e+0 / 0.00e+0 |
+| -0.0003 lat / -0.0002 lon | (-18.107, -33.292) | 0.00e+0 / 0.00e+0 |
+
+Scale sanity: 0.0003 deg latitude -> 33.29 m (expected ~33.3 m); 0.0002 deg longitude at lat 35.7 -> 18.11 m (expected ~18.2 m). Correct ellipsoidal WGS84 meridian and prime-vertical radii; local tangent-plane linearisation appropriate at roof scale.
+
+Note: the transform rounds outputs to 3 decimal places (mm). Acceptable for rooftop geometry; it caps usable precision at 1 mm. Not a defect.
+
+### 23.2 Point-in-polygon ray casting - VERIFIED (convex + concave)
+- convex 10x10 square: inside(5,5)=true, outside(15,5)=false, on-edge(0,5)=true (edge-inclusive)
+- concave L-shape: notch(8,8)=false (correctly excluded), arm(2,8)=true
+This is the load-bearing predicate for setback, collision and shading inclusion - correct.
+
+### 23.3 Active collector area - VERIFIED exact + phantom-slot handling
+- width 11.34 m x slopedLength 2.278 m: engine 25.8325 m2 == hand 25.8325 m2 (exact).
+- odd moduleCount (9) yields 23.2493 m2 < full-table area: the documented 'excludes phantom module slots for odd module counts' behaviour is real and working - no phantom area inflation.
+
+Verdict: implementation-checked for the geometric foundation. The ray-traced shading kernels (testRayFacetIntersection, doesFacetIntersectTableBeam, simulateAnnual3dShading) were not independently re-derived here; they are covered by the project's own tracker/shading fixtures.
 
