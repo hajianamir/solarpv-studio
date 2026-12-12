@@ -1,27 +1,83 @@
-name: Remove old artifacts
+name: Remove old Actions artifacts and runs
 
 on:
   schedule:
-    # Every day at 1am
-    - cron: '0 1 * * *'
+    - cron: '0 1 * * *' # Daily at 01:00 UTC
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Preview only (uncheck to permanently delete old artifacts, runs and logs)'
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency:
+  group: remove-old-artifacts
+  cancel-in-progress: false
 
 jobs:
   remove-old-artifacts:
+    name: Apply 10-day retention
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-
-    # For private repos
+    timeout-minutes: 30
     permissions:
-      actions: write
-
+      actions: write # List and delete this repository's artifacts and workflow runs.
     steps:
-    - name: Remove old artifacts
-      uses: c-hive/gha-remove-artifacts@v1
-      with:
-        age: '10 days' # '<number> <unit>', e.g. 5 days, 2 years, 90 seconds, parsed by Moment.js
-        # Optional inputs
-        # skip-tags: true
-        # skip-recent: 5
-        # skip-recent-commits: 3
-        # max-retries: 5
-        # dry-run: true
+      - name: Clean up artifacts and completed runs older than 10 days
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        with:
+          retries: 3
+          script: |
+            const dryRun = process.env.DRY_RUN !== 'false';
+            const cutoff = Date.now() - 10 * 24 * 60 * 60 * 1000;
+            const isOld = timestamp => Date.parse(timestamp) < cutoff;
+            const { actions } = github.rest;
+            const query = { ...context.repo, per_page: 100 };
+
+            // Finish pagination before deleting anything: deletions shift page offsets.
+            const artifacts = await github.paginate(actions.listArtifactsForRepo, query);
+            const oldArtifacts = artifacts.filter(a => isOld(a.created_at));
+
+            // Deleting a run also deletes its artifacts. Protect recent uploads and reruns.
+            const protectedRuns = new Set(artifacts.filter(a => !isOld(a.created_at))
+              .map(a => a.workflow_run?.id));
+            const canDeleteRun = run => run.status === 'completed' && run.id !== context.runId &&
+              isOld(run.created_at) && isOld(run.updated_at) && !protectedRuns.has(run.id);
+            const candidates = await github.paginate(actions.listWorkflowRunsForRepo, query,
+              ({ data }) => data.filter(canDeleteRun).map(run => run.id));
+            const runIds = new Set(candidates);
+
+            const bytes = oldArtifacts.reduce((sum, a) => sum + a.size_in_bytes, 0);
+            const summary = `${dryRun ? 'Preview' : 'Cleanup candidates'} before ${new Date(cutoff).toISOString()}: ` +
+              `${oldArtifacts.length} artifacts (${(bytes / 1024 ** 2).toFixed(1)} MiB) and ${runIds.size} completed runs.`;
+            core.info(summary);
+            await core.summary.addRaw(summary).write();
+            if (dryRun) return;
+
+            async function remove(operation) {
+              try {
+                await operation();
+              } catch (error) {
+                if (error.status !== 404) throw error; // Already expired or removed.
+              }
+              // Space writes to avoid secondary rate limits during the initial backlog.
+              await new Promise(resolve => setTimeout(resolve, 1000));
+            }
+
+            // Only delete artifacts separately if their parent run is being kept or is absent.
+            for (const artifact of oldArtifacts) {
+              if (!runIds.has(artifact.workflow_run?.id)) {
+                await remove(() => actions.deleteArtifact({ ...context.repo, artifact_id: artifact.id }));
+              }
+            }
+            for (const run_id of runIds) {
+              await remove(async () => {
+                // A rerun may have started during a long cleanup.
+                const target = { ...context.repo, run_id };
+                const { data: run } = await actions.getWorkflowRun(target);
+                if (canDeleteRun(run)) await actions.deleteWorkflowRun(target);
+              });
+            }
