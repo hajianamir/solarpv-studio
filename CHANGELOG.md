@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — Actions retention, reproducible checks and research capabilities (2026-12-12)
+
+- Set a 10-day retention period on evidence uploads. The [cleanup workflow](.github/workflows/remove-old-artifacts.yml) on `main` also removes eligible older completed runs and their logs. Manual runs preview by default.
+- Isolate CI benchmarks from live providers, retain separate gateway checks, and keep the end of failing commands in GitHub check annotations. Pin Actions, disable persisted checkout credentials, and refresh the locked `cross-spawn`, `glob` and `minimatch` versions within existing ranges.
+- Preserve upstream reference bytes. Split the bilingual guidebook into a precached chunk and check focus traversal, current catalog counts and the explicit pump duty disclosures without raising the bundle budget.
+- Report all schema-supported research operations, portfolio support and the separately protected external-review capability. Keep model runs token-free; disable submission when a capability check fails or the service reports that it is disabled. External data review remains opt-in and authenticated. No new research adoption or finance path.
+
+See the [verification notes](docs/audit/actions-retention-and-ci-2026-12-12.md) for open historical reference and native Safari gates.
+
 ## Unreleased — Loss-waterfall parameter provenance audit (2026-12-04)
 
 Verified every parameter of the 14-stage loss waterfall diagram (`waterfallLossEngine.ts`) for provenance — i.e. whether each value is computed from physics/site inputs or a fixed engineering default, and whether any are arbitrary/made-up. New classification audit: `scripts/test-waterfall-provenance.ts` (full offline spine re-run green, 226/226).

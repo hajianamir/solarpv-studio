@@ -45,16 +45,20 @@ for(const req of [thermal,circuit]){const data=await new ResearchExecutor().run(
  const bad=structuredClone(data) as {requestSha256:string};bad.requestSha256='0'.repeat(64);assert.throws(()=>validateResearchResponse(bad,req));}
 const integrated=ResearchRequestSchema.parse({operation:'integrated',plan:JSON.parse(readFileSync('docs/examples/research/integrated-synthetic-plan.json','utf8'))});
 validateResearchResponse(await new ResearchExecutor().run(integrated),integrated);
-process.env.NODE_ENV='production';process.env.PVLIB_RESEARCH_ENABLED='true';process.env.JWT_SECRET='research-test-only';process.env.JWT_ISSUER='research';process.env.JWT_AUDIENCE='research';
+process.env.NODE_ENV='production';delete process.env.PVLIB_RESEARCH_ENABLED;process.env.JWT_SECRET='research-test-only';process.env.JWT_ISSUER='research';process.env.JWT_AUDIENCE='research';
 const {app}=await import('../server');const server=app.listen(0,'127.0.0.1');await once(server,'listening');const addr=server.address();assert.ok(addr&&typeof addr==='object');const url=`http://127.0.0.1:${addr.port}/api/v1/research/run`;
 const header=Buffer.from(JSON.stringify({alg:'HS256',typ:'JWT'})).toString('base64url'),claims=Buffer.from(JSON.stringify({sub:'research-user',iss:'research',aud:'research',exp:Math.floor(Date.now()/1000)+300})).toString('base64url');
 const token=`${header}.${claims}.${createHmac('sha256',process.env.JWT_SECRET).update(`${header}.${claims}`).digest('base64url')}`;
-const send=(raw:string,auth=false)=>fetch(url,{method:'POST',headers:{'Content-Type':'application/json',...(auth?{Authorization:`Bearer ${token}`}:{'x-user-id':'forgery'})},body:raw});
+const send=(raw:string,auth=false)=>fetch(url,{method:'POST',headers:{'Content-Type':'application/json',...(auth?{Authorization:`Bearer ${token}`}:{})},body:raw});
 try{
  // Auth + master/per-op flags REMOVED per owner decision: no token or env flag is
  // required, so a malformed body now reaches schema validation (400) directly.
  assert.equal((await send('{')).status,400);assert.equal((await send('{',true)).status,400);
  assert.equal((await send(JSON.stringify({}),true)).status,400);
+ const capabilities=await (await fetch(url.replace('/run','/capabilities'))).json();
+ for(const operation of ['thermal_two_node','diode_network','integrated','project_uq'])assert.ok(capabilities.operations.includes(operation),operation);
+ assert.equal(capabilities.portfolioAnalyticsEnabled,true);
+ const anonymous=await send(JSON.stringify(thermal));assert.equal(anonymous.status,200);validateResearchResponse(await anonymous.json(),thermal);
  const good=await send(JSON.stringify(thermal),true);assert.equal(good.status,200,await good.clone().text());assert.equal(good.headers.get('cache-control'),'no-store');validateResearchResponse(await good.json(),thermal);
  assert.equal((await send(JSON.stringify({large:'x'.repeat(8*1024*1024)}),true)).status,413);
 }finally{server.closeAllConnections();await new Promise<void>(r=>server.close(()=>r()));}
@@ -75,4 +79,4 @@ try{
  }
 }finally{rmSync(temp,{recursive:true,force:true});}
 const limited=express();limited.use(createResearchRouter({resolveIdentity:()=>({userId:'test'})}));const s=limited.listen(0,'127.0.0.1');await once(s,'listening');try{const a=s.address();assert.ok(a&&typeof a==='object');for(let i=0;i<7;i++){const r:Response=await fetch(`http://127.0.0.1:${a.port}/run`,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});assert.equal(r.status,i===6?429:400);}}finally{s.closeAllConnections();s.close();}
-console.log('PASS research: three actual models, binding/tamper, real JWT/auth-before-parser, disabled/body/rate/capacity/cancel/timeout/output/process-tree');
+console.log('PASS research: three actual models, binding/tamper, capabilities and token-free/legacy client execution, body/rate/capacity/cancel/timeout/output/process-tree');

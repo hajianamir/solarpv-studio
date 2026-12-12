@@ -1,4 +1,5 @@
 import {selectLoadMode} from './research-browser-navigation';
+import { CATALOG_BATTERIES, CATALOG_INVERTERS, CATALOG_MODULES } from '../src/engine/equipmentCatalogData';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
@@ -195,15 +196,27 @@ async function main() {
   await helpDialog.getByRole('heading', { name: /Implemented calculation method|روش محاسبهٔ پیاده‌سازی‌شده/ }).waitFor();
   assert.match(await helpDialog.locator('#context-help-method').innerText(), /foundation|فونداسیون/);
   assert.match(await helpDialog.locator('#context-help-sources').innerText(), /structuralEngine\.ts.*calculateStructuralAndFoundations/i);
-  await page.keyboard.press('Tab');
-  assert.equal(await page.evaluate(() => (document.activeElement as HTMLElement | null)?.getAttribute('aria-label')), 'بستن راهنما', 'Tab escaped the contextual help dialog instead of cycling within it');
+  // The guidebook has related-tab buttons after Close. Visit each one and
+  // verify both focus-trap boundaries instead of assuming a one-button dialog.
+  const guideButtons = helpDialog.getByRole('button');
+  const guideButtonCount = await guideButtons.count();
+  assert.ok(guideButtonCount > 1, 'Structural help is missing related-tab navigation');
+  assert.equal(await guideButtons.first().getAttribute('aria-label'), 'بستن راهنما');
+  const hasGuideFocus = (index: number) => guideButtons.nth(index).evaluate(button => document.activeElement === button);
+  assert.ok(await hasGuideFocus(0), 'Close must receive initial focus');
+  for (let i = 1; i <= guideButtonCount; i++) {
+    await page.keyboard.press('Tab');
+    assert.ok(await hasGuideFocus(i % guideButtonCount), `Unexpected help dialog focus after Tab ${i}`);
+  }
+  await page.keyboard.press('Shift+Tab');
+  assert.ok(await hasGuideFocus(guideButtonCount - 1), 'Shift+Tab must wrap to the last related tab');
   await page.keyboard.press('Escape');
   await helpDialog.waitFor({ state: 'detached' });
   await page.getByTitle('زبان / Language').click();
   await page.keyboard.press('F1');
   await helpDialog.getByRole('heading', { name: 'Structural & foundation' }).waitFor();
   assert.match(await helpDialog.locator('#context-help-inputs').innerText(), /soil|geotechnical/i);
-  assert.match(await helpDialog.locator('#context-help-method').innerText(), /foundation recommendations/i);
+  assert.match(await helpDialog.locator('#context-help-method').innerText(), /recommendFoundation\(\) for candidate foundations/i);
   assert.match(await helpDialog.locator('#context-help-limitations').innerText(), /not stamped construction design/i);
   await page.keyboard.press('Escape');
   await page.getByTitle('Language / زبان').click();
@@ -327,8 +340,8 @@ async function main() {
   await page.keyboard.press('F1');
   await helpDialog.waitFor();
   assert.match(await helpDialog.locator('#context-help-inputs').innerText(), /short-circuit|اتصال کوتاه/i);
-  assert.match(await helpDialog.locator('#context-help-method').innerText(), /typical inverter spectrum|طیف ثابتِ نمونهٔ اینورتر/i);
-  assert.match(await helpDialog.locator('#context-help-limitations').innerText(), /screening estimates|غربالگری بدانید/i);
+  assert.match(await helpDialog.locator('#context-help-method').innerText(), /representative inverter spectrum|طیف نمایندهٔ ثابت اینورتر/i);
+  assert.match(await helpDialog.locator('#context-help-limitations').innerText(), /screening estimates|نتایج غربالگری/i);
   await page.keyboard.press('Escape');
   await selectLoadMode(page,'ongrid');
   await page.getByTestId('workflow-tab-harmonics_grid').waitFor({ timeout: 10000 });
@@ -344,7 +357,7 @@ async function main() {
   await page.getByText(/Harmonics Analysis|تحلیل هارمونیک/).waitFor({ timeout: 10000 });
   await page.keyboard.press('F1');
   await helpDialog.waitFor();
-  assert.match(await helpDialog.locator('#context-help-method').innerText(), /(SCR = upstream Ssc \/ plant MW|SCR = توان اتصال کوتاه بالادست)/i);
+  assert.match(await helpDialog.locator('#context-help-method').innerText(), /SCR = (upstream Ssc \/ plant MW|Ssc بالادست \/ MW نیروگاه)/i);
   await page.keyboard.press('Escape');
   await selectLoadMode(page,'offgrid');
   await page.getByTestId('workflow-tab-harmonics_grid').waitFor({ state: 'detached', timeout: 10000 });
@@ -657,7 +670,9 @@ async function main() {
   await clickTab('catalog');
   await page.getByTestId('catalog-provenance-warning').waitFor();
   assert.match(await page.getByTestId('catalog-provenance-warning').innerText(), /No built-in record has independently checked|برای هیچ رکورد داخلی.*تطبیق و ثبت نشده/i);
-  assert.match(await page.locator('.studio-card').first().innerText(), /25.*33|25.*پنل.*33/);
+  const catalogSummary = await page.locator('.studio-card').first().innerText();
+  assert.match(catalogSummary, new RegExp(`\\b${CATALOG_MODULES.length} (?:modules|ماژول).*\\b${CATALOG_INVERTERS.length} (?:inverters|اینورتر).*\\b${CATALOG_BATTERIES.length} (?:batteries|باتری)`));
+  assert.ok(catalogSummary.includes(`${CATALOG_MODULES.length}/${CATALOG_INVERTERS.length}`), 'Incorrect built-in catalog counts');
   await page.getByRole('button', { name: /Add Custom Equipment to Catalog|افزودن تجهیز دلخواه جدید به کاتالوگ/ }).click();
   await page.getByRole('button', { name: /^Inverter$|^اینورتر$/ }).click();
   await page.locator('#cat-inv-manufacturer').fill('Arena Browser Identity');

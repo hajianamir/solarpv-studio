@@ -7,22 +7,31 @@ on:
     paths: ['src/**', 'services/**', 'sdk/**', 'scripts/**', 'package*.json', 'vite.config.ts', 'docs/reference-data/**', 'docs/examples/references/**', '.github/workflows/foundation-acceptance.yml']
 permissions:
   contents: read
+# Queue overlapping checks for this ref without cancelling in-flight evidence.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  queue: max
+
 jobs:
   foundation:
+    name: foundation
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
       REAL_INTERNET: 'false'
       VITE_REAL_INTERNET: 'false'
+      OPENBLAS_NUM_THREADS: '1'
       PVLIB_PYTHON: python
       PVLIB_REFERENCE_PYTHON: .cache/reference-env/bin/python
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
           cache: npm
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
       - run: npm ci
@@ -37,9 +46,12 @@ jobs:
           python -m venv .cache/reference-env
           .cache/reference-env/bin/python -m pip install -r services/pvlib_research/requirements-references.txt
       - run: npm run verify:references
-      - uses: actions/upload-artifact@v4
+        env:
+          BROWSER_TEST_TIMEOUT_MS: 360000 # Runs the same full browser suite as CI.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
+          retention-days: 10
           name: foundation-software-evidence-linux
           path: |
             docs/audit/F0-F1-GATE.json

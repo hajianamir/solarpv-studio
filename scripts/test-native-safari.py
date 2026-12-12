@@ -49,6 +49,12 @@ def main():
                 time.sleep(.2)
         driver = webdriver.Safari()
         receipt['capabilities'] = driver.capabilities
+        receipt['runnerImageVersion'] = os.environ.get('ImageVersion')
+        print('Native Safari session: ' + json.dumps({
+            'platform': receipt['platform'], 'image': receipt['runnerImageVersion'],
+            'browser': driver.capabilities.get('browserName'),
+            'version': driver.capabilities.get('browserVersion'),
+        }), flush=True)
         assert driver.capabilities.get('browserName', '').lower() == 'safari', 'Not native Safari'
         wait = WebDriverWait(driver, 120)
         driver.set_script_timeout(120)
@@ -71,10 +77,17 @@ def main():
         driver.get(f'http://127.0.0.1:{port}')
         def button(text):
             return driver.find_element(By.XPATH, f"//button[normalize-space(.)='{text}']")
-        def tab():
-            next(x for x in driver.find_elements(By.CSS_SELECTOR, '[data-testid="workflow-tab-climate"]') if x.is_displayed()).click()
-        wait.until(lambda d: d.find_elements(By.CSS_SELECTOR, '[data-testid="operational-energy-panel"]'))
-        tab()
+        def select(test_id):
+            control = wait.until(lambda d: next((element for element in d.find_elements(
+                By.CSS_SELECTOR, f'[data-testid="{test_id}"]'
+            ) if element.is_displayed() and element.is_enabled()), False))
+            control.click()
+
+        def open_climate():
+            select('workflow-tab-climate')
+            wait.until(lambda d: d.find_elements(By.CSS_SELECTOR, '[data-testid="operational-energy-panel"]'))
+
+        open_climate()
         next(x for x in driver.find_elements(By.TAG_NAME, 'button') if 'ویرایش پارامترهای اقلیمی' in x.text or 'Edit Climate Parameters' in x.text).click()
         for field, value in [('climate-latitude-input', '32.2'), ('climate-longitude-input', '-110.9')]:
             element = driver.find_element(By.ID, field)
@@ -97,8 +110,9 @@ def main():
         fixture = json.loads((ROOT / '.cache/study-evidence/operational/annual-direct.json').read_text())
         for mode in ['powerplant', 'ongrid', 'offgrid']:
             if mode != 'powerplant':
-                button('On-Grid' if mode == 'ongrid' else 'Off-Grid').click()
-            tab()
+                select('project-family-loads')
+                select(f'load-mode-{mode}')
+            open_climate()
             context = json.loads(export_bytes('Download operational context'))
             assert context['mode'] == mode
             request = json.loads(json.dumps(fixture['request']))
@@ -134,7 +148,11 @@ def main():
                 'economics': [{'timestamp': s['timestamp'], 'importTomanPerKwh': 200, 'exportTomanPerKwh': 50, 'dieselAvailable': mode == 'offgrid'} for s in result['samples']]}}
             advanced_file = upload_dir / f'{mode}-advanced-input.json'
             advanced_file.write_text(json.dumps(advanced))
-            driver.find_element(By.CSS_SELECTOR, '[aria-label="Import advanced operating study"]').send_keys(str(advanced_file))
+            # The advanced file input is mounted only in Research → Dispatch.
+            select('workflow-tab-research')
+            select('research-section-dispatch')
+            upload = wait.until(lambda d: d.find_element(By.CSS_SELECTOR, '[aria-label="Import advanced operating study"]'))
+            upload.send_keys(str(advanced_file))
             wait.until(lambda d: d.find_elements(By.CSS_SELECTOR, '[data-testid="advanced-dispatch-result"]'))
             assert driver.find_element(By.CSS_SELECTOR, '[data-testid="active-energy-source"]').text == before
             ledger = json.loads(export_bytes('Download advanced ledger JSON'))

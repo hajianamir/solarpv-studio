@@ -6,7 +6,19 @@ import {evaluateMpptCompatibility,type MpptCheckInput} from '../src/engine/core/
 import {calculateSingleDiodeCurve} from '../src/engine/singleDiodeModel';
 import {reportM02,inReferenceGateScope} from './report-m02-expression-inventory';
 import {assertReferenceValue,executeReferenceFixture,validateEvidenceRecords,type PhysicsReferenceRecord,extractFormulaUnits} from './verify-physics-reference-gate';
-const report=reportM02();assert.deepEqual(report.bases.map(b=>b.missingCount),[0,0]);assert.equal(report.stale.length,0);assert.equal(report.registered,354);assert.equal(report.manifestValidationErrors.length,0);
+const report=reportM02();
+// Make the missing evidence actionable in the bounded CI annotation. A formula
+// changed since both historical revisions is still just one missing fixture.
+const missing = new Map(report.bases.flatMap(base => base.missing
+  .filter(unit => unit.registrationCount === 0).map(unit => [unit.formulaId, unit.sourceFile] as const)));
+if (missing.size) {
+  const byFile = new Map<string, number>();
+  for (const file of missing.values()) byFile.set(file, (byFile.get(file) ?? 0) + 1);
+  console.error(`M02: ${missing.size} expressions need independent reference fixtures. ` +
+    'For exact formula IDs and source lines, run node --import tsx scripts/report-m02-expression-inventory.ts');
+  for (const [file, count] of byFile) console.error(`${file}: ${count} missing`);
+}
+assert.deepEqual(report.bases.map(b=>b.missingCount),[0,0]);assert.equal(report.stale.length,0);assert.equal(report.registered,354);assert.equal(report.manifestValidationErrors.length,0);
 for(const b of report.bases){assert.equal(b.ambiguousCount,0);assert.ok(b.missing.every(u=>u.sourceFile==='src/engine/reference/kimberSeries.ts'));assert.equal(b.missing.filter(u=>u.blocker==='NESTED_OWNER_BINDING').length,0);}
 const repeats=extractFormulaUnits('src/engine/reference/kimberSeries.ts',fs.readFileSync('src/engine/reference/kimberSeries.ts','utf8')).filter(u=>u.ownerPath==='calculateKimberRainUnits'&&u.expression==='1n<<52n');assert.equal(repeats.length,2);assert.notEqual(repeats[0].formulaId,repeats[1].formulaId);assert.notEqual(repeats[0].nodeStart,repeats[1].nodeStart);
 assert.ok(inReferenceGateScope('src/engine/solarPvEngine.ts'));

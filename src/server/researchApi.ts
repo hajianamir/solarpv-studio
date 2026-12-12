@@ -1,18 +1,6 @@
-import {batteryProtocolOperations} from '../studies/batteryProtocol';
-import {intervalCalibrationOperations} from '../studies/intervalCalibration';
-import {physicalOperations} from '../studies/physicalModels';
-import {couplingOperations} from '../studies/pvtPemCoupling';
 import {materialInventoryOperations} from '../studies/materialInventory';
 import {incoherentOperations} from '../studies/incoherentOptics';
-import {spatialOperations} from '../studies/spatialResearch';
-import {appliedOperations} from '../studies/appliedResearch';
 import {referenceOperations} from '../studies/referenceModels';
-import {scienceCOperations} from '../studies/scienceC';
-import {scienceDOperations} from '../studies/scienceD';
-import {scienceBOperations} from '../studies/scienceB';
-import {survivalOperations} from '../studies/portfolioSurvival';
-import {advancedOperations} from '../studies/portfolioAdvanced';
-import {portfolioOperations} from '../studies/portfolioAnalytics';
 import {spawn} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
 import {capabilityManifest} from '../capabilities/manifest';
@@ -57,32 +45,41 @@ export class ResearchExecutor{
   });}finally{this.active--;}
  }
 }
-// All research operations, always available (env-flag gating removed per owner decision).
-export const allResearchOperations=[...physicalOperations,...portfolioOperations,...advancedOperations,...survivalOperations,...scienceBOperations,...scienceCOperations,...scienceDOperations,...referenceOperations,...appliedOperations,...spatialOperations,...incoherentOperations,...materialInventoryOperations,...couplingOperations,...intervalCalibrationOperations,...batteryProtocolOperations];
+// Advertise every accepted operation, including the base thermal, diode and
+// integrated studies. Runtime availability is still checked on execution.
+export const allResearchOperations = ResearchRequestSchema.options.map(schema => schema.shape.operation.value);
+
+const authenticationConfigured = () => Boolean(process.env.JWT_SECRET || process.env.INTERNAL_GATEWAY_SECRET);
+function externalReviewBlocker() {
+ if (process.env.EXTERNAL_DATA_ENABLED !== 'true') return 'DISABLED';
+ return authenticationConfigured() ? null : 'AUTH_NOT_CONFIGURED';
+}
 
 export function createResearchRouter(options:{resolveIdentity:(req:Request)=>{userId?:string;authError?:string};executor?:ResearchExecutor}){
  const router=express.Router(),executor=options.executor??new ResearchExecutor();
  router.use((_req,res,next)=>{res.setHeader('Cache-Control','no-store');next();});
  router.get('/capability-audit',(_req,res)=>{const manifest=capabilityManifest(process.env.CAPABILITY_AUDIT_ENABLED==='true');return manifest?res.json(manifest):res.status(503).json({code:'DISABLED'});});
  router.post('/data/review',(req,res,next)=>{
-  if(process.env.EXTERNAL_DATA_ENABLED!=='true')return res.status(503).json({code:'DISABLED'});
-  if(!process.env.JWT_SECRET&&!process.env.INTERNAL_GATEWAY_SECRET)return res.status(503).json({code:'AUTH_NOT_CONFIGURED'});
+  const blocker=externalReviewBlocker();
+  if(blocker)return res.status(503).json({code:blocker});
   const identity=options.resolveIdentity(req);if(identity.authError||!identity.userId)return res.status(401).json({code:'AUTH_REQUIRED'});next();
  },createClientRateLimiter({windowMs:60000,maxRequests:6}),express.text({limit:'4mb',type:'application/json'}), (req,res)=>{
   try{const body=parseStudyJson(req.body,4*1024*1024,'External review') as {series:unknown;target:unknown};
    if(!body||typeof body!=='object'||Object.keys(body).sort().join(',')!=='series,target')throw new Error('shape');
    return res.json(reviewExternalSeries(body.series,body.target,true));}catch{return res.status(400).json({code:'INVALID_INPUT'});}
  });
- router.get('/capabilities',(_req,res)=>res.json({authenticationConfigured:true,enabled:true,runtimeStatus:'not_probed',batteryProtocolEnabled:true,intervalCalibrationEnabled:true,pvtPemCouplingEnabled:true,materialInventoryEnabled:true,incoherentOpticsEnabled:true,spatialResearchEnabled:true,appliedResearchEnabled:true,referenceModelsEnabled:true,scienceCEnabled:true,scienceDEnabled:true,scienceBEnabled:true,operations:[...allResearchOperations]}));
- router.post('/run',(req,res,next)=>{
-  // Auth and per-operation flags REMOVED per owner decision — all research operations
-  // enabled by default, no token/gateway/secret required.
-  next();
- },createClientRateLimiter({windowMs:60000,maxRequests:6}),express.json({limit:'8mb',strict:true}),async(req,res)=>{
+ router.get('/capabilities',(_req,res)=>res.json({
+  enabled:true, requiresAuthentication:false, runtimeStatus:'not_probed',
+  authenticationConfigured:authenticationConfigured(), externalDataEnabled:externalReviewBlocker()===null,
+  portfolioAnalyticsEnabled:true, scienceBEnabled:true, scienceCEnabled:true, scienceDEnabled:true,
+  referenceModelsEnabled:true, appliedResearchEnabled:true, spatialResearchEnabled:true,
+  incoherentOpticsEnabled:true, materialInventoryEnabled:true, pvtPemCouplingEnabled:true,
+  intervalCalibrationEnabled:true, batteryProtocolEnabled:true, operations:[...allResearchOperations],
+ }));
+ // Research runs do not require credentials or per-operation flags. This does
+ // not apply to the separately protected external-data review route above.
+ router.post('/run',createClientRateLimiter({windowMs:60000,maxRequests:6}),express.json({limit:'8mb',strict:true}),async(req,res)=>{
   const parsed=ResearchRequestSchema.safeParse(req.body);if(!parsed.success)return res.status(400).json({code:'INVALID_INPUT',issues:parsed.error.issues.slice(0,20)});
-  // Per-operation enable flags REMOVED per owner decision: all research operations run
-  // without env-flag gating. The per-op imports above are retained (referenced by the
-  // reference-runtime check in ResearchExecutor).
   // Ephemeral per-request identity; no plan, token or result is logged or persisted.
   res.setHeader('X-SolarPV-Job-Id',randomUUID());
   const controller=new AbortController();const close=()=>{if(!res.writableEnded)controller.abort();};res.once('close',close);

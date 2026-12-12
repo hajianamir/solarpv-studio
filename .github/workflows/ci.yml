@@ -7,13 +7,23 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+# Queue overlapping checks for this ref without cancelling in-flight evidence.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  queue: max
+
 jobs:
   production-container-smoke:
     name: Standalone production container health
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22.22.3'
       - name: Build and boot final image without source mounts
@@ -23,14 +33,15 @@ jobs:
     name: Independent DXF and GEOS geometry verification
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22.22.3'
           cache: 'npm'
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
           cache: 'pip'
@@ -47,10 +58,11 @@ jobs:
     name: Physics Registry & Independent Reference Gate
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '20'
           cache: 'npm'
@@ -83,8 +95,9 @@ jobs:
       matrix:
         node-version: ['20', '22', '24']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           # test:audit executes exact-node witnesses against historical bases.
           # A depth-one checkout cannot establish those required comparisons.
           fetch-depth: 0
@@ -93,7 +106,7 @@ jobs:
           git cat-file -e 53d382174fe660313d8a2bae9d1cec2e30705b64^{commit}
           git cat-file -e 935b01acfb119ebbd0cc9f62fbb0e8a7278cf83b^{commit}
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node-version }}
           cache: 'npm'
@@ -112,6 +125,9 @@ jobs:
 
       - name: Build Application
         run: npm run build
+
+      - name: Verify benchmark isolation and failure diagnostics
+        run: node scripts/test-ci-benchmark-diagnostics.mjs
 
       - name: Run Benchmark Test Suite
         run: node scripts/run-ci-benchmarks.mjs
@@ -173,9 +189,11 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
           cache: 'npm'
@@ -193,7 +211,7 @@ jobs:
         run: npm run build
 
       - name: Engineering calculations and core regressions
-        run: node scripts/ci-command.mjs npm test
+        run: node scripts/run-ci-benchmarks.mjs
 
       - name: User-flow smoke tests
         run: npm run test:smoke
@@ -242,12 +260,14 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-2022]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
           cache: npm
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
           cache: pip
@@ -282,16 +302,18 @@ jobs:
         run: npx tsx scripts/test-integrated-browser.ts
       - name: Operational App source adoption and financial UI
         run: npm run test:operational:browser
-      - name: Research editor real browser
+      - name: Research workspace capabilities and project isolation
+        run: node scripts/ci-command.mjs node --import tsx scripts/test-research-workspace-browser.ts
+      - name: Token-free research editor in a real browser
         run: npm run test:research:browser
       - name: Preserve bounded contract/runtime classification evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
+          retention-days: 10
           name: study-contract-evidence-${{ matrix.os }}
           path: |
             .cache/study-evidence/contract-matrix-v2.json
             .cache/study-evidence/integrated-matrix-v1.json
           if-no-files-found: warn
           include-hidden-files: true
-          retention-days: 14

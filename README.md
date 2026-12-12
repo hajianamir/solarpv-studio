@@ -91,7 +91,8 @@ Copy `.env.example` to `.env`. Key settings:
 - `PORT` (default `3000`), `NODE_ENV`.
 - `VITE_REAL_INTERNET` / `REAL_INTERNET` - external provider access on/off; when off, the calibrated regional analytical model is used with explicit provenance (`confidence: "analytical_estimate"`).
 - Production auth: `JWT_SECRET` / `JWT_ISSUER` / `JWT_AUDIENCE` / `JWT_MAX_TTL_SECONDS`, or gateway-only `INTERNAL_GATEWAY_SECRET`; plus `TRUST_PROXY`, `JSON_BODY_LIMIT`.
-- Optional research groups: `PVLIB_PYTHON`, `PVLIB_RESEARCH_ENABLED`, `PORTFOLIO_ANALYTICS_ENABLED`, `SCIENCE_B/C/D_ENABLED`, and related flags.
+- `POST /api/v1/research/run` is public and rate-limited. It does **not** require a token or honor legacy research enable flags. Use deployment-level access controls for private workloads. Set `PVLIB_PYTHON` and, for the optional reference engines, `PVLIB_REFERENCE_PYTHON`. Advertised capabilities are not runtime health checks.
+- `POST /api/v1/research/data/review` still requires `EXTERNAL_DATA_ENABLED=true` and authenticated identity. The Python SDK still requires a token and explicit opt-in.
 
 Never commit real secrets. `SOLARPV_DB_FILE` overrides the persistence snapshot path.
 

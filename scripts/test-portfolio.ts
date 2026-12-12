@@ -1,10 +1,7 @@
 import assert from 'node:assert/strict';
-import {execFile} from 'node:child_process';
-import {promisify} from 'node:util';
 import {readFileSync} from 'node:fs';
-import express from 'express';
-import {once} from 'node:events';
-import {ResearchExecutor,createResearchRouter} from '../src/server/researchApi';
+import {ResearchExecutor} from '../src/server/researchApi';
+import {verifyResearchHttp} from './research-http-contract';
 import {ResearchRequestSchema,validateResearchResponse} from '../src/studies/researchApi';
 import {PortfolioRequestSchema,validatePortfolioResult} from '../src/studies/portfolioAnalytics';
 import {attachExternalGeneration,twinFromExternal} from '../src/studies/portfolioDataAdapters';
@@ -44,20 +41,13 @@ const tc={...context,boundary:'poi'},tt={...target,context:tc,endUtc:'2024-01-01
 const obs={...series,context:tc,kind:'scada',origin:'meter',records:Array.from({length:4},(_,i)=>({timestamp:`2024-01-01T0${i+1}:00:00Z`,value:1,quality:'valid'}))};
 const twin=twinFromExternal(obs,obs,tt,{source:'SYNTHETIC adapter test only',baselineSource:'SYNTHETIC same series; NOT independent evidence',trainEndUtc:'2024-01-01T02:00:00Z',thresholdFraction:.1,minimumExpectedW:1,minimumEvaluationPairs:2,annotations:obs.records.map(()=>({event:'none',knownHealthy:null}))},true);assert.equal(twin.operation,'batch_twin');
 const twinResult=await new ResearchExecutor().run(twin);validateResearchResponse(twinResult,twin);
-process.env.JWT_SECRET='synthetic-only';process.env.PVLIB_RESEARCH_ENABLED='true';delete process.env.PORTFOLIO_ANALYTICS_ENABLED;
-const app=express();app.use('/advanced/api/v1/research',createResearchRouter({resolveIdentity:req=>req.headers.authorization==='Bearer synthetic'?{userId:'test'}:{}}));app.use('/api/v1/research',createResearchRouter({resolveIdentity:req=>req.headers.authorization==='Bearer synthetic'?{userId:'test'}:{}}));const server=app.listen(0,'127.0.0.1');await once(server,'listening');const a=server.address();assert.ok(a&&typeof a==='object');const origin=`http://127.0.0.1:${a.port}/api/v1/research`;
-try{
- const run=(x:unknown,auth=true)=>fetch((typeof x==='object'&&x!==null&&['uq_convergence','hybrid_design','twin_site_holdout'].includes((x as {operation:string}).operation)?origin.replace('/api/','/advanced/api/'):origin)+'/run',{method:'POST',headers:{'Content-Type':'application/json',...(auth?{Authorization:'Bearer synthetic'}:{})},body:JSON.stringify(x)});
- assert.equal((await run(requests[0],false)).status,401);
- for(const request of [requests[0],...requests.slice(3)])assert.equal((await run(request)).status,503);process.env.PORTFOLIO_ANALYTICS_ENABLED='true';
- const cap=await(await fetch(origin+'/capabilities')).json();assert.ok(cap.operations.includes('hybrid_sizing'));
- for(const request of requests){const response=await run(request);assert.equal(response.status,200);validateResearchResponse(await response.json(),request);}
- const invalid=structuredClone(requests[1]);if(invalid.operation==='hybrid_sizing')invalid.plan.records[1].timestamp=invalid.plan.records[0].timestamp;assert.equal((await run(invalid)).status,400);
- const sdk=await promisify(execFile)(process.env.PVLIB_PYTHON??'python3',['-c',`import json,sys
+const invalid=structuredClone(requests[1]);
+assert.equal(invalid.operation,'hybrid_sizing');
+invalid.plan.records[1].timestamp=invalid.plan.records[0].timestamp;
+await verifyResearchHttp('portfolioAnalyticsEnabled', requests, `import json,sys
 sys.path.insert(0,'sdk')
 from solarpv_sdk import Client
 r=Client(sys.argv[1],'synthetic',enabled=True).run(json.load(open('docs/examples/portfolio/hybrid.synthetic.json')))
 assert r['envelope']['result']['output']['bestCandidateId']=='pv-bess' and not r['energyAdoption']
-print('PASS SDK real hybrid sizing job')`,origin.replace('/api/v1/research','')],{timeout:30000});console.log(sdk.stdout.trim());
-}finally{server.close();await once(server,'close');}
-console.log('PASS A1–A3 actual Python/API: strict request/result/tamper validation, flags/auth, immutable requests, F1 context/coverage/boundary adapters and blocked research adoption');
+print('PASS SDK real hybrid sizing job')`, { invalidRequest: invalid });
+console.log('PASS A1–A3 actual Python/API: strict request/result/tamper validation, token-free HTTP, immutable requests, F1 context/coverage/boundary adapters and blocked research adoption');

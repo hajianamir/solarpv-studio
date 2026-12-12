@@ -16,6 +16,11 @@ on:
 permissions:
   contents: read
 
+# Queue overlapping checks for this ref without cancelling in-flight evidence.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  queue: max
+
 jobs:
   operating-browser:
     name: '${{ matrix.os }} / ${{ matrix.browser }}'
@@ -36,12 +41,14 @@ jobs:
       BROWSER_ENGINE: '${{ matrix.browser }}'
       OPENBLAS_NUM_THREADS: '1'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
           cache: npm
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
       - run: node scripts/ci-command.mjs npm ci --fetch-retries=3
@@ -82,15 +89,15 @@ jobs:
           mkdir -p .cache/platform-evidence
           git rev-parse HEAD > .cache/platform-evidence/checkout-sha.txt
           node -p 'JSON.stringify({platform:process.platform,arch:process.arch,node:process.version,browser:process.env.BROWSER_ENGINE})' > .cache/platform-evidence/runtime.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
+          retention-days: 10
           name: 'operating-${{ matrix.os }}-${{ matrix.browser }}'
           path: |
             .cache/pdf-evidence/
             .cache/platform-evidence/
           include-hidden-files: true
-          retention-days: 14
 
   native-safari:
     name: Native Safari (not Playwright WebKit)
@@ -99,12 +106,14 @@ jobs:
     env:
       OPENBLAS_NUM_THREADS: '1'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
           cache: npm
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
       - run: node scripts/ci-command.mjs npm ci --fetch-retries=3
@@ -120,10 +129,10 @@ jobs:
         run: |
           mkdir -p .cache/platform-evidence
           git rev-parse HEAD > .cache/platform-evidence/checkout-sha.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
+          retention-days: 10
           name: native-safari-evidence
           path: .cache/platform-evidence/
           include-hidden-files: true
-          retention-days: 14

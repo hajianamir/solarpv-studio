@@ -10,6 +10,10 @@ services/pvlib_study/tests/*reference-parameters.json text eol=lf
 # LF->CRLF, changing the bytes and tripping "Frozen reference identity" in
 # reference_models.evidence(). Pin them byte-identical like the parameter fixtures above.
 docs/reference-data/** text eol=lf
+# These upstream blobs are hashed with their original CRLF bytes. Do not
+# normalize them to LF when checking for changes on a clean checkout.
+docs/reference-data/pvdeg/weather.csv -text
+docs/reference-data/tmm/*.txt -text
 
 # The Windows launcher intentionally retains CRLF line endings.
 start.bat whitespace=cr-at-eol

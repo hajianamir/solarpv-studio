@@ -1,10 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {execFile} from 'node:child_process';
-import {promisify} from 'node:util';
-import {once} from 'node:events';
-import express from 'express';
-import {ResearchExecutor,createResearchRouter} from '../src/server/researchApi';
+import {ResearchExecutor} from '../src/server/researchApi';
+import {verifyResearchHttp} from './research-http-contract';
 import {ResearchRequestSchema,validateResearchResponse} from '../src/studies/researchApi';
 const requests=['grid','agri','fpv','pem','pcm'].map(name=>ResearchRequestSchema.parse(JSON.parse(readFileSync(`docs/examples/science-c/${name}.request.json`,'utf8'))));
 for(const request of requests){
@@ -45,24 +42,12 @@ for(const request of requests){
  variants.push(v);
 }
 for(const v of variants){const request=ResearchRequestSchema.parse(v),envelope=await new ResearchExecutor().run(request);validateResearchResponse(envelope,request);}
-process.env.JWT_SECRET='science-c-test-only';process.env.PVLIB_RESEARCH_ENABLED='true';delete process.env.SCIENCE_C_ENABLED;delete process.env.PORTFOLIO_ANALYTICS_ENABLED;delete process.env.SCIENCE_B_ENABLED;delete process.env.SCIENCE_D_ENABLED;
-const app=express();app.use('/api/v1/research',createResearchRouter({resolveIdentity:req=>req.headers.authorization==='Bearer science-test'?{userId:'science-test'}:{}}));const server=app.listen(0,'127.0.0.1');await once(server,'listening');const a=server.address();assert.ok(a&&typeof a==='object');const origin=`http://127.0.0.1:${a.port}`;
-try{
- const run=(request:unknown,auth=true)=>fetch(origin+'/api/v1/research/run',{method:'POST',headers:{'Content-Type':'application/json',...(auth?{Authorization:'Bearer science-test'}:{})},body:JSON.stringify(request)});
- assert.equal((await run(requests[0],false)).status,401);assert.equal((await run(requests[0])).status,503);
- let capabilities=await(await fetch(origin+'/api/v1/research/capabilities')).json();assert.equal(capabilities.scienceCEnabled,false);assert.ok(!capabilities.operations.includes('pem_dispatch'));
- process.env.SCIENCE_C_ENABLED='true';capabilities=await(await fetch(origin+'/api/v1/research/capabilities')).json();assert.equal(capabilities.scienceCEnabled,true);assert.ok(capabilities.operations.includes('pvt_pcm'));assert.ok(!capabilities.operations.includes('hybrid_design'));assert.ok(!capabilities.operations.includes('tandem_spectrum'));assert.equal(capabilities.scienceBEnabled,false);
- for(const request of requests){const response=await run(request);assert.equal(response.status,200);validateResearchResponse(await response.json(),request);}
- const sdkApp=express();sdkApp.use('/api/v1/research',createResearchRouter({resolveIdentity:()=>({userId:'sdk-test'})}));const sdkServer=sdkApp.listen(0,'127.0.0.1');await once(sdkServer,'listening');try{const addr=sdkServer.address();assert.ok(addr&&typeof addr==='object');
- const sdk=await promisify(execFile)(process.env.PVLIB_PYTHON??'python3',['-c',`import json,sys
+await verifyResearchHttp('scienceCEnabled', requests, `import json,sys
 sys.path.insert(0,'sdk')
 from solarpv_sdk import Client
 for name in ['grid','agri','fpv','pem','pcm']:
  r=Client(sys.argv[1],'science-test',enabled=True).run(json.load(open('docs/examples/science-c/'+name+'.request.json')))
  assert r['envelope']['result']['projectApproval']=='blocked'
  assert not r['energyAdoption'] and not r['financeMutation']
-print('PASS five C operations SDK real HTTP')`,`http://127.0.0.1:${addr.port}`],{timeout:30000});console.log(sdk.stdout.trim());
- }finally{sdkServer.close();await once(sdkServer,'close');}
- delete process.env.SCIENCE_C_ENABLED;const rollbackApp=express();rollbackApp.use('/api/v1/research',createResearchRouter({resolveIdentity:()=>({userId:'rollback-test'})}));const rollback=rollbackApp.listen(0,'127.0.0.1');await once(rollback,'listening');try{const address=rollback.address();assert.ok(address&&typeof address==='object');assert.equal((await fetch(`http://127.0.0.1:${address.port}/api/v1/research/run`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(requests[0])})).status,503);}finally{rollback.close();await once(rollback,'close');}
-}finally{server.close();await once(server,'close');}
-console.log('PASS C1/C2/C3 actual Python/API, independent ledger/tamper, auth, separate flags/rollback, immutable plans and SDK research boundary');
+print('PASS five C operations SDK real HTTP')`);
+console.log('PASS C1/C2/C3 actual Python/API, independent ledger/tamper, token-free HTTP, immutable plans and SDK research boundary');
