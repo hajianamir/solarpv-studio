@@ -3,8 +3,7 @@ import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {createHmac} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
-import {chromium,webkit} from 'playwright-core';
-const engine=process.env.BROWSER_ENGINE==='webkit'?webkit:chromium;
+import {chromium} from 'playwright-core';
 import dcExample from '../docs/examples/physical-models/dc_coupled.json';
 import spmExample from '../docs/examples/physical-models/electrochemical_spm.json';
 import controlExample from '../docs/examples/physical-models/dq_protection_control.json';
@@ -17,8 +16,12 @@ let browser:Awaited<ReturnType<typeof chromium.launch>>|undefined;
 try{
  const base=`http://127.0.0.1:${port}`,deadline=Date.now()+45000;
  while(true){try{if((await fetch(`${base}/api/health`)).ok)break;}catch{}if(Date.now()>deadline||child.exitCode!==null)throw new Error(logs);await new Promise(r=>setTimeout(r,200));}
- let executablePath=process.env.BROWSER_EXECUTABLE_PATH;if(!executablePath&&process.platform==='linux'&&engine===chromium){process.env.AWS_EXECUTION_ENV??='AWS_Lambda_nodejs20.x';executablePath=await (await import('@sparticuz/chromium')).default.executablePath();}
- browser=await engine.launch({headless:true,executablePath,args:engine===chromium?['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']:[]});
+ let executablePath=process.env.BROWSER_EXECUTABLE_PATH;
+ if(!executablePath&&process.platform==='linux'){
+  process.env.AWS_EXECUTION_ENV??='AWS_Lambda_nodejs20.x';
+  executablePath=await (await import('@sparticuz/chromium')).default.executablePath();
+ }
+ browser=await chromium.launch({headless:true,executablePath,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
  const h=Buffer.from(JSON.stringify({alg:'HS256',typ:'JWT'})).toString('base64url'),c=Buffer.from(JSON.stringify({sub:'research-browser',iss:'research',aud:'research',exp:Math.floor(Date.now()/1000)+300})).toString('base64url');const token=`${h}.${c}.${createHmac('sha256',secret).update(`${h}.${c}`).digest('base64url')}`;
  const context=await browser.newContext({extraHTTPHeaders:{Authorization:`Bearer ${token}`},acceptDownloads:true});const page=await context.newPage();await page.route('https://**/*',r=>r.abort());const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base);await openResearch(page);const panel=page.getByTestId('research-editor');await panel.waitFor();const input=panel.getByLabel('Research JSON');const run=panel.getByRole('button',{name:'Run research',exact:true});
@@ -50,5 +53,5 @@ try{
  await run.click();await panel.getByRole('button',{name:'Cancel research',exact:true}).click();await page.waitForTimeout(1300);assert.equal(await panel.getByTestId('research-result').count(),0);assert.equal(await run.isDisabled(),false);
  await page.unroute('**/api/v1/research/run');await run.click();await panel.getByTestId('research-result').waitFor();
  await page.getByTestId('workflow-tab-climate').locator(':visible').first().click();await page.getByRole('button',{name:/Edit Climate Parameters|ویرایش پارامترهای اقلیمی/}).click();await page.locator('#climate-latitude-input').fill('32.2');await page.locator('#climate-longitude-input').fill('-110.9');await page.getByRole('button',{name:/Apply Custom Parameters|اعمال پارامترهای سفارشی/}).click();await page.getByTestId('workflow-tab-research').locator(':visible').first().click();await panel.waitFor();assert.equal(await panel.getByTestId('research-result').count(),0);
- assert.deepEqual(errors,[]);console.log(`PASS real browser (${process.env.BROWSER_ENGINE??'chromium'}): six research operations including DC/SPM/dq, three DC operating modes, actual JWT/API, physical archive disk readback/import, cancel/stale/site invalidation`);
+ assert.deepEqual(errors,[]);console.log(`PASS real browser (${browser.browserType().name()}): six research operations including DC/SPM/dq, three DC operating modes, actual JWT/API, physical archive disk readback/import, cancel/stale/site invalidation`);
 }finally{await browser?.close();child.kill('SIGTERM');}

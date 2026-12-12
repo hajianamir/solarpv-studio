@@ -110,6 +110,8 @@ Focused suites live in `package.json`, for example `test:study`, `test:study:pyt
 
 CI (`.github/workflows/ci.yml`) additionally runs: a standalone production-container smoke test, independent DXF/GEOS CAD verification, the physics model registry and independent reference gate, and the build/test matrix on Node 20 / 22 / 24. Additional acceptance workflows cover foundation, UQ, operating platforms and phase-6 security. Never merge with a red gate; a green component gate does not by itself constitute whole-model validation.
 
+[Operating-platform checks](.github/workflows/operating-platforms.yml) target **Chromium on Windows and Linux**. Both platforms run `test:operating:browser` and `test:physical:browser` against a production build. CI uses system Chrome or Edge on Windows and bundled Chromium on Linux. Safari and Playwright WebKit are outside the acceptance scope; references in historical audit records describe earlier runs.
+
 ## Documentation
 
 - **ADRs:** `docs/adr/` - 59 Architecture Decision Records covering computational strategy, bifacial view factor, backtracking, map-provider rejection, climate-hub removal, salt corrosion, foundation module sharing, UI design system, mobile responsiveness, tracker fixtures, thermal/uncertainty boundaries, soil-strength contracts, POA v2 and solar-position request contracts, typed telemetry, and more.

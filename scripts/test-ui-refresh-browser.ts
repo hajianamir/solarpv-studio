@@ -65,6 +65,6 @@ try{
  await page.emulateMedia({reducedMotion:'reduce'});assert.ok(await page.getByTestId('studio-workspace').evaluate(e=>parseFloat(getComputedStyle(e).transitionDuration)<=.00002));
  await page.emulateMedia({media:'print'});assert.equal(await page.locator('.studio-shell').isVisible(),false);
  assert.deepEqual(externalFonts,[]);assert.deepEqual(errors,[]);
- await writeFile('.cache/ui-refresh/checks.json',JSON.stringify({status:'PASS',checks,localFonts:true,projectInputIsolation:true,nativeSafariWindowsTested:false},null,2));
+ await writeFile('.cache/ui-refresh/checks.json',JSON.stringify({status:'PASS',checks,localFonts:true,projectInputIsolation:true,platform:process.platform,browser:browser.browserType().name()},null,2));
  console.log(`PASS UI refresh: ${checks.length} layout checks, dark/light fa/en, 320–1536px, local fonts, density persistence/project isolation, mobile keyboard, reduced motion and print.`);
 }finally{await browser?.close();server.kill('SIGTERM');}

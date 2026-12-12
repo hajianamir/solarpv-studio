@@ -13,7 +13,7 @@
 
 **این تحویل، مدل الکتروشیمیایی/حرارتی باتری، DC-coupled، کنترل پیش‌بین عملیاتی یا بهینگی پیوسته نیست.** تحلیل پیشرفته مستقل و اختیاری است و منبع مالی فعال پروژه را خودکار بازنویسی نمی‌کند. مدل قبلی پذیرش انرژی/مالی حفظ شده؛ این جداسازی عمدی است تا objective شامل tariff ساعتی، جریمه unmet، هزینه wear و دیزل با cashflow اسکالرِ قبلی مخلوط نشود. تعویض‌های پیشنهادی عمر نیز به‌صورت پنهانی وارد NPV نمی‌شوند. اگر منظور از «تکمیل» جایگزینی کامل مدل مالی/عمر فیزیکی همهٔ توپولوژی‌ها باشد، آن دامنه هنوز تکمیل نشده است.
 
-### Windows و Safari
+### نتایج تاریخی پلتفرم‌ها
 
 | محیط | وضعیت واقعی این نوبت |
 |---|---|
@@ -22,7 +22,7 @@
 | macOS / Playwright WebKit | **PASS** روی همان SHA؛ معادل Safari بومی نیست |
 | macOS / Safari واقعی | **BLOCKED/FAIL**: probe فایل دیسکی مستقل با NotReadableError |
 
-آخرین گزارش تفصیلی: [مسیر محصول فازهای۱–۴](OPERATING-PHASES-1-4.fa.md). CI عمومی run44958669854 روی SHA `649b0859722d31d75e0f69b81e7af29f40768b95` موفق شد. workflow پلتفرم به‌علت شکست Safari بومی همچنان overall failure است. این وضعیت جای ادعای قدیمی «اجرا نشده» و شکست‌های قبلی WebKit را برای snapshot جدید می‌گیرد؛ تاریخچهٔ آن‌ها در receipt حفظ می‌شود.
+[گزارش فازهای ۱–۴](OPERATING-PHASES-1-4.fa.md) نتایج آن نسخه را ثبت کرده است. روی SHA `649b0859722d31d75e0f69b81e7af29f40768b95`، اجرای عمومی CI به شمارهٔ 44958669854 موفق بود، اما گردش کار پلتفرم‌ها به‌علت شکست Safari بومی ناموفق بود. تغییر دامنهٔ فعلی نتیجهٔ آن اجرا را عوض نمی‌کند.
 
 ## استفاده در برنامه
 
@@ -138,11 +138,8 @@ SOH_end = max(0, SOH_initial − calendar loss − cycle loss)
 - `PVLIB_PYTHON=.cache/thermal-research/venv/bin/python npm run test:operating:browser`: PASS هر سه mode در Chromium/Linux؛ اجرای advanced در worker، آرشیو+replay با خلاصهٔ خرابکاری‌شده، ثابت‌ماندن منبع مالی، PDF واقعی پیشرفته و عملیاتی با readback و هویت منبع، خروجی‌های قدیمی و restore پاکت پروژه.
 - `npm run test:all`: PASS benchmark/audit/gates موجود. این به‌تنهایی گواه پوشش فرمول‌های جدید studies نیست؛ شاهدهای مستقل بالا جدا اجرا شده‌اند.
 - گردش مطالعه، `test:operating:dispatch`، `test:operational:study` و `verify:exports`: PASS.
-- `python -m py_compile scripts/test-native-safari.py`: PASS syntax؛ **نه آزمون Safari**.
 - `npm audit --omit=dev --audit-level=high`: صفر آسیب‌پذیری گزارش‌شده در زمان اجرا.
 
-## اجرای Windows/Safari که هنوز باقی است
+## آزمون پلتفرم‌های هدف
 
-فایل `.github/workflows/operating-platforms.yml` چهار job دارد: Windows/Chromium، macOS/WebKit، Linux/Chromium و **Safari واقعی** با Selenium/safaridriver. هر job روی checkout خودش SHA ثبت و PDF/receipt آپلود می‌کند. اجرای native Safari از browserName=Safari و قابلیت‌های واقعی driver اطمینان می‌گیرد؛ اگر macOS نباشد، fail/NOT RUN می‌دهد. در تست Safari، Blob خروجی برای readback گرفته می‌شود تا dialog مجوز دانلود سیستم‌عامل مانع اتوماسیون نشود؛ byteهای PDF واقعی هستند، ولی مجوز ذخیرهٔ فایل در GUI سیستم‌عامل جزء این شاهد نیست.
-
-برای اجرای واقعی، ابتدا نسخهٔ همین شاخه باید با مجوز کاربر commit/push شود و workflow روی **همان SHA** اجرا شود؛ سپس وضعیت jobها و artifactهای واقعی بررسی شوند. این نوبت commit/push/merge یا اجرای دوردست انجام نشده و **Windows/Safari PASS اعلام نمی‌شوند**.
+[گردش کار پلتفرم‌ها](../.github/workflows/operating-platforms.yml) در Windows با Chrome یا Edge سیستم و در Linux با Chromium همراه پروژه اجرا می‌شود. هر دو محیط پس از ساخت نسخهٔ production، `npm run test:operating:browser` و `npm run test:physical:browser` را اجرا می‌کنند. برای پذیرش، نتیجهٔ هر دو اجرا، SHA ثبت‌شده و خروجی‌های PDF و رسید مرورگر را برای همان نسخه بررسی کنید. وجود artifact به‌تنهایی نشان‌دهندهٔ موفقیت آزمون نیست.

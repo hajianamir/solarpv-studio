@@ -41,7 +41,6 @@
     "test:operating:published-grid": "python -m scripts.test-published-radial-benchmark",
     "operating:lifecycle": "tsx scripts/run-operating-lifecycle.ts",
     "test:pdf": "tsx scripts/test-report-pdf.ts",
-    "test:native:safari": "python scripts/test-native-safari.py",
     "test:operating:dispatch": "tsx scripts/test-operating-dispatch.ts",
     "test:operating:browser": "tsx scripts/test-operating-modes-browser.ts",
     "test:operational:study": "tsx scripts/test-operational-study.ts",

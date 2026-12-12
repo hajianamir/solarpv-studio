@@ -1,6 +1,6 @@
 # Actions retention and CI checks — 2026-12-12
 
-Scope: working changes relative to `5262cbc0015ea381826abe5f169e050e97921b32`. The cleanup below ran on `main`. The CI changes have **not** run on GitHub. This is a software check, not independent engineering approval. Release remains blocked.
+Scope: changes relative to `5262cbc0015ea381826abe5f169e050e97921b32`. The cleanup below ran on `main`. CI-1 through CI-4 describe the original checks; CI-5 covers the subsequent browser-scope change. This is a software check, not independent engineering approval. Release remains blocked.
 
 ## RET-1 · Apply the ten-day policy without deleting newer work
 
@@ -52,7 +52,7 @@ Local results (Linux x64, Node 22.22.3 / npm 10.9.8, Python 3.11.2, bundled Chro
 | CI-3 | `npm run test:dependencies`, `npm run lint`, `npm run build` | PASS. ESLint reported 90 warnings, no errors; the two changed source files passed `--max-warnings=0`. Main JS: 956,298 bytes; guidebook: 296,847 bytes, listed in `dist/sw.js`. |
 | CI-3 | `npm test`, `test:smoke`, `test:gateway`, `test:coverage` | PASS. 226 core tests, 5 in-memory smoke scenarios, 24 gateway checks. Core-only c8: 91.84% statements/lines, 67.44% branches, 76.56% functions. Tests and coverage ran with provider access disabled; gateway tests used controlled responses. The retired unverified bifacial target remains WARN. |
 
-The first `verify:references` attempts exposed the 200/401 mismatch and the disabled review button above. The clean-install rerun used the science-B and separate reference Python environments from [foundation acceptance](../../.github/workflows/foundation-acceptance.yml), with `REAL_INTERNET=false VITE_REAL_INTERNET=false OPENBLAS_NUM_THREADS=1 BROWSER_TEST_TIMEOUT_MS=360000`. The aggregate source-stability check passed. Recomputed all 324 `fileSha256` entries (222 distinct files) in that isolated run without a mismatch. Its F0/F1 guide predates the final documentation correction; the executable sources it hashed match this patch. Both aggregate checks wrote to disposable copies, not the repository's historical receipts.
+The first `verify:references` attempts exposed the 200/401 mismatch and the disabled review button above. The clean-install rerun used the science-B and separate reference Python environments from [foundation acceptance](../../.github/workflows/foundation-acceptance.yml), with `REAL_INTERNET=false VITE_REAL_INTERNET=false OPENBLAS_NUM_THREADS=1 BROWSER_TEST_TIMEOUT_MS=360000`. The aggregate source-stability check passed. Recomputed all 324 `fileSha256` entries (222 distinct files) in that isolated run without a mismatch. Its F0/F1 guide predates the documentation correction. These hashes describe the original verification, not the later browser-scope changes. Both aggregate checks wrote to disposable copies, not the repository's historical receipts.
 
 ## CI-4 · Keep unresolved gates visible
 
@@ -74,11 +74,19 @@ The first `verify:references` attempts exposed the 200/401 mismatch and the disa
 
 The historical comparison covers earlier engine changes outside this patch. Of the missing IDs, 73 have a module owner and 26 have nested Broms owners. The existing gate requires directly exported function ownership, independently sourced expectations, exact-node execution and a distinguishable mutation. This needs a separate engineering evidence review, including manufacturer sources for catalog claims. The diagnostic names affected files; no thresholds, historical bases, engine formulas or fixture assertions were changed.
 
-**Native Safari — BLOCKED.** Prior native checks stopped on the 24-byte disk probe: the file was selected, but reading it returned `NotReadableError` before application parsing. The test now reports version information and uses current load-mode and Research → Dispatch navigation. The genuine disk preflight is still mandatory. [WebKit's file-grant change](https://github.com/WebKit/WebKit/commit/f57a3e54829575e8b25869bdb40c86ad8f90124a) concerns an upload-related process termination; it is a lead, not a confirmed cause or a verified fix for this runner. Rerun on macOS with native SafariDriver. Chromium and Playwright WebKit cannot certify this gate.
+**Hosted follow-up on `eb124fd`.** In [PR CI run 49037157671](https://github.com/hajianamir/solarpv-studio/actions/runs/49037157671) the Linux benchmark steps on Node 20, 22 and 24 and the Windows core regressions passed. All three Linux jobs later failed at M02 with the same `[156, 156]` counts as the local audit. These are observations for the earlier revision only.
 
 **Other evidence limits.** `test:cad:independent` passed 61 DXF/geometry cases and rejected 10 negative cases with ezdxf 1.4.3, Shapely 2.1.2 and GEOS 3.13.1. `test:cad:evidence-review` passed as an advisory inventory only: 56 expressions in its separate CAD comparison still lack independent records. The Phase 6 license inventories ran; root licensing and benchmark rights remain review items.
 
-**Not run on the proposed revision:** hosted Actions, native Windows, macOS/WebKit, native Safari and standalone Docker. Safari’s Python syntax and non-macOS refusal (exit 2) were checked, not the actual Safari flow. This Linux workspace has no Docker runtime. The local results above do not replace any of these checks.
+**Not run locally:** Windows or the standalone Docker check. This Linux workspace has no Docker runtime.
+
+## CI-5 · Browser targets (2026-12-12)
+
+[Operating-platform acceptance](../../.github/workflows/operating-platforms.yml) now targets Chromium on Windows and Linux only. At the owner’s request, neither native Safari nor Playwright WebKit on macOS is a test or release requirement. Earlier `NotReadableError` results on the native 24-byte disk probe remain historical failures, not passes. No application file-handling logic changed.
+
+- Compared the workflow against `eb124fd`: both Chromium jobs retain their test steps, check names, PDF and platform artifacts, and ten-day retention. `actionlint` and `zizmor --offline --pedantic` passed. The local review batch and npm scripts no longer run a native driver.
+- Linux Chromium 133: `test:operating:browser` passed all three modes with advanced and operational PDF read-back. `test:physical:browser` passed six research operations, archive disk import, cancellation and invalidation. The UI suite passed 81 layout checks.
+- `test:foundation` checked the live capability-audit response: owner licensing, Windows execution and independent field data remain external requirements. The Phase 6 receipt still reports `blocked_license_review` and `fieldValidation: false`.
 
 ## Handoff
 

@@ -7,7 +7,7 @@
 ## Intake / دامنه و نتیجهٔ مورد انتظار
 غیرپژوهشی: تبدیل نتیجهٔ موقت UQ به یک بستهٔ مستقل بازتولید، نمایش صریح پیش‌فرض، رفع warningهای any و کاهش chunkهای بزرگ. کاربر بتواند بدون تغییر مالی/انرژی، snapshot را صادر، از نظر integrity بررسی و روی همان source بازاجرا کند.
 
-این چرخه **کالیبراسیون میدانی یا گواه انتشار چندسکویی نیست**. انتخاب حقوقی LICENSE یا جعل دادهٔ میدانی/نتیجهٔ Safari مجاز نیست. وضعیت‌های بیرونی باید جدا از موفقیت نرم‌افزاری بمانند.
+این چرخه **کالیبراسیون میدانی یا گواه انتشار چندسکویی نیست**. انتخاب حقوقی LICENSE یا جعل دادهٔ میدانی و نتیجهٔ آزمون مجاز نیست. وضعیت‌های بیرونی باید جدا از موفقیت نرم‌افزاری بمانند.
 
 ## طراحی و قرارداد
 - `financialUqArchive.ts`؛ schema `financial-uq-archive-v1` با ورودی دقیق، defaults صریح، seed و sampleSize، legacyResult دست‌نخورده و canonicalQuantiles نسخه‌دار.
@@ -41,17 +41,17 @@
 5. production E2E دانلود→دیسک→import→replay و tamper/code mismatch را بررسی کند؛ منبع انرژی پیش/پس ثابت بماند.
 6. نمایش صریح پیش‌فرض و legacy opt-out در fa/en، PDF و رگرسیون‌های قبلی عبور کنند.
 7. lint محدوده بدون warning/error، types و build موفق؛ هیچ chunk JS خروجی بزرگ‌تر از ۱٬۰۰۰٬۰۰۰ byte نباشد. این بودجهٔ bundle است، نه SLA سرعت شبکه.
-8. pipeline لینوکس/ویندوز تعریف شود؛ اجرای محلی لینوکس با اجرای واقعی Windows/Safari اشتباه گرفته نشود.
+8. pipeline لینوکس/ویندوز تعریف شود؛ اجرای محلی لینوکس با اجرای واقعی Chromium در Windows اشتباه گرفته نشود.
 
 فرمان: `PVLIB_PYTHON="$PWD/.venv/bin/python" npm run verify:uq:remaining`.
 رسید نرم‌افزاری/گیت بیرونی: `docs/audit/UQ-005-GATE.json`.
 
 ## CI و محدودهٔ ادعا
-`.github/workflows/uq-acceptance.yml` مسیر unit/archive/browser/E2E را برای Linux و Windows با SHA checkout و runtime artifact تعریف می‌کند. در این نوبت push/اجرای remote انجام نشده است؛ بنابراین Windows جدید PASS اعلام نمی‌شود. تست‌های جدید در غیرلینوکس مسیر Chromium سیستم/نصب‌شده را می‌پذیرند و binary لینوکس را تحمیل نمی‌کنند. تست native Safari موجود جایگزین نشده و مانع تاریخی آن رفع‌شده نیست.
+`.github/workflows/uq-acceptance.yml` مسیر unit/archive/browser/E2E را برای Linux و Windows با SHA checkout و runtime artifact تعریف می‌کند. در این نوبت push/اجرای remote انجام نشده است؛ بنابراین Windows جدید PASS اعلام نمی‌شود. تست‌های جدید در غیرلینوکس مسیر Chromium سیستم/نصب‌شده را می‌پذیرند و binary لینوکس را تحمیل نمی‌کنند.
 
 ## گیت‌های بیرونی مسدود
 - LICENSE ریشه و حقوق موارد قبلی: نیازمند تصمیم/مدرک صاحب حق؛ فایل مجوز ساختگی ایجاد نمی‌شود.
-- Safari واقعی و Windows نهایی: نیازمند runtime/اجرای واقعی CI؛ تعریف workflow مدرک PASS نیست.
+- Chromium در Windows روی نسخهٔ نهایی: نیازمند runtime/اجرای واقعی CI؛ تعریف workflow مدرک PASS نیست.
 - CV/correlation کالیبره، decomposition معتبر، P75/P99 با tail evidence و bankability: نیازمند دادهٔ مستقل و دامنهٔ کاربرد مشخص. خروجی/هشدار اکتشافی فعلی حفظ می‌شود؛ percentile جدید با دقت ساختگی اضافه نمی‌شود.
 
 ## سه پاسخ کیفیت

@@ -24,7 +24,7 @@ const passed = results.every(row => row.passed) && boundary && documentation;
 writeFileSync('docs/audit/UQ-002-GATE.json', JSON.stringify({
   schemaVersion: 'feature-gate-v1', feature: 'UQ-002', testedAt: new Date().toISOString(),
   status: passed ? 'ready-for-review' : 'blocked',
-  scope: 'Opt-in financial energy card and standalone PDF only; Chromium component harness, not full-app E2E or native Safari.',
+  scope: 'Opt-in financial energy card and standalone PDF only; Chromium component harness, not full-app E2E.',
   featureFlag: 'Local checkbox; explicit mode true by default since UQ-005, legacy opt-out remains. No persisted preference.',
   researchGate: 'No research result or adoption path added; existing gates unchanged.',
   boundary, documentation, checks: results,

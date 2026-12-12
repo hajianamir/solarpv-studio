@@ -129,7 +129,7 @@ npm run build
 npm run test:physical:browser
 ```
 
-گام‌های CI ویندوز/لینوکس و Playwright WebKit به workflow موجود افزوده شدند، اما **در این تحویل commit/push یا اجرای remote CI جدید انجام نشده است**؛ موفقیت محلی Chromium را Windows/Safari نمی‌نامیم. مشکل nativeSafari قبلی با این نتیجه حل‌شده تلقی نمی‌شود. نتیجهٔ موجود local working-tree است؛ receipt hash فایل‌ها در `docs/audit/PHYSICAL-MODELS-CHECKS.json` ثبت می‌شود.
+[آزمون‌های پلتفرم](../.github/workflows/operating-platforms.yml) روی Chromium در Windows و Linux اجرا می‌شوند. در این تحویل اجرای راه دور جدیدی انجام نشد؛ موفقیت محلی در Linux جای نتیجهٔ Windows را نمی‌گیرد. نتیجهٔ موجود local working-tree است؛ receipt hash فایل‌ها در `docs/audit/PHYSICAL-MODELS-CHECKS.json` ثبت می‌شود.
 
 ## منابع و مرز شواهد
 

@@ -63,6 +63,9 @@ try{
  assert.equal((await post('{"series":null,"series":null,"target":null}')).status,400);
  assert.equal((await post(' '.repeat(4*1024*1024+1))).status,413);
  const caps=await(await fetch(origin+'/api/v1/research/capability-audit')).json();assert.equal(caps.capabilities.length,34);
+ assert.deepEqual([...caps.externalBlockers].sort(), [
+  'independent_field_data', 'owner_license_rights', 'windows_execution_evidence',
+ ]);
  process.env.EXTERNAL_DATA_ENABLED='false';
  await assertCapabilities(true,false);
  const disabled=await post('{');assert.equal(disabled.status,503);assert.equal((await disabled.json()).code,'DISABLED');

@@ -92,7 +92,7 @@ HTTPS اجباری است مگر loopback HTTP برای توسعه؛ URL دار�
 - ingestion زنده، ذخیرهٔ بلندمدت SCADA، جریان چندمتغیره/دمایی، asset hierarchy، resampling و پوشش سالانهٔ sub-30min در scope این نسخه نیستند.
 - manifest تست‌های مرتبط را معرفی می‌کند؛ لینک یک فایل یعنی کل قابلیت PASS نیست. همهٔ maturityها partial/planned‌اند و هیچ capability field validated اعلام نشده است.
 - احراز هویت/limiter و execution limits موجود reuse شده‌اند؛ isolation سطح container/cgroup و سقف RSS سخت سیستم‌عامل در این فاز اضافه نشده است. data review محاسبهٔ خطی bounded سمت سرور است؛ simulation سنگین همچنان Python است.
-- native Safari/Windows، حقوق LICENSE و دادهٔ مستقل همچنان گیت بیرونی‌اند؛ گیت نرم‌افزاری این فاز مجوز انتشار عمومی نیست.
+- شاهد اجرای Windows، حقوق LICENSE و دادهٔ مستقل همچنان گیت بیرونی‌اند؛ گیت نرم‌افزاری این فاز مجوز انتشار عمومی نیست.
 
 ## سه پاسخ و Changelog
 ورود ناخواستهٔ پژوهش به مالی؟ خیر، هیچ adoption adapter یا setter اضافه نشده و gate blocked ثابت تست می‌شود. رگرسیون/عدد؟ تست‌های جدید و قبلی در فرمان تجمیعی اجرا می‌شوند. precision/limits/provenance؟ schema/output/UI/راهنما آن‌ها را صریح نگه می‌دارند؛ error عددی شناور IEEE-754 با دقت میدانی اشتباه نمی‌شود.

@@ -6,8 +6,9 @@
 - Isolate CI benchmarks from live providers, retain separate gateway checks, and keep the end of failing commands in GitHub check annotations. Pin Actions, disable persisted checkout credentials, and refresh the locked `cross-spawn`, `glob` and `minimatch` versions within existing ranges.
 - Preserve upstream reference bytes. Split the bilingual guidebook into a precached chunk and check focus traversal, current catalog counts and the explicit pump duty disclosures without raising the bundle budget.
 - Report all schema-supported research operations, portfolio support and the separately protected external-review capability. Keep model runs token-free; disable submission when a capability check fails or the service reports that it is disabled. External data review remains opt-in and authenticated. No new research adoption or finance path.
+- Limit operating-platform checks to Chromium on Windows and Linux. Remove native Safari and macOS WebKit from CI, local reviews and release requirements. Historical results are unchanged.
 
-See the [verification notes](docs/audit/actions-retention-and-ci-2026-12-12.md) for open historical reference and native Safari gates.
+See the [verification notes](docs/audit/actions-retention-and-ci-2026-12-12.md) for the remaining historical reference gaps.
 
 ## Unreleased — Loss-waterfall parameter provenance audit (2026-12-04)
 

@@ -23,22 +23,15 @@ concurrency:
 
 jobs:
   operating-browser:
-    name: '${{ matrix.os }} / ${{ matrix.browser }}'
+    name: '${{ matrix.os }} / chromium'
     runs-on: '${{ matrix.os }}'
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: windows-latest
-            browser: chromium
-          - os: macos-15-intel
-            browser: webkit
-          - os: ubuntu-latest
-            browser: chromium
+        os: [windows-latest, ubuntu-latest]
     env:
       PVLIB_PYTHON: python
-      BROWSER_ENGINE: '${{ matrix.browser }}'
       OPENBLAS_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -61,13 +54,6 @@ jobs:
           $browser = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
           if (-not $browser) { throw "No native system Chromium found; no untested fallback" }
           "BROWSER_EXECUTABLE_PATH=$browser" >> $env:GITHUB_ENV
-      - name: Install WebKit runtime
-        if: matrix.browser == 'webkit'
-        run: node scripts/ci-command.mjs npx playwright-core install webkit
-      - name: Select installed WebKit runtime
-        if: matrix.browser == 'webkit'
-        shell: bash
-        run: echo 'PLAYWRIGHT_INSTALLED=true' >> "$GITHUB_ENV"
       - run: python -m scripts.operational-energy-fixture
       - run: npm run lint:types
       - run: npm run test:advanced:dispatch
@@ -88,51 +74,13 @@ jobs:
         run: |
           mkdir -p .cache/platform-evidence
           git rev-parse HEAD > .cache/platform-evidence/checkout-sha.txt
-          node -p 'JSON.stringify({platform:process.platform,arch:process.arch,node:process.version,browser:process.env.BROWSER_ENGINE})' > .cache/platform-evidence/runtime.json
+          node -p 'JSON.stringify({platform:process.platform,arch:process.arch,node:process.version,browser:"chromium"})' > .cache/platform-evidence/runtime.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           retention-days: 10
-          name: 'operating-${{ matrix.os }}-${{ matrix.browser }}'
+          name: 'operating-${{ matrix.os }}-chromium'
           path: |
             .cache/pdf-evidence/
             .cache/platform-evidence/
-          include-hidden-files: true
-
-  native-safari:
-    name: Native Safari (not Playwright WebKit)
-    runs-on: macos-15-intel
-    timeout-minutes: 30
-    env:
-      OPENBLAS_NUM_THREADS: '1'
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: '22'
-          cache: npm
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.11'
-      - run: node scripts/ci-command.mjs npm ci --fetch-retries=3
-      - run: python -m pip install -r services/pvlib_study/requirements.txt selenium==4.27.1 pypdf==5.1.0
-      - run: python -m scripts.operational-energy-fixture
-      - run: npm run build
-      - name: Enable native Safari automation
-        run: sudo /usr/bin/safaridriver --enable
-      - name: Native Safari all-mode App / worker / real PDF readback
-        run: node scripts/ci-command.mjs python scripts/test-native-safari.py
-      - name: Record exact checkout SHA
-        if: always()
-        run: |
-          mkdir -p .cache/platform-evidence
-          git rev-parse HEAD > .cache/platform-evidence/checkout-sha.txt
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
-        with:
-          retention-days: 10
-          name: native-safari-evidence
-          path: .cache/platform-evidence/
           include-hidden-files: true

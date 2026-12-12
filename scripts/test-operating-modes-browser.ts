@@ -5,7 +5,7 @@ import { unzipSync } from "fflate";
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
-import { chromium, webkit, type Browser } from "playwright-core";
+import { chromium, type Browser } from "playwright-core";
 const port = 5199;
 const child = spawn(process.execPath, ["--import", "tsx", "server.ts"], {
   env: {
@@ -31,28 +31,17 @@ try {
     if (Date.now() > deadline || child.exitCode !== null) throw new Error(logs);
     await new Promise((r) => setTimeout(r, 200));
   }
-  let executablePath: string | undefined=process.env.BROWSER_EXECUTABLE_PATH;
-  const engine = process.env.BROWSER_ENGINE ?? "chromium";
-  if (!["chromium", "webkit"].includes(engine))
-    throw new Error("Unsupported BROWSER_ENGINE");
-  if (
-    process.platform === "linux" &&
-    engine === "chromium" &&
-    !process.env.PLAYWRIGHT_INSTALLED
-  ) {
+  let executablePath = process.env.BROWSER_EXECUTABLE_PATH;
+  if (!executablePath && process.platform === "linux") {
     process.env.AWS_EXECUTION_ENV ??= "AWS_Lambda_nodejs20.x";
-    executablePath = await (
-      await import("@sparticuz/chromium")
-    ).default.executablePath();
+    executablePath = await (await import("@sparticuz/chromium")).default.executablePath();
   }
-  browser = await (engine === "webkit" ? webkit : chromium).launch({
+  browser = await chromium.launch({
     headless: true,
     executablePath,
-    args:
-      engine === "chromium"
-        ? ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"]
-        : [],
+    args: ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu"],
   });
+  const engine = browser.browserType().name();
   const page = await browser.newPage({ acceptDownloads: true });
   page.setDefaultTimeout(180_000);
   await page.route("https://**/*", (r) => r.abort());
@@ -506,7 +495,7 @@ try {
         modes: ["powerplant", "ongrid", "offgrid"],
         realPdfReadback: true,
         policyAndLifecycleExperiments: process.env.TEST_ADVANCED !== "false",
-        qualification: "Browser engine is not automatically native Safari",
+        qualification: "Browser integration only, not field validation",
       },
       null,
       2,
