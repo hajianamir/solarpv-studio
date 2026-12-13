@@ -108,7 +108,7 @@ export function OperationalEnergyPanel({
         onChange={(e) => {
           const input = e.currentTarget;
           const f = input.files?.[0];
-          // Safari revokes file access when the selection is cleared before File.text settles.
+          // Keep file access until the read completes and never clear a newer selection.
           if (f) void load(f).finally(() => { if (input.files?.[0] === f) input.value = ""; });
         }}
       />

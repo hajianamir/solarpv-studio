@@ -98,7 +98,7 @@ workflow جدید `.github/workflows/phase6-acceptance.yml` روی Ubuntu و Win
 
 run فاز۶ و CI عمومی هر دو به‌طور کامل موفق شدند. workflow پلتفرم‌ها به‌علت شکست Safari بومی درمجموع **FAILURE** است؛ آن را سبز اعلام نمی‌کنیم. remote HEAD نیز دقیقاً با نامزد نهایی برابر بررسی شد. metadata کامل job ها/step ها و annotation شکست Safari در `docs/audit/PHASE6-ACCEPTANCE.json` ثبت شده است. وجود و نام artifact های Windows/Linux از API GitHub تأیید شد؛ محتوای ZIP آن‌ها به‌دلیل محدودیت دسترسی به میزبان artifact در این محیط دانلود/بازخوانی نشد. نتیجهٔ job و اجرای step های audit/receipt از API تأیید شده، نه از بازخوانی ساختگی artifact.
 
-**تصمیم نهایی:** گیت‌های فنی Linux/Windows قبول؛ پذیرش انتشار و پذیرش سراسری پلتفرم‌ها **BLOCKED** به‌دلیل موارد مجوز و Safari بومی. هیچ release/tag یا PR merge انجام نشده است.
+**تصمیم مربوط به نامزد ۲۰۲۶-۱۱-۰۳:** گیت‌های فنی Linux/Windows قبول؛ پذیرش انتشار و پذیرش سراسری پلتفرم‌ها **BLOCKED** به‌دلیل موارد مجوز و Safari بومی. هیچ release/tag یا PR merge انجام نشده است.
 
  run قدیمی563d878 فاز۶ Linux/Windows موفق بود ولی CI عمومی درمرورگر Linux و bridgeWindows شکستداشت؛ موفقیتآن با نامزدجدید جابه‌جا نمی‌شود. تلاشبرایلغو run هایقدیمی به‌دلیلنبودمجوز Actions:write با403ردشد؛ آن‌ها دورزده/حذف نشدند.
 
@@ -106,11 +106,10 @@ run فاز۶ و CI عمومی هر دو به‌طور کامل موفق شدند
 
 آزمونمحلی پس ازاصلاح dependency/process/CSP: `test:all` ، API پژوهشی/study ،۱۵تستفیزیکی و۴ mutation ،۶۶تستپژوهشی و۱۵۸تست study ، API فیزیکی، build ومرورگرفیزیکی موفق؛ direct-study/storage مرورگر نیز پس ازاصلاح wait گذشت. lint:types قبل از push گذشت؛ هشدارهای lint قدیمی و chunk بزرگ ادعایصفرهشدارندارند. تست Cp1252مدلترکیبی نیزموفق بود.
 
-### معیار تصمیم نهایی
+### معیار پذیرش فعلی (به‌روزرسانی ۲۰۲۶-۱۲-۱۲)
 
-- قبولیفنی Linux/Windows: فقط براساس run هایهمین SHA وتمامگیت‌هایمرتبط.
+- پذیرش فنی Linux و Windows نیازمند عبور همهٔ آزمون‌های مرتبط، از جمله [آزمون‌های Chromium](../.github/workflows/operating-platforms.yml)، روی همان SHA است.
 - پذیرشانتشار: **مسدودتا تعیینمجوزریشه، buffers و case33bw**؛ independent ازسبزبودن CI.
-- پذیرشسراسری nativeSafari: تاگذرواقعیتستدیسک وبازخوانیخروجی بازاست.
 - هیچکدامازاینموارد،تأییدمیدانی/ایمنیفیزیکی یا pentest جامع نیستند.
 
 ## تکرار و منابع

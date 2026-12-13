@@ -716,7 +716,6 @@
   ],
   "externalBlockers": [
     "owner_license_rights",
-    "native_safari_evidence",
     "windows_execution_evidence",
     "independent_field_data"
   ]

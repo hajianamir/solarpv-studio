@@ -42,18 +42,34 @@ assert.equal(JSON.stringify({series,target}),before);
 const annualStart=Date.parse('2024-01-01T00:00:00Z');const annual={...series,records:Array.from({length:8784},(_,i)=>({timestamp:new Date(annualStart+(i+1)*3600000).toISOString(),value:1,quality:'valid'}))};
 const began=performance.now();assert.equal(reviewExternalSeries(annual,{...target,startUtc:'2024-01-01T00:00:00Z',endUtc:'2025-01-01T00:00:00Z'},true).comparisonEnergyWh,8784000);assert.ok(performance.now()-began<10000);
 // Auth is checked before body parsing; independent data flag, no research adoption.
-process.env.PVLIB_RESEARCH_ENABLED='true';
 process.env.JWT_SECRET='synthetic-test-only-not-a-real-secret';process.env.EXTERNAL_DATA_ENABLED='true';process.env.CAPABILITY_AUDIT_ENABLED='true';
 const app=express();app.use('/api/v1/research',createResearchRouter({resolveIdentity:req=>req.headers.authorization==='Bearer synthetic-test'?{userId:'synthetic-user'}:{}}));
 const server=app.listen(0,'127.0.0.1');await once(server,'listening');const address=server.address();assert.ok(address&&typeof address==='object');const origin=`http://127.0.0.1:${address.port}`;
 try{
  const post=(body:string,auth=true)=>fetch(origin+'/api/v1/research/data/review',{method:'POST',headers:{'Content-Type':'application/json',...(auth?{Authorization:'Bearer synthetic-test'}:{})},body});
+ const assertCapabilities=async(configured:boolean,reviewEnabled:boolean)=>{
+  const response=await fetch(origin+'/api/v1/research/capabilities');
+  assert.equal(response.status,200);
+  const caps=await response.json();
+  assert.equal(caps.enabled,true);
+  assert.equal(caps.requiresAuthentication,false);
+  assert.equal(caps.authenticationConfigured,configured);
+  assert.equal(caps.externalDataEnabled,reviewEnabled);
+  assert.equal(caps.runtimeStatus,'not_probed');
+ };
+ await assertCapabilities(true,true);
  assert.equal((await post('{',false)).status,401);
  const response=await post(JSON.stringify({series,target}));assert.equal(response.status,200);assert.deepEqual(await response.json(),r);
  assert.equal((await post('{"series":null,"series":null,"target":null}')).status,400);
  assert.equal((await post(' '.repeat(4*1024*1024+1))).status,413);
  const caps=await(await fetch(origin+'/api/v1/research/capability-audit')).json();assert.equal(caps.capabilities.length,34);
- process.env.EXTERNAL_DATA_ENABLED='false';assert.equal((await post('{')).status,503);process.env.EXTERNAL_DATA_ENABLED='true';
+ assert.deepEqual([...caps.externalBlockers].sort(), [
+  'independent_field_data', 'owner_license_rights', 'windows_execution_evidence',
+ ]);
+ process.env.EXTERNAL_DATA_ENABLED='false';
+ await assertCapabilities(true,false);
+ const disabled=await post('{');assert.equal(disabled.status,503);assert.equal((await disabled.json()).code,'DISABLED');
+ process.env.EXTERNAL_DATA_ENABLED='true';
  // Real Python SDK -> actual HTTP server, no proxy or saved credentials.
  const py=await promisify(execFile)(process.env.PVLIB_PYTHON??'python3',['-c',`import sys,json\nsys.path.insert(0,'sdk')\nfrom solarpv_sdk import Client,SolarPVError\np=json.loads(sys.argv[2])\nc=Client(sys.argv[1],'synthetic-test',enabled=True)\nr=c.review_data(p['series'],p['target'])\nassert r['comparisonEnergyWh']==5000 and r['researchGate']['status']=='blocked'\ntry: Client(sys.argv[1],'synthetic-test').review_data(p['series'],p['target']);raise AssertionError('disabled')\nexcept SolarPVError as e: assert str(e)=='SDK_DISABLED'\nprint('PASS SDK HTTP review and disabled guard')`,origin,JSON.stringify({series,target})],{timeout:30000});console.log(py.stdout.trim());
  const runPy=await promisify(execFile)(process.env.PVLIB_PYTHON??'python3',['-c',`import sys,json,uuid\nsys.path.insert(0,'sdk')\nfrom solarpv_sdk import Client\np=json.load(open('docs/examples/research/diode-network-synthetic-request.json'))\nr=Client(sys.argv[1],'synthetic-test',enabled=True).run(p)\nuuid.UUID(r['jobId'])\nassert r['energyAdoption'] is False and r['envelope']['operation']=='diode_network'\nprint('PASS SDK actual numerical job + input-bound envelope + ephemeral job UUID')`,origin],{timeout:30000});console.log(runPy.stdout.trim());
@@ -62,7 +78,9 @@ try{
  assert.equal(r.inputSha256,uqHash(series));
  let limited=false;for(let i=0;i<8;i++){if((await post(JSON.stringify({series,target}))).status===429){limited=true;break;}}assert.ok(limited);
  process.env.CAPABILITY_AUDIT_ENABLED='false';assert.equal((await fetch(origin+'/api/v1/research/capability-audit')).status,503);
- delete process.env.JWT_SECRET;delete process.env.INTERNAL_GATEWAY_SECRET;assert.equal((await post('{}')).status,503);
+ delete process.env.JWT_SECRET;delete process.env.INTERNAL_GATEWAY_SECRET;
+ await assertCapabilities(false,false);
+ const unconfigured=await post('{}');assert.equal(unconfigured.status,503);assert.equal((await unconfigured.json()).code,'AUTH_NOT_CONFIGURED');
 
 }finally{server.close();await once(server,'close');}
-console.log('PASS F0/F1: exact 33-row manifest, planned declarations, immutable schema, independent power integral, leap/DST/grid/gap/context gates, auth-before-parse, duplicate/size rejection, real Python SDK HTTP, no adoption');
+console.log('PASS F0/F1: capability manifest, planned declarations, immutable schema, independent power integral, leap/DST/grid/gap/context gates, auth-before-parse, duplicate/size rejection, real Python SDK HTTP, no adoption');

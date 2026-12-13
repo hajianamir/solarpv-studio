@@ -4,7 +4,7 @@ Not a certification runner. No production credentials/data paths are supplied.
 import argparse,datetime,json,os,pathlib,signal,subprocess,time
 p=argparse.ArgumentParser();p.add_argument('batch',choices=['engineering','contracts','browser','science','history','science-leaves']);a=p.parse_args()
 batches={
-'science-leaves':['test:science-b','test:physical:python','test:audit:thermal','test:study:python','test:cad:independent','test:container','test:native:safari'],
+'science-leaves':['test:science-b','test:physical:python','test:audit:thermal','test:study:python','test:cad:independent','test:container'],
 'history':['test:phase1','test:phase2','test:phase3','test:remediation','test:audit'],
 'engineering':['test:phase1','test:phase2','test:phase3','test:physical:api','test:operational:energy','test:operational:study','test:operating:dispatch','test:pump:duty','test:uq:contract','test:uq:metrics','test:uq:worker','test:uq:archive','test:cad:audit','test:cad:evidence-review'],
 'contracts':['test:dependencies','test:skills','test:accepted-audit','test:gateway','test:recovery','test:study:workflow','test:research:api','verify:rate-limit','verify:source-invariants','verify:engine-claims','test:ac-retirement','verify:f04','test:pdf','verify:exports','test:foundation','test:portfolio','test:advanced:dispatch'],

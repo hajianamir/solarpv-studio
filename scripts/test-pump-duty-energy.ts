@@ -51,7 +51,13 @@ for(const peakSunHours of [.5,2,5,8])for(const dailyWaterRequirementM3 of [0,10,
 }
 
 for(const lang of ['fa','en'] as const) {
- const help=getContextualHelp('solar_pumping','powerplant',lang);assert.match(help.method,/pump_steady_duty_energy_v1/);assert.ok(help.sources);assert.match(help.sources,/assessPumpDutyEnergy/);assert.match(help.limitations,lang==='en'?/saved in projects/:/در پروژه ذخیره می‌شود/);
+ const help=getContextualHelp('solar_pumping','powerplant',lang);
+ // The guidebook names the policy under Inputs, then contrasts the two methods.
+ assert.ok(help.inputs.includes(base.modelPolicy), `${lang}: missing explicit pump duty policy`);
+ assert.match(help.method,/calculateSolarPump\(\).*assessPumpDutyEnergy\(\).*rho·g·V·H/);
+ assert.ok(help.sources);
+ assert.match(help.sources,/assessPumpDutyEnergy/);
+ assert.match(help.limitations,lang==='en'?/saved in projects as user-declared unmatched assumptions/:/فرض کاربر و بدون تطبیق در پروژه ذخیره می‌شوند/);
  const panel=renderToStaticMarkup(React.createElement(PumpDutyEnergyPanel,{lang}));assert.doesNotMatch(panel,/data-testid="pump-duty-result"|data-testid="pump-duty-unavailable"/);
  assert.match(panel,lang==='en'?/runtime is not inferred from PSH/:/ساعات کار از PSH استنتاج نمی‌شود/);
  assert.match(panel,lang==='en'?/saved in projects/:/در پروژه ذخیره می‌شوند/);

@@ -91,7 +91,8 @@ Copy `.env.example` to `.env`. Key settings:
 - `PORT` (default `3000`), `NODE_ENV`.
 - `VITE_REAL_INTERNET` / `REAL_INTERNET` - external provider access on/off; when off, the calibrated regional analytical model is used with explicit provenance (`confidence: "analytical_estimate"`).
 - Production auth: `JWT_SECRET` / `JWT_ISSUER` / `JWT_AUDIENCE` / `JWT_MAX_TTL_SECONDS`, or gateway-only `INTERNAL_GATEWAY_SECRET`; plus `TRUST_PROXY`, `JSON_BODY_LIMIT`.
-- Optional research groups: `PVLIB_PYTHON`, `PVLIB_RESEARCH_ENABLED`, `PORTFOLIO_ANALYTICS_ENABLED`, `SCIENCE_B/C/D_ENABLED`, and related flags.
+- `POST /api/v1/research/run` is public and rate-limited. It does **not** require a token or honor legacy research enable flags. Use deployment-level access controls for private workloads. Set `PVLIB_PYTHON` and, for the optional reference engines, `PVLIB_REFERENCE_PYTHON`. Advertised capabilities are not runtime health checks.
+- `POST /api/v1/research/data/review` still requires `EXTERNAL_DATA_ENABLED=true` and authenticated identity. The Python SDK still requires a token and explicit opt-in.
 
 Never commit real secrets. `SOLARPV_DB_FILE` overrides the persistence snapshot path.
 
@@ -108,6 +109,8 @@ npm run test:coverage # c8 coverage over src/engine/core
 Focused suites live in `package.json`, for example `test:study`, `test:study:python`, `test:physics-reference-gate`, `verify:physics-reference-gate`, `test:foundation`, `test:portfolio`, `test:cad:independent`, `test:uq:*`, `test:browser`, `test:ui`, `test:recovery`, `verify:exports`, `test:remaining`, `test:gateway` and more. Run them as applicable to a change. Smoke tests are in-memory integration, not end-to-end browser coverage.
 
 CI (`.github/workflows/ci.yml`) additionally runs: a standalone production-container smoke test, independent DXF/GEOS CAD verification, the physics model registry and independent reference gate, and the build/test matrix on Node 20 / 22 / 24. Additional acceptance workflows cover foundation, UQ, operating platforms and phase-6 security. Never merge with a red gate; a green component gate does not by itself constitute whole-model validation.
+
+[Operating-platform checks](.github/workflows/operating-platforms.yml) target **Chromium on Windows and Linux**. Both platforms run `test:operating:browser` and `test:physical:browser` against a production build. CI uses system Chrome or Edge on Windows and bundled Chromium on Linux. Safari and Playwright WebKit are outside the acceptance scope; references in historical audit records describe earlier runs.
 
 ## Documentation
 

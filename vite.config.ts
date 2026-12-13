@@ -116,6 +116,9 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         output: {
           manualChunks: {
+            // Keep the bilingual guidebook in the offline precache without folding
+            // its page text into the main application chunk.
+            'contextual-help': ['./src/helpContent.ts'],
             'research-forcing': ['./docs/reference-data/pvlib/forcing.json'],
             // Shared pure reference kernels; preserve the existing per-file bundle
             // budget without claiming fewer total startup bytes or lazy execution.

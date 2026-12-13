@@ -11,29 +11,43 @@ try{
  while(true){try{if((await fetch(base+'/api/health')).ok)break;}catch{}if(Date.now()>deadline||child.exitCode!==null)throw new Error(logs);await new Promise(r=>setTimeout(r,200));}
  let executablePath:string|undefined;if(process.platform==='linux'){process.env.AWS_EXECUTION_ENV??='AWS_Lambda_nodejs20.x';executablePath=await(await import('@sparticuz/chromium')).default.executablePath();}
  browser=await chromium.launch({headless:true,executablePath,args:['--no-sandbox','--disable-dev-shm-usage']});
- const context=await browser.newContext({serviceWorkers:'block',viewport:{width:1440,height:1000}});const page=await context.newPage();const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));let researchRequests=0;
- page.on('request',r=>{if(r.url().includes('/api/v1/research/'))researchRequests++;});await page.route('https://**/*',r=>r.abort());
+ const context=await browser.newContext({serviceWorkers:'block',viewport:{width:1440,height:1000}});const page=await context.newPage();const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));let researchRequests=0,submissions=0;
+ page.on('request',r=>{if(r.url().includes('/api/v1/research/'))researchRequests++;if(r.url().endsWith('/api/v1/research/run'))submissions++;});await page.route('https://**/*',r=>r.abort());
  const tab=async(id:string)=>page.getByTestId(`workflow-tab-${id}`).locator(':visible').first().click();
  const save=async()=>{await page.locator('textarea:focus,input:focus').evaluateAll(elements=>elements.forEach(e=>(e as HTMLElement).blur()));await page.keyboard.press('Control+s');const data=await page.evaluate(()=>JSON.parse(localStorage.getItem('solarpv_project_save')??'null'));assert.ok(data);delete data.savedAt;delete data.traceId;return data;};
  await page.goto(base);await tab('climate');await page.getByTestId('climate-psh-display').waitFor();
  assert.equal(researchRequests,0);for(const id of ['research-editor','pvlib-study-panel','advanced-dispatch-panel','external-data-review'])assert.equal(await page.getByTestId(id).count(),0);
  assert.equal(await page.getByTestId('workflow-tab-system_mode').count(),0);assert.equal(await page.getByTestId('ac-requirements-panel').count(),0);await tab('electrical_requirements');await page.locator('#target-plant-capacity-input').fill('2500');assert.equal(await page.getByTestId('load-grid-policy').count(),0);assert.equal(await page.locator('#outage-hours-input').count(),0);
- const before=await save();await openResearch(page);await page.getByTestId('research-editor').waitFor();assert.ok(researchRequests>0);const panel=page.getByTestId('research-editor');await panel.getByTestId('research-execution-status').getByText(/PVLIB_RESEARCH_ENABLED/).first().waitFor();
- // Failed capability checks must be visible/retryable and fail closed.
- await page.route('**/api/v1/research/capabilities',r=>r.fulfill({status:503,body:'unavailable'}));
- await panel.getByTestId('research-execution-status').getByRole('button').click();
- await panel.getByTestId('research-execution-status').getByText(/وضعیت سرور دریافت نشد/).waitFor();
- assert.equal(await panel.getByRole('button',{name:'Run research',exact:true}).isDisabled(),true);
- await page.unroute('**/api/v1/research/capabilities');
- await panel.getByTestId('research-execution-status').getByRole('button').click();
- await panel.getByTestId('research-execution-status').getByText(/PVLIB_RESEARCH_ENABLED/).first().waitFor();
+ const before=await save();await openResearch(page);await page.getByTestId('research-editor').waitFor();assert.ok(researchRequests>0);const panel=page.getByTestId('research-editor');
+ const status=panel.getByTestId('research-execution-status');
+ const refresh=status.getByRole('button');
+ const run=panel.getByRole('button',{name:'Run research',exact:true});
+ const ready=status.getByText(/نیازی به توکن نیست/);
+ // The legacy environment flag does not control public execution. A failed or
+ // explicitly disabled capability response must still prevent submission.
+ await ready.waitFor();
+ assert.equal(await run.isEnabled(),true);
+ const capabilities='**/api/v1/research/capabilities';
+ await page.route(capabilities,r=>r.fulfill({status:503,body:'unavailable'}));
+ await refresh.click();
+ await status.getByText(/وضعیت سرور دریافت نشد/).waitFor();
+ assert.equal(await run.isDisabled(),true);
+ await page.unroute(capabilities);
+ await page.route(capabilities,r=>r.fulfill({json:{enabled:false,operations:[]}}));
+ await refresh.click();
+ await status.getByText(/سرویس پژوهش غیرفعال است/).waitFor();
+ assert.equal(await run.isDisabled(),true);
+ await page.unroute(capabilities);
+ await refresh.click();
+ await ready.waitFor();
  const topics=panel.getByRole('tab');assert.equal(await topics.count(),13);
  for(const t of await topics.all()){
   await t.click();const active=panel.locator('[data-research-topic]:visible');assert.equal(await active.count(),1);assert.equal(await t.getAttribute('aria-selected'),'true');
   for(const button of await active.getByRole('button').all()){
-   await button.click();const input=JSON.parse(await panel.getByLabel('Research JSON').inputValue());assert.ok(input.operation&&input.plan.schemaVersion);assert.ok((await panel.getByTestId('research-preview').innerText()).includes('not_field_validated'));assert.equal(await panel.getByRole('button',{name:'Run research',exact:true}).isDisabled(),true);
+   await button.click();const input=JSON.parse(await panel.getByLabel('Research JSON').inputValue());assert.ok(input.operation&&input.plan.schemaVersion);assert.ok((await panel.getByTestId('research-preview').innerText()).includes('not_field_validated'));assert.equal(await run.isEnabled(),true,input.operation);
   }
  }
+ assert.equal(submissions,0,'Selecting an example must not submit research');
  assert.deepEqual(await save(),before,'Research interaction mutated persisted engineering/finance inputs');
  await panel.getByTestId('research-topic-physical').click();await panel.getByTestId('research-topic-physical').focus();await page.keyboard.press('ArrowRight');assert.equal(await panel.getByTestId('research-topic-calibration').getAttribute('aria-selected'),'true');await page.keyboard.press('Home');await page.keyboard.press('End');assert.equal(await panel.getByTestId('research-topic-calibration').getAttribute('aria-selected'),'true');
  await page.getByTestId('research-section-studies').click();await page.getByTestId('pvlib-study-panel').waitFor();assert.equal(await page.getByTestId('research-editor').count(),0);

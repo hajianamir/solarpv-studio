@@ -517,12 +517,19 @@ remain blocked; see `docs/audit/PVLIB-55-SOURCE-AND-BLOCKER-REGISTER.fa.md` and
 
 ## Research editor/API and advanced models (subsequent delivery)
 
-The Climate tab now has a separate JSON research editor. `/api/v1/research/run`
-executes integrated composition, two-node cell/back radiation thermal balance,
-and five-parameter substring/bypass circuits. It requires
-`PVLIB_RESEARCH_ENABLED=true`, configured server JWT/gateway authentication,
-and pinned `PVLIB_PYTHON`. The previous stage55 browser statement above is a
-historical scope statement, not the scope of this new delivery.
+The Research tab includes a JSON editor. `POST /api/v1/research/run` supports
+integrated composition, two-node cell/back radiation thermal balance, and
+five-parameter substring/bypass circuits, among other operations. Runs are
+rate-limited but token-free. The former `PVLIB_RESEARCH_ENABLED` and per-model
+flags are not access controls. Restrict access at deployment if necessary.
+Configure `PVLIB_PYTHON` with the pinned dependencies. Optional reference
+engines require a separate `PVLIB_REFERENCE_PYTHON`; the capabilities list
+advertises request types, not whether their dependencies are installed.
+
+The separate external-data review endpoint requires `EXTERNAL_DATA_ENABLED=true`
+and a verified JWT or trusted gateway identity. The SDK still requires a token
+and `enabled=True`. The stage55 browser statement above describes an earlier
+scope.
 
 No automatic attachment to energy/finance; every result remains
 `not_field_validated` / `blocked`. Parameters must be sourced explicitly.

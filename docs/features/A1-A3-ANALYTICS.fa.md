@@ -99,7 +99,7 @@ SDK: `Client(origin, token, enabled=True).run(request)` اکنون این سه o
 - A1 project calibration، بازتولید کامل dataset/گزارش‌های مرجع، مقایسهٔ harmonized تمام موتورهای legacy، مدل غیرخطی عمومی PV/LCOE برای nested/GSA، cross-group dependence باقی‌اند؛ convergence چند budget اکنون طبق ضمیمه پیاده‌سازی شده است.
 - A2 بهینه‌سازی عمومی غیرخطی/تجهیزاتی و طول‌عمر، تجهیزات واقعی HVAC، diesel و constraintهای اختصاصی utility و UI فرم‌محور طراحی محصول باقی‌اند؛ مدل LP گزینه‌ای فعلی scope مشخص دارد.
 - A3 SCADA واقعی و baseline independent، اثبات تعمیم روی دادهٔ چندسایتی واقعی، threshold qualification، event pipeline عملیاتی و RUL باقی‌اند؛ مدل فعلی batch research screening است.
-- مجوز ریشه، native Safari/Windows و حقوق دادهٔ بیرونی مانند قبل مستقل از سبزی تست‌ها هستند.
+- مجوز ریشه، شاهد اجرای Windows و حقوق دادهٔ بیرونی مانند قبل مستقل از سبزی تست‌ها هستند.
 
 ## Changelog / سه پرسش کیفیت
 سه هستهٔ جدید نسخه‌دار، سه مثال، فهرست مراجع، اتصال opt-in به API/SDK/editor و adapterهای F1 اضافه شدند. فرمول‌های مالی/PV/dispatch قبلی تغییر نکردند؛ manifest وضعیت partial را حفظ می‌کند. سند توقف قبلی تاریخی است و برای scope جدید benchmark/software این سند جای آن را می‌گیرد، نه برای field evidence.

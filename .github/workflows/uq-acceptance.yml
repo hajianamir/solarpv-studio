@@ -8,8 +8,14 @@ on:
     paths: ['src/**', 'scripts/**', 'package*.json', 'vite.config.ts', '.github/workflows/uq-acceptance.yml']
 permissions:
   contents: read
+# Queue overlapping checks for this ref without cancelling in-flight evidence.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  queue: max
+
 jobs:
   uq:
+    name: 'uq (${{ matrix.os }})'
     strategy:
       fail-fast: false
       matrix:
@@ -20,10 +26,11 @@ jobs:
       VITE_REAL_INTERNET: 'false'
       REAL_INTERNET: 'false'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           fetch-depth: 0 # Exact historical-base compatibility tests require ancestor objects.
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
           cache: npm
@@ -58,9 +65,11 @@ jobs:
           mkdir -p .cache/uq-platform
           git rev-parse HEAD > .cache/uq-platform/checkout.txt
           node -p 'JSON.stringify({platform:process.platform,node:process.version,sha:process.env.GITHUB_SHA})' > .cache/uq-platform/runtime.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
+          retention-days: 10
+          include-hidden-files: true # The runtime receipt is under .cache/uq-platform/.
           name: 'uq-${{ matrix.os }}'
           path: |
             docs/audit/UQ-004-E2E.json

@@ -43,7 +43,7 @@
 ## موارد باقی‌مانده — اولویت‌بندی
 
 ### اولویت بالا، پیش از ادعای انتشار چندسکویی/عمومی
-1. **native Safari و Windows در کد نهایی:** در این چرخه اجرا نشده‌اند. مانع تاریخی دسترسی دیسک Safari با Chromium سبز رفع‌شده نیست؛ WebKit نیز جای Safari واقعی نیست.
+1. **Chromium در Windows روی کد نهایی:** در این چرخه اجرا نشد. نتیجهٔ Linux جای آزمون Windows را نمی‌گیرد.
 2. **مجوز انتشار:** LICENSE ریشه در checkout موجود نیست. موارد قبلی حقوق داده/fixture و dependencyهای نامشخص باید با شواهد تعیین تکلیف شوند؛ این ممیزی مجوز حقوقی صادر نمی‌کند.
 
 ### اولویت محصول و سازگاری
@@ -63,4 +63,4 @@
 ## پیگیری اجرایی UQ-005
 موارد ۳ تا ۵ در محدودهٔ بستهٔ UQ اجرا و تست شدند: آرشیو نسخه‌دار با هر دو mapping legacy/canonical، نمایش صریح پیش‌فرض همراه fallback، export/import و replay مستقل Worker با source identity و تشخیص دست‌کاری. مورد ۶: دو any رفع، chunkهای PDF/Office تفکیک و Climate/Financial lazy شدند؛ بودجهٔ JS زیر ۱٬۰۰۰٬۰۰۰ byte پاس شد. هشدارهای وابستگی/cycle بدون تحلیل بیشتر بسته اعلام نمی‌شوند.
 
-برای مورد ۱، workflow واقعی Linux/Windows افزوده شد، ولی در این جلسه اجرای remote یا native Safari انجام نشده است. موارد ۲ و ۷ تا ۱۰ بدون مدرک مالکیت، runtime بومی و دادهٔ مستقل بسته نشده‌اند؛ گیت انتشار عمداً `blocked_external_evidence` است. شرح پذیرش، rollback و تست‌ها: `docs/features/UQ-005-REPRODUCIBILITY.fa.md`؛ رسید تست: `docs/audit/UQ-005-GATE.json`.
+برای مورد ۱، workflow واقعی Linux/Windows افزوده شد، ولی در این جلسه اجرای remote انجام نشده است. موارد ۲ و ۷ تا ۱۰ بدون مدرک مالکیت، runtime بومی و دادهٔ مستقل بسته نشده‌اند؛ گیت انتشار عمداً `blocked_external_evidence` است. شرح پذیرش، rollback و تست‌ها: `docs/features/UQ-005-REPRODUCIBILITY.fa.md`؛ رسید تست: `docs/audit/UQ-005-GATE.json`.

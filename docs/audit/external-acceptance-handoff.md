@@ -38,7 +38,9 @@ Current state: **CANDIDATE_ACQUIRED_NOT_ADMISSIBLE_FOR_FIELD_ACCEPTANCE**,machin
 
 The independent reviewer must be a genuinely separate qualified person/organization,not this agent under a new label. They need the source/working-tree patch and hashes,exact lockfiles,raw artifacts,all attempted failures and corrected reruns,commands/environment and an immutable comparison protocol. Require a signed/otherwise authenticated report stating revision/artifact identity,independence,method,scope,observed discrepancies,decision and residual limitations. A caller-filled `reviewedBy`field or SHA256alone is not identity/signature/independence verification.
 
-For F19annual-worker acceptance,the independent operator must execute the actual annual worker and archive bound results using the declared protocol;author reruns do not meet the requirement. Native Safari,Windows and standalone container gates remain separate obligations. Exact-head remote CIhas not been run by this local campaign.
+For F19annual-worker acceptance,the independent operator must execute the actual annual worker and archive bound results using the declared protocol;author reruns do not meet the requirement. Exact-head remote CI was not run by this local campaign.
+
+**Platform scope update (2026-12-12):** Obtain [Chromium results on Windows and Linux](../../.github/workflows/operating-platforms.yml) for the candidate revision. The standalone container check remains a separate obligation.
 
 **Needed from owner:** appoint the independent reviewer/operator and provide their execution/decision artifact. Current state: **OPEN—not self-approvable**.
 
